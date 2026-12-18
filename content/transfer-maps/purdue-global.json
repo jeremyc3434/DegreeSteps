@@ -1,0 +1,1661 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "purdue-global",
+  "schoolName": "Purdue University Global",
+  "creditSystem": "quarter",
+  "latestCheckedOn": "2026-12-10",
+  "pathwayKitDir": "content/pathway-kits/purdue-global",
+  "stats": {
+    "publishedPlanCount": 4,
+    "equivalencyCount": 57,
+    "genEdCourseCount": 11,
+    "providers": {
+      "CLEP": 27,
+      "DSST": 30
+    }
+  },
+  "policiesByLevel": {
+    "bachelor": {
+      "planCount": 4,
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 45,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "per-credit",
+      "amount": 371,
+      "period": "quarter credit",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "checkedOn": "2026-12-10",
+      "assumptions": null,
+      "levels": [
+        "bachelor"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Academic Calendar (10-week terms)",
+      "checked": "2026-12-10",
+      "roles": [
+        "pace",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/policy-information/academic-standards/graduation-requirements/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Graduation Requirements",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Prior Learning (general guidelines, 75 percent limit)",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/policy-information/prior-learning/types-credit/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Prior Learning: Types of Credit (credit by examination)",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/policy-information/registration/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Registration (credit load guidelines)",
+      "checked": "2026-12-10",
+      "roles": [
+        "pace",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: School of Business and Information Technology policies",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/business-administration-bs/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Business Administration",
+      "checked": "2026-12-10",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/human-resource-management-bs/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Human Resource Management",
+      "checked": "2026-12-10",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/organizational-management-bs/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Organizational Management",
+      "checked": "2026-12-10",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ac/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (AC)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/bu/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (BU)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cm/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (CM)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/cs/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (CS)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hr/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (HR)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/hu/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (HU)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/it/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (IT)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ls/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (LS)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mm/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (MM)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/mt/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (MT)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ps/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (PS)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/sc/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (SC)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/course-descriptions/ss/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Undergraduate course descriptions (SS)",
+      "checked": "2026-12-10",
+      "roles": [
+        "course"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/general-education-professional-competency-requirements/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: General Education and Professional Competency Requirements",
+      "checked": "2026-12-10",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: School of Social and Behavioral Sciences",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://catalog.purdueglobal.edu/undergraduate/social-behavioral-sciences/communication-bs/",
+      "title": "Purdue University Global 2026-2027 Academic Catalog: Bachelor of Science in Communication",
+      "checked": "2026-12-10",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-exams/human-growth-development",
+      "title": "College Board CLEP: Human Growth and Development",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-exams/humanities",
+      "title": "College Board CLEP: Humanities",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+      "title": "College Board CLEP: Introductory Psychology",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://purdueglobal.sophia.org/",
+      "title": "Sophia partner page: Sophia courses that transfer to Purdue University Global",
+      "checked": "2026-11-23",
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1d00c5b7-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0028 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0020 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0029 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0026 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0021 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=69b65d60-f98e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0003 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0041 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0009 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0013 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c8d517e5-556b-ed11-9562-00224805fa3a&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0030 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ce844a19-346f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0027 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0007 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0008 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=09099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE current active Prometric DSST Credit-by-Exam recommendations",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE current active College Board CLEP exam recommendations",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+      "title": "Liberty CLEP Transfer Equivalency Guide, updated August 25, 2025",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.purdueglobal.edu/transfer-students/credit-by-exam-course/",
+      "title": "Purdue Global: Credit By Exam and Course (CLEP and DSST crosswalk charts)",
+      "checked": "2026-12-10",
+      "roles": [
+        "policy",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "title": "Purdue Global: Undergraduate and Graduate Tuition and Fees ($371 per quarter credit; $345 resource fee per term)",
+      "checked": "2026-12-10",
+      "roles": [
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    }
+  ],
+  "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": null,
+        "title": "Arts and Humanities requirement (HU200, HU245, HU250 or equivalent)",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "DSST",
+            "code": "DANT-0018",
+            "title": "Ethics in America",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "CM107",
+        "title": "College Composition I",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0041",
+            "title": "College Composition Modular",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "CM220",
+        "title": "College Composition II",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "DSST",
+            "code": "DANT-0075",
+            "title": "Principles of Advanced English Composition",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "CS212",
+        "title": "Communicating Professionalism",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": null,
+        "title": "Mathematics requirement (MM150, MM207, MM212 or equivalent)",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0013",
+            "title": "College Algebra",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": null,
+        "title": "Science requirement (SC200, SC225, SC235, SC246 or equivalent)",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "DSST",
+            "code": "DANT-0058",
+            "title": "Environmental Science",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": null,
+        "title": "Social Science requirement (SS236, SS238, SS255 or equivalent)",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-communication",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0007",
+            "title": "American Government",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "BU224",
+        "title": "Microeconomics",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 3,
+        "coverageRatio": 0.75,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0030",
+            "title": "Principles of Microeconomics",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "MM255",
+        "title": "Business Math and Statistical Measures",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 3,
+        "coverageRatio": 0.75,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-business-administration",
+          "curriculum-purdue-global-bs-human-resource-management",
+          "curriculum-purdue-global-bs-organizational-management"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "CM240",
+        "title": "Technical Communication",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.25,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-communication"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "DSST",
+            "code": "DANT-0072",
+            "title": "Technical Writing",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "PS124",
+        "title": "Introduction to Psychology",
+        "credits": 5,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.25,
+        "sourcePlans": [
+          "curriculum-purdue-global-bs-communication"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0020",
+            "title": "Introductory Psychology",
+            "credits": 5,
+            "evidence": "published"
+          }
+        ]
+      }
+    ]
+  },
+  "equivalencies": [
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0003",
+      "providerTitle": "Humanities",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 13 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0003-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0007",
+      "providerTitle": "American Government",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Social Science requirement (SS236, SS238, SS255 or equivalent)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0008",
+      "providerTitle": "History of the United States I: Early Colonization to 1877",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 10 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0008-bs-business-administration",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0008",
+      "providerTitle": "History of the United States I: Early Colonization to 1877",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 8 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0008-bs-business-administration",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0008",
+      "providerTitle": "History of the United States I: Early Colonization to 1877",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 9 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0008-bs-business-administration",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0009",
+      "providerTitle": "History of the United States II: 1865 to the Present",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 11 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0009-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0013",
+      "providerTitle": "College Algebra",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Mathematics requirement (MM150, MM207, MM212 or equivalent)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0020",
+      "providerTitle": "Introductory Psychology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 2 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0020",
+      "providerTitle": "Introductory Psychology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 3 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0020",
+      "providerTitle": "Introductory Psychology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 4 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0020",
+      "providerTitle": "Introductory Psychology",
+      "credits": 5,
+      "receivingCode": "PS124",
+      "receivingTitle": "Introduction to Psychology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0020",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0021",
+      "providerTitle": "Human Growth and Development",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 12 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0021-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0026",
+      "providerTitle": "Introductory Sociology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 1 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0026",
+      "providerTitle": "Introductory Sociology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 2 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0026",
+      "providerTitle": "Introductory Sociology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 3 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0026",
+      "providerTitle": "Introductory Sociology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 6 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0027",
+      "providerTitle": "Principles of Macroeconomics",
+      "credits": 5,
+      "receivingCode": "BU204",
+      "receivingTitle": "Macroeconomics (or MT220 Global Business)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0027",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0027",
+      "providerTitle": "Principles of Macroeconomics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 1 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0027",
+      "providerTitle": "Principles of Macroeconomics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 1 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0027",
+      "providerTitle": "Principles of Macroeconomics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 1 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0028",
+      "providerTitle": "Principles of Management",
+      "credits": 5,
+      "receivingCode": "MT140",
+      "receivingTitle": "Introduction to Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0028",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0028",
+      "providerTitle": "Principles of Management",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 3 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0029",
+      "providerTitle": "Principles of Marketing",
+      "credits": 5,
+      "receivingCode": "MT219",
+      "receivingTitle": "Marketing",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0029",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0029",
+      "providerTitle": "Principles of Marketing",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 4 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0030",
+      "providerTitle": "Principles of Microeconomics",
+      "credits": 5,
+      "receivingCode": "BU224",
+      "receivingTitle": "Microeconomics",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0030",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0030",
+      "providerTitle": "Principles of Microeconomics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 2 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0041",
+      "providerTitle": "College Composition Modular",
+      "credits": 5,
+      "receivingCode": "CM107",
+      "receivingTitle": "College Composition I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-clep-0041",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0018",
+      "providerTitle": "Ethics in America",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Arts and Humanities requirement (HU200, HU245, HU250 or equivalent)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0026",
+      "providerTitle": "Introduction to Business",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 14 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0026-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0028",
+      "providerTitle": "Computing and Information Technology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 3 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0028",
+      "providerTitle": "Computing and Information Technology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 4 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0028",
+      "providerTitle": "Computing and Information Technology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 5 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0028",
+      "providerTitle": "Computing and Information Technology",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 7 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0031",
+      "providerTitle": "Introduction to World Religions",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 16 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0031-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0035",
+      "providerTitle": "Money and Banking",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 17 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0035-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0046",
+      "providerTitle": "Principles of Statistics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 4 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0046",
+      "providerTitle": "Principles of Statistics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 5 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0046",
+      "providerTitle": "Principles of Statistics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 6 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0046",
+      "providerTitle": "Principles of Statistics",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 8 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0053",
+      "providerTitle": "Fundamentals of Cybersecurity",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 7 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0053",
+      "providerTitle": "Fundamentals of Cybersecurity",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 8 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0053",
+      "providerTitle": "Fundamentals of Cybersecurity",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 9 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0053",
+      "providerTitle": "Fundamentals of Cybersecurity",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 9 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0058",
+      "providerTitle": "Environmental Science",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Science requirement (SC200, SC225, SC235, SC246 or equivalent)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0066",
+      "providerTitle": "Organizational Behavior",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 15 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0066-bs-organizational-management",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0067",
+      "providerTitle": "Human Resource Management",
+      "credits": 5,
+      "receivingCode": "MT203",
+      "receivingTitle": "Human Resource Management (or MT209 Small Business Management)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0067",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0067",
+      "providerTitle": "Human Resource Management",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 2 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0067",
+      "providerTitle": "Human Resource Management",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 5 of 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0069",
+      "providerTitle": "Principles of Public Speaking",
+      "credits": 5,
+      "receivingCode": "CM214",
+      "receivingTitle": "Public Speaking for the Professional",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0069",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0069",
+      "providerTitle": "Principles of Public Speaking",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 5 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0069",
+      "providerTitle": "Principles of Public Speaking",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 6 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0069",
+      "providerTitle": "Principles of Public Speaking",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 7 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0072",
+      "providerTitle": "Technical Writing",
+      "credits": 5,
+      "receivingCode": "CM240",
+      "receivingTitle": "Technical Communication",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0072",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-communication"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0072",
+      "providerTitle": "Technical Writing",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 6 of 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0072",
+      "providerTitle": "Technical Writing",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 7 of 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-human-resource-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0072",
+      "providerTitle": "Technical Writing",
+      "credits": 5,
+      "receivingCode": null,
+      "receivingTitle": "Open elective · course 8 of 17",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    },
+    {
+      "provider": "DSST",
+      "providerCode": "DANT-0075",
+      "providerTitle": "Principles of Advanced English Composition",
+      "credits": 5,
+      "receivingCode": "CM220",
+      "receivingTitle": "College Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "pg-cbe-dsst-0075",
+      "sourcePlans": [
+        "curriculum-purdue-global-bs-business-administration",
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-human-resource-management",
+        "curriculum-purdue-global-bs-organizational-management"
+      ]
+    }
+  ],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-purdue-global-bs-business-administration",
+      "routeIds": [
+        "purdue-global-bs-business-administration"
+      ],
+      "title": "Bachelor of Science in Business Administration",
+      "level": "bachelor",
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 45,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "modelId": "curriculum-purdue-global-bs-communication",
+      "routeIds": [
+        "purdue-global-bs-communication"
+      ],
+      "title": "Bachelor of Science in Communication",
+      "level": "bachelor",
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 45,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "modelId": "curriculum-purdue-global-bs-human-resource-management",
+      "routeIds": [
+        "purdue-global-bs-human-resource-management"
+      ],
+      "title": "Bachelor of Science in Human Resource Management",
+      "level": "bachelor",
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 45,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-10"
+    },
+    {
+      "modelId": "curriculum-purdue-global-bs-organizational-management",
+      "routeIds": [
+        "purdue-global-bs-organizational-management"
+      ],
+      "title": "Bachelor of Science in Organizational Management",
+      "level": "bachelor",
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 45,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-10"
+    }
+  ]
+}

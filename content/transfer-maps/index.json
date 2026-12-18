@@ -1,0 +1,427 @@
+{
+  "kind": "school-transfer-map-index",
+  "version": 1,
+  "totalSchools": 13,
+  "totalPublishedPlans": 125,
+  "totalEquivalencies": 6270,
+  "schools": [
+    {
+      "schoolSlug": "apus",
+      "schoolName": "American Public University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-07",
+      "pathwayKitDir": "content/pathway-kits/apus",
+      "publishedPlanCount": 4,
+      "equivalencyCount": 21,
+      "genEdCourseCount": 23,
+      "levels": [
+        "associate",
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "associate": {
+          "planCount": 3,
+          "totalCredits": 60,
+          "externalMaxCredits": 45,
+          "alternativeMaxCredits": 30,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": null
+        },
+        "bachelor": {
+          "planCount": 1,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": 60,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Sophia": 21
+      },
+      "file": "content/transfer-maps/apus.json"
+    },
+    {
+      "schoolSlug": "columbia-southern",
+      "schoolName": "Columbia Southern University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-07",
+      "pathwayKitDir": "content/pathway-kits/columbia-southern",
+      "publishedPlanCount": 3,
+      "equivalencyCount": 37,
+      "genEdCourseCount": 17,
+      "levels": [
+        "associate",
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "associate": {
+          "planCount": 2,
+          "totalCredits": 60,
+          "externalMaxCredits": 45,
+          "alternativeMaxCredits": 45,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": null
+        },
+        "bachelor": {
+          "planCount": 1,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": 90,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Sophia": 11,
+        "StraighterLine": 5,
+        "Study.com": 21
+      },
+      "file": "content/transfer-maps/columbia-southern.json"
+    },
+    {
+      "schoolSlug": "excelsior",
+      "schoolName": "Excelsior University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-11-20",
+      "pathwayKitDir": "content/pathway-kits/excelsior",
+      "publishedPlanCount": 4,
+      "equivalencyCount": 648,
+      "genEdCourseCount": 15,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 4,
+          "totalCredits": 120,
+          "externalMaxCredits": 113,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 7,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Sophia": 339,
+        "StraighterLine": 42,
+        "Study.com": 267
+      },
+      "file": "content/transfer-maps/excelsior.json"
+    },
+    {
+      "schoolSlug": "liberty",
+      "schoolName": "Liberty University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-06",
+      "pathwayKitDir": "content/pathway-kits/liberty",
+      "publishedPlanCount": 21,
+      "equivalencyCount": 3455,
+      "genEdCourseCount": 45,
+      "levels": [
+        "associate",
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "associate": {
+          "planCount": 7,
+          "totalCredits": 63,
+          "externalMaxCredits": 45,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": 0.25
+        },
+        "bachelor": {
+          "planCount": 14,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": 0.25
+        }
+      },
+      "providers": {
+        "Brightpoint Community College": 6,
+        "Christian Leaders Institute": 72,
+        "CLEP": 231,
+        "Community Christian College": 4,
+        "DSST": 138,
+        "Sophia": 744,
+        "StraighterLine": 748,
+        "Study.com": 1509,
+        "Virginia Peninsula Community College": 1,
+        "Virginia Western Community College": 1,
+        "Wytheville Community College": 1
+      },
+      "file": "content/transfer-maps/liberty.json"
+    },
+    {
+      "schoolSlug": "phoenix",
+      "schoolName": "University of Phoenix",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-01",
+      "pathwayKitDir": "content/pathway-kits/university-of-phoenix",
+      "publishedPlanCount": 4,
+      "equivalencyCount": 0,
+      "genEdCourseCount": 0,
+      "levels": [
+        "master"
+      ],
+      "policiesByLevel": {
+        "master": {
+          "planCount": 4,
+          "totalCredits": 36,
+          "externalMaxCredits": 0,
+          "alternativeMaxCredits": 0,
+          "institutionMinCredits": 36,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {},
+      "file": "content/transfer-maps/phoenix.json"
+    },
+    {
+      "schoolSlug": "purdue-global",
+      "schoolName": "Purdue University Global",
+      "creditSystem": "quarter",
+      "latestCheckedOn": "2026-12-10",
+      "pathwayKitDir": "content/pathway-kits/purdue-global",
+      "publishedPlanCount": 4,
+      "equivalencyCount": 57,
+      "genEdCourseCount": 11,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 4,
+          "totalCredits": 180,
+          "externalMaxCredits": 135,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 45,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "CLEP": 27,
+        "DSST": 30
+      },
+      "file": "content/transfer-maps/purdue-global.json"
+    },
+    {
+      "schoolSlug": "snhu",
+      "schoolName": "Southern New Hampshire University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-07",
+      "pathwayKitDir": "content/pathway-kits/snhu",
+      "publishedPlanCount": 11,
+      "equivalencyCount": 570,
+      "genEdCourseCount": 41,
+      "levels": [
+        "associate",
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "associate": {
+          "planCount": 5,
+          "totalCredits": 60,
+          "externalMaxCredits": 45,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": null
+        },
+        "bachelor": {
+          "planCount": 6,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "CLEP": 38,
+        "Sophia": 210,
+        "StraighterLine": 88,
+        "Study.com": 191,
+        "UPI Study": 43
+      },
+      "file": "content/transfer-maps/snhu.json"
+    },
+    {
+      "schoolSlug": "tesu",
+      "schoolName": "Thomas Edison State University",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-11-27",
+      "pathwayKitDir": "content/pathway-kits/tesu",
+      "publishedPlanCount": 9,
+      "equivalencyCount": 917,
+      "genEdCourseCount": 18,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 9,
+          "totalCredits": 120,
+          "externalMaxCredits": 105,
+          "alternativeMaxCredits": 90,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "CLEP": 88,
+        "Sophia": 439,
+        "Study.com": 137,
+        "UPI Study": 253
+      },
+      "file": "content/transfer-maps/tesu.json"
+    },
+    {
+      "schoolSlug": "uagc",
+      "schoolName": "University of Arizona Global Campus",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-01",
+      "pathwayKitDir": "content/pathway-kits/uagc",
+      "publishedPlanCount": 1,
+      "equivalencyCount": 245,
+      "genEdCourseCount": 8,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 1,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Sophia": 245
+      },
+      "file": "content/transfer-maps/uagc.json"
+    },
+    {
+      "schoolSlug": "umgc",
+      "schoolName": "University of Maryland Global Campus",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-12-06",
+      "pathwayKitDir": "content/pathway-kits/umgc",
+      "publishedPlanCount": 9,
+      "equivalencyCount": 48,
+      "genEdCourseCount": 22,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 9,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": 90,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": 0.5
+        }
+      },
+      "providers": {
+        "Sophia": 17,
+        "Study.com": 31
+      },
+      "file": "content/transfer-maps/umgc.json"
+    },
+    {
+      "schoolSlug": "umpi",
+      "schoolName": "University of Maine at Presque Isle",
+      "creditSystem": "semester",
+      "latestCheckedOn": "2026-11-25",
+      "pathwayKitDir": "content/pathway-kits/umpi",
+      "publishedPlanCount": 1,
+      "equivalencyCount": 0,
+      "genEdCourseCount": 0,
+      "levels": [
+        "master"
+      ],
+      "policiesByLevel": {
+        "master": {
+          "planCount": 1,
+          "totalCredits": 36,
+          "externalMaxCredits": 6,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {},
+      "file": "content/transfer-maps/umpi.json"
+    },
+    {
+      "schoolSlug": "walden-university",
+      "schoolName": "Walden University",
+      "creditSystem": "quarter",
+      "latestCheckedOn": "2026-12-06",
+      "pathwayKitDir": "content/pathway-kits/walden-university",
+      "publishedPlanCount": 4,
+      "equivalencyCount": 72,
+      "genEdCourseCount": 19,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 4,
+          "totalCredits": 180,
+          "externalMaxCredits": 135,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 45,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Sophia": 72
+      },
+      "file": "content/transfer-maps/walden-university.json"
+    },
+    {
+      "schoolSlug": "wgu",
+      "schoolName": "Western Governors University",
+      "creditSystem": "competency-unit",
+      "latestCheckedOn": "2026-12-06",
+      "pathwayKitDir": "content/pathway-kits/wgu",
+      "publishedPlanCount": 50,
+      "equivalencyCount": 200,
+      "genEdCourseCount": 39,
+      "levels": [
+        "bachelor",
+        "master"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 25,
+          "totalCredits": 112,
+          "externalMaxCredits": 84,
+          "alternativeMaxCredits": 84,
+          "institutionMinCredits": 30.25,
+          "majorInstitutionFraction": null
+        },
+        "master": {
+          "planCount": 25,
+          "totalCredits": 30,
+          "externalMaxCredits": 15,
+          "alternativeMaxCredits": null,
+          "institutionMinCredits": 15,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {
+        "Saylor": 39,
+        "Sophia": 67,
+        "StraighterLine": 7,
+        "Study.com": 87
+      },
+      "file": "content/transfer-maps/wgu.json"
+    }
+  ]
+}

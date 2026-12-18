@@ -1,0 +1,2315 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "umgc",
+  "schoolName": "University of Maryland Global Campus",
+  "creditSystem": "semester",
+  "latestCheckedOn": "2026-12-06",
+  "pathwayKitDir": "content/pathway-kits/umgc",
+  "stats": {
+    "publishedPlanCount": 9,
+    "equivalencyCount": 48,
+    "genEdCourseCount": 22,
+    "providers": {
+      "Sophia": 17,
+      "Study.com": 31
+    }
+  },
+  "policiesByLevel": {
+    "bachelor": {
+      "planCount": 9,
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": 0.5
+    }
+  },
+  "pricing": [
+    {
+      "model": "per-credit",
+      "amount": 499,
+      "period": "semester credit",
+      "currency": "USD",
+      "regionalRate": "out-of-state",
+      "sourceUrl": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "checkedOn": "2026-12-06",
+      "assumptions": "Standard out-of-state undergraduate tuition for Summer 2026–Spring 2027. Maryland resident and military rates differ. Fees and course materials are separate.",
+      "levels": [
+        "bachelor"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://umgc.sophia.org/",
+      "title": "Sophia partner course chart for UMGC",
+      "checked": "2026-12-13",
+      "roles": [
+        "receiving-map",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+      "title": "Sophia Business Law named WGU receiving requirement and source credits (catalog unspecified)",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "shared-sophia--gcu-soph-0030-ace-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+      "title": "ACE Study.com Business 306 v5 identity, source credits and passing score",
+      "checked": "2026-11-11",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "ACE National Guide SOPH-0085 version 1: Principles of Marketing",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Operations Management, SOPH-0086 version 1",
+      "checked": "2026-11-26",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0024 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=3119d6f6-ae5a-f111-bec7-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0078 version 2",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=536e3c95-e3df-ef11-8ee9-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0060 version 2",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0091 version 1",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0015 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0005 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Sophia SOPH-0063 version 2",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0060 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Business 103: Introductory Business Law, SDCM-0025 version 5",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0006 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0024 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Astronomy 101: Intro to Astronomy, SDCM-0189 version 3",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0076 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2dd2b9c8-d560-f011-bec2-6045bd0a807d&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Business 212: Business Statistics, SDCM-0225 version 3",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0058 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6f34174a-096f-f111-ab0d-000d3a306e31&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0123 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0188 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Economics 101: Principles of Microeconomics, SDCM-0069 version 5",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=7a5c9483-f097-f011-b4cc-6045bd0a807d&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0017 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0214 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=877d52ab-51fe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Finance 303: Financial Institutions & Markets, SDCM-0204 version 3",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0012 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0210 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=924ae2ff-fa69-ef11-bfe2-0022480c6e65&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Finance 304: Security Analysis & Portfolio Management, SDCM-0205 version 3",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0039 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0077 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0089 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0213 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0153 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b87cafef-50fe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Finance 302: International Finance, SDCM-0203 version 3",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0220 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Criminal Justice 101: Intro to Criminal Justice, SDCM-0067 version 4",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=d4c18e0f-c087-ee11-8179-00224805fa3a&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0144 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0073 version 5",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ee45a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0240 version 3",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com SDCM-0075 version 4",
+      "checked": "2026-12-07",
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE Study.com Sociology 101: Intro to Sociology, SDCM-0048 version 5",
+      "checked": "2026-12-06",
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "shared-sophia--sophia-ace-current-organization-2026-11-19",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+      "title": "Sophia current Principles of Marketing offering",
+      "checked": null,
+      "roles": [
+        "current-offering",
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/administration/policies-and-reporting/policies/academic-affairs/undergraduate-transfer-credit-evaluation-and-appeal-process",
+      "title": "UMGC 210.18 transfer credit evaluation and appeal process",
+      "checked": "2026-12-07",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/bin/umgc/scheduleClasses?filter=%28%28semesterName+eq+%272027+Spring%27%29+and+%28course+eq+%27ARIN495%27%29+and+%28classFormatName+eq+%27Online+via+the+Web%27%29+and+%28campusName+eq+%27UMGC+Adelphi%27%29+and+%28statusName+ne+%27Cancelled+Section%27%29%29",
+      "title": "UMGC published Spring 2027 online ARIN 495 section",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+      "title": "UMGC course awards for Study.com",
+      "checked": "2026-12-13",
+      "roles": [
+        "receiving-school-transfer-map"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-193,202,205-206,208,211,216,219,226,232-234,243,247-248,252-254,258-259,261-262,265,267-268,272&columns=2",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
+      "checked": "2026-12-13",
+      "roles": [
+        "course-catalog"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
+      "checked": "2026-12-17",
+      "roles": [
+        "course-catalog"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192,197-199,202,205-206,208,211,213,216-218,222,224-226,232,243,252,255-256,258,261-262,267-268,272&columns=2",
+      "title": "UMGC 2026–2027 catalog named courses and prerequisites",
+      "checked": "2026-12-07",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+      "title": "UMGC 2026–2027 catalog: credit from noncollegiate courses and training (PDF p. 20)",
+      "checked": "2026-11-26",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+      "title": "UMGC 2026–2027 catalog: credit limits, associate and bachelor’s degree requirements (PDF pp. 26, 30, 35)",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+      "title": "UMGC 2026–2027 required first course and transfer pathway",
+      "checked": "2026-12-13",
+      "roles": [
+        "course-catalog"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,101-103&columns=2",
+      "title": "Bachelor of Science in Psychology catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,38-40&columns=2",
+      "title": "Bachelor of Science in Accounting catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,42-44,198-199&columns=2",
+      "title": "UMGC 2026–2027 catalog degree structure, AI Applications curriculum and capstone",
+      "checked": "2026-12-07",
+      "roles": [
+        "degree-policy",
+        "program-catalog"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,46-48&columns=2",
+      "title": "Bachelor of Science in Business Administration and Management catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,55-57&columns=2",
+      "title": "Bachelor of Science in Criminal Justice catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,73-75&columns=2",
+      "title": "Bachelor of Science in Finance catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,80-82&columns=2",
+      "title": "Bachelor of Science in Health Services Management catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,88-91&columns=2",
+      "title": "Bachelor of Science in Human Resource Management catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,95-97&columns=2",
+      "title": "Bachelor of Science in Marketing catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+      "title": "UMGC 2026–2027 catalog: bachelor’s degree requirements (PDF pp. 34–35)",
+      "checked": "2026-11-26",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+      "title": "UMGC undergraduate academic calendar and dated online sessions",
+      "checked": "2026-12-06",
+      "roles": [
+        "schedule"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "title": "UMGC standard online undergraduate delivery and course deadlines",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-format",
+        "schedule"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai",
+      "title": "UMGC online B.S. in Artificial Intelligence and AI Applications track",
+      "checked": "2026-12-07",
+      "roles": [
+        "program-catalog",
+        "program-delivery"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/bachelors/artificial-intelligence-ai/sequence",
+      "title": "UMGC Artificial Intelligence recommended course sequences",
+      "checked": "2026-12-07",
+      "roles": [
+        "degree-sequence"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/bachelors/requirements",
+      "title": "UMGC 2026–2027 bachelor’s residency and graded coursework requirements",
+      "checked": "2026-12-07",
+      "roles": [
+        "degree-policy"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.astr100",
+      "title": "UMGC official ASTR100 course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.biol103",
+      "title": "UMGC official BIOL103 course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.data300",
+      "title": "UMGC official DATA300 course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.pace111b",
+      "title": "UMGC official PACE111B course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.wrtg293",
+      "title": "UMGC official WRTG293 course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/online-degrees/course-information.wrtg394",
+      "title": "UMGC official WRTG394 course description and applicable prerequisites",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-description",
+        "prerequisites"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+      "title": "UMGC acceptance of noncollegiate providers",
+      "checked": "2026-12-07",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "title": "UMGC 2026–2027 standard undergraduate out-of-state tuition",
+      "checked": "2026-12-06",
+      "roles": [
+        "pricing"
+      ]
+    }
+  ],
+  "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": "BIOL 103",
+        "title": "Introduction to Biology with Lab",
+        "credits": 4,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 9,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0188",
+            "title": "Biology 101L: Intro to Biology with Lab",
+            "credits": 4,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "HIST 156",
+        "title": "History of the United States to 1865",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 9,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0012",
+            "title": "History 103: US History I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "HIST 157",
+        "title": "History of the United States Since 1865",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 9,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0039",
+            "title": "History 104: US History II",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "LIBS 150",
+        "title": "Introduction to Research",
+        "credits": 1,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 9,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "WRTG 111",
+        "title": "Foundations of Writing and Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 9,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0015",
+            "title": "English Composition I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "NUTR 100",
+        "title": "Elements of Nutrition",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 7,
+        "coverageRatio": 0.78,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0063",
+            "title": "Introduction to Nutrition",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "SPCH 100",
+        "title": "Foundations of Oral Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 7,
+        "coverageRatio": 0.78,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0024",
+            "title": "Public Speaking",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "WRTG 393",
+        "title": "Advanced Technical Writing",
+        "credits": 3,
+        "category": "general-education",
+        "upper": true,
+        "institutionalOnly": false,
+        "planCount": 7,
+        "coverageRatio": 0.78,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0058",
+            "title": "English 305: Advanced Technical Writing",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "PACE 111B",
+        "title": "Program and Career Exploration in Business",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 5,
+        "coverageRatio": 0.56,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ECON 201",
+        "title": "Principles of Macroeconomics",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 3,
+        "coverageRatio": 0.33,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0060",
+            "title": "Economics 102: Macroeconomics",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "WRTG 112",
+        "title": "Applied Writing and Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 3,
+        "coverageRatio": 0.33,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0089",
+            "title": "English 105: College Composition II",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ASTR 100",
+        "title": "Introduction to Astronomy",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0189",
+            "title": "Astronomy 101: Intro to Astronomy",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "CMSC 105",
+        "title": "Introduction to Programming in Python",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0214",
+            "title": "Computer Science 109: Introduction to Programming",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "PACE 111S",
+        "title": "Program and Career Exploration in Health and Sciences",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PSYC 100",
+        "title": "Introduction to Psychology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0017",
+            "title": "Psychology 101: Intro to Psychology",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "STAT 200",
+        "title": "Introduction to Statistics",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0005",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0225",
+            "title": "Business 212: Business Statistics",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "WRTG 293",
+        "title": "Introduction to Professional Writing",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "WRTG 394",
+        "title": "Advanced Business Writing",
+        "credits": 3,
+        "category": "general-education",
+        "upper": true,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.22,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "DATA 200",
+        "title": "Data Literacy Foundations",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.11,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PACE 111P",
+        "title": "Program and Career Exploration in Public Safety",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 1,
+        "coverageRatio": 0.11,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PACE 111T",
+        "title": "Program and Career Exploration in Technology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 1,
+        "coverageRatio": 0.11,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "SOCY 100",
+        "title": "Introduction to Sociology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.11,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0048",
+            "title": "Sociology 101: Intro to Sociology",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      }
+    ]
+  },
+  "equivalencies": [
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0005",
+      "providerTitle": "Introduction to Statistics",
+      "credits": 3,
+      "receivingCode": "STAT 200",
+      "receivingTitle": "Introduction to Statistics (or any higher-numbered STAT course); may be applied to general education",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
+      "kitEquivalencyId": "sophia-soph-0005-to-stat-200",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0011",
+      "providerTitle": "Microeconomics",
+      "credits": 3,
+      "receivingCode": "ECON 203",
+      "receivingTitle": "Principles of Microeconomics or any ECON course (business core; may apply to general education)",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/microeconomics/",
+      "kitEquivalencyId": "sophia-soph-0011-to-econ-203",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0012",
+      "providerTitle": "Macroeconomics",
+      "credits": 3,
+      "receivingCode": "ECON 201",
+      "receivingTitle": "Principles of Macroeconomics or any ECON course (business core; may apply to general education)",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/macroeconomics/",
+      "kitEquivalencyId": "sophia-soph-0012-to-econ-201",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0014",
+      "providerTitle": "Introduction to Business",
+      "credits": 3,
+      "receivingCode": "BMGT 110",
+      "receivingTitle": "Introduction to Business and Management",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/introduction-to-business/",
+      "kitEquivalencyId": "sophia-soph-0014-to-bmgt-110",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0015",
+      "providerTitle": "English Composition I",
+      "credits": 3,
+      "receivingCode": "WRTG 111",
+      "receivingTitle": "Foundations of Writing and Communication",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
+      "kitEquivalencyId": "sophia-soph-0015-to-wrtg-111",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": "SPCH 100",
+      "receivingTitle": "Foundations of Oral Communication",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-to-spch-100",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0030",
+      "providerTitle": "English Composition II",
+      "credits": 3,
+      "receivingCode": "WRTG 112",
+      "receivingTitle": "Applied Writing and Communication (business core; may apply to general education communications; C- or better within first 24 credits)",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-ii/",
+      "kitEquivalencyId": "sophia-soph-0030-to-wrtg-112",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0032",
+      "providerTitle": "Business Law",
+      "credits": 3,
+      "receivingCode": "BMGT 380",
+      "receivingTitle": "Business Law I or BMGT 381 Business Law II",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+      "kitEquivalencyId": "sophia-soph-0032-to-bmgt-380",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0033",
+      "providerTitle": "Principles of Finance",
+      "credits": 3,
+      "receivingCode": "FINC 330",
+      "receivingTitle": "Business Finance (or any FINC course)",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0049",
+      "providerTitle": "Workplace Writing II",
+      "credits": 3,
+      "receivingCode": "WRTG 112",
+      "receivingTitle": "Applied Writing and Communication (business core; may apply to general education communications; C- or better within first 24 credits)",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-ii/",
+      "kitEquivalencyId": "sophia-soph-0049-to-wrtg-112",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0054",
+      "providerTitle": "Principles of Management",
+      "credits": 3,
+      "receivingCode": "BMGT 364",
+      "receivingTitle": "Management and Organization Theory or BMGT 365 Organizational Leadership",
+      "evidence": "conditional",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-management/",
+      "kitEquivalencyId": "sophia-soph-0054-to-bmgt-364",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0060",
+      "providerTitle": "Calculus I",
+      "credits": 4,
+      "receivingCode": "MATH 140",
+      "receivingTitle": "Calculus I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/calculus-i/",
+      "kitEquivalencyId": "umgc-ai-applications-soph-0060-to-math-140",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": "NUTR 100",
+      "receivingTitle": "Elements of Nutrition",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": "sophia-soph-0063-to-nutr-100",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": "PSYC 251",
+      "receivingTitle": "Lifespan Development",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://umgc.sophia.org/online-courses/lifespan-development-2",
+      "kitEquivalencyId": "sophia-soph-0078-to-psyc-251",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0085",
+      "providerTitle": "Principles of Marketing",
+      "credits": 3,
+      "receivingCode": "MRKT 210",
+      "receivingTitle": "Marketing Principles (or any MRKT course)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+      "kitEquivalencyId": "sophia-soph-0085-to-mrkt-210",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0086",
+      "providerTitle": "Operations Management",
+      "credits": 3,
+      "receivingCode": "OPMG 300",
+      "receivingTitle": "Operations Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "sophia-soph-0086-to-opmg-300",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0091",
+      "providerTitle": "Business Data Analytics",
+      "credits": 3,
+      "receivingCode": "DATA 320",
+      "receivingTitle": "Introduction to Data Analytics",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-data-analytics/",
+      "kitEquivalencyId": "sophia-soph-0091-to-data-320",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0006",
+      "providerTitle": "Business 101: Principles of Management",
+      "credits": 3,
+      "receivingCode": "BMGT 364",
+      "receivingTitle": "Management and Organization Theory (or BMGT 110 or BMGT 365)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/principles-of-management-course.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0006-to-bmgt-364-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0012",
+      "providerTitle": "History 103: US History I",
+      "credits": 3,
+      "receivingCode": "HIST 156",
+      "receivingTitle": "History of the United States to 1865",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0012-to-hist-156-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0017",
+      "providerTitle": "Psychology 101: Intro to Psychology",
+      "credits": 3,
+      "receivingCode": "PSYC 100",
+      "receivingTitle": "Introduction to Psychology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/psychology-101.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0017-to-psyc-100-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0024",
+      "providerTitle": "Business 100: Intro to Business",
+      "credits": 3,
+      "receivingCode": "BMGT 110",
+      "receivingTitle": "Introduction to Business and Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/intro-to-business.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0024-to-bmgt-110-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0025",
+      "providerTitle": "Business 103: Introductory Business Law",
+      "credits": 3,
+      "receivingCode": "BMGT 380",
+      "receivingTitle": "Business Law I (or BMGT 381 Business Law II)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/business-law-course.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0025-to-bmgt-380-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0039",
+      "providerTitle": "History 104: US History II",
+      "credits": 3,
+      "receivingCode": "HIST 157",
+      "receivingTitle": "History of the United States Since 1865",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0039-to-hist-157-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0048",
+      "providerTitle": "Sociology 101: Intro to Sociology",
+      "credits": 3,
+      "receivingCode": "SOCY 100",
+      "receivingTitle": "Introduction to Sociology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0048-to-socy-100-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0058",
+      "providerTitle": "English 305: Advanced Technical Writing",
+      "credits": 3,
+      "receivingCode": "WRTG 393",
+      "receivingTitle": "Advanced Technical Writing",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/technical-writing-course.html",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0058-to-wrtg-393",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0060",
+      "providerTitle": "Economics 102: Macroeconomics",
+      "credits": 3,
+      "receivingCode": "ECON 201",
+      "receivingTitle": "Principles of Macroeconomics (or any ECON course); may be applied to general education",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0060-to-econ-201-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0067",
+      "providerTitle": "Criminal Justice 101: Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": "CCJS 100",
+      "receivingTitle": "Introduction to Criminal Justice",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0067-to-ccjs-100-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0069",
+      "providerTitle": "Economics 101: Principles of Microeconomics",
+      "credits": 3,
+      "receivingCode": "ECON 203",
+      "receivingTitle": "Principles of Microeconomics (or any ECON course); may be applied to general education",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0069-to-econ-203-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0071",
+      "providerTitle": "Business 306: Strategic Human Resource Management",
+      "credits": 3,
+      "receivingCode": "HRMN 300",
+      "receivingTitle": "Human Resource Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+      "kitEquivalencyId": "umgc-hrm-sdcm-0071-hrmn-300-20261213",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0073",
+      "providerTitle": "Business 311: Project Management",
+      "credits": 3,
+      "receivingCode": "BMGT 487",
+      "receivingTitle": "Project Management I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0073-to-bmgt-487",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0075",
+      "providerTitle": "Accounting 101: Financial Accounting",
+      "credits": 3,
+      "receivingCode": "ACCT 220",
+      "receivingTitle": "Principles of Accounting I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0075-to-acct-220-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0076",
+      "providerTitle": "Accounting 102: Intro to Managerial Accounting",
+      "credits": 3,
+      "receivingCode": "ACCT 221",
+      "receivingTitle": "Principles of Accounting II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0076-to-acct-221-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0077",
+      "providerTitle": "Accounting 301: Applied Managerial Accounting",
+      "credits": 3,
+      "receivingCode": "ACCT 321",
+      "receivingTitle": "Cost Accounting Data Analytics",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0077-to-acct-321",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0089",
+      "providerTitle": "English 105: College Composition II",
+      "credits": 3,
+      "receivingCode": "WRTG 112",
+      "receivingTitle": "Applied Writing and Communication; may be applied to general education",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/english-105-college-composition-ii.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0089-to-wrtg-112-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0123",
+      "providerTitle": "Business 303: Management Information Systems",
+      "credits": 3,
+      "receivingCode": "IFSM 300",
+      "receivingTitle": "Management Information Systems",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/business-303-management-information-systems.html",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0123-to-ifsm-300",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0144",
+      "providerTitle": "Business 304: Leading Organizational Change",
+      "credits": 3,
+      "receivingCode": "BMGT 465",
+      "receivingTitle": "Leading Organizational Change",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=d4c18e0f-c087-ee11-8179-00224805fa3a&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0144-to-bmgt-465",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0153",
+      "providerTitle": "Finance 301: Corporate Finance",
+      "credits": 3,
+      "receivingCode": "FINC 330",
+      "receivingTitle": "Business Finance (or any FINC course)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0153-to-finc-330-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0188",
+      "providerTitle": "Biology 101L: Intro to Biology with Lab",
+      "credits": 4,
+      "receivingCode": "BIOL 103",
+      "receivingTitle": "Introduction to Biology with Lab",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0188-to-biol-103-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0189",
+      "providerTitle": "Astronomy 101: Intro to Astronomy",
+      "credits": 3,
+      "receivingCode": "ASTR 100",
+      "receivingTitle": "Introduction to Astronomy",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0189-to-astr-100-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0203",
+      "providerTitle": "Finance 302: International Finance",
+      "credits": 3,
+      "receivingCode": "FINC 460",
+      "receivingTitle": "International Finance",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b87cafef-50fe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0203-to-finc-460-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-finance"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0204",
+      "providerTitle": "Finance 303: Financial Institutions & Markets",
+      "credits": 3,
+      "receivingCode": "FINC 440",
+      "receivingTitle": "Security Analysis and Valuation",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=877d52ab-51fe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0204-to-finc-440-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-finance"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0205",
+      "providerTitle": "Finance 304: Security Analysis & Portfolio Management",
+      "credits": 3,
+      "receivingCode": "FINC 340",
+      "receivingTitle": "Investments",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=924ae2ff-fa69-ef11-bfe2-0022480c6e65&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-finance-sdcm-0205-to-finc-340-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-finance"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0210",
+      "providerTitle": "Math 108: Discrete Mathematics",
+      "credits": 3,
+      "receivingCode": "CMSC 150",
+      "receivingTitle": "Introduction to Discrete Structures",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0210-to-cmsc-150",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0213",
+      "providerTitle": "Computer Science 108: Introduction to Networking",
+      "credits": 3,
+      "receivingCode": "CMIT 265",
+      "receivingTitle": "Fundamentals of Networking",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/computer-science-108-introduction-to-networking.html",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0213-to-cmit-265",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0214",
+      "providerTitle": "Computer Science 109: Introduction to Programming",
+      "credits": 3,
+      "receivingCode": "CMSC 105",
+      "receivingTitle": "Introduction to Programming in Python",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0214-to-cmsc-105",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0220",
+      "providerTitle": "Computer Science 307: Software Engineering",
+      "credits": 3,
+      "receivingCode": "CMSC 345",
+      "receivingTitle": "Software Engineering Principles and Techniques",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/computer-science-307-software-engineering.html",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0220-to-cmsc-345",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0225",
+      "providerTitle": "Business 212: Business Statistics",
+      "credits": 3,
+      "receivingCode": "STAT 200",
+      "receivingTitle": "Introduction to Statistics (or any higher-numbered STAT course); may be applied to general education",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/business-114-business-statistics.html",
+      "kitEquivalencyId": "umgc-finance-sdcm-0225-to-stat-200-20261206",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-finance",
+        "curriculum-umgc-bachelor-of-science-in-health-services-management",
+        "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0240",
+      "providerTitle": "Analytics 103: Intro to Relational Databases & SQL",
+      "credits": 3,
+      "receivingCode": "CMSC 320",
+      "receivingTitle": "Relational Database Concepts and Applications",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/analytics-103-intro-to-relational-databases-sql.html",
+      "kitEquivalencyId": "umgc-ai-applications-sdcm-0240-to-cmsc-320",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ]
+    }
+  ],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-accounting",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-accounting"
+      ],
+      "title": "Bachelor of Science in Accounting",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+      ],
+      "title": "Bachelor of Science in Artificial Intelligence — AI Applications",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-business-administration-and-management"
+      ],
+      "title": "Bachelor of Science in Business Administration and Management",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-criminal-justice"
+      ],
+      "title": "Bachelor of Science in Criminal Justice",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-finance",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-finance"
+      ],
+      "title": "Bachelor of Science in Finance",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-health-services-management",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-health-services-management"
+      ],
+      "title": "Bachelor of Science in Health Services Management",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-human-resource-management"
+      ],
+      "title": "Bachelor of Science in Human Resource Management",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-marketing",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-marketing"
+      ],
+      "title": "Bachelor of Science in Marketing",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-psychology",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-psychology"
+      ],
+      "title": "Bachelor of Science in Psychology",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    }
+  ]
+}

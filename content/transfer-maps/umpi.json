@@ -1,0 +1,103 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "umpi",
+  "schoolName": "University of Maine at Presque Isle",
+  "creditSystem": "semester",
+  "latestCheckedOn": "2026-11-25",
+  "pathwayKitDir": "content/pathway-kits/umpi",
+  "stats": {
+    "publishedPlanCount": 1,
+    "equivalencyCount": 0,
+    "genEdCourseCount": 0,
+    "providers": {}
+  },
+  "policiesByLevel": {
+    "master": {
+      "planCount": 1,
+      "totalCredits": 36,
+      "externalMaxCredits": 6,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "subscription",
+      "amount": 2450,
+      "period": "8 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+      "checkedOn": "2026-11-25",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+      "title": "University of Maine System Board academic affairs materials: UMPI MAOL proposal, October 2019",
+      "checked": null,
+      "roles": [
+        "curriculum-credit-quantity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/academics/academic-maps/maol/",
+      "title": "UMPI current official Master of Arts in Organizational Leadership academic map",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+      "title": "UMPI current YourPace Master of Arts in Organizational Leadership program, admissions, graduate transfer policy and pricing",
+      "checked": null,
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing",
+        "program-identity",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "UMPI current YourPace FAQ: graduate degree total, session length and assessment proficiency",
+      "checked": null,
+      "roles": [
+        "assessment-policy",
+        "curriculum-total",
+        "pace"
+      ]
+    }
+  ],
+  "generalEducationTemplates": {
+    "master": []
+  },
+  "equivalencies": [],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-umpi-maol-yourpace",
+      "routeIds": [
+        "umpi-catalog-22746d64f0509cd3",
+        "umpi-maol"
+      ],
+      "title": "Master of Arts in Organizational Leadership (MAOL) — YourPace",
+      "level": "master",
+      "totalCredits": 36,
+      "externalMaxCredits": 6,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "catalog": "Current official MAOL academic map (reviewed 2026-11-25)",
+      "checkedOn": "2026-11-25"
+    }
+  ]
+}
