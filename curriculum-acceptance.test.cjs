@@ -50,6 +50,10 @@ test('all active source and standalone curricula load once per file and preserve
   const {catalog, models} = await ready;
   const researchedReady=new Map([
     ['curriculum-snhu-bs-business-administration',{external:90,institutional:30}],
+    ['curriculum-snhu-ba-psychology',{external:84,institutional:36}],
+    ['curriculum-snhu-bs-information-technologies',{external:75,institutional:45}],
+    ['curriculum-snhu-bs-healthcare-administration',{external:63,institutional:57}],
+    ['curriculum-snhu-bs-criminal-justice',{external:72,institutional:48}],
     ['curriculum-umgc-bachelor-of-science-in-marketing',{external:79,institutional:41}],
     ['curriculum-umgc-bachelor-of-science-in-human-resource-management',{external:79,institutional:41}],
     ['curriculum-wgu-catalog-ecceaa488637ac83',{external:69,institutional:41}],

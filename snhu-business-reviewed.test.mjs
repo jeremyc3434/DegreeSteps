@@ -10,7 +10,7 @@ import {kitsRoot,loadKit,root} from './scripts/pathway-factory/lib.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 
-const asOf='2026-12-13', kit=await loadKit(join(kitsRoot,'snhu'));
+const asOf='2026-12-17', kit=await loadKit(join(kitsRoot,'snhu'));
 const {doc}=compileKit(kit).documents.find(item=>item.path==='content/curricula/snhu-pathway-kit.json');
 const model={...doc.models.find(entry=>entry.id==='curriculum-snhu-bs-business-administration'),sources:doc.sources};
 const route={...doc.routes.find(entry=>entry.id==='snhu-bs-business-administration'),modelId:model.id};
@@ -68,7 +68,7 @@ test('BS.BAD Study.com additions connect the exact ACE version to a Kuali award 
     assert.match(ace,/Level Credits \(SH\) Subject (Lower|Upper)-Division Baccalaureate 3 /);
     assert(option.recommendationStart<=asOf&&option.recommendationEnd>=asOf);
     const row=kit.equivalencies.equivalencies.find(e=>e.mappingReviewId===option.mappingReviewId&&e.code===code);
-    assert.deepEqual(row.scope,{programs:['bs-business-administration'],catalogs:[model.catalog],levels:['bachelor'],modalities:['online']});
+    assert.deepEqual(row.scope,{programs:['bs-business-administration','ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice'],catalogs:[model.catalog,'SNHU University Catalog - Fall 2026 (BA.PSY)','SNHU University Catalog - Fall 2026 (BS.ITE)','SNHU University Catalog - Fall 2026 (BS.HAD)','SNHU University Catalog - Fall 2026 (BS.CJ)'],levels:['bachelor'],modalities:['online']});
   }
 });
 
