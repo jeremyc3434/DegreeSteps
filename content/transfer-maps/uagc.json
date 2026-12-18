@@ -1,0 +1,4346 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "uagc",
+  "schoolName": "University of Arizona Global Campus",
+  "creditSystem": "semester",
+  "latestCheckedOn": "2026-12-01",
+  "pathwayKitDir": "content/pathway-kits/uagc",
+  "stats": {
+    "publishedPlanCount": 1,
+    "equivalencyCount": 245,
+    "genEdCourseCount": 8,
+    "providers": {
+      "Sophia": 245
+    }
+  },
+  "policiesByLevel": {
+    "bachelor": {
+      "planCount": 1,
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "per-credit",
+      "amount": 460,
+      "period": "credit",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+      "checkedOn": "2026-12-01",
+      "assumptions": null,
+      "levels": [
+        "bachelor"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+      "title": "Current syllabus linked by Sophia Organizational Behavior course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+      "title": "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+      "title": "Sophia Art History I current provider-linked syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+      "title": "Sophia Ancient Greek Philosophers current provider-linked syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+      "title": "Current syllabus linked by Sophia Principles of Marketing course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+      "title": "Sophia Art History II current provider-linked syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+      "title": "Current syllabus linked by Sophia Human Resource Management course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+      "title": "Current syllabus linked by Sophia Business Data Analytics course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+      "title": "Sophia Critical Thinking current provider-linked syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+      "title": "Sophia BUSI1010 current syllabus (course code, ACE ID and semester-hour recommendation)",
+      "checked": "2026-11-20",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+      "title": "Sophia BUSI1020 current syllabus (course code, ACE ID and semester-hour recommendation)",
+      "checked": "2026-11-20",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+      "title": "Current syllabus linked by Sophia Principles of Finance course page",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/360/syllabus_pdf/6b61edd10d803b8636c326958612952e.pdf",
+      "title": "Sophia Business Law linked current syllabus: BUSI1050 / SOPH-0032",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+      "title": "Sophia Public Speaking provider-linked current syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+      "title": "Current syllabus linked by Sophia Managerial Accounting course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://uagc.sophia.org/",
+      "title": "Sophia partner page: Sophia courses that transfer to University of Arizona Global Campus",
+      "checked": "2026-11-23",
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=215,218-220,225-226,234,240,243,245,248,250,256-257,260-262,270-272,279-281&columns=2",
+      "title": "UAGC 2026–2027 Academic Catalog: course descriptions (credits, prerequisites and course numbering)",
+      "checked": "2026-12-01",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=52,64,92&columns=2",
+      "title": "UAGC 2026–2027 Academic Catalog: undergraduate tuition and fees, 5-week undergraduate courses, concurrent registration and the 48-credit yearly maximum",
+      "checked": "2026-12-01",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf#pages=83-85,107-108,132-133,141-142,215&columns=2",
+      "title": "UAGC 2026–2027 Academic Catalog: Global Campus Foundations, undergraduate transfer provisions, bachelor’s degree requirements and the BA in Business Administration",
+      "checked": "2026-12-01",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://uagcmedia.static.arizona.edu/Transfer_Guides/Sophia_Learning_Transfer_Guide.pdf",
+      "title": "UAGC Sophia Learning Transfer Guide (Office of the Registrar, 11.24.26, COM-13484)",
+      "checked": "2026-12-01",
+      "roles": [
+        "policy",
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+      "title": "Sophia Business Law named WGU receiving requirement and source credits (catalog unspecified)",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "shared-sophia--gcu-soph-0030-ace-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0027 version 3 identity and source credits",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0006 current version 4 identity and recommendation period",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0065 version 2 identity and source credits",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0029 current version 3 identity and recommendation period",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+      "title": "shared-sophia--sophia-ace-composition-i-period-2026-11-19",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "shared-sophia--sophia-ace-current-organization-2026-11-19",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/business-data-analytics/",
+      "title": "Sophia current Business Data Analytics offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/business-law/",
+      "title": "Sophia current Business Law offering",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/human-resource-management/",
+      "title": "Sophia current Human Resource Management offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/managerial-accounting/",
+      "title": "Sophia current Managerial Accounting offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "title": "Sophia current Organizational Behavior offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "title": "Sophia current Principles of Finance offering and source semester credits",
+      "checked": "2026-11-17",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+      "title": "Sophia current Principles of Marketing offering and source semester credits",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+      "title": "Sophia current Ancient Greek Philosophers offering",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/humanities/art-history-i/",
+      "title": "Sophia current Art History I offering",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+      "title": "Sophia current Art History II offering",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+      "title": "Sophia current Critical Thinking offering",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    }
+  ],
+  "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": null,
+        "title": "Artist and Humanist Perspective (Global Campus Foundations)",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0006",
+            "title": "Art History I",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0008",
+            "title": "Approaches to Studying Religions",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0020",
+            "title": "Introduction to Ethics",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0022",
+            "title": "U.S. History I",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0025",
+            "title": "U.S. History II",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0027",
+            "title": "Ancient Greek Philosophers",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0029",
+            "title": "Art History II",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0076",
+            "title": "Business Ethics",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ENG 121",
+        "title": "English Composition I",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0015",
+            "title": "English Composition I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ENG 122",
+        "title": "English Composition II",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0015",
+            "title": "English Composition I",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0030",
+            "title": "English Composition II",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0049",
+            "title": "Workplace Writing II",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "GEN 103",
+        "title": "Information Literacy",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": null,
+        "title": "Interdisciplinary Critical Thinking (Global Campus Foundations)",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0048",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0065",
+            "title": "Critical Thinking",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": null,
+        "title": "Natural Scientist Perspective (Global Campus Foundations)",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0002",
+            "title": "Human Biology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0016",
+            "title": "Environmental Science",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0056",
+            "title": "Introduction to Chemistry",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0073",
+            "title": "Anatomy & Physiology I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "POL 202",
+        "title": "The American Republic: Principles, Ideals, Institutions, and Society",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0071",
+            "title": "U.S. Government",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": null,
+        "title": "Quantitative Reasoning (Global Campus Foundations)",
+        "credits": 3,
+        "category": "general",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-uagc-ba-business-administration"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0001",
+            "title": "College Algebra",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0005",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0055",
+            "title": "Introduction to College Mathematics",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0069",
+            "title": "Precalculus",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      }
+    ]
+  },
+  "equivalencies": [
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0001",
+      "providerTitle": "College Algebra",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Quantitative Reasoning (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/college-algebra/",
+      "kitEquivalencyId": "sophia-soph-0001-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0002",
+      "providerTitle": "Human Biology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Natural Scientist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/human-biology/",
+      "kitEquivalencyId": "sophia-soph-0002-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0005",
+      "providerTitle": "Introduction to Statistics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Quantitative Reasoning (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
+      "kitEquivalencyId": "sophia-soph-0005-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0006",
+      "providerTitle": "Art History I",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/art-history-i/",
+      "kitEquivalencyId": "sophia-soph-0006-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0008",
+      "providerTitle": "Approaches to Studying Religions",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/approaches-to-studying-religions/",
+      "kitEquivalencyId": "sophia-soph-0008-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0010",
+      "providerTitle": "Financial Accounting",
+      "credits": 3,
+      "receivingCode": "ACC 201",
+      "receivingTitle": "Principles of Financial Accounting",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/financial-accounting/",
+      "kitEquivalencyId": "uagc-guide-soph-0010-acc-201",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0011",
+      "providerTitle": "Microeconomics",
+      "credits": 3,
+      "receivingCode": "ECO 204",
+      "receivingTitle": "Principles of Microeconomics",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/microeconomics/",
+      "kitEquivalencyId": "uagc-guide-soph-0011-eco-204",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0012",
+      "providerTitle": "Macroeconomics",
+      "credits": 3,
+      "receivingCode": "ECO 203",
+      "receivingTitle": "Principles of Macroeconomics",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/macroeconomics/",
+      "kitEquivalencyId": "uagc-guide-soph-0012-eco-203",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0013",
+      "providerTitle": "Project Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/project-management/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0015",
+      "providerTitle": "English Composition I",
+      "credits": 3,
+      "receivingCode": "ENG 121",
+      "receivingTitle": "English Composition I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0015",
+      "providerTitle": "English Composition I",
+      "credits": 3,
+      "receivingCode": "ENG 122",
+      "receivingTitle": "English Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0016",
+      "providerTitle": "Environmental Science",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Natural Scientist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/environmental-science/",
+      "kitEquivalencyId": "sophia-soph-0016-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0020",
+      "providerTitle": "Introduction to Ethics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
+      "kitEquivalencyId": "sophia-soph-0020-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0022",
+      "providerTitle": "U.S. History I",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/us-history-i/",
+      "kitEquivalencyId": "sophia-soph-0022-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0023",
+      "providerTitle": "Introduction to Information Technology",
+      "credits": 3,
+      "receivingCode": "INF 220",
+      "receivingTitle": "IS Principles",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-information-technology/",
+      "kitEquivalencyId": "uagc-guide-soph-0023-inf-220",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": "sophia-soph-0024-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0025",
+      "providerTitle": "U.S. History II",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/us-history-ii/",
+      "kitEquivalencyId": "sophia-soph-0025-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0027",
+      "providerTitle": "Ancient Greek Philosophers",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+      "kitEquivalencyId": "sophia-soph-0027-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0029",
+      "providerTitle": "Art History II",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+      "kitEquivalencyId": "sophia-soph-0029-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0030",
+      "providerTitle": "English Composition II",
+      "credits": 3,
+      "receivingCode": "ENG 122",
+      "receivingTitle": "English Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-ii/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0032",
+      "providerTitle": "Business Law",
+      "credits": 3,
+      "receivingCode": "BUS 311",
+      "receivingTitle": "Business Law I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
+      "kitEquivalencyId": "sophia-soph-0032-to-bus-311",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0033",
+      "providerTitle": "Principles of Finance",
+      "credits": 3,
+      "receivingCode": "BUS 401",
+      "receivingTitle": "Principles of Finance",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-finance/",
+      "kitEquivalencyId": "sophia-soph-0033-to-bus-401",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0034",
+      "providerTitle": "Workplace Communication",
+      "credits": 3,
+      "receivingCode": "BUS 340",
+      "receivingTitle": "Business Communications",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/workplace-communication/",
+      "kitEquivalencyId": "uagc-guide-soph-0034-bus-340",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0044",
+      "providerTitle": "Personal Finance",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0044-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0047",
+      "providerTitle": "Introduction to Relational Databases",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/computer-science-and-it/introduction-to-relational-databases/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0048",
+      "providerTitle": "Introduction to Psychology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Interdisciplinary Critical Thinking (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
+      "kitEquivalencyId": "sophia-soph-0048-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0049",
+      "providerTitle": "Workplace Writing II",
+      "credits": 3,
+      "receivingCode": "ENG 122",
+      "receivingTitle": "English Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-ii/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "sophia-soph-0051-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0054",
+      "providerTitle": "Principles of Management",
+      "credits": 3,
+      "receivingCode": "MGT 330",
+      "receivingTitle": "Management for Organizations",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-management/",
+      "kitEquivalencyId": "uagc-guide-soph-0054-mgt-330",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0055",
+      "providerTitle": "Introduction to College Mathematics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Quantitative Reasoning (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0055-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0056",
+      "providerTitle": "Introduction to Chemistry",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Natural Scientist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-chemistry/",
+      "kitEquivalencyId": "sophia-soph-0056-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0058",
+      "providerTitle": "Introduction to Python Programming",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0059",
+      "providerTitle": "Business Communication",
+      "credits": 3,
+      "receivingCode": "BUS 340",
+      "receivingTitle": "Business Communications",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-communication/",
+      "kitEquivalencyId": "uagc-guide-soph-0059-bus-340",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0063",
+      "providerTitle": "Introduction to Nutrition",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0065",
+      "providerTitle": "Critical Thinking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Interdisciplinary Critical Thinking (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+      "kitEquivalencyId": "sophia-soph-0065-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0069",
+      "providerTitle": "Precalculus",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Quantitative Reasoning (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/precalculus/",
+      "kitEquivalencyId": "sophia-soph-0069-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0071",
+      "providerTitle": "U.S. Government",
+      "credits": 3,
+      "receivingCode": "POL 202",
+      "receivingTitle": "The American Republic: Principles, Ideals, Institutions, and Society",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0073",
+      "providerTitle": "Anatomy & Physiology I",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Natural Scientist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0073-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0076",
+      "providerTitle": "Business Ethics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Artist and Humanist Perspective (Global Campus Foundations)",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-ethics/",
+      "kitEquivalencyId": "sophia-soph-0076-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0078",
+      "providerTitle": "Lifespan Development",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0079",
+      "providerTitle": "Managerial Accounting",
+      "credits": 3,
+      "receivingCode": "ACC 202",
+      "receivingTitle": "Principles of Managerial Accounting",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/managerial-accounting/",
+      "kitEquivalencyId": "uagc-guide-soph-0079-acc-202",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0083",
+      "providerTitle": "Organizational Behavior",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/organizational-behavior/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0085",
+      "providerTitle": "Principles of Marketing",
+      "credits": 3,
+      "receivingCode": "BUS 330",
+      "receivingTitle": "Principles of Marketing",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+      "kitEquivalencyId": "sophia-soph-0085-to-bus-330",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0086",
+      "providerTitle": "Operations Management",
+      "credits": 3,
+      "receivingCode": "MGT 302",
+      "receivingTitle": "Foundations of Production and Operations Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "kitEquivalencyId": "sophia-soph-0086-to-mgt-302",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0089",
+      "providerTitle": "Human Resource Management",
+      "credits": 3,
+      "receivingCode": "BUS 303",
+      "receivingTitle": "Human Resource Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/human-resource-management/",
+      "kitEquivalencyId": "sophia-soph-0089-to-bus-303",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0090",
+      "providerTitle": "Intro to Criminal Justice",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "sophia-soph-0090-uagc-partner-candidate",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0091",
+      "providerTitle": "Business Data Analytics",
+      "credits": 3,
+      "receivingCode": "BUS 308",
+      "receivingTitle": "Statistics for Managers",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-data-analytics/",
+      "kitEquivalencyId": "sophia-soph-0091-to-bus-308",
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0092",
+      "providerTitle": "Healthcare Management",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0094",
+      "providerTitle": "Medical Terminology",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 1",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 10",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 11",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 12",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 13",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 14",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 15",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 16",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 2",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 3",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 4",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 5",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 6",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 7",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 8",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0096",
+      "providerTitle": "Principles of Leadership",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "Electives in any academic area · allocation 9",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-uagc-ba-business-administration"
+      ]
+    }
+  ],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-uagc-ba-business-administration",
+      "routeIds": [
+        "uagc-ba-business-administration"
+      ],
+      "title": "Bachelor of Arts in Business Administration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "catalog": "University of Arizona Global Campus 2026–2027 Academic Catalog",
+      "checkedOn": "2026-12-01"
+    }
+  ]
+}
