@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {loadTransferCourses,renderTransferCourse,transferPath} from './transfer-pages.mjs';
+import {loadTransferCourses,renderTransferCourse,renderTransferHub,transferPath,transferPublicHref,transferAnchor,TRANSFER_HUBS,buildTransferRedirectIndex} from './transfer-pages.mjs';
+import {transferRedirectTarget} from './transfer-redirects.mjs';
 const dist=resolve(import.meta.dirname,'../dist');
 const courses=await loadTransferCourses(dist);
 
@@ -48,16 +49,52 @@ test('every listed match is an official published receiving-school equivalency w
 
 test('pages, paths and generated files agree, and allocation slots are not repeated',async()=>{
  const paths=new Set(courses.map(c=>c.path));assert.equal(paths.size,courses.length,'paths are unique');
+ const counts={keep:0,prune:0,consolidate:0};
  for(const c of courses){
   assert.equal(c.path,transferPath(c.provider,c.code,c.title));
-  await readFile(resolve(dist,'.'+c.path,'index.html'),'utf8');
+  counts[c.bucket]++;
   const keys=c.matches.map(m=>m.routeId+'|'+m.receivingCode+'|'+m.receivingTitle);assert.equal(new Set(keys).size,keys.length);
   assert.ok(c.matches.every(m=>!/allocation\s+\d+/i.test(m.receivingTitle)));
+  const file=resolve(dist,'.'+c.path,'index.html');
+  if(c.bucket==='consolidate')await assert.rejects(readFile(file,'utf8'));
+  else{
+   const html=await readFile(file,'utf8');
+   if(c.bucket==='prune')assert.match(html,/<meta name="robots" content="noindex,follow">/);
+   else assert.doesNotMatch(html,/<meta name="robots" content="noindex,follow">/);
+  }
  }
- const providers=(await readdir(resolve(dist,'transfer'),{withFileTypes:true})).filter(e=>e.isDirectory());
- let files=0;for(const p of providers)files+=(await readdir(resolve(dist,'transfer',p.name))).length;
- assert.equal(files,courses.length,'no stale course pages remain');
- const sitemap=await readFile(resolve(dist,'sitemap.xml'),'utf8');assert.ok(courses.every(c=>sitemap.includes(c.path)));
+ assert.deepEqual(counts,{keep:116,prune:43,consolidate:135});
+ for(const hub of TRANSFER_HUBS){
+  const html=await readFile(resolve(dist,'transfer',hub.slug,'index.html'),'utf8');
+  assert.match(html,/Reviewed by <a href="\/authors\/degreesteps-editorial\/">DegreeSteps Editorial<\/a>/);
+  assert.match(html,/id="[^"]+"/);
+ }
+ const sitemap=await readFile(resolve(dist,'sitemap.xml'),'utf8');
+ const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname));
+ assert.equal(locs.size,518,'indexable URLs after pruning and consolidating transfer pages');
+ assert.equal(locs.size,[...sitemap.matchAll(/<loc>/g)].length,'sitemap locations are unique');
+ for(const course of courses){
+  if(course.bucket==='keep')assert.ok(locs.has(course.path),course.path);
+  else assert.equal(locs.has(course.path),false,course.path);
+ }
+ for(const hub of TRANSFER_HUBS)assert.ok(locs.has('/transfer/'+hub.slug+'/'));
+ assert.ok(locs.has('/transfer/'));
+});
+
+test('consolidated courses redirect to the provider hub row and retired Study.com slugs resolve',()=>{
+ const index=buildTransferRedirectIndex(courses);
+ assert.equal(Object.values(index.slugs).join('').split('|').filter(Boolean).length,135);
+ for(const course of courses.filter(item=>item.bucket==='consolidate')){
+  assert.equal(transferRedirectTarget(course.path,index),transferPublicHref(course));
+  assert.equal(transferRedirectTarget(course.path.replace(/\/$/,''),index),transferPublicHref(course));
+ }
+ assert.equal(transferRedirectTarget('/transfer/study-com/sdcm-0055-public-speaking/',index),'/transfer/study-com/sdcm-0055-communications-101-public-speaking/');
+ assert.equal(transferRedirectTarget('/transfer/study-com/sdcm-0055-communications-101-public-speaking/',index),'','A live course page is not redirected');
+ const sophia=courses.filter(course=>course.provider==='Sophia');
+ const hub=renderTransferHub('Sophia',sophia);
+ for(const course of sophia)assert.match(hub,new RegExp('id="'+transferAnchor(course.path)+'"'));
+ const kept=sophia.find(course=>course.bucket==='keep');
+ assert.match(hub,new RegExp('href="'+kept.path.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'"'));
 });
 
 test('a course page explains scope and never claims a personal award',()=>{
