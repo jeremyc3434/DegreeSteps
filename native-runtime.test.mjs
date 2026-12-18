@@ -213,6 +213,36 @@ test('native coverage loads compact indexes after admin authorization and hydrat
   }
 });
 
+test('consolidated transfer URLs and retired Study.com slugs redirect to the current row',async t=>{
+  const f=await fixture(t);
+  const index=JSON.parse(readFileSync(resolve(publicRoot,'data/transfer-redirects.json'),'utf8'));
+  let checked=0;
+  for(const [provider,bag] of Object.entries(index.slugs)){
+    const folded=index.fold.includes(provider);
+    for(const slug of bag.split('|').filter(Boolean)){
+      const destination=(folded?'/transfer/':'/transfer/'+provider+'/')+'#'+slug;
+      const response=await f.call('/transfer/'+provider+'/'+slug+'/');
+      assert.equal(response.status,301,provider+'/'+slug);
+      assert.equal(response.headers.get('Location'),origin+destination);
+      checked++;
+    }
+  }
+  assert.equal(checked,135);
+  for(const [key,destination] of Object.entries(index.legacy)){
+    const response=await f.call('/transfer/'+key+'/');
+    assert.equal(response.status,301,key);
+    const hash=destination.indexOf('#');
+    const expected=hash<0?destination:destination.slice(0,hash)+destination.slice(hash);
+    assert.equal(response.headers.get('Location'),origin+expected,key);
+  }
+  const legacy=await f.call('/transfer/study-com/sdcm-0055-public-speaking/?from=legacy');
+  assert.equal(legacy.status,301);
+  assert.equal(legacy.headers.get('Location'),origin+'/transfer/study-com/sdcm-0055-communications-101-public-speaking/?from=legacy');
+  assert.equal((await f.call('/transfer/study-com/sdcm-0055-communications-101-public-speaking/')).status,200);
+  assert.equal((await f.call('/transfer/sophia/')).status,200);
+  assert.equal((await f.call('/transfer/study-com/sdcm-0055-public-speaking/',{method:'HEAD'})).status,301);
+});
+
 test('native queue and scheduled entry points preserve bounded dispatch without credentials or paid calls',async t=>{
   const f=await fixture(t,{database:true});let acknowledged=0;
   assert.equal(typeof f.worker.queue,'function');assert.equal(typeof f.worker.scheduled,'function');

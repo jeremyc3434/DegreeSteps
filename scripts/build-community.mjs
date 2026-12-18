@@ -169,7 +169,11 @@ const schoolPageLinksApi=(await readFile(resolve(root,'scripts/school-page-links
 assert(!/^(?:import|export)\s/m.test(schoolPageLinksApi),'Bundle school page link imports explicitly before building');
 const schoolPageData=JSON.parse(await readFile(resolve(root,'dist/data/school-pages.json'),'utf8'));
 const schoolPagesBundle='const {schoolPageFor}=(()=>{'+schoolPageLinksApi+'\nreturn {schoolPageFor};})();\nconst schoolPageIndex='+JSON.stringify({keys:schoolPageData.keys})+';\n';
-const core=iconMetadata+'\n'+schoolPagesBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+planEmailBundle+'\n'+leadsBundle;
+const transferRedirectApi=(await readFile(resolve(root,'scripts/transfer-redirects.mjs'),'utf8')).replace(/^export\s+(?=(?:const|function))/gm,'');
+assert(!/^(?:import|export)\s/m.test(transferRedirectApi),'Bundle transfer redirect imports explicitly before building');
+const transferRedirectData=JSON.parse(await readFile(resolve(root,'dist/data/transfer-redirects.json'),'utf8'));
+const transferRedirectBundle='const {transferRedirectTarget}=(()=>{'+transferRedirectApi+'\nreturn {transferRedirectTarget};})();\nconst transferRedirectIndex='+JSON.stringify(transferRedirectData)+';\n';
+const core=iconMetadata+'\n'+schoolPagesBundle+transferRedirectBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+planEmailBundle+'\n'+leadsBundle;
 // Keep business tooling out of the student entry module. The managed archive
 // remains self-contained; Cloudflare receives an actual lazy ES module.
 const businessBuild={entryPoints:[resolve(root,'server/owner-business.mjs')],bundle:true,platform:'browser',target:'es2022',write:false,legalComments:'none'};

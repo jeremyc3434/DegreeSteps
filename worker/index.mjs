@@ -27,6 +27,8 @@ import { loadLearningModule } from './learning.generated.mjs';
 import {faviconLinks} from '../server/site-icons.mjs';
 import { schoolPageIndex } from './school-pages.generated.mjs';
 import { schoolPageFor } from '../scripts/school-page-links.mjs';
+import { transferRedirectTarget } from '../scripts/transfer-redirects.mjs';
+import { transferRedirectIndex } from './transfer-redirects.generated.mjs';
 
 let programCatalogSnapshot, curriculumRegistrySnapshot, degreeAliasSnapshot, basePathwaysSnapshot, resolvedPlanCatalogSnapshot, researchReferencesSnapshot, creditSourceDiscoverySnapshot;
 let academicCoverageSnapshot, baselineSnapshot;
@@ -673,6 +675,12 @@ export default {
     if(['/login','/signup'].includes(target.pathname))return Response.redirect(target.origin+'/account.html'+target.search,302);
     // There is no /high-school/ page; the high school guide lives at /high-school/dual-enrollment/.
     if(['/high-school','/high-school/'].includes(target.pathname))return Response.redirect(target.origin+'/high-school/dual-enrollment/',301);
+    // Consolidated course URLs and retired Study.com slugs. The fragment is the course row on the hub.
+    const transferMoved=transferRedirectTarget(target.pathname,transferRedirectIndex);
+    if(transferMoved&&transferMoved.startsWith('/transfer/')&&!transferMoved.includes('//')&&!transferMoved.includes('\\')){
+      const hashAt=transferMoved.indexOf('#'),pathOnly=hashAt<0?transferMoved:transferMoved.slice(0,hashAt),hash=hashAt<0?'':transferMoved.slice(hashAt);
+      return Response.redirect(target.origin+pathOnly+target.search+hash,301);
+    }
     let path=target.pathname==='/'?'/index.html':target.pathname;
     if(path.endsWith('/'))path+='index.html';
     if(!assets[path] && assets[path+'/index.html'] && !(path==='/plan-review'&&env?.PLAN_REVIEW_ENABLED!=='1'))return Response.redirect(target.origin+target.pathname+'/'+target.search,308);

@@ -18,7 +18,8 @@ test('ds-core.css is the current bundle of the four shared foundations, in casca
 });
 
 test('every page loads the bundle once and no page references a merged stylesheet',()=>{
-  const pages=walk(dist).filter(f=>f.endsWith('.html'));assert(pages.length>=600);
+  // The transfer cleanup removed 135 consolidated course pages and added 8 provider hubs.
+  const pages=walk(dist).filter(f=>f.endsWith('.html'));assert(pages.length>=580,pages.length+' HTML pages');
   for(const file of pages){
     const html=readFileSync(file,'utf8');
     assert.equal((html.match(/href="\/ds-core\.css"/g)||[]).length,1,file);

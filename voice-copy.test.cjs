@@ -60,7 +60,7 @@ test('articles: the long author bio is folded behind "How we research" and the c
   assert.match(html,/id="sources"/,'sources stay on the page');
 });
 test('transfer course pages: one qualifier line stays visible, the long explanation is folded not deleted, no personal award is claimed',()=>{
-  const html=fs.readFileSync(path.join(dist,'transfer/asu-universal-learner/cis105-computer-applications-and-information-technology/index.html'),'utf8');
+  const html=fs.readFileSync(path.join(dist,'transfer/asu-universal-learner/eng101-eng-101-first-year-composition/index.html'),'utf8');
   assert.match(html,/Published school guidance, not credit awarded to you\./);
   assert.match(html,/The school reviews your transcript before it gives credit\./);
   assert.match(html,/<details class="transfer-more"><summary>What a listing means<\/summary>[\s\S]*not itself a school award/);
