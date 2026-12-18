@@ -60,6 +60,66 @@
       "quote": "CM499 Bachelor's Capstone in Communication 6",
       "capture": "content/source-captures/e5d5230167038dd2.txt",
       "sha256": "e5d5230167038dd2d0d98ec7698655b280f07e30fe8501615126c88cb6a16081"
+    },
+    {
+      "id": "pg-bs-sustainability-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Sustainability",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/multidisciplinary-professional-studies/sustainability-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "SC499 Bachelor's Capstone in Sustainability 6",
+      "capture": "content/source-captures/60f662e55a4f2f30.txt",
+      "sha256": "60f662e55a4f2f3042481497dfe2d0944d7e2c8966e29807c15350f465f916ad"
+    },
+    {
+      "id": "pg-bs-professional-studies-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Professional Studies",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/multidisciplinary-professional-studies/professional-studies-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "PR499 Bachelor's Capstone in Professional Studies 6",
+      "capture": "content/source-captures/a0862d46758ab486.txt",
+      "sha256": "a0862d46758ab48617e62b2fd83af4168b09da6df3c03342c91651eb7fd25b22"
+    },
+    {
+      "id": "pg-bs-health-care-administration-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Health Care Administration",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/health-sciences/health-care-administration-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "HA499 🌐 Bachelor's Capstone in Health Care Administration 6",
+      "capture": "content/source-captures/b17a308a31774f6d.txt",
+      "sha256": "b17a308a31774f6dfe9d65ad8bb56a8c4fc4506fb348860ea274bcda090390de"
+    },
+    {
+      "id": "pg-bs-aviation-management-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Aviation Management",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/aviation/aviation-management-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "AV499 Bachelor's Capstone in Aviation Management 6",
+      "capture": "content/source-captures/bd0b01247731a469.txt",
+      "sha256": "bd0b01247731a469b4281e9ba69a1587723057fb4887148d614c69c74e0ec2cb"
+    },
+    {
+      "id": "pg-bs-accounting-and-analytics-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Accounting and Analytics",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/accounting-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "AC499 Bachelor's Capstone in Accounting 6",
+      "capture": "content/source-captures/26a228ab79512819.txt",
+      "sha256": "26a228ab795128197604ca60d89e299ea82c0ce95ad6d8f60bae357d4480b3aa"
+    },
+    {
+      "id": "pg-bs-cybersecurity-catalog-20261218",
+      "kind": "university",
+      "title": "Purdue Global 2026–2027 Catalog: Bachelor of Science in Cybersecurity",
+      "url": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/cybersecurity-bs/",
+      "checkedOn": "2026-12-18",
+      "quote": "IT497 Bachelor's Capstone in Cybersecurity 6",
+      "capture": "content/source-captures/96998cb308e0fcea.txt",
+      "sha256": "96998cb308e0fcea2ef00f181feed836afecebb697da80dbbec79b0c8161668d"
     }
   ],
   "reviews": [
@@ -224,6 +284,264 @@
         },
         {
           "id": "pg-communication-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-sustainability-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-sustainability"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-sustainability",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/multidisciplinary-professional-studies/sustainability-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-sustainability-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "SC499 Bachelor's Capstone in Sustainability (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "SC499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-sustainability-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-sustainability-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-professional-studies-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-professional-studies"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-professional-studies",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/multidisciplinary-professional-studies/professional-studies-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-professional-studies-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "PR499 Bachelor's Capstone in Professional Studies (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "PR499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-professional-studies-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-professional-studies-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-health-care-administration-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-health-care-administration"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-health-care-administration",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/health-sciences/health-care-administration-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-health-care-administration-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "HA499 Bachelor's Capstone in Health Care Administration (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "HA499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-health-care-administration-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-health-care-administration-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-aviation-management-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-aviation-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-aviation-management",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/aviation/aviation-management-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-aviation-management-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "AV499 Bachelor's Capstone in Aviation Management (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "AV499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-aviation-management-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-aviation-management-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-accounting-and-analytics-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-accounting-and-analytics"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-accounting-and-analytics",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/accounting-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-accounting-and-analytics-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "AC499 Bachelor's Capstone in Accounting (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "AC499"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-accounting-and-analytics-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-accounting-and-analytics-gpa",
+          "kind": "assessment",
+          "scope": "school-policy",
+          "type": "minimum-gpa",
+          "label": "Keep a 2.0 GPA to graduate",
+          "detail": "Purdue Global requires a minimum cumulative GPA of 2.0 for undergraduate non-nursing programs.",
+          "sourceIds": [
+            "pg-graduation-gpa-20261210"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "purdue-global-bs-cybersecurity-requirements-20261218",
+      "modelIds": [
+        "curriculum-purdue-global-bs-cybersecurity"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-purdue-global-bs-cybersecurity",
+          "degreeUrl": "https://catalog.purdueglobal.edu/undergraduate/business-information-technology/cybersecurity-bs/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "pg-bs-cybersecurity-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "type": "capstone-course-sequence",
+          "label": "Take the capstone at Purdue Global",
+          "detail": "IT497 Bachelor's Capstone in Cybersecurity (6 quarter credits) cannot be met with exam or other prior-learning credit. Plan it as a Purdue Global course in your last term.",
+          "courseCodes": [
+            "IT497"
+          ],
+          "prominent": true,
+          "sourceIds": [
+            "pg-bs-cybersecurity-catalog-20261218",
+            "pg-prior-learning-capstone-20261210"
+          ]
+        },
+        {
+          "id": "pg-bs-cybersecurity-gpa",
           "kind": "assessment",
           "scope": "school-policy",
           "type": "minimum-gpa",
