@@ -7,15 +7,16 @@
   ],
   "title": "Bachelor of Science in Accounting",
   "level": "bachelor",
-  "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Accounting, checked 2026-11-23",
+  "catalog": "2026-2027",
   "totalCredits": 120,
   "catalogUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,38-40&columns=2",
   "review": {
     "status": "reviewed",
     "draftedBy": "claude-opus-5-5",
     "draftedOn": "2026-11-23",
-    "reviewer": "DegreeSteps research (automated draft, human-directed review)",
-    "reviewedOn": "2026-11-23"
+    "reviewer": "DegreeSteps program and provider placement review",
+    "reviewedOn": "2026-12-17",
+    "reviewId": "umgc-acct-2026-12-17"
   },
   "sources": [
     {
@@ -24,6 +25,115 @@
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,38-40&columns=2",
       "checked": "2026-11-23",
       "capture": "content/source-captures/f61b5c94e4ab6ea9.txt"
+    },
+    {
+      "id": "umgc-acct-courses-20261217",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2",
+      "checked": "2026-12-17",
+      "kind": "university",
+      "roles": [
+        "course-catalog"
+      ],
+      "capture": "content/source-captures/umgc-undergrad-2026-12-17/9547da23e2befecf.txt",
+      "sha256": "9547da23e2befecf807eb0e870bf952db6b6066cdabcd37021fa86fcb546040c"
+    },
+    {
+      "id": "umgc-acct-study-20261217",
+      "title": "UMGC course awards for Study.com",
+      "url": "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+      "checked": "2026-12-13",
+      "kind": "university",
+      "roles": [
+        "receiving-school-transfer-map"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/19b8dca0ffa6b0f7.txt",
+      "sha256": "19b8dca0ffa6b0f7dd818ffce845d48ba378a2749f4cd76d260f9010c48a3d33"
+    },
+    {
+      "id": "umgc-acct-sophia-20261217",
+      "title": "Sophia partner course chart for UMGC",
+      "url": "https://umgc.sophia.org/",
+      "checked": "2026-12-13",
+      "kind": "provider",
+      "roles": [
+        "receiving-map",
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/70dfa01878af615c.txt",
+      "sha256": "70dfa01878af615ca68c8f012e0316a681923ec4a84cc901e5e3363c1e9c5dc3"
+    },
+    {
+      "id": "umgc-acct-alternative-credit-20261207",
+      "title": "UMGC acceptance of noncollegiate providers",
+      "url": "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+      "kind": "university",
+      "checked": "2026-12-07",
+      "capture": "content/source-captures/umgc-ai-applications-2026-12-07/4d8ab40d0a713d53.txt",
+      "sha256": "4d8ab40d0a713d538985d8b62a4cad3dcdf4535d70c20e302fe5a0e12a050213",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "id": "umgc-acct-orientation-20261213",
+      "title": "UMGC 2026–2027 required first course and transfer pathway",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+      "checked": "2026-12-13",
+      "kind": "university",
+      "roles": [
+        "course-catalog"
+      ],
+      "capture": "content/source-captures/umgc-business-2026-12-13/54f2bc82d04b4229.txt",
+      "sha256": "54f2bc82d04b4229125bf2bed63cb877320ad2260951e95be69e5133e9a96440"
+    },
+    {
+      "id": "umgc-acct-standard-online-tuition-20261206",
+      "kind": "university",
+      "title": "UMGC 2026–2027 standard undergraduate out-of-state tuition",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "checked": "2026-12-06",
+      "checkedOn": "2026-12-06",
+      "retrievedOn": "2026-11-23",
+      "roles": [
+        "pricing"
+      ],
+      "capture": "content/source-captures/d99c671e6d71d759.txt",
+      "sha256": "d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208",
+      "sourceContentHash": "sha256:d99c671e6d71d759f620e0dabb1009893baae6f6dcf140ab10ce2839d4b7c208"
+    },
+    {
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "title": "UMGC standard online undergraduate delivery and course deadlines",
+      "id": "umgc-acct-standard-online-delivery-20261206",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/7c9cf9eeaf7641b0.txt",
+      "sha256": "7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "sourceContentHash": "sha256:7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59",
+      "quote": "Most courses have weekly or biweekly due dates for assignments",
+      "reviewMethod": "Read the institution’s current online course delivery page, verified the retained HTTP 200 response and content hash, and corroborated the scheduled undergraduate sessions with the official academic calendar.",
+      "checked": "2026-12-06",
+      "roles": [
+        "course-format",
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
+    },
+    {
+      "url": "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+      "title": "UMGC undergraduate academic calendar and dated online sessions",
+      "id": "umgc-acct-undergraduate-calendar-20261206",
+      "kind": "university",
+      "checkedOn": "2026-12-06",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/ce0ff9f0dd28ccf9.txt",
+      "sha256": "ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "sourceContentHash": "sha256:ce0ff9f0dd28ccf95b271c76535605cf3fc0d5da3c435d3b7cb46a6b0096fbe3",
+      "checked": "2026-12-06",
+      "roles": [
+        "schedule"
+      ],
+      "retrievedOn": "2026-12-06"
     }
   ],
   "quotes": [
@@ -32,299 +142,646 @@
       "text": "Total 120"
     }
   ],
-  "gaps": [
-    "The program table gives only a combined 48-credit block for remaining general education and electives; it does not state how those 48 credits split between remaining general education categories and free electives. The general education framework totals 41 credits (Communications 12, Mathematics 3, Arts and Humanities 6, Behavioral and Social Sciences 6, Biological and Physical Sciences 7, Research and Computing Literacy 7). The catalog says 15 business core credits (CIFS 300, ECON 201, ECON 203, STAT 200, WRTG 112) 'may be applied to general education requirements'. However, the capture does not explicitly state the resulting remaining general education credits or the elective remainder.",
-    "Residency is stated only at the degree level, not per course: at least 30 credits (normally the final 30) must be completed at UMGC; half the credits within the major must be completed at UMGC; at least 15 upper-level credits (300–499) must be completed at UMGC. The capture does not say which specific courses must be taken at UMGC.",
-    "Credits for the alternate course options (e.g., BMGT 382, WDDE 305, BMGT 110, BMGT 365, BMGT 381) are not printed separately; they are assumed to satisfy the same 3-credit slot.",
-    "Grade rules affecting transfer applicability are stated but are not per-requirement ledger items: minimum grade C for any course applied to the major; WRTG 112 requires C- or better within the first 24 credits and may not be earned through Prior Learning; at least half of major credits must be graded coursework."
-  ],
+  "gaps": [],
   "requirements": [
     {
-      "id": "bachelor-of-science-in-accounting-acct-220",
-      "code": "ACCT 220",
-      "title": "Principles of Accounting I",
+      "id": "bachelor-of-science-in-accounting-pace-111b",
+      "code": "PACE 111B",
+      "title": "Program and Career Exploration in Business",
       "credits": 3,
-      "category": "major",
-      "institutionalOnly": false,
+      "category": "general-education",
+      "institutionalOnly": true,
+      "publishedRequirementTitle": "Research and computing literacy",
+      "allocationBasis": "PACE 111B is the selected course for this research and computing literacy requirement. Other approved choices may apply.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217",
+        "umgc-acct-orientation-20261213"
       ],
       "quotes": [
         {
           "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 220 Principles of Accounting I (3)"
+          "text": "Must be taken within the first 6 credits."
+        },
+        {
+          "sourceId": "umgc-acct-orientation-20261213",
+          "text": "PACE 111 Program and Career Exploration as your first course at UMGC."
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-orientation-20261213"
+      ],
+      "prerequisites": [],
+      "prerequisiteNotes": "Start at UMGC with PACE 111B. With 60 or more incoming credits, you may qualify for the four-week PACE 100 instead. You can attempt it once.",
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-pace-111b",
+            "provider": "University",
+            "code": "PACE 111B",
+            "title": "Program and Career Exploration in Business",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217",
+              "umgc-acct-orientation-20261213"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,38-40&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-221",
-      "code": "ACCT 221",
-      "title": "Principles of Accounting II",
-      "credits": 3,
-      "category": "major",
+      "id": "bachelor-of-science-in-accounting-libs-150",
+      "code": "LIBS 150",
+      "title": "Introduction to Research",
+      "credits": 1,
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Research and computing literacy",
+      "allocationBasis": "LIBS 150 is the selected course for this 1-credit research and computing literacy requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 221 Principles of Accounting II (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "LIBS 150"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-libs-150",
+            "provider": "University",
+            "code": "LIBS 150",
+            "title": "Introduction to Research",
+            "credits": 1,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-310",
-      "code": "ACCT 310",
-      "title": "Intermediate Accounting I",
+      "id": "bachelor-of-science-in-accounting-wrtg-111",
+      "code": "WRTG 111",
+      "title": "Foundations of Writing and Communication",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Communications: WRTG 111 or another writing course",
+      "allocationBasis": "WRTG 111 is the selected course for this communications requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 310 Intermediate Accounting I (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "WRTG 111"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-soph-0015-wrtg-111-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-wrtg-111",
+            "provider": "University",
+            "code": "WRTG 111",
+            "title": "Foundations of Writing and Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-311",
-      "code": "ACCT 311",
-      "title": "Intermediate Accounting II",
+      "id": "bachelor-of-science-in-accounting-spch-100",
+      "code": "SPCH 100",
+      "title": "Foundations of Oral Communication",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Communications: communication, writing, or speech",
+      "allocationBasis": "SPCH 100 is the selected course for this communications requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 311 Intermediate Accounting II (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "SPCH 100"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-soph-0024-spch-100-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-spch-100",
+            "provider": "University",
+            "code": "SPCH 100",
+            "title": "Foundations of Oral Communication",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-321",
-      "code": "ACCT 321",
-      "title": "Cost Accounting Data Analytics",
+      "id": "bachelor-of-science-in-accounting-wrtg-393",
+      "code": "WRTG 393",
+      "title": "Advanced Technical Writing",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Communications: upper-level advanced writing",
+      "allocationBasis": "WRTG 393 is the selected course for this upper-level writing requirement (WRTG 391, WRTG 393, and WRTG 394 apply).",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 321 Cost Accounting Data Analytics (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "WRTG 393"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-wrtg-112"
+      ],
+      "optionRows": [
+        "umgc-acct-sdcm-0058-wrtg-393-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-wrtg-393",
+            "provider": "University",
+            "code": "WRTG 393",
+            "title": "Advanced Technical Writing",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-323",
-      "code": "ACCT 323",
-      "title": "Federal Income Tax I",
+      "id": "bachelor-of-science-in-accounting-hist-156",
+      "code": "HIST 156",
+      "title": "History of the United States to 1865",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Arts and humanities",
+      "allocationBasis": "HIST 156 is the selected course for the first arts and humanities requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 323 Federal Income Tax I (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "HIST 156"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0012-hist-156-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-hist-156",
+            "provider": "University",
+            "code": "HIST 156",
+            "title": "History of the United States to 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-326",
-      "code": "ACCT 326",
-      "title": "Accounting Information Systems",
+      "id": "bachelor-of-science-in-accounting-hist-157",
+      "code": "HIST 157",
+      "title": "History of the United States Since 1865",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Arts and humanities",
+      "allocationBasis": "HIST 157 is the selected course for the second arts and humanities requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 326 Accounting Information Systems (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "HIST 157"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0039-hist-157-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-hist-157",
+            "provider": "University",
+            "code": "HIST 157",
+            "title": "History of the United States Since 1865",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-410",
-      "code": "ACCT 410",
-      "title": "Accounting for Government and Not-for-Profit Organizations (or any ACCT course)",
+      "id": "bachelor-of-science-in-accounting-nutr-100",
+      "code": "NUTR 100",
+      "title": "Elements of Nutrition",
       "credits": 3,
-      "category": "major",
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Biological and physical sciences",
+      "allocationBasis": "NUTR 100 is the selected course for the 3-credit science requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 410 Accounting for Government and"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "NUTR 100"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-soph-0063-nutr-100-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-nutr-100",
+            "provider": "University",
+            "code": "NUTR 100",
+            "title": "Elements of Nutrition",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-acct-411",
-      "code": "ACCT 411",
-      "title": "Ethics and Professionalism in Accounting (or BMGT 382 Business Ethics)",
-      "credits": 3,
-      "category": "major",
+      "id": "bachelor-of-science-in-accounting-biol-103",
+      "code": "BIOL 103",
+      "title": "Introduction to Biology with Lab",
+      "credits": 4,
+      "category": "general-education",
       "institutionalOnly": false,
+      "publishedRequirementTitle": "Biological and physical sciences with lab",
+      "allocationBasis": "BIOL 103 is the selected course for the 4-credit lab science requirement.",
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 411 Ethics and Professionalism in Accounting (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BIOL 103"
         }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-acct-422",
-      "code": "ACCT 422",
-      "title": "Auditing Theory and Practice",
-      "credits": 3,
-      "category": "major",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
       ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 422 Auditing Theory and Practice (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-acct-436",
-      "code": "ACCT 436",
-      "title": "Internal Auditing (or any ACCT course)",
-      "credits": 3,
-      "category": "major",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
       ],
-      "quotes": [
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0188-biol-103-20261217",
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 436 Internal Auditing (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-acct-496",
-      "code": "ACCT 496",
-      "title": "Advanced Accounting Capstone",
-      "credits": 3,
-      "category": "capstone",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ACCT 496 Advanced Accounting Capstone (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-cifs-300",
-      "code": "CIFS 300",
-      "title": "Information Systems in Organizations (or WDDE 305 Advanced Application Software or any ARIN, CIFS, or DATA course)",
-      "credits": 3,
-      "category": "core",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "CIFS 300 Information Systems in Organizations (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-econ-201",
-      "code": "ECON 201",
-      "title": "Principles of Macroeconomics (or any ECON course)",
-      "credits": 3,
-      "category": "core",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ECON 201 Principles of Macroeconomics (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-econ-203",
-      "code": "ECON 203",
-      "title": "Principles of Microeconomics (or any ECON course)",
-      "credits": 3,
-      "category": "core",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "ECON 203 Principles of Microeconomics (3)"
-        }
-      ]
-    },
-    {
-      "id": "bachelor-of-science-in-accounting-stat-200",
-      "code": "STAT 200",
-      "title": "Introduction to Statistics (or any higher-numbered STAT course)",
-      "credits": 3,
-      "category": "core",
-      "institutionalOnly": false,
-      "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
-      ],
-      "quotes": [
-        {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "STAT 200 Introduction to Statistics (3)"
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-biol-103",
+            "provider": "University",
+            "code": "BIOL 103",
+            "title": "Introduction to Biology with Lab",
+            "credits": 4,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
       "id": "bachelor-of-science-in-accounting-wrtg-112",
       "code": "WRTG 112",
-      "title": "Applied Writing and Communication",
+      "title": "Applied Writing and Communication; may be applied to general education",
       "credits": 3,
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "WRTG 112 Applied Writing and Communication (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "WRTG 112"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0089-wrtg-112-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-wrtg-112",
+            "provider": "University",
+            "code": "WRTG 112",
+            "title": "Applied Writing and Communication; may be applied to general education",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-stat-200",
+      "code": "STAT 200",
+      "title": "Introduction to Statistics (or any higher-numbered STAT course); may be applied to general education",
+      "credits": 3,
+      "category": "core",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "STAT 200"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0225-stat-200-20261217",
+        "umgc-acct-soph-0005-stat-200-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-stat-200",
+            "provider": "University",
+            "code": "STAT 200",
+            "title": "Introduction to Statistics (or any higher-numbered STAT course); may be applied to general education",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-econ-201",
+      "code": "ECON 201",
+      "title": "Principles of Macroeconomics (or any ECON course); may be applied to general education",
+      "credits": 3,
+      "category": "core",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ECON 201"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0060-econ-201-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-econ-201",
+            "provider": "University",
+            "code": "ECON 201",
+            "title": "Principles of Macroeconomics (or any ECON course); may be applied to general education",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-econ-203",
+      "code": "ECON 203",
+      "title": "Principles of Microeconomics (or any ECON course); may be applied to general education",
+      "credits": 3,
+      "category": "core",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ECON 203"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0069-econ-203-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-econ-203",
+            "provider": "University",
+            "code": "ECON 203",
+            "title": "Principles of Microeconomics (or any ECON course); may be applied to general education",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-cifs-300",
+      "code": "CIFS 300",
+      "title": "Information Systems in Organizations (or WDDE 305 or any ARIN, CIFS, or DATA course); may be applied to general education",
+      "credits": 3,
+      "category": "core",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "CIFS 300"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-cifs-300",
+            "provider": "University",
+            "code": "CIFS 300",
+            "title": "Information Systems in Organizations (or WDDE 305 or any ARIN, CIFS, or DATA course); may be applied to general education",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -336,12 +793,38 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "BMGT 240 Building Sustainable Futures (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 240"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-240",
+            "provider": "University",
+            "code": "BMGT 240",
+            "title": "Building Sustainable Futures",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -353,29 +836,82 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "BMGT 250 Data, Cybersecurity, and AI in Business Strategy (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 250"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-250",
+            "provider": "University",
+            "code": "BMGT 250",
+            "title": "Data, Cybersecurity, and AI in Business Strategy",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
       "id": "bachelor-of-science-in-accounting-bmgt-364",
       "code": "BMGT 364",
-      "title": "Management and Organization Theory (or BMGT 110 Introduction to Business and Management or BMGT 365 Organizational Leadership)",
+      "title": "Management and Organization Theory (or BMGT 110 or BMGT 365)",
       "credits": 3,
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "BMGT 364 Management and Organization Theory (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 364"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0006-bmgt-364-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-364",
+            "provider": "University",
+            "code": "BMGT 364",
+            "title": "Management and Organization Theory (or BMGT 110 or BMGT 365)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -387,12 +923,39 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "BMGT 380 Business Law I (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 380"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0025-bmgt-380-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-380",
+            "provider": "University",
+            "code": "BMGT 380",
+            "title": "Business Law I (or BMGT 381 Business Law II)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -404,12 +967,42 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "FINC 330 Business Finance (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "FINC 330"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-221",
+        "bachelor-of-science-in-accounting-stat-200"
+      ],
+      "optionRows": [
+        "umgc-acct-sdcm-0153-finc-330-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-finc-330",
+            "provider": "University",
+            "code": "FINC 330",
+            "title": "Business Finance (or any FINC course)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -421,12 +1014,39 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "MRKT 210 Marketing Principles (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "MRKT 210"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-soph-0085-mrkt-210-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-mrkt-210",
+            "provider": "University",
+            "code": "MRKT 210",
+            "title": "Marketing Principles (or any MRKT course)",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
@@ -438,35 +1058,933 @@
       "category": "core",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "OPMG 300 Operations Management (3)"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "OPMG 300"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-soph-0086-opmg-300-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-opmg-300",
+            "provider": "University",
+            "code": "OPMG 300",
+            "title": "Operations Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
         }
       ]
     },
     {
-      "id": "bachelor-of-science-in-accounting-remaining-general-education-and-elective-courses",
-      "code": "",
-      "title": "Remaining General Education and Elective Courses",
-      "credits": 48,
-      "category": "other",
+      "id": "bachelor-of-science-in-accounting-acct-220",
+      "code": "ACCT 220",
+      "title": "Principles of Accounting I",
+      "credits": 3,
+      "category": "major",
       "institutionalOnly": false,
       "sourceIds": [
-        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23"
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
       ],
       "quotes": [
         {
-          "sourceId": "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
-          "text": "Remaining General Education and Elective Courses 48"
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 220"
         }
       ],
-      "slot": {
-        "kind": "gen-ed",
-        "label": "Remaining General Education and Elective Courses"
-      }
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0075-acct-220-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-220",
+            "provider": "University",
+            "code": "ACCT 220",
+            "title": "Principles of Accounting I",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-221",
+      "code": "ACCT 221",
+      "title": "Principles of Accounting II",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 221"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-220"
+      ],
+      "optionRows": [
+        "umgc-acct-sdcm-0076-acct-221-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-221",
+            "provider": "University",
+            "code": "ACCT 221",
+            "title": "Principles of Accounting II",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-310",
+      "code": "ACCT 310",
+      "title": "Intermediate Accounting I",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 310"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-221"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-310",
+            "provider": "University",
+            "code": "ACCT 310",
+            "title": "Intermediate Accounting I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-311",
+      "code": "ACCT 311",
+      "title": "Intermediate Accounting II",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 311"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-310"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-311",
+            "provider": "University",
+            "code": "ACCT 311",
+            "title": "Intermediate Accounting II",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-321",
+      "code": "ACCT 321",
+      "title": "Cost Accounting Data Analytics",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 321"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-221"
+      ],
+      "optionRows": [
+        "umgc-acct-sdcm-0077-acct-321-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-321",
+            "provider": "University",
+            "code": "ACCT 321",
+            "title": "Cost Accounting Data Analytics",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-323",
+      "code": "ACCT 323",
+      "title": "Federal Income Tax I",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 323"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-220"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-323",
+            "provider": "University",
+            "code": "ACCT 323",
+            "title": "Federal Income Tax I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-326",
+      "code": "ACCT 326",
+      "title": "Accounting Information Systems",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 326"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-221"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-326",
+            "provider": "University",
+            "code": "ACCT 326",
+            "title": "Accounting Information Systems",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-410",
+      "code": "ACCT 410",
+      "title": "Accounting for Government and Not-for-Profit Organizations (or any ACCT course)",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 410"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-310"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-410",
+            "provider": "University",
+            "code": "ACCT 410",
+            "title": "Accounting for Government and Not-for-Profit Organizations (or any ACCT course)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-411",
+      "code": "ACCT 411",
+      "title": "Ethics and Professionalism in Accounting (or BMGT 382 Business Ethics)",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 411"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-311"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-411",
+            "provider": "University",
+            "code": "ACCT 411",
+            "title": "Ethics and Professionalism in Accounting (or BMGT 382 Business Ethics)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-422",
+      "code": "ACCT 422",
+      "title": "Auditing Theory and Practice",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 422"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-311"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-422",
+            "provider": "University",
+            "code": "ACCT 422",
+            "title": "Auditing Theory and Practice",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-436",
+      "code": "ACCT 436",
+      "title": "Internal Auditing (or any ACCT course)",
+      "credits": 3,
+      "category": "major",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 436"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-311"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-436",
+            "provider": "University",
+            "code": "ACCT 436",
+            "title": "Internal Auditing (or any ACCT course)",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-bmgt-110",
+      "code": "BMGT 110",
+      "title": "Introduction to Business and Management",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 110"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0024-bmgt-110-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-110",
+            "provider": "University",
+            "code": "BMGT 110",
+            "title": "Introduction to Business and Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-hrmn-300",
+      "code": "HRMN 300",
+      "title": "Human Resource Management",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "HRMN 300"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0071-hrmn-300-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-hrmn-300",
+            "provider": "University",
+            "code": "HRMN 300",
+            "title": "Human Resource Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-bmgt-487",
+      "code": "BMGT 487",
+      "title": "Project Management I",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "BMGT 487"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0073-bmgt-487-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-bmgt-487",
+            "provider": "University",
+            "code": "BMGT 487",
+            "title": "Project Management I",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-ccjs-100",
+      "code": "CCJS 100",
+      "title": "Introduction to Criminal Justice",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "CCJS 100"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0067-ccjs-100-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-ccjs-100",
+            "provider": "University",
+            "code": "CCJS 100",
+            "title": "Introduction to Criminal Justice",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-psyc-100",
+      "code": "PSYC 100",
+      "title": "Introduction to Psychology",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "PSYC 100"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0017-psyc-100-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-psyc-100",
+            "provider": "University",
+            "code": "PSYC 100",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-socy-100",
+      "code": "SOCY 100",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "SOCY 100"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0048-socy-100-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-socy-100",
+            "provider": "University",
+            "code": "SOCY 100",
+            "title": "Introduction to Sociology",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-cmsc-105",
+      "code": "CMSC 105",
+      "title": "Introduction to Programming in Python",
+      "credits": 3,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "CMSC 105"
+        }
+      ],
+      "upper": false,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        "umgc-acct-sdcm-0214-cmsc-105-20261217",
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-cmsc-105",
+            "provider": "University",
+            "code": "CMSC 105",
+            "title": "Introduction to Programming in Python",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-capl-398a",
+      "code": "CAPL 398A",
+      "title": "Career Planning Management",
+      "credits": 1,
+      "category": "elective",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "CAPL 398A"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-capl-398a",
+            "provider": "University",
+            "code": "CAPL 398A",
+            "title": "Career Planning Management",
+            "credits": 1,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bachelor-of-science-in-accounting-acct-496",
+      "code": "ACCT 496",
+      "title": "Advanced Accounting Capstone",
+      "credits": 3,
+      "category": "capstone",
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+        "umgc-acct-courses-20261217"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-courses-20261217",
+          "text": "ACCT 496"
+        }
+      ],
+      "upper": true,
+      "prerequisiteSourceIds": [
+        "umgc-acct-courses-20261217"
+      ],
+      "prerequisites": [
+        "bachelor-of-science-in-accounting-acct-311"
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-bachelor-of-science-in-accounting-acct-496",
+            "provider": "University",
+            "code": "ACCT 496",
+            "title": "Advanced Accounting Capstone",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "umgc-bachelor-of-science-in-accounting-catalog-2026-11-23",
+              "umgc-acct-courses-20261217"
+            ],
+            "evidence": "published",
+            "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-194,200,202,205-206,208,211,213,216-221,225-226,232-234,241-243,247-248,252-254,258-259,261-263,265,267-268,272&columns=2"
+          }
+        }
+      ]
     }
   ],
   "policies": {
@@ -494,7 +2012,7 @@
           "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
         }
       ],
-      "basis": "120 degree credits minus the 90-credit transfer ceiling. The school also requires 15 upper-level credits at the school; 36 upper-level credits in this program (named courses and upper-level-only choices) have no outside option, so the plan always meets it."
+      "basis": "The combined transfer ceiling is 90 credits. This pathway leaves 41 credits at UMGC, including 31 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework."
     },
     "alternativeMaxCredits": {
       "value": 90,
@@ -540,12 +2058,12 @@
           "text": "At least 15 credits of upper-level coursework (i.e., earned in courses numbered 300 to 499) must be completed at UMGC."
         }
       ],
-      "basis": "UMGC’s bachelor’s degree requirements set no degree-wide upper-level minimum. Their only upper-level rule is 15 upper-level credits (courses numbered 300 to 499) completed at UMGC. This plan’s named upper-level courses with no outside option total 36 credits, so it meets that rule.",
+      "basis": "There is no separate degree-wide upper-level minimum. This pathway leaves 41 credits at UMGC, including 31 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework.",
       "reviewed": "2026-11-26"
     }
   },
   "modelFields": {
-    "catalogYear": "Current catalog page, checked 2026-11-23",
+    "catalogYear": "2026-2027",
     "catalogIdentity": {
       "kind": "reviewed-current-catalog",
       "label": "University of Maryland Global Campus current catalog page for Bachelor of Science in Accounting, checked 2026-11-23",
@@ -553,7 +2071,8 @@
       "checkedOn": "2026-11-23"
     },
     "defaultProviders": [
-      "Sophia"
+      "Sophia",
+      "Study.com"
     ],
     "institutionMinCredits": 30,
     "policyEvidence": {
@@ -563,7 +2082,7 @@
         "sourceIds": [
           "umgc-catalog-2026-2027-degree-policies-2026-11-23"
         ],
-        "scope": "120 degree credits minus the 90-credit transfer ceiling."
+        "scope": "Combined transfer limit for a bachelor’s degree across all external sources."
       },
       "institutionMinCredits": {
         "value": 30,
@@ -580,14 +2099,14 @@
         "sourceIds": [
           "umgc-catalog-2026-2027-degree-policies-2026-11-23"
         ],
-        "scope": "Share of the 33 major credits in this program's major block that must be completed at the school."
+        "scope": "Half the 36 credits in the academic core and capstone must be completed at UMGC."
       }
     },
     "majorInstitutionFraction": 0.5,
-    "majorResidencyBasisCredits": 33,
+    "majorResidencyBasisCredits": 36,
     "coverage": "complete",
     "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Accounting ledger from University of Maryland Global Campus's current catalog page, including 1 open course choice block(s) (40% of credits) you fill, with outside options from Sophia's published University of Maryland Global Campus partner table.",
+    "coverageLabel": "2026–2027 online Accounting B.S. with 79 potential transfer credits and 41 credits at UMGC.",
     "policyReview": [
       {
         "field": "upperMinCredits",
@@ -607,8 +2126,62 @@
           }
         ],
         "checkedOn": "2026-11-26",
-        "message": "UMGC’s bachelor’s degree requirements set no degree-wide upper-level minimum. Their only upper-level rule is 15 upper-level credits (courses numbered 300 to 499) completed at UMGC. This plan’s named upper-level courses with no outside option total 36 credits, so it meets that rule."
+        "message": "There is no separate degree-wide upper-level minimum. This pathway leaves 41 credits at UMGC, including 31 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework."
       }
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 499,
+      "period": "semester credit",
+      "currency": "USD",
+      "sourceUrl": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "sourceIds": [
+        "umgc-acct-standard-online-tuition-20261206"
+      ],
+      "checkedOn": "2026-12-06",
+      "regionalRate": "out-of-state",
+      "assumptions": "Standard out-of-state undergraduate tuition for Summer 2026–Spring 2027. Maryland resident and military rates differ. Fees and course materials are separate.",
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-standard-online-tuition-20261206",
+          "text": "Standard Undergraduate Programs $499 per credit $499 per credit $499 per credit $499 per credit"
+        }
+      ]
+    },
+    "paceModel": "course-term",
+    "paceSourceUrl": "https://www.umgc.edu/experience/learning/online",
+    "paceSourceIds": [
+      "umgc-acct-standard-online-delivery-20261206",
+      "umgc-acct-undergraduate-calendar-20261206"
+    ],
+    "paceCheckedOn": "2026-12-06",
+    "pacePolicy": {
+      "status": "reviewed-standard-online-coursework",
+      "sourceIds": [
+        "umgc-acct-standard-online-delivery-20261206",
+        "umgc-acct-undergraduate-calendar-20261206"
+      ],
+      "checkedOn": "2026-12-06",
+      "selfPaced": false,
+      "quotes": [
+        {
+          "sourceId": "umgc-acct-standard-online-delivery-20261206",
+          "text": "Most courses have weekly or biweekly due dates for assignments"
+        },
+        {
+          "sourceId": "umgc-acct-undergraduate-calendar-20261206",
+          "text": "Undergraduate 8-Wk Session 1 5/4/2026 01/06/2027 03/02/2027"
+        }
+      ],
+      "notes": [
+        "Standard undergraduate online courses are offered in dated eight-week sessions. Some courses have other session lengths.",
+        "This classification describes university coursework. Outside provider course pacing is separate."
+      ]
+    },
+    "rulesNotes": [
+      "This pathway leaves 41 credits at UMGC, including 31 upper-level credits and the capstone. Complete at least 30 credits at UMGC (normally the last 30), including at least 15 upper-level credits. Earn at least half of the major at UMGC and at least half through graded coursework.",
+      "Five business courses also meet 15 of the 41 general education credits. Each credit counts once. The elective choices are examples.",
+      "Complete academic core courses with a C or better. UMGC decides how prior learning applies. Check the evaluation before taking overlapping courses."
     ]
   }
 }

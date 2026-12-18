@@ -17,7 +17,7 @@ const expectedReviewedIds=[...retained.map(model=>model.modelId),...additions.ma
  'curriculum-liberty-criminal-justice-aa-online-univ104','curriculum-liberty-apologetics-aa-online-univ104',
  'curriculum-liberty-religion-aa-online-univ104','curriculum-liberty-accounting-aa-online-univ104',
  'curriculum-snhu-bs-business-administration','curriculum-snhu-ba-psychology','curriculum-snhu-bs-information-technologies','curriculum-snhu-bs-healthcare-administration','curriculum-snhu-bs-criminal-justice','curriculum-umgc-bachelor-of-science-in-human-resource-management',
- 'curriculum-umgc-bachelor-of-science-in-marketing',
+ 'curriculum-umgc-bachelor-of-science-in-marketing','curriculum-umgc-bachelor-of-science-in-accounting','curriculum-umgc-bachelor-of-science-in-psychology','curriculum-umgc-bachelor-of-science-in-criminal-justice','curriculum-umgc-bachelor-of-science-in-health-services-management',
  ...growth.map(model=>model.modelId),...sports.map(model=>model.modelId),...csuAssociates.map(model=>model.modelId),'curriculum-'+umgcAIApplications,'curriculum-'+wguAIEngineering,...purdueGlobal.map(model=>model.modelId)].sort();
 const publishedLibertyCount=expectedModels.filter(id=>registry.models.find(model=>model.id===id).school==='Liberty University').length;
 const source=fs.readFileSync('dist/programs.js','utf8'),html=fs.readFileSync('dist/programs.html','utf8'),original=JSON.stringify({version:3,selectedPathwayId:'umpi-catalog-22746d64f0509cd3',profile:{goal:'teacher',degreeLevel:'master',modality:'online'},learning:[{id:'private-quarter-course',credits:4,creditSystem:'quarter',status:'saved'}],sheet:{notes:{private:'Keep my note'}}});
