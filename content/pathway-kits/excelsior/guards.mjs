@@ -30,7 +30,7 @@ function residencyStaysAtExcelsior(doc){
     for(const r of only)assert.equal(outside(r).length,0,`${m.title} ${r.code}: an Excelsior-only course cannot carry outside options`);
     const codes=only.map(r=>r.code);
     assert.ok(codes.includes('INL 102')&&codes.includes('IND 101'),`${m.title}: Information Literacy and Cornerstone are Excelsior-only`);
-    assert.ok(only.some(r=>/capstone/i.test(r.title)),`${m.title}: the capstone is Excelsior-only`);
+    assert.ok(only.some(r=>/capstone|integrated business and management assessment/i.test(r.title)),`${m.title}: the capstone is Excelsior-only`);
     assert.equal(m.externalMaxCredits,113,`${m.title}: the program page states transfer up to 113 credits`);
     assert.equal(m.institutionMinCredits,m.totalCredits-m.externalMaxCredits,`${m.title}: the institution floor is 120 minus the 113-credit ceiling`);
     assert.equal(only.reduce((n,r)=>n+r.credits,0),m.institutionMinCredits,`${m.title}: Excelsior-only courses must equal the residency floor`);

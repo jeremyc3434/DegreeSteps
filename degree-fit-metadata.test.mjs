@@ -28,6 +28,13 @@ growth.add('curriculum-umgc-bachelor-of-science-in-computer-information-systems'
 growth.add('curriculum-umgc-bachelor-of-arts-in-communication-studies');
 growth.add('curriculum-umgc-bachelor-of-science-in-social-science');
 growth.add('curriculum-umgc-bachelor-of-arts-in-history');
+growth.add('curriculum-excelsior-bps-business-and-management');
+growth.add('curriculum-excelsior-bs-national-security-no-concentration');
+growth.add('curriculum-excelsior-bs-health-sciences-no-concentration');
+growth.add('curriculum-excelsior-bs-business-accounting');
+growth.add('curriculum-excelsior-bs-business-finance');
+growth.add('curriculum-excelsior-bs-business-human-resources-management');
+growth.add('curriculum-excelsior-bs-business-marketing');
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();

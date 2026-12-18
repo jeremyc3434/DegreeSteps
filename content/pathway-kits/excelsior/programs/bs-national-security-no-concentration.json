@@ -1,0 +1,1844 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-national-security-no-concentration",
+  "modelId": "curriculum-excelsior-bs-national-security-no-concentration",
+  "routeIds": [
+    "excelsior-bs-national-security-no-concentration"
+  ],
+  "title": "Bachelor of Science in National Security (No Concentration)",
+  "level": "bachelor",
+  "catalog": "Excelsior University Academic Catalog, November 2026",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (batch 6)",
+    "reviewedOn": "2026-12-01"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 113,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "excelsior-program-bs-national-security"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-program-bs-national-security",
+          "text": "Transfer up to 113 Credits"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "excelsior-catalog-2026-11",
+      "text": "Bachelor of Science in National Security"
+    },
+    {
+      "sourceId": "excelsior-program-bs-national-security",
+      "text": "Transfer up to 113 Credits"
+    },
+    {
+      "sourceId": "excelsior-catalog-2026-11",
+      "text": "Students must receive a ‘C’ or better in courses to satisfy their general education requirements at Excelsior."
+    }
+  ],
+  "modelFields": {
+    "paceSourceUrl": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+    "paceSourceIds": [
+      "excelsior-catalog-2026-11"
+    ],
+    "paceCheckedOn": "2026-11-20",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "academic-terms",
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Spring 2026 Trimester\nSPRING 15-WEEK TERM"
+        },
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "SPRING I 8-WEEK TERM"
+        }
+      ],
+      "checkedOn": "2026-11-20"
+    },
+    "catalogYear": "November 2026",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Excelsior University Academic Catalog, November 2026",
+      "sourceUrl": "https://www.excelsior.edu/wp-content/uploads/2026/11/Excelsior_University_Academic_Catalog_November_2026.pdf",
+      "checkedOn": "2026-11-20"
+    },
+    "defaultProviders": [
+      "Sophia",
+      "Study.com",
+      "StraighterLine"
+    ],
+    "institutionMinCredits": 7,
+    "upperMinCredits": 30,
+    "majorMinInstitutionCredits": 0,
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 113,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-program-bs-national-security"
+        ],
+        "scope": "Program page transfer ceiling for this bachelor’s degree."
+      },
+      "institutionMinCredits": {
+        "value": 7,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-program-bs-national-security",
+          "excelsior-catalog-2026-11",
+          "excelsior-transfer-guide-bs-national-security"
+        ],
+        "scope": "Standard (non-partnership) enrollment.",
+        "calculation": "120 degree credits minus the 113-credit transfer ceiling; equal to the 7 credits of Excelsior-only courses (INL 102, IND 101 and the capstone).",
+        "partnershipAlternative": {
+          "value": 15,
+          "sourceIds": [
+            "excelsior-sophia-equivalency-2025-03",
+            "excelsior-studycom-equivalency-2024-12",
+            "excelsior-straighterline-equivalency-2024-12"
+          ],
+          "scope": "Partnership students admitted after December 31, 2024."
+        }
+      },
+      "upperMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "excelsior-catalog-2026-11",
+          "excelsior-straighterline-equivalency-2024-12"
+        ],
+        "scope": "All Excelsior bachelor’s degrees; external upper-level acceptance is subject to official evaluation."
+      },
+      "alternativeMaxCredits": {
+        "value": null,
+        "status": "no-separate-limit-published",
+        "sourceIds": [
+          "excelsior-transfer-credit-sources-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "scope": "No separate ACE/NCCRS limit is published for this program; limits are listed only for nursing and technology programs. The overall 113-credit transfer limit still applies."
+      }
+    },
+    "policySourceIds": [
+      "excelsior-program-bs-national-security",
+      "excelsior-catalog-2026-11",
+      "excelsior-transfer-guide-bs-national-security",
+      "excelsior-transfer-credit-sources-policy",
+      "excelsior-grade-credit-application-policy"
+    ],
+    "gradePolicy": {
+      "minimumGrade": "C",
+      "scope": "all-listed-requirements",
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-sophia-equivalency-2025-03"
+      ],
+      "checked": "2026-11-20",
+      "detail": "C or better for every listed requirement, including electives. Outside credit needs at least the equivalent of C- and is posted as Pass."
+    },
+    "graduationRequirements": [
+      {
+        "id": "gpa",
+        "title": "Overall GPA",
+        "description": "At least a 2.0 overall GPA for an undergraduate degree.",
+        "sourceIds": [
+          "excelsior-catalog-2026-11"
+        ]
+      },
+      {
+        "id": "arts-sciences-60",
+        "title": "Liberal arts and sciences credits",
+        "description": "Bachelor of Science degrees need at least 60 credits in the liberal arts and sciences; general education and arts and sciences electives count toward it.",
+        "sourceIds": [
+          "excelsior-catalog-2026-11"
+        ]
+      }
+    ],
+    "pricing": {
+      "model": "per-credit",
+      "amount": 510,
+      "period": "credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "academic-services",
+          "label": "Academic Services Fee",
+          "amount": 40,
+          "per": "credit",
+          "currency": "USD"
+        },
+        {
+          "id": "technology",
+          "label": "Technology Fee",
+          "amount": 28,
+          "per": "credit",
+          "currency": "USD"
+        },
+        {
+          "id": "graduation",
+          "label": "Graduation fee",
+          "amount": 125,
+          "frequency": "one-time",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "excelsior-undergraduate-tuition"
+      ],
+      "sourceUrl": "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+      "checkedOn": "2026-11-20",
+      "notes": [
+        "$510 per credit hour is the standard undergraduate tuition; Academic Services ($40 per credit hour) and Technology ($28 per course credit) fees are charged per Excelsior course credit, plus a one-time $125 graduation fee.",
+        "Partner tuition ($460 per credit on the Sophia partnership page) requires partner eligibility and brings the 15-Excelsior-credit partnership rule."
+      ],
+      "exclusions": [
+        "Course materials, the optional $300 post-admission credit evaluation, the 2.85% card service fee and graduation regalia are not included.",
+        "Outside-provider subscriptions are estimated separately."
+      ]
+    },
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 120-credit Bachelor of Science in National Security (No Concentration) ledger from the November 2026 catalog, with outside options from Excelsior’s published Sophia, Study.com and StraighterLine equivalency guides.",
+    "curriculumSections": [
+      {
+        "id": "university",
+        "title": "University Requirement",
+        "parentId": "general",
+        "requirementIds": [
+          "inl-102"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "general-education",
+        "title": "General Education Requirements",
+        "parentId": "general",
+        "requirementIds": [
+          "ind-101",
+          "eng-101a",
+          "eng-102a",
+          "ind-203",
+          "comm-125",
+          "psy-101",
+          "his-102",
+          "ns-110",
+          "mat-101",
+          "mat-114"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "major-core",
+        "title": "Major Core Requirements",
+        "parentId": "major",
+        "requirementIds": [
+          "bns-101",
+          "bns-301",
+          "bns-303",
+          "bns-305",
+          "bns-307",
+          "cys-260",
+          "cys-475",
+          "pol-351",
+          "pol-320",
+          "it-380",
+          "hem-125",
+          "hem-350",
+          "hem-356",
+          "bns-498"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "no-concentration",
+        "title": "No Concentration (Optional)",
+        "parentId": "elective",
+        "requirementIds": [
+          "no-concentration"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      },
+      {
+        "id": "electives",
+        "title": "Electives in any academic area",
+        "parentId": "elective",
+        "requirementIds": [
+          "arts-sciences-electives",
+          "arts-sciences-electives-a",
+          "arts-sciences-electives-b",
+          "arts-sciences-electives-c",
+          "arts-sciences-electives-d",
+          "electives",
+          "electives-remainder-1",
+          "electives-remainder-2"
+        ],
+        "sourceId": "excelsior-catalog-2026-11"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are semester credits throughout; Excelsior counts one unit of credit as one semester credit.",
+      "Outside options come only from Excelsior’s own partner equivalency guides (Sophia March 2025; Study.com and StraighterLine December 2024). Guide rows whose Sophia course code differs from Sophia’s current syllabus are held as candidates, not options.",
+      "Elective blocks list only outside courses that Excelsior equates to a named Excelsior course, so the receiving course is explicit.",
+      "No separate ACE/NCCRS (non-collegiate) credit ceiling was found for this program; it remains unknown rather than unlimited.",
+      "Standard enrollment needs 7 Excelsior credits (INL 102, IND 101 and the capstone); partnership enrollment after December 31, 2024 needs at least 15 Excelsior course credits.",
+      "Major courses without a reviewed Excelsior partner equivalency are planned as Excelsior courses until an official equivalency is reviewed; this understates, not overstates, outside credit."
+    ],
+    "unresolved": [
+      {
+        "id": "excelsior-transfer-time-limit",
+        "status": "resolved",
+        "resolution": "non-binding-for-plan",
+        "field": "transferTimeLimit",
+        "sourceIds": [
+          "excelsior-grade-credit-application-policy",
+          "excelsior-catalog-2026-11"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-grade-credit-application-policy",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          },
+          {
+            "sourceId": "excelsior-catalog-2026-11",
+            "text": "Generally, there is no time limit on the use of credit from approved sources of credit to satisfy the requirements of an Excelsior University degree program."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s current policy says “there is no time limit” on credit from approved sources in general (its stated exception is the Information Literacy requirement). Some older partner guides mention a 10-year limit. Outside courses you take now for this plan are new, so neither reading changes this plan; credit you earned years ago is for Excelsior’s evaluation to decide."
+      }
+    ],
+    "pricingNotes": [
+      "$510 per credit hour is the standard undergraduate tuition; Academic Services ($40 per credit hour) and Technology ($28 per course credit) fees are charged per Excelsior course credit, plus a one-time $125 graduation fee.",
+      "Partner tuition ($460 per credit on the Sophia partnership page) requires partner eligibility and brings the 15-Excelsior-credit partnership rule."
+    ],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "no-separate-limit-published",
+        "sourceIds": [
+          "excelsior-transfer-credit-sources-policy"
+        ],
+        "quotes": [
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Excelsior reserves the right to evaluate and accept or deny transfer credit for non-collegiate learning experiences that have been evaluated and recommended for college credit by the National College Credit Recommendation Service (NCCRS), the American Council on Education Learning Evaluations (ACE), and non-collegiate credit that appears on an official transcript from institutionally accredited schools."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Nursing Degree Programs: Credit from these sources will be accepted in a limited amount for students with an academic policy date on or after October 1, 2012."
+          },
+          {
+            "sourceId": "excelsior-transfer-credit-sources-policy",
+            "text": "Technology Degree Programs: Acceptance of credit earned from Advanced Placement (AP) examinations will not be limited. Other ACE and NCCRS evaluated credit will not apply to the following program requirements."
+          }
+        ],
+        "checkedOn": "2026-12-01",
+        "message": "Excelsior’s transfer-credit sources policy accepts ACE- and NCCRS-recommended credit and lists limits on it only for nursing and technology programs. No separate limit is published for this degree, so the plan applies the program’s overall limit of 113 transfer credits."
+      }
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "excelsior-bs-psychology-reviewed-baseline-2026-12-06",
+      "preferForPublication": true,
+      "modelId": "curriculum-excelsior-bs-psychology",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "November 2026",
+      "checkedOn": "2026-12-06",
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-psychology",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l"
+      ],
+      "optionSelections": {
+        "inl-102": "university-inl-102",
+        "ind-101": "university-ind-101",
+        "eng-101a": "sophia-soph-0015-eng-101a",
+        "eng-102a": "sophia-soph-0030-eng-102a",
+        "ind-203": "straighterline-oosl-0041-ind-203",
+        "comm-125": "sophia-soph-0024-comm-125",
+        "his-101": "sophia-soph-0022-his-101",
+        "soc-101": "sophia-soph-0051-soc-101",
+        "ns-110": "sophia-soph-0056-ns-110",
+        "bio-110": "sophia-soph-0063-bio-110",
+        "mat-101": "sophia-soph-0069-mat-101",
+        "psy-101": "sophia-soph-0048-psy-101",
+        "psy-235": "sophia-soph-0078-psy-235",
+        "mat-201": "sophia-soph-0005-mat-201",
+        "psy-305": "university-psy-305",
+        "psy-380": "university-psy-380",
+        "psy-280": "university-psy-280",
+        "psy-220": "university-psy-220",
+        "psy-330": "university-psy-330",
+        "psy-360": "university-psy-360",
+        "psy-362": "university-psy-362",
+        "psy-340": "university-psy-340",
+        "psy-420": "university-psy-420",
+        "psy-365": "university-psy-365",
+        "psy-440": "university-psy-440",
+        "la-498psy": "university-la-498psy",
+        "electives-1": "study-com-sdcm-0050-electives",
+        "electives-2": "study-com-sdcm-0086-electives",
+        "electives-3": "study-com-sdcm-0151-electives",
+        "electives-4": "sophia-soph-0006-electives",
+        "electives-5": "sophia-soph-0010-electives",
+        "electives-6": "sophia-soph-0011-electives",
+        "electives-7": "sophia-soph-0012-electives",
+        "electives-8": "sophia-soph-0023-electives",
+        "electives-9": "sophia-soph-0025-electives",
+        "electives-10": "sophia-soph-0054-electives",
+        "electives-11": "sophia-soph-0076-electives",
+        "electives-12": "sophia-soph-0079-electives",
+        "electives-13": "sophia-soph-0083-electives",
+        "electives-14": "study-com-sdcm-0025-electives",
+        "electives-remainder-1": "university-bio-111",
+        "electives-remainder-2": "university-bio-115l"
+      }
+    }
+  },
+  "requirements": [
+    {
+      "id": "inl-102",
+      "code": "INL 102",
+      "title": "Information Literacy",
+      "credits": 1,
+      "category": "general",
+      "group": "university",
+      "subgroup": "university",
+      "upper": false,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Excelsior requires this course to be completed at Excelsior University. It must be completed within the first 13 semester hours attempted.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "INL 102 Information Literacy"
+        }
+      ]
+    },
+    {
+      "id": "ind-101",
+      "code": "IND 101",
+      "title": "Cornerstone A: Foundations",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Excelsior requires this course to be completed at Excelsior University. It counts toward the Social Sciences/History distribution and must be taken in the first term.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "IND 101 Cornerstone A: Foundations"
+        }
+      ]
+    },
+    {
+      "id": "eng-101a",
+      "code": "ENG 101A",
+      "title": "Advanced Composition",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "written-english",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Written English distribution slot. Excelsior names ENG 101A as the recommended course; the partner guides identify outside courses that meet the Written English Requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "ENG 101A Advanced Composition"
+        }
+      ]
+    },
+    {
+      "id": "eng-102a",
+      "code": "ENG 102A",
+      "title": "Advanced Composition II",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "written-english",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Written English distribution slot. Excelsior names ENG 102A as the recommended course; the partner guides identify outside courses that meet the Written English Requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "ENG 102A Advanced Composition II"
+        }
+      ]
+    },
+    {
+      "id": "ind-203",
+      "code": "IND 203",
+      "title": "Introduction to Professional Ethics",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "ethics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Ethics distribution slot; the ethics topic is required.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "IND 203 Introduction to Professional Ethics"
+        }
+      ]
+    },
+    {
+      "id": "comm-125",
+      "code": "COMM 125",
+      "title": "Public Speaking",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Humanities distribution slot; DegreeSteps lists only outside courses that Excelsior equates to COMM 125.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "COMM 125 Public Speaking"
+        }
+      ]
+    },
+    {
+      "id": "psy-101",
+      "code": "PSY 101",
+      "title": "Introduction to Psychology I",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "PSY 101 Introduction to Psychology I 3"
+        }
+      ]
+    },
+    {
+      "id": "his-102",
+      "code": "HIS 102",
+      "title": "United States History II",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "social-sciences-history",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Social Sciences/History distribution slot; DegreeSteps lists only outside courses that Excelsior equates to this course. The November 2026 catalog lists HIS 102 here; the June 2026 transfer guide lists HIS 101 United States History I for the same Social Sciences/History slot. The catalog is followed.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "HIS 102 United States History II"
+        }
+      ]
+    },
+    {
+      "id": "ns-110",
+      "code": "NS 110",
+      "title": "Science in Today’s World",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "natural-sciences",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Natural Sciences/Mathematics distribution slot reserved for natural science (at least 3 natural-science credits are required). Outside options are courses Excelsior classifies as natural science.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "NS 110 Science in Today’s World"
+        }
+      ]
+    },
+    {
+      "id": "mat-101",
+      "code": "MAT 101",
+      "title": "Mathematics for Everyday Life",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "mathematics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Natural Sciences/Mathematics distribution slot reserved for mathematics (at least 3 mathematics credits are required). Outside options are courses Excelsior classifies as a mathematics requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "MAT 101 Mathematics for Everyday Life"
+        }
+      ]
+    },
+    {
+      "id": "mat-114",
+      "code": "MAT 114",
+      "title": "Intermediate Algebra",
+      "credits": 3,
+      "category": "general",
+      "group": "general-education",
+      "subgroup": "mathematics",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security"
+      ],
+      "notes": "Natural Sciences/Mathematics distribution slot reserved for mathematics (at least 3 mathematics credits are required). Outside options are courses Excelsior classifies as a mathematics requirement.",
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "MAT 114 Intermediate Algebra"
+        }
+      ]
+    },
+    {
+      "id": "bns-101",
+      "code": "BNS 101",
+      "title": "Introduction to National Security",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 101 Introduction to National Security"
+        }
+      ]
+    },
+    {
+      "id": "bns-301",
+      "code": "BNS 301",
+      "title": "National Security Ethics and Diversity",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 301 National Security Ethics and Diversity"
+        }
+      ]
+    },
+    {
+      "id": "bns-303",
+      "code": "BNS 303",
+      "title": "Comparative National Security Analysis",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 303 Comparative National Security Analysis"
+        }
+      ]
+    },
+    {
+      "id": "bns-305",
+      "code": "BNS 305",
+      "title": "Cybersecurity in National Security",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 305 Cybersecurity in National Security"
+        }
+      ]
+    },
+    {
+      "id": "bns-307",
+      "code": "BNS 307",
+      "title": "Intelligence in National Security",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 307 Intelligence in National Security"
+        }
+      ]
+    },
+    {
+      "id": "cys-260",
+      "code": "CYS 260",
+      "title": "Governance Legal and Compliance",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CYS 260 Governance Legal and Compliance"
+        }
+      ]
+    },
+    {
+      "id": "cys-475",
+      "code": "CYS 475",
+      "title": "Large Scale Cybercrime and Terrorism",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "CYS 475 Large Scale Cybercrime and Terrorism"
+        }
+      ]
+    },
+    {
+      "id": "pol-351",
+      "code": "POL 351",
+      "title": "War and Peace After the Cold War",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "POL 351 War and Peace After the Cold War"
+        }
+      ]
+    },
+    {
+      "id": "pol-320",
+      "code": "POL 320",
+      "title": "The Geopolitics of Energy and Global Climate Change",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "POL 320 The Geopolitics of Energy and Global Climate Change"
+        }
+      ]
+    },
+    {
+      "id": "it-380",
+      "code": "IT 380",
+      "title": "Overview of Computer Security",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "IT 380 Overview of Computer Security"
+        }
+      ]
+    },
+    {
+      "id": "hem-125",
+      "code": "HEM 125",
+      "title": "Introduction to Homeland Security",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "HEM 125 Introduction to Homeland Security"
+        }
+      ]
+    },
+    {
+      "id": "hem-350",
+      "code": "HEM 350",
+      "title": "International Terrorism",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "HEM 350 International Terrorism"
+        }
+      ]
+    },
+    {
+      "id": "hem-356",
+      "code": "HEM 356",
+      "title": "Emergency Management",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "HEM 356 Emergency Management"
+        }
+      ]
+    },
+    {
+      "id": "bns-498",
+      "code": "BNS 498",
+      "title": "National Security Capstone",
+      "credits": 3,
+      "category": "major",
+      "group": "major-core",
+      "subgroup": "major-core",
+      "upper": true,
+      "institutionalOnly": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "BNS 498 National Security Capstone"
+        }
+      ],
+      "notes": "Excelsior requires this capstone to be completed at Excelsior University."
+    },
+    {
+      "id": "no-concentration",
+      "title": "No Concentration: credits in any academic area",
+      "credits": 15,
+      "category": "electives",
+      "group": "no-concentration",
+      "subgroup": "no-concentration",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-bus300",
+        "excelsior-course-bus325",
+        "excelsior-course-his335"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "No Concentration (Optional) Students may choose to complete this option by applying 15 additional credits in any academic area."
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "BUS300 Introduction to Entrepreneurship Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "BUS325 Women in Business Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus325",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Choosing No Concentration replaces the 15-credit concentration with 15 credits in any academic area. Excelsior states that non-collegiate credit does not apply to a declared concentration, so concentration variants are not modeled here. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BUS 300",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus300"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/"
+        },
+        {
+          "code": "BUS 325",
+          "title": "Women in Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus325"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/"
+        },
+        {
+          "code": "BUS 380",
+          "title": "Managing Diversity in the Workplace",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus380"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/"
+        },
+        {
+          "code": "HSC 375",
+          "title": "Health and Wellness",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-hsc375"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/"
+        },
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives",
+      "title": "Arts and Sciences credit within the electives",
+      "credits": 12,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "First 12 credits of the 24-credit Arts & Sciences allocation within the 32 elective credits so the degree meets Excelsior’s 60-credit liberal arts and sciences minimum for BS degrees.",
+      "institutionOptions": [
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        },
+        {
+          "code": "HUM 306",
+          "title": "Creative Problem Solving",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        },
+        {
+          "code": "HUM 307",
+          "title": "Critical Thinking",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        },
+        {
+          "code": "PSY 360",
+          "title": "Social Psychology",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        },
+        {
+          "code": "PSY 362",
+          "title": "Psychology of Human Sexuality",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        },
+        {
+          "code": "PSY 420",
+          "title": "Human Motivation",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives-a",
+      "title": "Arts and Sciences Elective A (within the 32 elective credits)",
+      "credits": 3,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Named Excelsior Arts & Sciences baseline choice within the 32-credit Elective Requirements block.",
+      "institutionOptions": [
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives-b",
+      "title": "Arts and Sciences Elective B (within the 32 elective credits)",
+      "credits": 3,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Named Excelsior Arts & Sciences baseline choice within the 32-credit Elective Requirements block.",
+      "institutionOptions": [
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives-c",
+      "title": "Arts and Sciences Elective C (within the 32 elective credits)",
+      "credits": 3,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Named Excelsior Arts & Sciences baseline choice within the 32-credit Elective Requirements block.",
+      "institutionOptions": [
+        {
+          "code": "HUM 306",
+          "title": "Creative Problem Solving",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arts-sciences-electives-d",
+      "title": "Arts and Sciences Elective D (within the 32 elective credits)",
+      "credits": 3,
+      "category": "electives",
+      "group": "arts-sciences-electives",
+      "subgroup": "arts-sciences-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "Named Excelsior Arts & Sciences baseline choice within the 32-credit Elective Requirements block.",
+      "institutionOptions": [
+        {
+          "code": "HUM 307",
+          "title": "Critical Thinking",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-catalog-2026-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electives",
+      "title": "Electives in any academic area",
+      "credits": 6,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "bucket": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-bus300",
+        "excelsior-course-his335",
+        "excelsior-course-his350",
+        "excelsior-course-pol351",
+        "excelsior-course-hsc375"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "BUS300 Introduction to Entrepreneurship Department Business Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-bus300",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "HIS335 United States Civil War Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his335",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "HIS350 World War I Department History Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-his350",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "POL351 War and Peace After the Cold War Department Political Science Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-pol351",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-hsc375",
+          "text": "HSC375 Health and Wellness Department Health Sciences Level Upper Format Online Credits 3"
+        },
+        {
+          "sourceId": "excelsior-course-hsc375",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "allocationBasis": {
+        "remainderRequirementIds": [
+          "electives-remainder-1",
+          "electives-remainder-2"
+        ]
+      },
+      "institutionOptions": [
+        {
+          "code": "BUS 300",
+          "title": "Introduction to Entrepreneurship",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus300"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus300-introduction-to-entrepreneurship/"
+        },
+        {
+          "code": "BUS 325",
+          "title": "Women in Business",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus325"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus325-women-in-business/"
+        },
+        {
+          "code": "BUS 380",
+          "title": "Managing Diversity in the Workplace",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-bus380"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bus380-managing-diversity-in-the-workplace/"
+        },
+        {
+          "code": "HSC 375",
+          "title": "Health and Wellness",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-hsc375"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/hsc375-health-and-wellness/"
+        },
+        {
+          "code": "HIS 335",
+          "title": "United States Civil War",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his335"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his335-united-states-civil-war/"
+        },
+        {
+          "code": "HIS 350",
+          "title": "World War I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "excelsior-course-his350"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/his350-world-war-i/"
+        }
+      ],
+      "notes": "Remaining open elective credits from the 32-credit Elective Requirements block."
+    },
+    {
+      "id": "electives-remainder-1",
+      "title": "Electives in any academic area (1 of the last 2 credits)",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l",
+        "excelsior-course-bio212l"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "BIO111 Biology Laboratory Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "BIO115L Anatomy and Physiology I Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "BIO212L Microbiology Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "One of the last 2 catalog elective credits, in any academic area; the ledger keeps every credit explicit. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BIO 111",
+          "title": "Biology Laboratory",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio111"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio111-biology-laboratory/"
+        },
+        {
+          "code": "BIO 212L",
+          "title": "Microbiology Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio212l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/"
+        }
+      ]
+    },
+    {
+      "id": "electives-remainder-2",
+      "title": "Electives in any academic area (1 of the last 2 credits)",
+      "credits": 1,
+      "category": "electives",
+      "group": "electives",
+      "subgroup": "electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "minimumGrade": "C",
+      "minimumGradeSourceIds": [
+        "excelsior-catalog-2026-11"
+      ],
+      "sourceIds": [
+        "excelsior-catalog-2026-11",
+        "excelsior-transfer-guide-bs-national-security",
+        "excelsior-course-bio111",
+        "excelsior-course-bio115l",
+        "excelsior-course-bio212l"
+      ],
+      "quotes": [
+        {
+          "sourceId": "excelsior-catalog-2026-11",
+          "text": "Elective Requirements: 32 credits"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "BIO111 Biology Laboratory Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio111",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "BIO115L Anatomy and Physiology I Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio115l",
+          "text": "This course does not require any prerequisites."
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "BIO212L Microbiology Lab Department Biology Level Lower Format Online Credits 1"
+        },
+        {
+          "sourceId": "excelsior-course-bio212l",
+          "text": "This course does not require any prerequisites."
+        }
+      ],
+      "notes": "One of the last 2 catalog elective credits, in any academic area; the ledger keeps every credit explicit. Named Excelsior courses are listed as baseline choices; any eligible course in the stated area can replace them.",
+      "institutionOptions": [
+        {
+          "code": "BIO 115L",
+          "title": "Anatomy and Physiology I Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio115l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio115l-anatomy-and-physiology-i-lab/"
+        },
+        {
+          "code": "BIO 212L",
+          "title": "Microbiology Lab",
+          "credits": 1,
+          "upper": false,
+          "sourceIds": [
+            "excelsior-course-bio212l"
+          ],
+          "url": "https://www.excelsior.edu/catalog/courses/bio212l-microbiology-lab/"
+        }
+      ]
+    }
+  ]
+}
