@@ -7,17 +7,17 @@
   "latestCheckedOn": "2026-12-06",
   "pathwayKitDir": "content/pathway-kits/umgc",
   "stats": {
-    "publishedPlanCount": 9,
-    "equivalencyCount": 48,
-    "genEdCourseCount": 22,
+    "publishedPlanCount": 17,
+    "equivalencyCount": 51,
+    "genEdCourseCount": 28,
     "providers": {
-      "Sophia": 17,
-      "Study.com": 31
+      "Sophia": 19,
+      "Study.com": 32
     }
   },
   "policiesByLevel": {
     "bachelor": {
-      "planCount": 9,
+      "planCount": 17,
       "totalCredits": 120,
       "externalMaxCredits": 90,
       "alternativeMaxCredits": 90,
@@ -104,6 +104,16 @@
       ]
     },
     {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "title": "ACE Study.com Humanities 101 SDCM-0047 version 5",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-quantity"
+      ]
+    },
+    {
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
       "title": "ACE Operations Management, SOPH-0086 version 1",
       "checked": "2026-11-26",
@@ -173,6 +183,15 @@
       ]
     },
     {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide: Sophia Precalculus (SOPH-0069) exhibit with TESU's 2026–2027 institution-submitted equivalency",
+      "checked": "2026-11-20",
+      "roles": [
+        "provider-identity",
+        "receiving-institution-submitted-equivalency"
+      ]
+    },
+    {
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
       "title": "ACE Sophia SOPH-0005 version 5",
       "checked": "2026-12-07",
@@ -180,6 +199,15 @@
         "provider-identity",
         "recommendation-period",
         "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE National Guide: Sophia Critical Thinking (SOPH-0065) exhibit with TESU's 2026–2027 institution-submitted equivalency",
+      "checked": "2026-11-20",
+      "roles": [
+        "provider-identity",
+        "receiving-institution-submitted-equivalency"
       ]
     },
     {
@@ -537,6 +565,14 @@
       ]
     },
     {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
+      "checked": "2026-12-18",
+      "roles": [
+        "course-catalog"
+      ]
+    },
+    {
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=192-193,202,205-206,208,211,216,219,226,232-234,243,247-248,252-254,258-259,261-262,265,267-268,272&columns=2",
       "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites",
       "checked": "2026-12-13",
@@ -588,6 +624,12 @@
       "roles": []
     },
     {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,103-106&columns=2",
+      "title": "Bachelor of Science in Social Science catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,38-40&columns=2",
       "title": "Bachelor of Science in Accounting catalog page",
       "checked": "2026-11-23",
@@ -609,8 +651,44 @@
       "roles": []
     },
     {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,48-50&columns=2",
+      "title": "Bachelor of Arts in Communication Studies catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,50-53&columns=2",
+      "title": "Bachelor of Science in Computer Information Systems catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2",
+      "title": "Bachelor of Science in Computer Science catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,55-57&columns=2",
       "title": "Bachelor of Science in Criminal Justice catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,59-62&columns=2",
+      "title": "Bachelor of Science in Cybersecurity Management and Policy catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,62-64&columns=2",
+      "title": "Bachelor of Science in Cybersecurity Technology catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,64-67&columns=2",
+      "title": "Bachelor of Science in Data Science catalog page",
       "checked": "2026-11-23",
       "roles": []
     },
@@ -623,6 +701,12 @@
     {
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,80-82&columns=2",
       "title": "Bachelor of Science in Health Services Management catalog page",
+      "checked": "2026-11-23",
+      "roles": []
+    },
+    {
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,82-84&columns=2",
+      "title": "Bachelor of Arts in History catalog page",
       "checked": "2026-11-23",
       "roles": []
     },
@@ -761,23 +845,31 @@
     "bachelor": [
       {
         "code": "BIOL 103",
-        "title": "Introduction to Biology with Lab",
+        "title": "Introduction to Biology",
         "credits": 4,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 9,
+        "planCount": 17,
         "coverageRatio": 1,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-accounting",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
           "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
           "curriculum-umgc-bachelor-of-science-in-finance",
           "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
           "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -790,24 +882,99 @@
         ]
       },
       {
+        "code": "LIBS 150",
+        "title": "Introduction to Research",
+        "credits": 1,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 17,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "WRTG 111",
+        "title": "Foundations of Writing and Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 17,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0015",
+            "title": "English Composition I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
         "code": "HIST 156",
         "title": "History of the United States to 1865",
         "credits": 3,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 9,
-        "coverageRatio": 1,
+        "planCount": 16,
+        "coverageRatio": 0.94,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
           "curriculum-umgc-bachelor-of-science-in-accounting",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
           "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
           "curriculum-umgc-bachelor-of-science-in-finance",
           "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
           "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -826,18 +993,25 @@
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 9,
-        "coverageRatio": 1,
+        "planCount": 16,
+        "coverageRatio": 0.94,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
           "curriculum-umgc-bachelor-of-science-in-accounting",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
           "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
           "curriculum-umgc-bachelor-of-science-in-finance",
           "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
           "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -850,74 +1024,30 @@
         ]
       },
       {
-        "code": "LIBS 150",
-        "title": "Introduction to Research",
-        "credits": 1,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": false,
-        "planCount": 9,
-        "coverageRatio": 1,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-accounting",
-          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
-          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
-          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-finance",
-          "curriculum-umgc-bachelor-of-science-in-health-services-management",
-          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-          "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
-        ],
-        "verifiedOptions": []
-      },
-      {
-        "code": "WRTG 111",
-        "title": "Foundations of Writing and Communication",
-        "credits": 3,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": false,
-        "planCount": 9,
-        "coverageRatio": 1,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-accounting",
-          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
-          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
-          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-finance",
-          "curriculum-umgc-bachelor-of-science-in-health-services-management",
-          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-          "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
-        ],
-        "verifiedOptions": [
-          {
-            "provider": "Sophia",
-            "code": "SOPH-0015",
-            "title": "English Composition I",
-            "credits": 3,
-            "evidence": "published"
-          }
-        ]
-      },
-      {
         "code": "NUTR 100",
         "title": "Elements of Nutrition",
         "credits": 3,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 7,
-        "coverageRatio": 0.78,
+        "planCount": 15,
+        "coverageRatio": 0.88,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-accounting",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
           "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
           "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -930,50 +1060,30 @@
         ]
       },
       {
-        "code": "SPCH 100",
-        "title": "Foundations of Oral Communication",
-        "credits": 3,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": false,
-        "planCount": 7,
-        "coverageRatio": 0.78,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-accounting",
-          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
-          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-health-services-management",
-          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-          "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
-        ],
-        "verifiedOptions": [
-          {
-            "provider": "Sophia",
-            "code": "SOPH-0024",
-            "title": "Public Speaking",
-            "credits": 3,
-            "evidence": "published"
-          }
-        ]
-      },
-      {
         "code": "WRTG 393",
         "title": "Advanced Technical Writing",
         "credits": 3,
         "category": "general-education",
         "upper": true,
         "institutionalOnly": false,
-        "planCount": 7,
-        "coverageRatio": 0.78,
+        "planCount": 15,
+        "coverageRatio": 0.88,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-accounting",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
           "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
           "curriculum-umgc-bachelor-of-science-in-marketing",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -986,22 +1096,39 @@
         ]
       },
       {
-        "code": "PACE 111B",
-        "title": "Program and Career Exploration in Business",
+        "code": "SPCH 100",
+        "title": "Foundations of Oral Communication",
         "credits": 3,
         "category": "general-education",
         "upper": false,
-        "institutionalOnly": true,
-        "planCount": 5,
-        "coverageRatio": 0.56,
+        "institutionalOnly": false,
+        "planCount": 14,
+        "coverageRatio": 0.82,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-accounting",
-          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
-          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
           "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-          "curriculum-umgc-bachelor-of-science-in-marketing"
+          "curriculum-umgc-bachelor-of-science-in-marketing",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
-        "verifiedOptions": []
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0024",
+            "title": "Public Speaking",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
       },
       {
         "code": "ECON 201",
@@ -1010,12 +1137,20 @@
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 3,
-        "coverageRatio": 0.33,
+        "planCount": 11,
+        "coverageRatio": 0.65,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -1034,12 +1169,20 @@
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 3,
-        "coverageRatio": 0.33,
+        "planCount": 11,
+        "coverageRatio": 0.65,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -1052,23 +1195,29 @@
         ]
       },
       {
-        "code": "ASTR 100",
-        "title": "Introduction to Astronomy",
+        "code": "SOCY 100",
+        "title": "Introduction to Sociology",
         "credits": 3,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 2,
-        "coverageRatio": 0.22,
+        "planCount": 8,
+        "coverageRatio": 0.47,
         "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
-          "curriculum-umgc-bachelor-of-science-in-finance"
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science",
+          "curriculum-umgc-bachelor-of-science-in-psychology"
         ],
         "verifiedOptions": [
           {
             "provider": "Study.com",
-            "code": "SDCM-0189",
-            "title": "Astronomy 101: Intro to Astronomy",
+            "code": "SDCM-0048",
+            "title": "Sociology 101: Intro to Sociology",
             "credits": 3,
             "evidence": "published"
           }
@@ -1081,11 +1230,16 @@
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 2,
-        "coverageRatio": 0.22,
+        "planCount": 7,
+        "coverageRatio": 0.41,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
           "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
         ],
         "verifiedOptions": [
           {
@@ -1098,55 +1252,22 @@
         ]
       },
       {
-        "code": "PACE 111S",
-        "title": "Program and Career Exploration in Health and Sciences",
-        "credits": 3,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": true,
-        "planCount": 2,
-        "coverageRatio": 0.22,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-health-services-management",
-          "curriculum-umgc-bachelor-of-science-in-psychology"
-        ],
-        "verifiedOptions": []
-      },
-      {
-        "code": "PSYC 100",
-        "title": "Introduction to Psychology",
-        "credits": 3,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": false,
-        "planCount": 2,
-        "coverageRatio": 0.22,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
-          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
-        ],
-        "verifiedOptions": [
-          {
-            "provider": "Study.com",
-            "code": "SDCM-0017",
-            "title": "Psychology 101: Intro to Psychology",
-            "credits": 3,
-            "evidence": "published"
-          }
-        ]
-      },
-      {
         "code": "STAT 200",
         "title": "Introduction to Statistics",
         "credits": 3,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
-        "planCount": 2,
-        "coverageRatio": 0.22,
+        "planCount": 7,
+        "coverageRatio": 0.41,
         "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history",
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
-          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology"
         ],
         "verifiedOptions": [
           {
@@ -1166,6 +1287,120 @@
         ]
       },
       {
+        "code": "PACE 111T",
+        "title": "Program and Career Exploration in Technology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 6,
+        "coverageRatio": 0.35,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "curriculum-umgc-bachelor-of-science-in-data-science"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PACE 111B",
+        "title": "Program and Career Exploration in Business",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 5,
+        "coverageRatio": 0.29,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-accounting",
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance",
+          "curriculum-umgc-bachelor-of-science-in-human-resource-management",
+          "curriculum-umgc-bachelor-of-science-in-marketing"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PACE 111S",
+        "title": "Program and Career Exploration in Health and Sciences",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": true,
+        "planCount": 3,
+        "coverageRatio": 0.18,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-health-services-management",
+          "curriculum-umgc-bachelor-of-science-in-psychology",
+          "curriculum-umgc-bachelor-of-science-in-social-science"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ASTR 100",
+        "title": "Introduction to Astronomy",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.12,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+          "curriculum-umgc-bachelor-of-science-in-finance"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0189",
+            "title": "Astronomy 101: Intro to Astronomy",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "PACE 111C",
+        "title": "Program and Career Exploration in Communication/Humanities",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.12,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "curriculum-umgc-bachelor-of-arts-in-history"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PSYC 100",
+        "title": "Introduction to Psychology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.12,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+          "curriculum-umgc-bachelor-of-science-in-criminal-justice"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0017",
+            "title": "Psychology 101: Intro to Psychology",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
         "code": "WRTG 293",
         "title": "Introduction to Professional Writing",
         "credits": 3,
@@ -1173,7 +1408,7 @@
         "upper": false,
         "institutionalOnly": false,
         "planCount": 2,
-        "coverageRatio": 0.22,
+        "coverageRatio": 0.12,
         "sourcePlans": [
           "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
           "curriculum-umgc-bachelor-of-science-in-finance"
@@ -1188,10 +1423,68 @@
         "upper": true,
         "institutionalOnly": false,
         "planCount": 2,
-        "coverageRatio": 0.22,
+        "coverageRatio": 0.12,
         "sourcePlans": [
           "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
           "curriculum-umgc-bachelor-of-science-in-finance"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "CCJS 100",
+        "title": "Introduction to Criminal Justice",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.06,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-social-science"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0067",
+            "title": "Criminal Justice 101: Intro to Criminal Justice",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "CMSC 150",
+        "title": "Introduction to Discrete Structures",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.06,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0210",
+            "title": "Math 108: Discrete Mathematics",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "COMM 202",
+        "title": "Media and Society",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.06,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-communication-studies"
         ],
         "verifiedOptions": []
       },
@@ -1203,11 +1496,33 @@
         "upper": false,
         "institutionalOnly": false,
         "planCount": 1,
-        "coverageRatio": 0.11,
+        "coverageRatio": 0.06,
         "sourcePlans": [
           "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
         ],
         "verifiedOptions": []
+      },
+      {
+        "code": "HUMN 100",
+        "title": "Introduction to Humanities",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.06,
+        "sourcePlans": [
+          "curriculum-umgc-bachelor-of-arts-in-history"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0047",
+            "title": "Humanities 101: Intro to the Humanities",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
       },
       {
         "code": "PACE 111P",
@@ -1217,43 +1532,29 @@
         "upper": false,
         "institutionalOnly": true,
         "planCount": 1,
-        "coverageRatio": 0.11,
+        "coverageRatio": 0.06,
         "sourcePlans": [
           "curriculum-umgc-bachelor-of-science-in-criminal-justice"
         ],
         "verifiedOptions": []
       },
       {
-        "code": "PACE 111T",
-        "title": "Program and Career Exploration in Technology",
-        "credits": 3,
-        "category": "general-education",
-        "upper": false,
-        "institutionalOnly": true,
-        "planCount": 1,
-        "coverageRatio": 0.11,
-        "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
-        ],
-        "verifiedOptions": []
-      },
-      {
-        "code": "SOCY 100",
-        "title": "Introduction to Sociology",
+        "code": "PHIL 110",
+        "title": "Practical Reasoning",
         "credits": 3,
         "category": "general-education",
         "upper": false,
         "institutionalOnly": false,
         "planCount": 1,
-        "coverageRatio": 0.11,
+        "coverageRatio": 0.06,
         "sourcePlans": [
-          "curriculum-umgc-bachelor-of-science-in-psychology"
+          "curriculum-umgc-bachelor-of-arts-in-history"
         ],
         "verifiedOptions": [
           {
-            "provider": "Study.com",
-            "code": "SDCM-0048",
-            "title": "Sociology 101: Intro to Sociology",
+            "provider": "Sophia",
+            "code": "SOPH-0065",
+            "title": "Critical Thinking",
             "credits": 3,
             "evidence": "published"
           }
@@ -1268,19 +1569,27 @@
       "providerTitle": "Introduction to Statistics",
       "credits": 3,
       "receivingCode": "STAT 200",
-      "receivingTitle": "Introduction to Statistics (or any higher-numbered STAT course); may be applied to general education",
+      "receivingTitle": "Introduction to Statistics",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
       "kitEquivalencyId": "sophia-soph-0005-to-stat-200",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1343,13 +1652,21 @@
       "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
       "kitEquivalencyId": "sophia-soph-0015-to-wrtg-111",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1364,13 +1681,21 @@
       "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
       "kitEquivalencyId": "sophia-soph-0024-to-spch-100",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1465,7 +1790,8 @@
       "url": "https://www.sophia.org/online-courses/math/calculus-i/",
       "kitEquivalencyId": "umgc-ai-applications-soph-0060-to-math-140",
       "sourcePlans": [
-        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-science"
       ]
     },
     {
@@ -1480,13 +1806,52 @@
       "url": "https://www.sophia.org/online-courses/science/introduction-to-nutrition/",
       "kitEquivalencyId": "sophia-soph-0063-to-nutr-100",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0065",
+      "providerTitle": "Critical Thinking",
+      "credits": 3,
+      "receivingCode": "PHIL 110",
+      "receivingTitle": "Practical Reasoning",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "sophia-soph-0065-to-phil-110",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-history"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0069",
+      "providerTitle": "Precalculus",
+      "credits": 3,
+      "receivingCode": "MATH 115",
+      "receivingTitle": "Pre-Calculus",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "kitEquivalencyId": "sophia-soph-0069-to-math-115",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
+        "curriculum-umgc-bachelor-of-science-in-data-science"
       ]
     },
     {
@@ -1520,7 +1885,9 @@
       "kitEquivalencyId": "sophia-soph-0085-to-mrkt-210",
       "sourcePlans": [
         "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
@@ -1559,7 +1926,15 @@
       "url": "https://www.sophia.org/online-courses/business/business-data-analytics/",
       "kitEquivalencyId": "sophia-soph-0091-to-data-320",
       "sourcePlans": [
-        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1568,21 +1943,29 @@
       "providerTitle": "Business 101: Principles of Management",
       "credits": 3,
       "receivingCode": "BMGT 364",
-      "receivingTitle": "Management and Organization Theory (or BMGT 110 or BMGT 365)",
+      "receivingTitle": "Management and Organization Theory",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://study.com/academy/course/principles-of-management-course.html",
       "kitEquivalencyId": "umgc-finance-sdcm-0006-to-bmgt-364-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1597,15 +1980,23 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0012-to-hist-156-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1628,7 +2019,8 @@
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1643,15 +2035,23 @@
       "url": "https://study.com/academy/course/intro-to-business.html",
       "kitEquivalencyId": "umgc-finance-sdcm-0024-to-bmgt-110-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1660,20 +2060,28 @@
       "providerTitle": "Business 103: Introductory Business Law",
       "credits": 3,
       "receivingCode": "BMGT 380",
-      "receivingTitle": "Business Law I (or BMGT 381 Business Law II)",
+      "receivingTitle": "Business Law I",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://study.com/academy/course/business-law-course.html",
       "kitEquivalencyId": "umgc-finance-sdcm-0025-to-bmgt-380-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1688,15 +2096,38 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0039-to-hist-157-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0047",
+      "providerTitle": "Humanities 101: Intro to the Humanities",
+      "credits": 3,
+      "receivingCode": "HUMN 100",
+      "receivingTitle": "Introduction to Humanities",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "kitEquivalencyId": "umgc-hist-sdcm-0047-humn-100-20261218",
+      "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-history"
       ]
     },
     {
@@ -1711,14 +2142,22 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0048-to-socy-100-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1733,13 +2172,21 @@
       "url": "https://study.com/academy/course/technical-writing-course.html",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0058-to-wrtg-393",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1748,21 +2195,29 @@
       "providerTitle": "Economics 102: Macroeconomics",
       "credits": 3,
       "receivingCode": "ECON 201",
-      "receivingTitle": "Principles of Macroeconomics (or any ECON course); may be applied to general education",
+      "receivingTitle": "Principles of Macroeconomics",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0060-to-econ-201-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1777,13 +2232,21 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0067-to-ccjs-100-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1792,20 +2255,26 @@
       "providerTitle": "Economics 101: Principles of Microeconomics",
       "credits": 3,
       "receivingCode": "ECON 203",
-      "receivingTitle": "Principles of Microeconomics (or any ECON course); may be applied to general education",
+      "receivingTitle": "Principles of Microeconomics",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0069-to-econ-203-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1821,10 +2290,13 @@
       "kitEquivalencyId": "umgc-hrm-sdcm-0071-hrmn-300-20261213",
       "sourcePlans": [
         "curriculum-umgc-bachelor-of-science-in-accounting",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1839,13 +2311,21 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0073-to-bmgt-487",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1860,15 +2340,23 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0075-to-acct-220-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1883,15 +2371,23 @@
       "url": "https://study.com/academy/course/accounting-102-intro-to-managerial-accounting.html",
       "kitEquivalencyId": "umgc-finance-sdcm-0076-to-acct-221-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1906,12 +2402,20 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0077-to-acct-321",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1920,21 +2424,29 @@
       "providerTitle": "English 105: College Composition II",
       "credits": 3,
       "receivingCode": "WRTG 112",
-      "receivingTitle": "Applied Writing and Communication; may be applied to general education",
+      "receivingTitle": "Applied Writing and Communication",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://study.com/academy/course/english-105-college-composition-ii.html",
       "kitEquivalencyId": "umgc-finance-sdcm-0089-to-wrtg-112-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1973,19 +2485,25 @@
       "providerTitle": "Finance 301: Corporate Finance",
       "credits": 3,
       "receivingCode": "FINC 330",
-      "receivingTitle": "Business Finance (or any FINC course)",
+      "receivingTitle": "Business Finance",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0153-to-finc-330-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
-        "curriculum-umgc-bachelor-of-science-in-marketing"
+        "curriculum-umgc-bachelor-of-science-in-marketing",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -1994,21 +2512,29 @@
       "providerTitle": "Biology 101L: Intro to Biology with Lab",
       "credits": 4,
       "receivingCode": "BIOL 103",
-      "receivingTitle": "Introduction to Biology with Lab",
+      "receivingTitle": "Introduction to Biology",
       "evidence": "published",
       "creditOrigin": "alternative",
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0188-to-biol-103-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
         "curriculum-umgc-bachelor-of-science-in-health-services-management",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2023,10 +2549,18 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-finance-sdcm-0189-to-astr-100-20261206",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-business-administration-and-management",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-finance",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2089,9 +2623,17 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0210-to-cmsc-150",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2106,9 +2648,17 @@
       "url": "https://study.com/academy/course/computer-science-108-introduction-to-networking.html",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0213-to-cmit-265",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2123,12 +2673,20 @@
       "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0214-to-cmsc-105",
       "sourcePlans": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
         "curriculum-umgc-bachelor-of-science-in-accounting",
         "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
         "curriculum-umgc-bachelor-of-science-in-criminal-justice",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
         "curriculum-umgc-bachelor-of-science-in-human-resource-management",
         "curriculum-umgc-bachelor-of-science-in-marketing",
-        "curriculum-umgc-bachelor-of-science-in-psychology"
+        "curriculum-umgc-bachelor-of-science-in-psychology",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2143,7 +2701,15 @@
       "url": "https://study.com/academy/course/computer-science-307-software-engineering.html",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0220-to-cmsc-345",
       "sourcePlans": [
-        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+        "curriculum-umgc-bachelor-of-arts-in-history",
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+        "curriculum-umgc-bachelor-of-science-in-computer-science",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+        "curriculum-umgc-bachelor-of-science-in-data-science",
+        "curriculum-umgc-bachelor-of-science-in-social-science"
       ]
     },
     {
@@ -2180,11 +2746,40 @@
       "url": "https://study.com/academy/course/analytics-103-intro-to-relational-databases-sql.html",
       "kitEquivalencyId": "umgc-ai-applications-sdcm-0240-to-cmsc-320",
       "sourcePlans": [
-        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications"
+        "curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications",
+        "curriculum-umgc-bachelor-of-science-in-computer-science"
       ]
     }
   ],
   "publishedPlans": [
+    {
+      "modelId": "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+      "routeIds": [
+        "umgc-bachelor-of-arts-in-communication-studies"
+      ],
+      "title": "Bachelor of Arts in Communication Studies",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-arts-in-history",
+      "routeIds": [
+        "umgc-bachelor-of-arts-in-history"
+      ],
+      "title": "Bachelor of Arts in History",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
     {
       "modelId": "curriculum-umgc-bachelor-of-science-in-accounting",
       "routeIds": [
@@ -2228,11 +2823,81 @@
       "checkedOn": "2026-12-06"
     },
     {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-computer-information-systems"
+      ],
+      "title": "Bachelor of Science in Computer Information Systems",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-science",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-computer-science"
+      ],
+      "title": "Bachelor of Science in Computer Science",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
       "modelId": "curriculum-umgc-bachelor-of-science-in-criminal-justice",
       "routeIds": [
         "umgc-bachelor-of-science-in-criminal-justice"
       ],
       "title": "Bachelor of Science in Criminal Justice",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-cybersecurity-management-and-policy"
+      ],
+      "title": "Bachelor of Science in Cybersecurity Management and Policy",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-cybersecurity-technology"
+      ],
+      "title": "Bachelor of Science in Cybersecurity Technology",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-data-science",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-data-science"
+      ],
+      "title": "Bachelor of Science in Data Science",
       "level": "bachelor",
       "totalCredits": 120,
       "externalMaxCredits": 90,
@@ -2303,6 +2968,20 @@
         "umgc-bachelor-of-science-in-psychology"
       ],
       "title": "Bachelor of Science in Psychology",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "2026-2027",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "modelId": "curriculum-umgc-bachelor-of-science-in-social-science",
+      "routeIds": [
+        "umgc-bachelor-of-science-in-social-science"
+      ],
+      "title": "Bachelor of Science in Social Science",
       "level": "bachelor",
       "totalCredits": 120,
       "externalMaxCredits": 90,

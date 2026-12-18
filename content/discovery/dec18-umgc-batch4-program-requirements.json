@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "umgc-undergraduate-admission-proof-20261206",
+      "title": "UMGC undergraduate regular admission criteria",
+      "url": "https://www.umgc.edu/admission/requirements/undergraduate",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/ef1433b1387809f4.txt",
+      "quote": "Graduation from a state-approved or regionally accredited high school Passing scores on a state high school equivalency exam, such as the GED",
+      "sha256": "ef1433b1387809f4d70715be5335ff40a67407b2f73bc9127d80dd7003ff82ec"
+    },
+    {
+      "id": "umgc-undergraduate-online-deadlines-proof-20261206",
+      "title": "UMGC online course delivery and assignment due dates",
+      "url": "https://www.umgc.edu/experience/learning/online",
+      "checkedOn": "2026-12-06",
+      "kind": "university",
+      "capture": "content/source-captures/umgc-scheduled-2026-12-06/7c9cf9eeaf7641b0.txt",
+      "quote": "Most courses have weekly or biweekly due dates for assignments",
+      "sha256": "7c9cf9eeaf7641b06c2e33321102d55aa2550e95db81840da6d51140b9bdcd59"
+    },
+    {
+      "id": "umgc-undergrad-first-course-20261217",
+      "kind": "university",
+      "title": "UMGC 2026–2027 required first course and transfer pathway",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+      "checkedOn": "2026-12-13",
+      "capture": "content/source-captures/umgc-business-2026-12-13/54f2bc82d04b4229.txt",
+      "sha256": "54f2bc82d04b4229125bf2bed63cb877320ad2260951e95be69e5133e9a96440",
+      "quote": "PACE 111 Program and Career Exploration as your first course"
+    },
+    {
+      "id": "umgc-batch4-capstones-20261218",
+      "kind": "university",
+      "title": "UMGC 2026–2027 undergraduate course descriptions and prerequisites (Batch 4)",
+      "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+      "checkedOn": "2026-12-18",
+      "capture": "content/source-captures/umgc-batch4-2026-12-18/catalog-courses.txt",
+      "sha256": "be00707eb292022d99d650a47682353e11f8ec6152e393448a1350753efb34ab",
+      "quote": "Capstone"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "umgc-cs-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-computer-science"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-computer-science",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-cs-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111T. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111T"
+          ]
+        },
+        {
+          "id": "umgc-cs-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take CMSC 495",
+          "detail": "Complete CMSC 315 and CMSC 345 before registering for the Computer Science Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "CMSC 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-cytech-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,62-64&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-cytech-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111T. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111T"
+          ]
+        },
+        {
+          "id": "umgc-cytech-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take CMIT 495",
+          "detail": "Complete 36 credits of major coursework before registering for the Cybersecurity Technology Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "CMIT 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-csmp-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,59-62&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-csmp-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111T. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111T"
+          ]
+        },
+        {
+          "id": "umgc-csmp-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take CSIA 485",
+          "detail": "Complete CMIT 320 and CSIA 413 (which follows CSIA 350 and CSIA 360) before registering for the Cybersecurity Management and Policy Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "CSIA 485"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-ds-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-data-science"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-data-science",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,64-67&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-ds-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111T. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111T"
+          ]
+        },
+        {
+          "id": "umgc-ds-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take DATA 495",
+          "detail": "Complete ARIN 440, DATA 445, and ARIN 450 before registering for the Data Science Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "DATA 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-cis-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-computer-information-systems"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,50-53&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-cis-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111T. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111T"
+          ]
+        },
+        {
+          "id": "umgc-cis-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take CIFS 495",
+          "detail": "Complete CIFS 430 and CIFS 460 before registering for the Computer Information Systems Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "CIFS 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-comm-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-arts-in-communication-studies"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,48-50&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-comm-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111C. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111C"
+          ]
+        },
+        {
+          "id": "umgc-comm-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take COMM 495",
+          "detail": "Complete COMM 300 and COMM 302 before registering for the Communications Studies Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "COMM 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-socs-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-science-in-social-science"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-science-in-social-science",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,103-106&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-socs-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111S. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111S"
+          ]
+        },
+        {
+          "id": "umgc-socs-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take BEHS 495",
+          "detail": "Complete all required major coursework, including focus area courses, before registering for the Social Science Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "BEHS 495"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umgc-hist-online-20261218",
+      "modelIds": [
+        "curriculum-umgc-bachelor-of-arts-in-history"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umgc-bachelor-of-arts-in-history",
+          "degreeUrl": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,82-84&columns=2"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umgc-regular-undergraduate-admission",
+          "kind": "admission",
+          "scope": "school-policy",
+          "label": "Regular undergraduate admission",
+          "detail": "A qualifying high school diploma or a passing state equivalency exam such as the GED can satisfy UMGC’s regular undergraduate admission criteria. UMGC publishes additional routes for other applicants.",
+          "sourceIds": [
+            "umgc-undergraduate-admission-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-online-assignment-due-dates",
+          "kind": "attendance",
+          "scope": "school-policy",
+          "label": "Online assignment due dates",
+          "detail": "Most UMGC online courses have weekly or biweekly assignment due dates. The published online format allows students to log in at times that suit them.",
+          "sourceIds": [
+            "umgc-undergraduate-online-deadlines-proof-20261206"
+          ]
+        },
+        {
+          "id": "umgc-hist-pace",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "Choose your first UMGC course",
+          "detail": "Start with PACE 111C. If you bring at least 60 credits, you may qualify for PACE 100 instead. This four-week option earns the same three credits, and you get one attempt.",
+          "sourceIds": [
+            "umgc-undergrad-first-course-20261217"
+          ],
+          "courseCodes": [
+            "PACE 111C"
+          ]
+        },
+        {
+          "id": "umgc-hist-capstone",
+          "kind": "attendance",
+          "scope": "course",
+          "label": "When to take HIST 495",
+          "detail": "Complete HIST 289, HIST 309, and 21 credits in HIST courses before registering for the History Capstone.",
+          "sourceIds": [
+            "umgc-batch4-capstones-20261218"
+          ],
+          "courseCodes": [
+            "HIST 495"
+          ]
+        }
+      ]
+    }
+  ]
+}

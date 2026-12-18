@@ -109,6 +109,40 @@
       "url": "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
       "checked": "2026-11-26",
       "capture": "content/source-captures/c6ed9fdcf1527a8a.txt"
+    },
+    {
+      "id": "ace-study-humanities101-v5-2026-11-24",
+      "kind": "ace",
+      "title": "ACE Study.com Humanities 101 SDCM-0047 version 5",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+      "roles": [
+        "provider-identity",
+        "source-credit-quantity",
+        "recommendation-period"
+      ],
+      "checkedOn": "2026-11-24",
+      "rawBodyCaptured": true,
+      "sourceHtmlSha256": "b895eab1d343177004dac19c87e2e3a5ad42cb04857d8c3236cff92a486ec5cf",
+      "capturedAt": "2026-11-24T05:23:07.372998+00:00",
+      "capture": "content/source-captures/7526324b659e2ea7.txt",
+      "captureSha256": "7526324b659e2ea7ddd152f63baed9345fbd6a732a283cbd588cb80f5236ebdc",
+      "selectedRecommendationPeriod": "3/1/2026 - 2/28/2029",
+      "retrieval": "Actual official ACE exhibit body returned HTTP 200. The exact ACE ID, organization course ID, version, selected recommendation-period option, original semester quantity, level, minimum score and current outcomes were reviewed. Raw HTML and normalized text have separate hashes of their respective actual captured bodies.",
+      "observed": {
+        "aceId": "SDCM-0047",
+        "aceVersion": 5,
+        "recommendationStart": "2026-03-01",
+        "recommendationEnd": "2029-02-28",
+        "sourceCredits": 3,
+        "sourceCreditSystem": "semester",
+        "sourceUpper": false,
+        "minimumPassingScore": 70,
+        "organizationCourseId": "Humanities 101",
+        "assessmentMethods": [
+          "Examinations",
+          "Quizzes"
+        ]
+      }
     }
   ],
   "publish": {
@@ -887,9 +921,9 @@
       "modalities": [
         "online"
       ],
-      "field": "social-science",
+      "field": "humanities",
       "fields": [
-        "social-science"
+        "humanities"
       ],
       "goals": [
         "any-degree",
@@ -1277,9 +1311,10 @@
       "modalities": [
         "online"
       ],
-      "field": "social-science",
+      "field": "psychology",
       "fields": [
-        "social-science"
+        "psychology",
+        "humanities"
       ],
       "goals": [
         "any-degree",

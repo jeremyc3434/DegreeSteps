@@ -1,21 +1,21 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:4ac7764a14325a2ddf98588c28af2b061b9e2617cca89489039d45734020f79b",
-  "asOf": "2026-12-17",
+  "revision": "research-priorities-v1:3799a865ea10b12b5a95cd7b7f912e25e822a2b4394aa616298863c7fe71e07a",
+  "asOf": "2026-12-18",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "76ae60369f492323ac7ed87319b9985c9048f1dbb398a7d956250bbd936e11f3",
+    "models": "2d68448106a172db1cbcdacf37fe5a8978222b096e364bc81d10b309f43daa8f",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "85ee4459fcf96c73e6ac8f900e9aa0dba8e80b89150b8d9811fdf12577d38d9a",
-    "providerCoverage": "4d3e130f10db8dc6221d7e5772fb76ac2ea2282b06480dcf52274dab3f613225",
+    "providerCoverage": "7d7a2fc7e5ffe1db1297ffd64660756cdf3c5c77e8b937b840e2d41574bbb26d",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "77e350f24fb5d75c14e42929502ad3f8366f18342517358de58742dd68705e9a",
-    "registry": "94cc1cd09e3474fb3b24669a3d304ddcc7afa43c9058a724f9d5765e5482e032",
+    "quality": "90c327efd6b59ff3ea109dced22e6636067b32b4007d85610f6e070386d47f83",
+    "registry": "67a1461bdccdf90c46eeb9bbc076355c89469ad390df1fec0339c71ea95b587e",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:cdc1b4deb41067f28ddb12e7dc7643b5da55fd77ff621eb9802c07f1f435e440",
+  "academicRegistryRevision": "academic-v1:09d4fb145e96f88694b7932ad7c2c74eb8c8e30aa9f5673fa35d768559ed76a5",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
@@ -23,7 +23,7 @@
     "directoryPrograms": 1634,
     "modelPrograms": 265,
     "availableTemplates": 258,
-    "publicationReady": 133,
+    "publicationReady": 141,
     "unmappedPrograms": 1592,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -71,7 +71,7 @@
       "reason": "A degree model exists but has not passed the publication review. Resolve its actual findings rather than start another outline.",
       "order": 3,
       "schoolCount": 13,
-      "programCount": 120,
+      "programCount": 112,
       "inventoryCandidateCount": 0
     },
     {
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 134,
+      "programCount": 142,
       "inventoryCandidateCount": 0
     },
     {
@@ -4680,15 +4680,15 @@
         "programCount": 20,
         "models": 20,
         "availableTemplates": 20,
-        "publicationReady": 9,
+        "publicationReady": 17,
         "unmappedPrograms": 0,
-        "needsResearchPrograms": 11
+        "needsResearchPrograms": 3
       },
       "groupId": "existing-model-review",
       "nextActions": [
         {
           "id": "resolve-existing-models",
-          "label": "Resolve remaining evidence and publication findings in 11 modeled program entries.",
+          "label": "Resolve remaining evidence and publication findings in 3 modeled program entries.",
           "kind": "resolve-existing-models"
         }
       ]
@@ -32557,6 +32557,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.sophia.org/online-courses/business/operations-management/",
         "https://www.sophia.org/online-courses/business/principles-of-finance/",
@@ -32565,521 +32566,6 @@
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=30-33&columns=2",
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-arts-in-communication-studies",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Arts in Communication Studies",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Arts in Communication Studies, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-arts-in-communication-studies",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,48-50&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-arts-in-history",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Arts in History",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Arts in History, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-arts-in-history",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,82-84&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-computer-information-systems",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Computer Information Systems",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Computer Information Systems, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,50-53&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-computer-science",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Computer Science",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Computer Science, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-science",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Cybersecurity Management and Policy",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Cybersecurity Management and Policy, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,59-62&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-cybersecurity-technology",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Cybersecurity Technology",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Cybersecurity Technology, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,62-64&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-data-science",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Data Science",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Data Science, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-data-science",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/business-data-analytics/",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,64-67&columns=2"
       ],
       "nextActions": [
         {
@@ -33135,6 +32621,7 @@
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://umgc.sophia.org/",
         "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.sophia.org/online-courses/business/operations-management/",
         "https://www.sophia.org/online-courses/business/principles-of-finance/",
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
@@ -33151,79 +32638,6 @@
         {
           "id": "resolve-model-findings",
           "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, open-course-choice.",
-          "kind": "resolve-model-findings"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umgc-bachelor-of-science-in-social-science",
-      "parentId": null,
-      "schoolId": "university-of-maryland-global-campus",
-      "title": "Bachelor of Science in Social Science",
-      "level": "bachelor",
-      "catalog": "University of Maryland Global Campus current catalog page for Bachelor of Science in Social Science, checked 2026-11-23",
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "existing-degree-model",
-      "coverageStatus": "available-proposed-template",
-      "groupId": "existing-model-review",
-      "modelId": "curriculum-umgc-bachelor-of-science-in-social-science",
-      "availableTemplate": true,
-      "publicationReady": false,
-      "publicationReasonCodes": [
-        "acceleration-not-established",
-        "conditional-award",
-        "mapping-evidence",
-        "open-course-choice"
-      ],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": 120,
-        "unit": "semester",
-        "totalTransferMaximum": 90,
-        "alternativeCreditMaximum": 90,
-        "totalLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ],
-        "alternativeLimitSourceUrls": [
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
-        ]
-      },
-      "evidenceUrls": [
-        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
-        "https://cdn2.sophia.org/spcc_courses/281/syllabus_pdf/931f81250d1999d6060bfc38e664eb48.pdf",
-        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
-        "https://cdn2.sophia.org/spcc_courses/344/syllabus_pdf/b31bce7db21c4c54b9bf64d680e4f109.pdf",
-        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
-        "https://umgc.sophia.org/",
-        "https://wgucollegeofbusiness.sophia.org/",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=add1f3a2-5713-f111-8406-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=e852597e-bc1d-ef11-840a-6045bd04c00b&oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
-        "https://www.sophia.org/online-courses/business/operations-management/",
-        "https://www.sophia.org/online-courses/business/principles-of-finance/",
-        "https://www.sophia.org/online-courses/career-success/developing-effective-teams/",
-        "https://www.sophia.org/online-courses/career-success/it-career-exploration/",
-        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
-        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,103-106&columns=2"
-      ],
-      "nextActions": [
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        },
-        {
-          "id": "resolve-model-findings",
-          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, conditional-award, mapping-evidence, open-course-choice.",
           "kind": "resolve-model-findings"
         }
       ],
@@ -33273,6 +32687,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.sophia.org/online-courses/business/business-data-analytics/",
         "https://www.sophia.org/online-courses/business/operations-management/",
@@ -105401,6 +104816,183 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "umgc-bachelor-of-arts-in-communication-studies",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Arts in Communication Studies",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-arts-in-communication-studies",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,48-50&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-arts-in-history",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Arts in History",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-arts-in-history",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,82-84&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "umgc-bachelor-of-science-in-accounting",
       "parentId": null,
       "schoolId": "university-of-maryland-global-campus",
@@ -105438,6 +105030,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -105524,6 +105117,7 @@
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://umgc.sophia.org/",
         "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=3119d6f6-ae5a-f111-bec7-000d3a306e31&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -105616,6 +105210,7 @@
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://umgc.sophia.org/",
         "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
@@ -105651,6 +105246,186 @@
         "https://www.umgc.edu/online-degrees/course-information.pace111b",
         "https://www.umgc.edu/online-degrees/course-information.wrtg293",
         "https://www.umgc.edu/online-degrees/course-information.wrtg394",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-science-in-computer-information-systems",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Computer Information Systems",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-information-systems",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,50-53&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-science-in-computer-science",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Computer Science",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-computer-science",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=536e3c95-e3df-ef11-8ee9-6045bd06f314&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ee45a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,53-55&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
         "https://www.umgc.edu/tuition-financial-assistance/tuition"
       ],
       "nextActions": [
@@ -105700,6 +105475,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -105753,6 +105529,272 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Cybersecurity Management and Policy",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,59-62&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-science-in-cybersecurity-technology",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Cybersecurity Technology",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-cybersecurity-technology",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,62-64&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-science-in-data-science",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Data Science",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-data-science",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=b32d9a23-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,64-67&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "umgc-bachelor-of-science-in-finance",
       "parentId": null,
       "schoolId": "university-of-maryland-global-campus",
@@ -105788,6 +105830,7 @@
         "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
         "https://umgc.sophia.org/",
         "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
@@ -105872,6 +105915,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -105960,6 +106004,7 @@
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -106050,6 +106095,7 @@
         "https://wgucollegeofbusiness.sophia.org/online-courses/business-law-3",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -106140,6 +106186,7 @@
         "https://wgucollegeofbusiness.sophia.org/",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=c5257d69-f542-ef11-840a-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA%20Learning,%20LLC&cid=b8a91ca2-15a8-ef11-8a6a-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
         "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
@@ -106179,6 +106226,96 @@
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
         "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,101-103&columns=2",
+        "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
+        "https://www.umgc.edu/experience/learning/online",
+        "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
+        "https://www.umgc.edu/tuition-financial-assistance/tuition"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umgc-bachelor-of-science-in-social-science",
+      "parentId": null,
+      "schoolId": "university-of-maryland-global-campus",
+      "title": "Bachelor of Science in Social Science",
+      "level": "bachelor",
+      "catalog": "2026-2027",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umgc-bachelor-of-science-in-social-science",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+          "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://umgc.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=bfff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com,+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=eb8fcb73-7df1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=800a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fb3a799a-b00b-ef11-9f89-6045bd089f77&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2c+LLC&cid=fe0a3e02-6d24-f011-8c4d-6045bd0a807d&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=056c284e-d197-f011-b4cb-00224809e1ff&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1654763b-8d27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2641285d-8c27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=2746a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=28d94116-44ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=297de31f-8f27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=6a86be4a-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=71420f94-36ba-ee11-a569-00224805f697&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=75ea2d86-83f1-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=7a5c9483-f097-f011-b4cc-6045bd0a807d&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=870d5cb1-eb66-ef11-bfe3-6045bd0685c2&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8db20d53-d197-f011-b4cc-6045bd0a9dd8&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=8eb803bf-5cfe-ee11-a1fe-0022480b35fb&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3d8dc50-e9c6-f011-bbd3-000d3a5c3877&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=a3ff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac22ed65-12f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=ac35f3dd-14f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=b5331fb0-f4a6-f111-b8de-002248082a42&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c0fe64b4-15f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=c5d7e04f-d197-f011-b4cc-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=deff03d6-7b42-f111-88b5-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=f0ed51e9-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=fe7acb43-8e27-f011-8c4e-002248094d08&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.umgc.edu/business-partners/global-workforce-solutions/study",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=190,192,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,232,233,234,236,239,241,242,243,244,245,246,247,248,249,252,253,254,255,256,257,258,259,260,261,262,263,265,266,267,268,272,274,275,276,277,280&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=20&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=26,30,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=29&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34,35&columns=2",
+        "https://www.umgc.edu/content/dam/umgc/documents/upload/catalogs/2026-2027-catalog.pdf#pages=34-36,103-106&columns=2",
         "https://www.umgc.edu/current-students/course-registration/academic-calendar/undergraduate",
         "https://www.umgc.edu/experience/learning/online",
         "https://www.umgc.edu/transfers-and-credits/fast-paths-to-credit",
@@ -129888,9 +130025,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:8eba42d807c10cef66a067324867dba94a438f1138fad755c9fb48f9df1717b7",
-    "registryRevision": "academic-v1:cdc1b4deb41067f28ddb12e7dc7643b5da55fd77ff621eb9802c07f1f435e440",
-    "asOf": "2026-12-17",
+    "revision": "provider-coverage-v1:a6f902dede024365466622ebdfe4ddccf9ea821cf9c98ba8c465fdd005bb1c2c",
+    "registryRevision": "academic-v1:09d4fb145e96f88694b7932ad7c2c74eb8c8e30aa9f5673fa35d768559ed76a5",
+    "asOf": "2026-12-18",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -129913,7 +130050,7 @@
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 12,
       "indexedIdentities": 680,
-      "publicationReadyPlans": 133
+      "publicationReadyPlans": 141
     },
     "providers": [
       {
@@ -130872,20 +131009,20 @@
         "sourceReviewedMappedIdentities": 83,
         "receivingClaims": {
           "institutionSourceBound": 540,
-          "providerPublished": 630,
+          "providerPublished": 665,
           "unresolved": 469,
-          "total": 1639
+          "total": 1674
         },
         "placements": {
           "institutionSourceBound": 2339,
-          "providerPublished": 2923,
+          "providerPublished": 2865,
           "unresolved": 5073,
-          "total": 10335
+          "total": 10277
         },
         "modelsWithOptions": 213,
         "modelsEnabledByDefault": 167,
-        "publicationReadyAlternativeModels": 95,
-        "publicationReadyBaselineModels": 90,
+        "publicationReadyAlternativeModels": 103,
+        "publicationReadyBaselineModels": 98,
         "assessment": {
           "knownIndexedIdentities": 98,
           "unknownIndexedIdentities": 69
@@ -130950,19 +131087,19 @@
         "receivingClaims": {
           "institutionSourceBound": 516,
           "providerPublished": 6,
-          "unresolved": 580,
-          "total": 1102
+          "unresolved": 758,
+          "total": 1280
         },
         "placements": {
           "institutionSourceBound": 1114,
           "providerPublished": 79,
-          "unresolved": 6249,
-          "total": 7442
+          "unresolved": 6427,
+          "total": 7620
         },
-        "modelsWithOptions": 99,
-        "modelsEnabledByDefault": 56,
-        "publicationReadyAlternativeModels": 86,
-        "publicationReadyBaselineModels": 79,
+        "modelsWithOptions": 107,
+        "modelsEnabledByDefault": 64,
+        "publicationReadyAlternativeModels": 94,
+        "publicationReadyBaselineModels": 87,
         "assessment": {
           "knownIndexedIdentities": 171,
           "unknownIndexedIdentities": 14
@@ -131433,10 +131570,10 @@
     ],
     "inputFingerprints": {
       "directory": "a4bd6cdae87e58f807cc6b59adb8ef3d3dcb88870e234432b61d282638b79a42",
-      "courseCatalogs": "c48fe70416e351d3ad00b52543aa1a316d505f4c2c5fafc047b05af98fe777c3",
-      "models": "550b014503090b1d0a369948ce1bb90affd1a8d869c035d8ba1b3d10e7b04898",
-      "publication": "c027daf637cb151e9b01e31ab41bee3e62ad1c093031598d236289ee4057fb60",
-      "baselines": "de188c8807ec5f0372c626cc00058d63dbfbb2c7fb0a276ebcb8d04a1d23184f",
+      "courseCatalogs": "d52df1c654c2db3f514546df6562223b954c0afad1ab803b60831bb31e5cee2f",
+      "models": "5de25d087a3edea8469873d0aa09ef267524249f4e9f42a062a2df48c90dc8cf",
+      "publication": "02c6b2aaf2dce825c6daa2e116ae943a698151554b6aef07dbfbdf55bd264a9e",
+      "baselines": "1376af2892e97d49df04ce83b968e6568ac4b20f0b37f41e13a100fd1fc2883d",
       "rates": "b83d0bdeccfebaad7cd0b4f93781132ed577095c506ef581dff282dcd0735a48",
       "assessment": "a8fa43c6dd65d81c7be2557d34d3ab63e4cb0e7e23429377fdd0d59d2ad59d34"
     }
