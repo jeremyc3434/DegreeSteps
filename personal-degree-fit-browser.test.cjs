@@ -53,7 +53,10 @@ async function preserved(page,initial){
 }
 async function personalized(page,config,ids=[human.id,history.id]){
  await page.locator(config.checkbox).waitFor();assert(await page.locator(config.checkbox).isChecked());
- for(const id of ids)await card(page,config,id).locator('[data-personal-state="ready"]').waitFor();
+ // Personal matching can reorder the results, and Liberty now publishes more online bachelor's plans than the first page shows.
+ // Wait for matching to finish, then reveal later pages like a student would before checking each card.
+ await page.waitForFunction(selector=>{const status=document.querySelector(selector);return status&&status.getAttribute('aria-busy')!=='true'&&/checked against/.test(status.textContent);},config.status);
+ for(const id of ids){for(let i=0;i<8&&!(await card(page,config,id).count())&&await page.locator(config.more).isVisible();i++){const before=await page.locator(config.cards).count();await page.locator(config.more).click();await page.waitForFunction(({cards,before})=>document.querySelectorAll(cards).length>before,{cards:config.cards,before});}await card(page,config,id).locator('[data-personal-state="ready"]').waitFor();}
  await page.waitForFunction(selector=>document.querySelector(selector)?.getAttribute('aria-busy')!=='true',config.status);
 }
 async function metric(node,name){const text=await node.locator('[data-personal-'+name+']').innerText();const value=Number(text.replace(/[^\d.]/g,''));assert(Number.isFinite(value),'The '+name+' metric is numeric');return value;}

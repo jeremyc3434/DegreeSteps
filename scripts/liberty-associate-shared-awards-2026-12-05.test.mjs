@@ -102,7 +102,7 @@ test('canonical kit adoption and shared composition are idempotent without award
 });
 
 test('the real kit verifier resolves original source owners and still rejects duplicate source definitions',async()=>{
- const result=await verifyKit(kit,{asOf:'2026-12-06'});
+ const result=await verifyKit(kit,{asOf:'2026-12-18'});
  assert.deepEqual(result.errors,[],'Canonical source ownership must pass the actual factory verifier, not just the compiler.');
  const earlier=await verifyKit(kit,{asOf:'2026-12-05'});
  assert(earlier.errors.some(error=>error.code==='source-date-future'&&error.file==='programs/psychology-aa-online-univ104.json'),'The later associate review must keep its actual evidence dates.');
@@ -112,7 +112,7 @@ test('the real kit verifier resolves original source owners and still rejects du
  for(const source of [programOwned,providerOwned]){
   assert(!kit.school.sources.some(value=>value.id===source.id),'Reuse the existing source owner rather than copying it into school.json.');
   const bad={...kit,school:copy(kit.school)};bad.school.sources.push(copy(source));
-  const rejected=await verifyKit(bad,{asOf:'2026-12-06'});
+  const rejected=await verifyKit(bad,{asOf:'2026-12-18'});
   assert(rejected.errors.some(error=>error.code==='source-duplicate'&&error.message.includes(source.id)),'The strict duplicate-source guard remains active.');
  }
 });

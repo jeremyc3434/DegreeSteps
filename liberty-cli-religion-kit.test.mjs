@@ -10,7 +10,7 @@ import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 import {libertyCLIShortfallReview as shortfallReview,libertyCLIHistoryShortfallReview as historyShortfallReview,libertyCLIPlacementReviews} from './scripts/liberty-cli-shortfall-review.mjs';
 
 const review=await readLibertyCLIReligionReview(),kit=await loadKit(join(kitsRoot,'liberty'));
-const currentDataAsOf='2026-12-13';
+const currentDataAsOf='2026-12-18';
 const shortfallCases=[
  {review:shortfallReview,target:shortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-psychology-bs-online'),totals:[81,39,120],previousAsOf:'2026-11-28'},
  {review:historyShortfallReview,target:historyShortfallReview.targets.find(target=>target.modelId==='curriculum-liberty-history-bs-online'),totals:[72,48,120],optionSelections:{'geog-200':'university-geog-200'},previousAsOf:'2026-11-28'},
@@ -24,6 +24,16 @@ const {doc}=compileKit(kit),awardIds=new Set(review.awards.map(award=>award.id))
 const rows=kit.equivalencies.equivalencies.filter(row=>awardIds.has(row.optionId));
 const rowIds=new Set(rows.map(row=>row.id));
 const isReligionOption=option=>awardIds.has(option.id);
+const batch5Programs=[
+  'business-finance-bs-online',
+  'business-hrm-bs-online',
+  'business-marketing-analytics-bs-online',
+  'criminal-justice-homeland-security-bs-online',
+  'information-systems-bs-online',
+  'interdisciplinary-studies-bs-online',
+  'paralegal-studies-bs-online',
+  'political-science-bs-online'
+];
 const newCognatePrograms=[
   'psychology-criminal-psychology-online',
   'psychology-developmental-psychology-online',
@@ -38,6 +48,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
   const newPlacements=[];
   const businessPlacements=[];
   const accountingPlacements=[];
+  const batch5Placements=[];
   for(const program of kit.programs){
     const model=doc.models.find(model=>model.id===program.modelId);
     const defaults=list(program.modelFields.defaultProviders);
@@ -53,6 +64,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
       if(newCognatePrograms.includes(program.slug))newPlacements.push(...placements);
       else if(program.slug==='business-aa-online-univ104')businessPlacements.push(...placements);
       else if(program.slug==='accounting-aa-online-univ104')accountingPlacements.push(...placements);
+      else if(batch5Programs.includes(program.slug))batch5Placements.push(...placements);
       else legacyPlacements+=options.length;
       const shortfall=shortfalls.get(model.id)?.target,reviewed=shortfall&&requirement.id===shortfall.requirementId;
       assert.deepEqual(requirement.options.slice(-(options.length+(reviewed?1:0))).map(option=>option.id),[...options.map(option=>option.id),...(reviewed?[shortfall.newOptionId]:[])],'historical alternatives retain their order; only the reviewed target appends a separate choice: '+program.slug+'/'+requirement.id);
@@ -68,6 +80,7 @@ test('six reviewed CLI awards preserve 37 legacy placements and remain exact in 
   assert.equal(legacyPlacements,37,'The original programs retain all 37 reviewed placements.');
   assert.deepEqual(newPlacements.sort((a,b)=>a.program.localeCompare(b.program)),newCognatePrograms.map(program=>({program,requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4})).sort((a,b)=>a.program.localeCompare(b.program)));
   assert.deepEqual(businessPlacements,[{program:'business-aa-online-univ104',requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4}]);
+  assert.deepEqual(batch5Placements.sort((a,b)=>a.program.localeCompare(b.program)),batch5Programs.map(program=>({program,requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4})).sort((a,b)=>a.program.localeCompare(b.program)),'Each December 18 Batch 5 online bachelor plan keeps the exact reviewed CLI THEO 104 award.');
   assert.deepEqual(accountingPlacements,[{program:'accounting-aa-online-univ104',requirement:'theo-104',receivingCode:'THEO 104',option:'liberty-cli-the-101-to-theo-104',credits:4}]);
   for(const row of rows){
     assert.equal(row.authored,true);
