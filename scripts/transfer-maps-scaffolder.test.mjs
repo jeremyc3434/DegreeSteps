@@ -23,12 +23,19 @@ import {
 
 const execFileAsync = promisify(execFile);
 const rootDir = resolve(import.meta.dirname, '..');
+// Dynamic published-plan count from the publication index, so future plan batches do not break these checks.
+const expectedPublishedPlans = async () => {
+  const publication = JSON.parse(await readFile(join(rootDir, 'dist/data/publication-index.json'), 'utf8'));
+  return new Set(publication.plans.filter((plan) => plan.publicationReady).map((plan) => plan.modelId)).size;
+};
 
 test('school transfer maps are deterministic, idempotent, and exclude prohibited schools', async () => {
   const checkRes = await buildSchoolTransferMaps({ rootDir, check: true });
   assert.equal(checkRes.drifted.length, 0, 'content/transfer-maps/ should match freshly extracted output');
   assert.equal(checkRes.index.totalSchools, 13);
-  assert.equal(checkRes.index.totalPublishedPlans, 125);
+  const publishedCount = await expectedPublishedPlans();
+  assert.ok(publishedCount >= 125, 'Published plan count should not drop below the original 125');
+  assert.equal(checkRes.index.totalPublishedPlans, publishedCount);
   assert.ok(checkRes.index.totalEquivalencies > 5000);
 
   for (const s of checkRes.index.schools) {
@@ -197,16 +204,17 @@ test('validator catches bad credit math, duplicates, residency violations, cycle
   assert.ok(warnCodes.has('transfer-map-unverified-equivalency'), 'Should flag unverified partner equivalency against school transfer map');
 });
 
-test('validator passes 100% of all 125 existing published plans in under 5 seconds', async () => {
+test('validator passes 100% of all existing published plans in under 5 seconds', async () => {
+  const publishedCount = await expectedPublishedPlans();
   const index = await loadTransferMapIndex(rootDir);
-  assert.equal(index.totalPublishedPlans, 125);
+  assert.equal(index.totalPublishedPlans, publishedCount);
 
   const started = performance.now();
   const results = await validateAllPublished({ rootDir });
   const elapsedMs = performance.now() - started;
 
-  assert.equal(results.length, 125);
+  assert.equal(results.length, publishedCount);
   const failed = results.filter((r) => !r.valid);
   assert.equal(failed.length, 0, `Published plan failures: ${JSON.stringify(failed.slice(0, 3))}`);
-  assert.ok(elapsedMs < 5000, `Expected <5000ms for all 125 plans, took ${Math.round(elapsedMs)}ms`);
+  assert.ok(elapsedMs < 5000, `Expected <5000ms for all published plans, took ${Math.round(elapsedMs)}ms`);
 });

@@ -12,7 +12,7 @@ test('default discovery offers only complete reviewed requirement plans from the
  assert(ready.some(route=>route.id==='liberty-business-residential'));assert(!ready.some(route=>route.school==='Old Dominion University'));
  const snhu=ready.filter(route=>route.school==='Southern New Hampshire University');
  assert(snhu.every(route=>/^curriculum-snhu-/.test(route.modelId)));
- assert.equal(snhu.filter(route=>route.level==='bachelor').length,6);
+ assert.equal(snhu.filter(route=>route.level==='bachelor').length,14);
  assert(snhu.some(route=>route.id==='snhu-bs-sport-management'&&route.level==='bachelor'));
  assert.equal(snhu.filter(route=>route.level==='associate').length,5);
  assert(!ready.some(route=>route.modelId==='curriculum-phoenix-da-bs-information-technology'));
