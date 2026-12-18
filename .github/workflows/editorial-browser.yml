@@ -10,10 +10,12 @@ concurrency:
   group: editorial-browser-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  public-pages:
+  # Decides once whether the public-pages browser suite runs for this change.
+  public-pages-scope:
     runs-on: ubuntu-latest
-    # Includes the research suite across four widths and JavaScript-disabled reading.
-    timeout-minutes: 25
+    timeout-minutes: 5
+    outputs:
+      relevant: ${{ steps.scope.outputs.relevant }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -25,53 +27,113 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           EVENT_NAME: ${{ github.event_name }}
         run: node .github/public-pages-scope.mjs
+
+  # The 20 public-pages browser suites run unchanged, split across 4 parallel shards that are
+  # balanced by measured suite runtime (scripts/public-pages-shard.mjs). Every suite runs in
+  # exactly one shard, so coverage is identical to the former single public-pages job.
+  public-pages-shard:
+    name: public-pages-shard (${{ matrix.shard }}/4)
+    needs: public-pages-scope
+    if: needs.public-pages-scope.outputs.relevant == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
-        if: steps.scope.outputs.relevant == 'true'
         with:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts
-        if: steps.scope.outputs.relevant == 'true'
       - run: npm run build
-        if: steps.scope.outputs.relevant == 'true'
       - name: Install isolated browser test dependency
-        if: steps.scope.outputs.relevant == 'true'
         run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
       - name: Check desktop and phone journeys
         id: journeys
-        if: steps.scope.outputs.relevant == 'true'
         env:
           NODE_PATH: ${{ runner.temp }}/degreesteps-browser/node_modules
           DEGREESTEPS_PRIORITY_STARTER_ARTIFACTS: outputs/priority-starter/browser
           DEGREEPATH_BASELINE_ARTIFACTS: outputs/liberty-online-baselines/browser
           DEGREESTEPS_PERSONAL_ARTIFACTS: outputs/personal-degree-fit/browser
+          PUBLIC_PAGES_SHARD_INDEX: ${{ matrix.shard }}
+          PUBLIC_PAGES_SHARD_TOTAL: 4
         run: |
           export CHROMIUM_PATH="$(command -v google-chrome)"
           test -n "$CHROMIUM_PATH"
+          shard_suites="$(node scripts/public-pages-shard.mjs)"
+          test -n "$shard_suites"
+          echo "Shard $PUBLIC_PAGES_SHARD_INDEX/$PUBLIC_PAGES_SHARD_TOTAL runs:"; printf '%s\n' "$shard_suites"
+          shard_runs() { printf '%s\n' "$shard_suites" | grep -qxF "$1" || { echo "Shard $PUBLIC_PAGES_SHARD_INDEX/$PUBLIC_PAGES_SHARD_TOTAL skips $1"; return 1; }; echo "::group::$1"; }
+          if shard_runs rankings-browser.test.cjs; then
           node rankings-browser.test.cjs
+          fi
+          if shard_runs rankings-reputation-browser.test.cjs; then
           node rankings-reputation-browser.test.cjs
+          fi
+          if shard_runs finder-loading-browser.test.cjs; then
           node finder-loading-browser.test.cjs
+          fi
+          if shard_runs wgu-source-reuse-browser.test.cjs; then
           node wgu-source-reuse-browser.test.cjs
+          fi
+          if shard_runs transfer-coverage-browser.test.cjs; then
           node transfer-coverage-browser.test.cjs
+          fi
+          if shard_runs research-browser.test.cjs; then
           node research-browser.test.cjs
+          fi
+          if shard_runs community-starter-pilot-browser.test.cjs; then
           node community-starter-pilot-browser.test.cjs
+          fi
+          if shard_runs plan-starter-discovery-browser.test.cjs; then
           node plan-starter-discovery-browser.test.cjs
+          fi
+          if shard_runs priority-starter-student-browser.test.cjs; then
           node priority-starter-student-browser.test.cjs
+          fi
+          if shard_runs issue56-public-browser.test.cjs; then
           node issue56-public-browser.test.cjs
+          fi
+          if shard_runs homeschool-state-picker-browser.test.cjs; then
           node homeschool-state-picker-browser.test.cjs
+          fi
+          if shard_runs guide-saved-items-browser.test.cjs; then
           node guide-saved-items-browser.test.cjs
+          fi
+          if shard_runs plan-email-browser.test.cjs; then
           node plan-email-browser.test.cjs
+          fi
+          if shard_runs shared-transfer-browser.test.cjs; then
           node shared-transfer-browser.test.cjs
+          fi
+          if shard_runs student-scenarios-browser.test.cjs; then
           node student-scenarios-browser.test.cjs
+          fi
+          if shard_runs liberty-online-baselines-browser.test.cjs; then
           node liberty-online-baselines-browser.test.cjs
+          fi
+          if shard_runs personal-degree-fit-browser.test.cjs; then
           node personal-degree-fit-browser.test.cjs
+          fi
+          if shard_runs campus-strategy-browser.test.cjs; then
           node campus-strategy-browser.test.cjs
+          fi
+          if shard_runs this-week-browser.test.cjs; then
           node this-week-browser.test.cjs
+          fi
+          if shard_runs transfer-guide-browser.test.cjs; then
           node transfer-guide-browser.test.cjs
+          fi
       - name: Report browser QA execution
         if: always()
         env:
-          PUBLIC_PAGES_SELECTED: ${{ steps.scope.outputs.relevant }}
+          PUBLIC_PAGES_SELECTED: ${{ needs.public-pages-scope.outputs.relevant }}
           BROWSER_JOURNEYS_OUTCOME: ${{ steps.journeys.outcome }}
         run: |
           node <<'NODE'
@@ -88,10 +150,10 @@ jobs:
           appendFileSync(process.env.GITHUB_STEP_SUMMARY,'### Browser QA execution\n\n'+message+'\n');
           NODE
       - name: Save public screenshots
-        if: always() && steps.scope.outputs.relevant == 'true'
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: editorial-public-browser
+          name: editorial-public-browser-shard-${{ matrix.shard }}
           path: |
             outputs/rankings/browser
             outputs/rankings/reputation-browser
@@ -109,6 +171,45 @@ jobs:
             outputs/transfer-guide/browser
           if-no-files-found: ignore
           retention-days: 14
+
+  # Required check. Keeps the exact name public-pages and passes only when the scope decision
+  # succeeded and, when the suite was selected, every shard succeeded.
+  public-pages:
+    needs: [public-pages-scope, public-pages-shard]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public-pages scope and shards
+        env:
+          SCOPE_RESULT: ${{ needs.public-pages-scope.result }}
+          PUBLIC_PAGES_SELECTED: ${{ needs.public-pages-scope.outputs.relevant }}
+          SHARDS_RESULT: ${{ needs.public-pages-shard.result }}
+        run: |
+          echo "scope=$SCOPE_RESULT selected=$PUBLIC_PAGES_SELECTED shards=$SHARDS_RESULT"
+          if [ "$SCOPE_RESULT" != "success" ]; then
+            echo "::error::The public-pages scope decision did not succeed ($SCOPE_RESULT)."; exit 1
+          fi
+          if [ "$PUBLIC_PAGES_SELECTED" = "false" ]; then
+            if [ "$SHARDS_RESULT" != "skipped" ]; then
+              echo "::error::Public pages were not selected, but the shards reported $SHARDS_RESULT."; exit 1
+            fi
+            echo "Browser journeys were not selected: no matching public-page inputs changed."
+            echo '### Browser QA execution' >> "$GITHUB_STEP_SUMMARY"
+            echo '' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Browser journeys were not selected: no matching public-page inputs changed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$PUBLIC_PAGES_SELECTED" != "true" ]; then
+            echo "::error::The public-page scope decision is unavailable. Browser verification is not established."; exit 1
+          fi
+          if [ "$SHARDS_RESULT" != "success" ]; then
+            echo "::error::One or more public-pages shards did not succeed ($SHARDS_RESULT)."; exit 1
+          fi
+          echo "All public-pages shards completed successfully."
+          echo '### Browser QA execution' >> "$GITHUB_STEP_SUMMARY"
+          echo '' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The desktop and phone browser journey command completed successfully in every shard.' >> "$GITHUB_STEP_SUMMARY"
 
   calculator:
     # Keep the save and email checks independent of the longer editorial suite.
