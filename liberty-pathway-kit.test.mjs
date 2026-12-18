@@ -27,7 +27,7 @@ const interdisciplinaryAAAwards=new Set([
  'liberty-online-baseline-soph-0001-to-math-121',
  'liberty-online-baseline-sdcm-0047-to-cstu-101'
 ]);
-const currentDataAsOf='2026-12-06'; // Current compiled/migrated output includes the December6 Geography review; original school, catalog and award source dates remain unchanged.
+const currentDataAsOf='2026-12-18'; // Includes the December 18 Batch 5 online bachelor reviews; earlier compiled/migrated output includes the December6 Geography review; original school, catalog and award source dates remain unchanged.
 const cognateDocuments=[
   'content/curricula/liberty-psychology-criminal-psychology-online.json',
   'content/curricula/liberty-psychology-developmental-psychology-online.json',
@@ -69,6 +69,7 @@ test('the Liberty kit verifies, passes its guards and publishes its reviewed doc
     'content/curricula/liberty-religion-aa-univ104.json',
     'content/curricula/liberty-accounting-aa-univ104.json',
     ...files.map(name=>'content/curricula/'+name+'.json'),
+    'content/curricula/liberty-online-batch5.json',
     ...cognateDocuments,
     'content/curricula/liberty-pathway-kit.json'
   ]);

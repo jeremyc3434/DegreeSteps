@@ -34,7 +34,15 @@ const expected=[
  'curriculum-liberty-psychology-military-resilience-online',
  'liberty-business-residential',
  'liberty-criminal-justice-online',
- 'liberty-criminal-justice-residential'
+ 'liberty-criminal-justice-residential',
+ 'curriculum-liberty-business-finance-bs-online',
+ 'curriculum-liberty-business-hrm-bs-online',
+ 'curriculum-liberty-business-marketing-analytics-bs-online',
+ 'curriculum-liberty-criminal-justice-homeland-security-bs-online',
+ 'curriculum-liberty-information-systems-bs-online',
+ 'curriculum-liberty-interdisciplinary-studies-bs-online',
+ 'curriculum-liberty-paralegal-studies-bs-online',
+ 'curriculum-liberty-political-science-bs-online',
 ].sort();
 const libertyReviews=review.reviews.filter(record=>record.id.startsWith('liberty-'));
 const tesuExpected=['curriculum-tesu-ba-english','curriculum-tesu-ba-liberal-studies','curriculum-tesu-ba-psychology','curriculum-tesu-bsba-accounting','curriculum-tesu-bsba-finance'].sort();
