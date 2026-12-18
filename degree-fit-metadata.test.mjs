@@ -16,6 +16,10 @@ const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/
 growth.add('curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications');
 growth.add('curriculum-umgc-bachelor-of-science-in-marketing');
 growth.add('curriculum-umgc-bachelor-of-science-in-human-resource-management');
+growth.add('curriculum-umgc-bachelor-of-science-in-accounting');
+growth.add('curriculum-umgc-bachelor-of-science-in-psychology');
+growth.add('curriculum-umgc-bachelor-of-science-in-criminal-justice');
+growth.add('curriculum-umgc-bachelor-of-science-in-health-services-management');
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();

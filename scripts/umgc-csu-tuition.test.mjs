@@ -44,6 +44,6 @@ test('a hand-checked estimate: Columbia Southern B.S. Accounting and UMGC B.S. A
   const csu=index.plans['columbia-southern-b-s-accounting'],umgc=index.plans['umgc-bachelor-of-science-in-accounting'];
   // 81 CSU credits × $278 + 81 × $11.67 technology + $100 petition, plus Sophia $299–$596.
   assert.deepEqual({university:csu.start.university,estimate:csu.estimate},{university:81,estimate:{min:23862.27,max:24159.27}});
-  // 90 UMGC credits × $499 + 90 × $15 technology + $50 application + $50 diploma, plus Sophia $297–$398.
-  assert.deepEqual({university:umgc.start.university,estimate:umgc.estimate},{university:90,estimate:{min:46657,max:46758}});
+  // 41 UMGC credits × $499 + 41 × $15 technology + $50 application + $50 diploma, plus Sophia and Study.com.
+  assert.deepEqual({university:umgc.start.university,estimate:umgc.estimate},{university:41,estimate:{min:22782,max:24056}});
 });
