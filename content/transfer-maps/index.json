@@ -2,8 +2,8 @@
   "kind": "school-transfer-map-index",
   "version": 1,
   "totalSchools": 13,
-  "totalPublishedPlans": 156,
-  "totalEquivalencies": 6496,
+  "totalPublishedPlans": 162,
+  "totalEquivalencies": 6569,
   "schools": [
     {
       "schoolSlug": "apus",
@@ -183,17 +183,17 @@
       "schoolSlug": "purdue-global",
       "schoolName": "Purdue University Global",
       "creditSystem": "quarter",
-      "latestCheckedOn": "2026-12-10",
+      "latestCheckedOn": "2026-12-18",
       "pathwayKitDir": "content/pathway-kits/purdue-global",
-      "publishedPlanCount": 4,
-      "equivalencyCount": 57,
-      "genEdCourseCount": 11,
+      "publishedPlanCount": 10,
+      "equivalencyCount": 130,
+      "genEdCourseCount": 19,
       "levels": [
         "bachelor"
       ],
       "policiesByLevel": {
         "bachelor": {
-          "planCount": 4,
+          "planCount": 10,
           "totalCredits": 180,
           "externalMaxCredits": 135,
           "alternativeMaxCredits": null,
@@ -202,8 +202,8 @@
         }
       },
       "providers": {
-        "CLEP": 27,
-        "DSST": 30
+        "CLEP": 68,
+        "DSST": 62
       },
       "file": "content/transfer-maps/purdue-global.json"
     },

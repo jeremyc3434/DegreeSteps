@@ -143,7 +143,13 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-purdue-global-bs-business-administration',{external:95,institutional:85}],
     ['curriculum-purdue-global-bs-human-resource-management',{external:95,institutional:85}],
     ['curriculum-purdue-global-bs-organizational-management',{external:130,institutional:50}],
-    ['curriculum-purdue-global-bs-communication',{external:90,institutional:90}]
+    ['curriculum-purdue-global-bs-communication',{external:90,institutional:90}],
+    ['curriculum-purdue-global-bs-sustainability',{external:125,institutional:55}],
+    ['curriculum-purdue-global-bs-professional-studies',{external:115,institutional:65}],
+    ['curriculum-purdue-global-bs-health-care-administration',{external:105,institutional:75}],
+    ['curriculum-purdue-global-bs-aviation-management',{external:95,institutional:85}],
+    ['curriculum-purdue-global-bs-accounting-and-analytics',{external:90,institutional:90}],
+    ['curriculum-purdue-global-bs-cybersecurity',{external:90,institutional:90}]
   ]);
   // These exact new baselines have separately published research outcomes;
   // their readiness does not grant another model or an unfinished course an award.
