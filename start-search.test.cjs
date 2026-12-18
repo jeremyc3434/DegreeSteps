@@ -111,3 +111,19 @@ test('the credits step defers unanswered choices and names the action before sub
  assert.deepEqual(submit('some'),['Enter my courses','portal.html?usePlan=a&then=some']);
  assert.deepEqual(submit('upload'),['Upload my courses','portal.html?usePlan=a&then=upload']);
 });
+
+test('a school list filters by the exact school name and keeps the count on each option',()=>{
+ const env=start();
+ const rows=[{id:'w1',title:'Business',school:'Western Governors University',level:'bachelor',modalities:['online']},{id:'s1',title:'Psychology',school:'Southern New Hampshire University',level:'bachelor',modalities:['online']},{id:'s2',title:'Business',school:'Southern New Hampshire University',level:'bachelor',modalities:['online']}];
+ env.api.setRows(rows);env.api.renderDegree();
+ const options=env.elements.get('start-school').innerHTML;
+ assert.match(options,/All schools/);
+ assert.match(options,/Southern New Hampshire University \(2\)/);
+ assert.match(options,/Western Governors University \(1\)/);
+ env.api.filters.school='Western Governors University';env.api.renderDegree();
+ assert.match(env.elements.get('start-results').innerHTML,/data-plan="w1"/);
+ assert.doesNotMatch(env.elements.get('start-results').innerHTML,/data-plan="s1"/);
+ env.api.syncUrl();assert.match(env.location.assigned,/school=Western\+Governors\+University|school=Western%20Governors%20University/);
+ env.api.filters.level='master';env.api.renderDegree();
+ assert.match(env.elements.get('start-school').innerHTML,/Western Governors University \(0\)/);
+});
