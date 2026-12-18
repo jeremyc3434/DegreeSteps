@@ -6,8 +6,12 @@
       "id": "excelsior",
       "name": "Excelsior University",
       "url": "https://www.excelsior.edu/programs/?level=bachelor",
-      "deliveryModes": ["online"],
-      "paceModels": ["course-term"],
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "course-term"
+      ],
       "accreditation": {
         "institutional": "Middle States Commission on Higher Education (MSCHE)",
         "sourceUrl": "https://www.excelsior.edu/program/bachelor-of-science-in-business/"
@@ -41,17 +45,65 @@
         }
       },
       "sources": [
-        {"id": "excelsior-bs-business-page", "title": "Excelsior Bachelor of Science in Business program page", "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/", "checkedOn": "2026-11-20"},
-        {"id": "excelsior-bs-psychology-page", "title": "Excelsior Bachelor of Science in Psychology program page", "url": "https://www.excelsior.edu/program/online-bs-in-psychology-degree/", "checkedOn": "2026-11-20"},
-        {"id": "excelsior-bs-liberal-arts-page", "title": "Excelsior Bachelor of Science in Liberal Arts program page", "url": "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/", "checkedOn": "2026-11-20"},
-        {"id": "excelsior-bs-criminal-justice-page", "title": "Excelsior Bachelor of Science in Criminal Justice program page", "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/", "checkedOn": "2026-12-01"},
-        {"id": "excelsior-transfer-credit-sources", "title": "Excelsior Transfer and Evaluated Credit Sources policy", "url": "https://www.excelsior.edu/policy/transfer-credit-sources/", "checkedOn": "2026-11-20"},
-        {"id": "excelsior-undergraduate-tuition", "title": "Excelsior undergraduate tuition and fees", "url": "https://www.excelsior.edu/costs-and-financing/undergraduate/", "checkedOn": "2026-11-20"}
+        {
+          "id": "excelsior-bs-business-page",
+          "title": "Excelsior Bachelor of Science in Business program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+          "checkedOn": "2026-11-20"
+        },
+        {
+          "id": "excelsior-bs-psychology-page",
+          "title": "Excelsior Bachelor of Science in Psychology program page",
+          "url": "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
+          "checkedOn": "2026-11-20"
+        },
+        {
+          "id": "excelsior-bs-liberal-arts-page",
+          "title": "Excelsior Bachelor of Science in Liberal Arts program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
+          "checkedOn": "2026-11-20"
+        },
+        {
+          "id": "excelsior-bs-criminal-justice-page",
+          "title": "Excelsior Bachelor of Science in Criminal Justice program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
+          "checkedOn": "2026-12-01"
+        },
+        {
+          "id": "excelsior-bps-business-and-management-page",
+          "title": "Excelsior Bachelor of Professional Studies in Business and Management program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-professional-studies-business-management/",
+          "checkedOn": "2026-12-18"
+        },
+        {
+          "id": "excelsior-bs-national-security-page",
+          "title": "Excelsior Bachelor of Science in National Security program page",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-national-security/",
+          "checkedOn": "2026-12-18"
+        },
+        {
+          "id": "excelsior-bs-health-sciences-page",
+          "title": "Excelsior Bachelor of Science in Health Sciences program page",
+          "url": "https://www.excelsior.edu/program/online-bachelors-degree-health-sciences/",
+          "checkedOn": "2026-12-18"
+        },
+        {
+          "id": "excelsior-transfer-credit-sources",
+          "title": "Excelsior Transfer and Evaluated Credit Sources policy",
+          "url": "https://www.excelsior.edu/policy/transfer-credit-sources/",
+          "checkedOn": "2026-11-20"
+        },
+        {
+          "id": "excelsior-undergraduate-tuition",
+          "title": "Excelsior undergraduate tuition and fees",
+          "url": "https://www.excelsior.edu/costs-and-financing/undergraduate/",
+          "checkedOn": "2026-11-20"
+        }
       ],
       "coverage": {
         "status": "partial",
-        "degreeEntries": 4,
-        "completeFor": "Four bachelor's programs whose program page, transfer guide and November 2026 catalog section were captured: BS in Business, BS in Psychology, BS in Liberal Arts and BS in Criminal Justice.",
+        "degreeEntries": 7,
+        "completeFor": "Seven Excelsior bachelor’s degree programs (11 reviewed degree plans including the Accounting, Finance, Human Resources Management and Marketing concentrations of the BS in Business) whose program page, transfer guide and November 2026 catalog section were captured.",
         "gaps": [
           "Other Excelsior associate, bachelor's, nursing, technology and graduate programs are not imported yet.",
           "Concentration-specific BS in Business, BS in Liberal Arts and BS in Criminal Justice course maps are not modeled; the reviewed course maps use the published No Concentration option."
@@ -64,7 +116,9 @@
           "id": "excelsior-bs-business",
           "title": "Bachelor of Science in Business",
           "level": "bachelor",
-          "modalities": ["online"],
+          "modalities": [
+            "online"
+          ],
           "paceModel": "course-term",
           "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
           "sourceId": "excelsior-bs-business-page",
@@ -76,7 +130,9 @@
           "id": "excelsior-bs-psychology",
           "title": "Bachelor of Science in Psychology",
           "level": "bachelor",
-          "modalities": ["online"],
+          "modalities": [
+            "online"
+          ],
           "paceModel": "course-term",
           "url": "https://www.excelsior.edu/program/online-bs-in-psychology-degree/",
           "sourceId": "excelsior-bs-psychology-page",
@@ -88,7 +144,9 @@
           "id": "excelsior-bs-liberal-arts",
           "title": "Bachelor of Science in Liberal Arts",
           "level": "bachelor",
-          "modalities": ["online"],
+          "modalities": [
+            "online"
+          ],
           "paceModel": "course-term",
           "url": "https://www.excelsior.edu/program/bachelor-of-science-online-liberal-arts-degree/",
           "sourceId": "excelsior-bs-liberal-arts-page",
@@ -100,13 +158,57 @@
           "id": "excelsior-bs-criminal-justice",
           "title": "Bachelor of Science in Criminal Justice",
           "level": "bachelor",
-          "modalities": ["online"],
+          "modalities": [
+            "online"
+          ],
           "paceModel": "course-term",
           "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
           "sourceId": "excelsior-bs-criminal-justice-page",
           "degreeCredits": 120,
           "creditUnit": "semester",
           "notes": "Asynchronous online program with General, Homeland Security or No Concentration options. The program page states transfer up to 113 credits."
+        },
+        {
+          "id": "excelsior-bps-business-and-management",
+          "title": "Bachelor of Professional Studies in Business and Management",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "course-term",
+          "url": "https://www.excelsior.edu/program/bachelor-of-professional-studies-business-management/",
+          "sourceId": "excelsior-bps-business-and-management-page",
+          "degreeCredits": 120,
+          "creditUnit": "semester",
+          "notes": "Asynchronous online professional studies business degree. The program page states transfer up to 113 credits."
+        },
+        {
+          "id": "excelsior-bs-national-security",
+          "title": "Bachelor of Science in National Security",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "course-term",
+          "url": "https://www.excelsior.edu/program/bachelor-of-science-in-national-security/",
+          "sourceId": "excelsior-bs-national-security-page",
+          "degreeCredits": 120,
+          "creditUnit": "semester",
+          "notes": "Asynchronous online program with Intelligence and Security Analysis, General or No Concentration options. The program page states transfer up to 113 credits."
+        },
+        {
+          "id": "excelsior-bs-health-sciences",
+          "title": "Bachelor of Science in Health Sciences",
+          "level": "bachelor",
+          "modalities": [
+            "online"
+          ],
+          "paceModel": "course-term",
+          "url": "https://www.excelsior.edu/program/online-bachelors-degree-health-sciences/",
+          "sourceId": "excelsior-bs-health-sciences-page",
+          "degreeCredits": 120,
+          "creditUnit": "semester",
+          "notes": "Asynchronous online degree with Health Science, Health and Wellness, Management, Public Health or No Concentration options. The program page states transfer up to 113 credits."
         }
       ]
     }

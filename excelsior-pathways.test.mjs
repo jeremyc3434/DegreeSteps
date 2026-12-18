@@ -11,6 +11,7 @@ import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 const asOf='2026-12-01';
 const kit=await loadKit(join(kitsRoot,'excelsior'));
 const {doc}=compileKit(kit);
+const BATCH6=['curriculum-excelsior-bps-business-and-management','curriculum-excelsior-bs-national-security-no-concentration','curriculum-excelsior-bs-health-sciences-no-concentration','curriculum-excelsior-bs-business-accounting','curriculum-excelsior-bs-business-finance','curriculum-excelsior-bs-business-human-resources-management','curriculum-excelsior-bs-business-marketing'];
 const BUS='curriculum-excelsior-bs-business-no-concentration',PSY='curriculum-excelsior-bs-psychology',LA='curriculum-excelsior-bs-liberal-arts-no-concentration',CJ='curriculum-excelsior-bs-criminal-justice-no-concentration';
 const model=(d,id)=>d.models.find(m=>m.id===id);
 const outside=r=>r.options.filter(o=>o.provider!=='University');
@@ -24,7 +25,7 @@ test('the Excelsior kit verifies with every claim grounded and publishes exactly
   assert.equal(kit.school.publish.path,'content/curricula/excelsior.json');
   assert.equal(serializePublished(doc),await readFile(resolve(root,'content/curricula/excelsior.json'),'utf8'),'content/curricula/excelsior.json is stale; run npm run factory:publish');
   assert.equal(await runGuards(kit,doc),6);
-  assert.deepEqual(doc.models.map(m=>m.id),[BUS,PSY,LA,CJ]);
+  assert.deepEqual(doc.models.map(m=>m.id),[BUS,PSY,LA,CJ,...BATCH6]);
   for(const program of kit.programs){
     assert.equal(program.review.status,'reviewed');
     assert.ok(program.requirements.every(r=>r.quotes?.length&&r.sourceIds.length),`${program.slug}: every requirement cites a quoted source`);
@@ -85,14 +86,14 @@ test('Excelsior guards reject compiled documents that break sourced invariants',
   await assert.rejects(guard(d=>{delete model(d,PSY).policyEvidence.institutionMinCredits.partnershipAlternative;}),/15-credit partnership/);
 });
 
-test('the registry lists Excelsior’s four programs as available templates on their exact directory routes',async()=>{
+test('the registry lists Excelsior’s reviewed programs as available templates on their exact directory routes',async()=>{
   const registry=await readJSON(resolve(root,'dist/data/curriculum-registry.json')),directory=await readJSON(resolve(root,'dist/data/program-catalog.json'));
   const entries=registry.models.filter(m=>m.school==='Excelsior University');
-  assert.deepEqual(entries.map(e=>[e.id,e.readyTemplate,e.coverage,e.creditUnit,e.degreeCredits]).sort(),[[BUS,true,'complete','semester',120],[LA,true,'complete','semester',120],[PSY,true,'complete','semester',120],[CJ,true,'complete','semester',120]].sort());
+  assert.deepEqual(entries.map(e=>[e.id,e.readyTemplate,e.coverage,e.creditUnit,e.degreeCredits]).sort(),[[BUS,true,'complete','semester',120],[LA,true,'complete','semester',120],[PSY,true,'complete','semester',120],[CJ,true,'complete','semester',120],...BATCH6.map(id=>[id,true,'complete','semester',120])].sort());
   const listed=new Set(directory.programs.filter(p=>p.schoolId==='excelsior').map(p=>p.id));
-  assert.deepEqual([...listed].sort(),['excelsior-bs-business','excelsior-bs-criminal-justice','excelsior-bs-liberal-arts','excelsior-bs-psychology']);
+  assert.deepEqual([...listed].sort(),['excelsior-bps-business-and-management','excelsior-bs-business','excelsior-bs-criminal-justice','excelsior-bs-health-sciences','excelsior-bs-liberal-arts','excelsior-bs-national-security','excelsior-bs-psychology']);
   const variants=registry.routes.filter(r=>r.schoolId==='excelsior');
-  assert.deepEqual(variants.map(r=>[r.id,r.parentId]).sort(),[['excelsior-bs-business-no-concentration','excelsior-bs-business'],['excelsior-bs-criminal-justice-no-concentration','excelsior-bs-criminal-justice'],['excelsior-bs-liberal-arts-no-concentration','excelsior-bs-liberal-arts']]);
+  assert.deepEqual(variants.map(r=>[r.id,r.parentId]).sort(),[['excelsior-bs-business-no-concentration','excelsior-bs-business'],['excelsior-bs-criminal-justice-no-concentration','excelsior-bs-criminal-justice'],['excelsior-bs-liberal-arts-no-concentration','excelsior-bs-liberal-arts'],['excelsior-bs-national-security-no-concentration','excelsior-bs-national-security'],['excelsior-bs-health-sciences-no-concentration','excelsior-bs-health-sciences'],['excelsior-bs-business-accounting','excelsior-bs-business'],['excelsior-bs-business-finance','excelsior-bs-business'],['excelsior-bs-business-human-resources-management','excelsior-bs-business'],['excelsior-bs-business-marketing','excelsior-bs-business']].sort());
   assert.ok(variants.every(r=>listed.has(r.parentId)),'concentration-free variants point at their directory listing');
 });
 
