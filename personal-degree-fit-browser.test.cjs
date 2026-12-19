@@ -3,17 +3,20 @@
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const {chromium}=require('playwright');
 const Catalog=require('./dist/program-catalog.js'),Sheet=require('./dist/sheet-state.js'),Journey=require('./dist/journey-engine.js');
+const {publishedFinderRows}=require('./dist/programs.js');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
 const registry=require('./dist/data/curriculum-registry.json'),publication=require('./dist/data/publication-index.json'),index=require('./dist/data/plan-library-index.json');
-const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),registry);
+const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),registry),publication,registry);
 const BASE=(process.env.DEGREEPATH_TEST_URL||'http://127.0.0.1:8133/').replace(/\/?$/,'/'),KEY='degreepath-guide-v3';
 const ARTIFACTS=process.env.DEGREESTEPS_PERSONAL_ARTIFACTS||'/tmp/degreesteps-personal-degree-fit';
 const publishedIds=new Set(publication.plans.filter(plan=>plan.publicationReady!==false).flatMap(plan=>plan.routeIds));
+const finderIds=publishedFinderRows(Catalog.publishedPlans(catalog),catalog).map(route=>route.id);
 const routeFor=id=>catalog.pathways.find(route=>route.modelId===id&&publishedIds.has(route.id));
 const human=routeFor('curriculum-liberty-human-services-bs-online'),history=routeFor('curriculum-liberty-history-bs-online'),wgu=routeFor('curriculum-wgu-catalog-ecceaa488637ac83');
 assert(human&&history&&wgu,'The actual published degree plans are present');
 const bachelorModels=new Set(registry.models.filter(model=>model.level==='bachelor').map(model=>model.id));
-const cbeIds=[...publishedIds].filter(id=>bachelorModels.has(index.plans[id]?.modelId)&&index.plans[id]?.fit?.competencyBased===true&&index.plans[id]?.fit?.selfPaced===true&&index.plans[id]?.fit?.billing==='subscription'&&index.plans[id]?.fit?.modality==='online');
+// Finder and start pages show one card per published degree. Catalog aliases stay off that list.
+const cbeIds=finderIds.filter(id=>bachelorModels.has(index.plans[id]?.modelId)&&index.plans[id]?.fit?.competencyBased===true&&index.plans[id]?.fit?.selfPaced===true&&index.plans[id]?.fit?.billing==='subscription'&&index.plans[id]?.fit?.modality==='online');
 assert(cbeIds.length>0);
 const configs={
  start:{page:'start.html',checkbox:'#start-personal',status:'#start-personal-status',cards:'.start-card',id:'plan',pace:'#start-pace',billing:'#start-billing',cbe:'#start-cbe',baseline:'.start-college-work',more:'#start-more',review:'[data-build-plan]'},
@@ -89,7 +92,7 @@ async function waitCbeOnly(page,config){
  await page.locator(config.cards).first().waitFor();
  await page.locator(config.cards+' [data-personal-state="ready"]').first().waitFor();
  await page.waitForFunction(selector=>document.querySelector(selector)?.getAttribute('aria-busy')!=='true',config.status);
- for(let i=0;i<8&&await page.locator(config.more).isVisible();i++)await page.locator(config.more).click();
+ for(let i=0;i<12&&await page.locator(config.more).isVisible();i++)await page.locator(config.more).click();
  await page.waitForFunction(({cards,id,wanted})=>{const nodes=[...document.querySelectorAll(cards)];return nodes.length===wanted.length&&nodes.every(node=>wanted.includes(node.dataset[id]));},{cards:config.cards,id:config.id,wanted:cbeIds});
  assert((await page.locator(config.cards).evaluateAll((nodes,id)=>nodes.map(node=>node.dataset[id]),config.id)).every(id=>publishedIds.has(id)),'Only actual published plans are automatically personalized');
 }
