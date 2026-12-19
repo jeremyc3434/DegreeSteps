@@ -161,6 +161,6 @@ export function renderSchoolLanding(data,{origin,asOf,programs:programList=[],pa
   const dates=data.deadlines;
   const deadlines=dates?.rows?.length?section('sl-deadlines',dates.title,table(dates,refs),dates.intro):'';
   const body='<div class="school-landing">'+hero(data,refs)+facts(data,refs)+deadlines+paths(data,refs,pathPlans)+scholarships(data,refs)+prosCons(data,refs)+fit(data)+programs(data,programList)+f.html+sources(data,asOf,researchNotes)+'</div>';
-  const college={'@context':'https://schema.org','@type':'CollegeOrUniversity',name:data.school,url:data.officialUrl,description:data.verdict};
+  const college={'@context':'https://schema.org','@type':'CollegeOrUniversity',name:data.school,url:data.officialUrl,description:data.verdict,sameAs:data.officialUrl};
   return {body,schema:[college,...(f.schema?[f.schema]:[])]};
 }
