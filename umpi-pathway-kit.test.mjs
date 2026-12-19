@@ -18,7 +18,9 @@ test('MAOL uses the existing factory with a complete distinct twelve-course grad
   const maol=doc.models.find(model=>model.id===id);assert(maol);
   assert.equal(maol.requirements.reduce((sum,row)=>sum+row.credits,0),36);
   assert.deepEqual(maol.routeIds,['umpi-maol','umpi-catalog-22746d64f0509cd3']);
-  assert.equal(kit.equivalencies.equivalencies.length,0,'An undergraduate partner table cannot create a graduate award');
+  assert(kit.equivalencies.equivalencies.length>0,'Undergraduate receiving awards are published for the bachelor plans');
+  assert(kit.equivalencies.equivalencies.every(row=>row.scope?.all!==true&&Array.isArray(row.scope?.programs)&&row.scope.programs.every(slug=>slug.startsWith('ba-'))),'Undergraduate awards stay scoped to bachelor programs');
+  assert(maol.requirements.every(row=>row.options.every(option=>option.provider==='University')),'An undergraduate partner table cannot create a graduate award');
 });
 
 test('the all-UMPI MAOL baseline is research-ready through its sourced self-paced mechanism',()=>{
@@ -57,9 +59,10 @@ test('six Spring 2027 YourPace bachelor plans keep 120-credit catalog ledgers an
     const model=doc.models.find(row=>row.id===modelId);assert(model,modelId);
     assert.equal(model.level,'bachelor');assert.equal(model.totalCredits,120);
     assert.equal(model.requirements.reduce((sum,row)=>sum+row.credits,0),120);
-    assert.equal(model.institutionMinCredits,30);assert.equal(model.externalMaxCredits,90);assert.equal(model.alternativeMaxCredits,30);assert.equal(model.upperMinCredits,0);
+    assert.equal(model.institutionMinCredits,30);assert.equal(model.externalMaxCredits,90);assert.equal(model.alternativeMaxCredits,90);assert.equal(model.upperMinCredits,0);
     assert.equal(model.majorMinInstitutionCredits,12);assert.equal(model.majorUpperMinInstitutionCredits,9);
     assert.equal(model.pricing.amount,1800);assert.equal(model.pricing.period,'8 weeks');
-    assert(model.requirements.every(row=>row.options.every(option=>option.provider==='University')),modelId+' proposes only named UMPI courses');
+    assert(model.requirements.some(row=>row.options.some(option=>option.provider!=='University')),modelId+' lists verified outside-course options');
+    assert(model.requirements.every(row=>row.options.some(option=>option.provider==='University')),modelId+' keeps a named UMPI course on every requirement');
   }
 });

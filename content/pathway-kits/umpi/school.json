@@ -239,7 +239,7 @@
     },
     {
       "id": "umpi-yourpace-tuition-2026-12-19",
-      "title": "UMPI YourPace tuition 2026–2027",
+      "title": "UMPI YourPace tuition 2026\u20132027",
       "url": "https://www.umpi.edu/yourpace/tuition/",
       "checkedOn": "2026-12-19",
       "kind": "university",
@@ -278,7 +278,7 @@
     },
     {
       "id": "umpi-gec-page-2026-12-19",
-      "title": "UMPI General Education Curriculum transition for 2026–2027",
+      "title": "UMPI General Education Curriculum transition for 2026\u20132027",
       "url": "https://www.umpi.edu/academics/general-education-curriculum/",
       "checkedOn": "2026-12-19",
       "kind": "university",
@@ -376,12 +376,93 @@
       "capture": "content/source-captures/umpi-batch9-2026-12-19/f7542ff3fe128dda.txt",
       "sha256": "f7542ff3fe128dda55402202fa846c1d4edc12abb864008900f7aa4b81e724fd",
       "sourceContentHash": "sha256:f7542ff3fe128dda55402202fa846c1d4edc12abb864008900f7aa4b81e724fd"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-transfer-credit",
+      "title": "UMPI Spring 2027 catalog: Transfer Credit, Sophia and Study.com equivalencies, alternative-credit placement",
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "checkedOn": "2026-12-19",
+      "kind": "university",
+      "roles": [
+        "transfer-policy",
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+      "sha256": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+      "sourceContentHash": "sha256:59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+      "scope": "Spring 2027 catalog Transfer Credit page. Sophia and Study.com are discussed as transfer credit. Alternative credit includes ACE-evaluated training and, for new students, applies to GEC and general electives. CPL remains a separate 30-credit bachelor maximum."
+    },
+    {
+      "id": "umpi-sophia-partner-page-2026-12-19",
+      "title": "Sophia partner page: courses that transfer to University of Maine at Presque Isle",
+      "url": "https://umpi.sophia.org/",
+      "checkedOn": "2026-12-19",
+      "kind": "provider",
+      "publisher": "Sophia Learning",
+      "evidenceType": "provider-published-equivalency",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umpi-transfers-2026-12-19/6f6edd1b85ed4fb0.txt",
+      "sha256": "6f6edd1b85ed4fb0cff534ddfa4c99222534ba8812d88e9c71633ab9c591b266",
+      "sourceContentHash": "sha256:6f6edd1b85ed4fb0cff534ddfa4c99222534ba8812d88e9c71633ab9c591b266",
+      "scope": "Provider-published UMPI receiving titles. UMPI decides the award when it evaluates the Sophia transcript."
+    },
+    {
+      "id": "umpi-mainestreet-credly-ace-receiving-2026-11-26",
+      "title": "University of Maine System public transfer equivalency table: Credly/ACE to UMPI",
+      "url": "https://mainestreetcs.maine.edu/psc/CSPRDG/EMPLOYEE/SA/c/UM_SA.UM_TRNSFER_GUEST.GBL",
+      "checkedOn": "2026-11-26",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/6689be0ee8b9602e.txt",
+      "sha256": "6689be0ee8b9602e9a7d47251067476cc72dd0449fb8ac6c4fdf37f3b73d2a46",
+      "sourceContentHash": "sha256:6689be0ee8b9602e9a7d47251067476cc72dd0449fb8ac6c4fdf37f3b73d2a46",
+      "scope": "Anonymous public MaineStreet receiving table captured 2026-11-26. The table includes past and current Credly/ACE courses. Target units may be a maximum. Only named current UMPI course codes used by the Spring 2027 bachelor ledgers are applied."
+    },
+    {
+      "id": "umpi-clep-page-2026-12-19",
+      "title": "UMPI CLEP testing page and selected-exam policy",
+      "url": "https://www.umpi.edu/offices/student-records/clep/",
+      "checkedOn": "2026-12-19",
+      "kind": "university",
+      "roles": [
+        "transfer-policy",
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+      "sha256": "5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d",
+      "sourceContentHash": "sha256:5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d"
+    },
+    {
+      "id": "umpi-clep-award-table-2026-12-19",
+      "title": "UMPI CLEP tests, course equivalencies and passing scores",
+      "url": "https://mycampus.maine.edu/c/document_library/get_file?groupId=223854&uuid=5b90d446-d584-4906-86df-7d04f6799581",
+      "checkedOn": "2026-12-19",
+      "kind": "university",
+      "roles": [
+        "transfer-equivalency"
+      ],
+      "capture": "content/source-captures/umpi-transfers-2026-12-19/db7f4ad89ab5b3ce.txt",
+      "sha256": "db7f4ad89ab5b3ce05300490ae4a4eab3b536070b4a896d9dcc89e491796319f",
+      "sourceContentHash": "sha256:db7f4ad89ab5b3ce05300490ae4a4eab3b536070b4a896d9dcc89e491796319f",
+      "scope": "University receiving table linked from the current UMPI CLEP page. Recaptured 2026-12-19; the table text is unchanged from the 2026-11-26 capture."
+    },
+    {
+      "id": "wgu-sophia-business-current",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "checked": "2026-11-15",
+      "copiedFor": "sophia-partner-import-snhu:provider-identity",
+      "copiedFrom": "wgu/school.json"
     }
   ],
   "routes": [
     {
       "id": "umpi-ba-business-leadership",
-      "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
+      "title": "Bachelor of Arts in Business Administration \u2014 Leadership Concentration",
       "school": "University of Maine at Presque Isle",
       "schoolId": "umpi",
       "level": "bachelor",
@@ -407,7 +488,7 @@
     },
     {
       "id": "umpi-ba-business-project-management",
-      "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
+      "title": "Bachelor of Arts in Business Administration \u2014 Project Management Concentration",
       "school": "University of Maine at Presque Isle",
       "schoolId": "umpi",
       "level": "bachelor",
@@ -433,7 +514,7 @@
     },
     {
       "id": "umpi-ba-business-accounting",
-      "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
+      "title": "Bachelor of Arts in Business Administration \u2014 Accounting Concentration",
       "school": "University of Maine at Presque Isle",
       "schoolId": "umpi",
       "level": "bachelor",
@@ -459,7 +540,7 @@
     },
     {
       "id": "umpi-ba-business-marketing",
-      "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
+      "title": "Bachelor of Arts in Business Administration \u2014 Marketing Concentration",
       "school": "University of Maine at Presque Isle",
       "schoolId": "umpi",
       "level": "bachelor",
@@ -485,7 +566,7 @@
     },
     {
       "id": "umpi-ba-psychology",
-      "title": "Bachelor of Arts in Psychology — General Concentration",
+      "title": "Bachelor of Arts in Psychology \u2014 General Concentration",
       "school": "University of Maine at Presque Isle",
       "schoolId": "umpi",
       "level": "bachelor",

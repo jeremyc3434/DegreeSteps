@@ -26,7 +26,10 @@ const publishedTransferSlugs=Object.freeze({
  'sophia|soph0022':'soph-0022-u-s-history-i',
  'sophia|soph0025':'soph-0025-u-s-history-ii',
  'study-com|sdcm0067':'sdcm-0067-intro-to-criminal-justice',
- 'study-com|sdcm0177':'sdcm-0177-research-methods-in-criminal-justice'
+ 'study-com|sdcm0177':'sdcm-0177-research-methods-in-criminal-justice',
+ 'study-com|sdcm0057':'sdcm-0057-college-composition-i',
+ 'study-com|sdcm0089':'sdcm-0089-college-composition-ii',
+ 'study-com|sdcm0048':'sdcm-0048-sociology-101-intro-to-sociology'
 });
 /** The page path for an outside course (shared with plan pages so they can link to it). */
 export const transferPath=(provider,code,title)=>{
