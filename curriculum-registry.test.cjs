@@ -123,7 +123,7 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
   snhuBusinessPlacements.delete(key);
   return true;
  }
- const snhuUndergradSlugs=['ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice','bs-accounting','bs-finance','bs-marketing','bs-human-resource-management','bs-operations-management','bs-cybersecurity','bs-computer-science','bs-data-analytics'];
+ const snhuUndergradSlugs=['ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice','bs-accounting','bs-finance','bs-marketing','bs-human-resource-management','bs-operations-management','bs-cybersecurity','bs-computer-science','bs-data-analytics','ba-communication','ba-english','ba-human-services','ba-sociology','ba-history','bs-health-sciences'];
  const snhuUndergradPlacements=new Map();
  const snhuUndergradModelIds=new Set();
  for(const slug of snhuUndergradSlugs){

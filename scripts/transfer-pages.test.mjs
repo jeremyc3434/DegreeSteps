@@ -71,7 +71,7 @@ test('pages, paths and generated files agree, and allocation slots are not repea
  }
  const sitemap=await readFile(resolve(dist,'sitemap.xml'),'utf8');
  const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname));
- assert.equal(locs.size,518,'indexable URLs after pruning and consolidating transfer pages');
+ assert.equal(locs.size,524,'indexable URLs after pruning and consolidating transfer pages');
  assert.equal(locs.size,[...sitemap.matchAll(/<loc>/g)].length,'sitemap locations are unique');
  for(const course of courses){
   if(course.bucket==='keep')assert.ok(locs.has(course.path),course.path);
