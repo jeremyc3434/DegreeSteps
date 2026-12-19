@@ -135,7 +135,7 @@ function layout({path,title,seoTitle,description,body,section='',crumbs=[],schem
   const landingAssets=schoolLandings&&[...schoolLandings.values()].some(l=>path==='/schools/'+l.slug+'/')?'<link rel="stylesheet" href="/school-landing.css">':'';
   const previewAssets=path.startsWith('/degree-plans/')||path.startsWith('/schools/')||kind==='article'?'<link rel="stylesheet" href="/public-plan-preview.css"><script src="/public-plan-preview.js" defer></script>':'';
   // Transfer course pages read the shared course list to show whether this course is already in My courses.
-  const courseListAssets=/^\/transfer\/[^/]+\/[^/]+\/$/.test(path)?'<link rel="stylesheet" href="/my-courses.css"><script src="/my-courses.js" defer></script>':'';
+  const courseListAssets=/^\/transfer\/[^/]+\/[^/]+\/$/.test(path)?'<link rel="stylesheet" href="/my-courses.css"><script src="/my-courses.js" defer></script><link rel="stylesheet" href="/credit-post.css"><script src="/account-return.js" defer></script><script src="/credit-post.js" defer></script>':'';
   const libraryAssets=path==='/degree-plans/'?'<script src="/plan-library.js" defer></script>':path==='/plan-review/'?'<link rel="stylesheet" href="/leads.css">':'';
   const researchAssets=(path.startsWith('/research/')?'<link rel="stylesheet" href="/research.css">':'')+(path.startsWith('/doctorates/')?'<link rel="stylesheet" href="/doctorates.css">':'');
   const guideSaveAssets=bookmarkGuides.has(path)?'<script src="/account-client.js" defer></script><script src="/saved-items-client.js" defer></script><script src="/guide-save.js" defer></script>':'';

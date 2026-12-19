@@ -7,6 +7,7 @@ const DegreePathAuth = (() => {
   const allowedReturn = new Set(['/account.html', '/portal.html', '/plan.html', '/request-plan.html', '/admin.html', '/coverage.html', '/growth.html', '/campuses.html', '/school.html', '/community.html', '/courses.html', '/credits-worth.html', '/programs.html', '/compare-plans.html', '/degree-audit.html', '/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
   const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
   const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
+  const transferCoursePath=value=>/^\/transfer\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(value);
   class AuthError extends Error {constructor(status, message, extra = {}) {super(message); this.status = status; this.extra = extra;}}
   const error = (status, message, extra) => {throw new AuthError(status, message, extra);};
   // Supabase Auth reports its machine-readable reason in `error_code`; `code` is the numeric HTTP status there.
@@ -68,6 +69,11 @@ const DegreePathAuth = (() => {
       if(value!==value.trim()||value.length>2048||/[\u0000-\u001f\u007f]/.test(value)||value.split(/[?#]/,1)[0]!==url.pathname)return '/account.html';
       if(savedGuidePaths.has(url.pathname)){
         return savedGuideReturn(url) || '/account.html';
+      }
+      if (transferCoursePath(url.pathname)) {
+        if (url.search) return '/account.html';
+        if (url.hash && !/^#credit-post-[a-z0-9-]{1,160}$/.test(url.hash)) return '/account.html';
+        return url.pathname + url.hash;
       }
       if (!allowedReturn.has(url.pathname)) return '/account.html';
       if (url.pathname === '/assignment.html') {
