@@ -18,15 +18,34 @@
   },
   "policies": {
     "alternativeMaxCredits": {
-      "value": 30,
+      "value": 90,
       "creditSystem": "semester",
       "sourceIds": [
-        "umpi-cpl-2026-12-19"
+        "umpi-catalog-spring-2027-transfer-credit",
+        "umpi-yourpace-faq-2026-12-19"
       ],
       "quotes": [
         {
-          "sourceId": "umpi-cpl-2026-12-19",
-          "text": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree."
+          "sourceId": "umpi-catalog-spring-2027-transfer-credit",
+          "text": "Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI)."
+        },
+        {
+          "sourceId": "umpi-yourpace-faq-2026-12-19",
+          "text": "Students must complete at least 30 credit hours through UMPI."
+        }
+      ],
+      "scope": "Spring 2027 catalog classifies ACE-evaluated training as alternative transfer credit and accepts transfer credit only while the 30-credit UMPI residency remains. The separate Credit for Prior Learning maximum is 30 bachelor credits and applies to CPL methods such as CLEP, not as a 30-credit ceiling on Sophia or Study.com transfer. New-student alternative credit applies to GEC and general electives."
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "Each outside course in this plan counts for one UMPI requirement.",
+      "sourceIds": [
+        "umpi-catalog-spring-2027-academic-policies"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-academic-policies",
+          "text": "Duplication: No student may receive credit twice for the same learning experience."
         }
       ]
     }
@@ -58,7 +77,7 @@
     "paceSourceUrl": "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
     "institutionMinCredits": 30,
     "externalMaxCredits": 90,
-    "alternativeMaxCredits": 30,
+    "alternativeMaxCredits": 90,
     "upperMinCredits": 0,
     "majorMinInstitutionCredits": 12,
     "majorUpperMinInstitutionCredits": 9,
@@ -66,7 +85,8 @@
       "umpi-yourpace-faq-2026-12-19",
       "umpi-cpl-2026-12-19",
       "umpi-transfer-credits-2026-12-19",
-      "umpi-catalog-spring-2027-academic-policies"
+      "umpi-catalog-spring-2027-academic-policies",
+      "umpi-catalog-spring-2027-transfer-credit"
     ],
     "policyEvidence": {
       "externalMaxCredits": {
@@ -99,18 +119,23 @@
         "scope": "At least 30 credits through UMPI, including 12 in the major and 9 of those 12 at the 300-level or above."
       },
       "alternativeMaxCredits": {
-        "value": 30,
+        "value": 90,
         "creditSystem": "semester",
         "sourceIds": [
-          "umpi-cpl-2026-12-19"
+          "umpi-catalog-spring-2027-transfer-credit",
+          "umpi-yourpace-faq-2026-12-19"
         ],
         "quotes": [
           {
-            "sourceId": "umpi-cpl-2026-12-19",
-            "text": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree."
+            "sourceId": "umpi-catalog-spring-2027-transfer-credit",
+            "text": "Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI)."
+          },
+          {
+            "sourceId": "umpi-yourpace-faq-2026-12-19",
+            "text": "Students must complete at least 30 credit hours through UMPI."
           }
         ],
-        "scope": "Combined credit for prior learning, including ACE, is limited to 30 bachelor credits. This plan proposes no ACE awards."
+        "scope": "Spring 2027 catalog classifies ACE-evaluated training as alternative transfer credit and accepts transfer credit only while the 30-credit UMPI residency remains. The separate Credit for Prior Learning maximum is 30 bachelor credits and applies to CPL methods such as CLEP, not as a 30-credit ceiling on Sophia or Study.com transfer. New-student alternative credit applies to GEC and general electives."
       },
       "upperMinCredits": {
         "value": 0,
@@ -177,11 +202,13 @@
       }
     ],
     "rulesNotes": [
-      "This baseline names UMPI catalog courses only. No Sophia, Study.com, StraighterLine or CLEP award is proposed.",
-      "UMPI evaluates official transcripts. Transfer credit requires a C- or higher from an accredited institution.",
-      "The current Spring 2027 catalog keeps the Fall 2026 General Education Curriculum: 40 credits across eight GLOs.",
-      "Criminal Justice major is 39 credits. YourPace students take SOC 100 instead of CRJ 130 and PSY 311 instead of CRJ 230. BUS 210 and SOC 100 also meet GEC and are counted once.",
-      "YourPace requires CRJ 496 Field Experience in Criminal Justice for 6 credits, including the Criminal Justice Portfolio. Semester-based CRJ 499 is not used on this YourPace plan."
+      "Start with the Sophia, Study.com, and CLEP options listed on each general-education or elective course. UMPI decides the final award.",
+      "A 120-credit bachelor’s needs 30 UMPI credits, including 12 in the major and 9 of those at the 300 level or above. Up to 90 outside credits can fit that residency rule.",
+      "For a new student, alternative credit applies to general education and general electives. It does not replace a major course unless that course is also general education.",
+      "CLEP stays inside the published 30-credit bachelor Credit for Prior Learning maximum.",
+      "UMPI evaluates official transcripts. Transfer credit from an accredited college requires a C- or higher.",
+      "The Spring 2027 catalog keeps the 40-credit General Education Curriculum. BUS 207 and BUS 210 count once where they also meet the business major.",
+      "YourPace tuition is $1,800 per eight-week session. Session count depends on how many competencies you finish, not a guaranteed calendar."
     ],
     "unresolved": [
       {
@@ -212,7 +239,12 @@
     "umpi-cpl-2026-12-19",
     "umpi-gec-page-2026-12-19",
     "umpi-catalog-spring-2027-yourpace-offerings",
-    "umpi-catalog-spring-2027-academic-policies"
+    "umpi-catalog-spring-2027-academic-policies",
+    "umpi-catalog-spring-2027-transfer-credit",
+    "umpi-sophia-partner-page-2026-12-19",
+    "umpi-mainestreet-credly-ace-receiving-2026-11-26",
+    "umpi-clep-page-2026-12-19",
+    "umpi-clep-award-table-2026-12-19"
   ],
   "requirements": [
     {
