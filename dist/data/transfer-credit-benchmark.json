@@ -1,0 +1,2015 @@
+{
+  "kind": "degreesteps-transfer-credit-benchmark",
+  "version": 1,
+  "path": "/transfer-credit-benchmark/",
+  "dataPath": "/data/transfer-credit-benchmark.json",
+  "schoolCount": 13,
+  "publishedPlanCount": 174,
+  "equivalencyCount": 6777,
+  "providers": [
+    "Brightpoint Community College",
+    "Christian Leaders Institute",
+    "CLEP",
+    "Community Christian College",
+    "DSST",
+    "Saylor",
+    "Sophia",
+    "StraighterLine",
+    "Study.com",
+    "UPI Study",
+    "Virginia Peninsula Community College",
+    "Virginia Western Community College",
+    "Wytheville Community College"
+  ],
+  "checkedOn": "2026-12-19",
+  "excludedSchools": [
+    "Lone Star College",
+    "University of New Hampshire College of Professional Studies"
+  ],
+  "schools": [
+    {
+      "school": "Western Governors University",
+      "shortName": "WGU",
+      "schoolPath": "/schools/western-governors-university/",
+      "plansPath": "/programs.html?school=Western%20Governors%20University",
+      "publishedPlanCount": 50,
+      "unit": "competency units",
+      "outsideMin": 0,
+      "outsideMax": 78,
+      "universityMin": 30,
+      "universityMax": 94,
+      "residency": [
+        15,
+        15.5,
+        16.5,
+        18,
+        19,
+        19.5,
+        20,
+        21,
+        21.5,
+        22,
+        27.5,
+        28,
+        30,
+        30.25
+      ],
+      "residencyLabel": "15–30.25 competency units",
+      "transferCeiling": [
+        9,
+        15,
+        15.5,
+        16,
+        16.5,
+        17,
+        17.5,
+        18,
+        68.25,
+        78,
+        79.5,
+        81.75,
+        82.5,
+        84,
+        86.25,
+        87.75,
+        90,
+        90.75,
+        91.5
+      ],
+      "transferCeilingLabel": "9–91.5 competency units",
+      "equivalencyCount": 200,
+      "providers": [
+        "Saylor",
+        "Sophia",
+        "StraighterLine",
+        "Study.com"
+      ],
+      "checkedOn": "2026-12-06",
+      "plans": [
+        {
+          "title": "Accounting – B.S.",
+          "path": "/degree-plans/wgu-accounting/",
+          "outside": 72,
+          "university": 49,
+          "total": 121,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "AI Engineering – B.S.",
+          "path": "/degree-plans/wgu-ai-engineering/",
+          "outside": 49,
+          "university": 72,
+          "total": 121,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Business Management",
+          "path": "/degree-plans/wgu-business-management/",
+          "outside": 69,
+          "university": 41,
+          "total": 110,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Cloud and Network Engineering – B.S. (Amazon Web Services)",
+          "path": "/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/",
+          "outside": 37,
+          "university": 75,
+          "total": 112,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Cloud and Network Engineering – B.S. (Cisco)",
+          "path": "/degree-plans/wgu-cloud-and-network-engineering-b-s-cisco/",
+          "outside": 37,
+          "university": 75,
+          "total": 112,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Cloud and Network Engineering – B.S. (General)",
+          "path": "/degree-plans/wgu-cloud-and-network-engineering-b-s-general/",
+          "outside": 37,
+          "university": 72,
+          "total": 109,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Cloud and Network Engineering – B.S. (Microsoft Azure)",
+          "path": "/degree-plans/wgu-cloud-and-network-engineering-b-s-microsoft-azure/",
+          "outside": 37,
+          "university": 75,
+          "total": 112,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Communications – B.S.",
+          "path": "/degree-plans/wgu-communications/",
+          "outside": 63,
+          "university": 52,
+          "total": 115,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Computer Science – B.S.",
+          "path": "/degree-plans/wgu-computer-science/",
+          "outside": 51,
+          "university": 70,
+          "total": 121,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Cybersecurity and Information Assurance",
+          "path": "/degree-plans/wgu-cybersecurity-and-information-assurance/",
+          "outside": 37,
+          "university": 85,
+          "total": 122,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Data Analytics – B.S.",
+          "path": "/degree-plans/wgu-data-analytics/",
+          "outside": 65,
+          "university": 57,
+          "total": 122,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Finance – B.S.",
+          "path": "/degree-plans/wgu-finance/",
+          "outside": 78,
+          "university": 43,
+          "total": 121,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Health Information Management – B.S. (from the Leavitt School of Health)",
+          "path": "/degree-plans/wgu-health-information-management-b-s-from-the-leavitt-school-of-health/",
+          "outside": 28,
+          "university": 94,
+          "total": 122,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Health Science – B.S.",
+          "path": "/degree-plans/wgu-health-science/",
+          "outside": 38,
+          "university": 53,
+          "total": 91,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Healthcare Administration – B.S.",
+          "path": "/degree-plans/wgu-healthcare-administration/",
+          "outside": 63,
+          "university": 47,
+          "total": 110,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Human Resource Management – B.S.",
+          "path": "/degree-plans/wgu-human-resource-management/",
+          "outside": 78,
+          "university": 39,
+          "total": 117,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Information Technology",
+          "path": "/degree-plans/wgu-information-technology/",
+          "outside": 50,
+          "university": 60,
+          "total": 110,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Information Technology Management – B.S.",
+          "path": "/degree-plans/wgu-information-technology-management/",
+          "outside": 64,
+          "university": 48,
+          "total": 112,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Marketing – B.S.",
+          "path": "/degree-plans/wgu-marketing/",
+          "outside": 72,
+          "university": 40,
+          "total": 112,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Business Administration (MBA)",
+          "path": "/degree-plans/wgu-master-of-business-administration-mba/",
+          "outside": 0,
+          "university": 34,
+          "total": 34,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Healthcare Administration",
+          "path": "/degree-plans/wgu-master-of-healthcare-administration/",
+          "outside": 0,
+          "university": 31,
+          "total": 31,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Public Health",
+          "path": "/degree-plans/wgu-master-of-public-health/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Accounting, Auditing Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-accounting-auditing-specialization/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Accounting, Financial Reporting Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-accounting-financial-reporting-specialization/",
+          "outside": 0,
+          "university": 33,
+          "total": 33,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Accounting, Management Accounting Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-accounting-management-accounting-specialization/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Accounting, Taxation Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-accounting-taxation-specialization/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Marketing, Digital Marketing Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-marketing-digital-marketing-specialization/",
+          "outside": 0,
+          "university": 33,
+          "total": 33,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Marketing, Marketing Analytics Specialization",
+          "path": "/degree-plans/wgu-master-of-science-in-marketing-marketing-analytics-specialization/",
+          "outside": 0,
+          "university": 34,
+          "total": 34,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Computer Science – Artificial Intelligence and Machine Learning",
+          "path": "/degree-plans/wgu-master-of-science-computer-science-artificial-intelligence-and-machine-learning/",
+          "outside": 0,
+          "university": 31,
+          "total": 31,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Computer Science – Computing Systems",
+          "path": "/degree-plans/wgu-master-of-science-computer-science-computing-systems/",
+          "outside": 0,
+          "university": 31,
+          "total": 31,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Curriculum and Instruction",
+          "path": "/degree-plans/wgu-master-of-science-curriculum-and-instruction/",
+          "outside": 0,
+          "university": 32,
+          "total": 32,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Cybersecurity and Information Assurance",
+          "path": "/degree-plans/wgu-master-of-science-cybersecurity-and-information-assurance/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Data Analytics – Data Engineering",
+          "path": "/degree-plans/wgu-master-of-science-data-analytics-data-engineering/",
+          "outside": 0,
+          "university": 32,
+          "total": 32,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Data Analytics – Data Science",
+          "path": "/degree-plans/wgu-master-of-science-data-analytics-data-science/",
+          "outside": 0,
+          "university": 32,
+          "total": 32,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Data Analytics – Decision Process Engineering",
+          "path": "/degree-plans/wgu-master-of-science-data-analytics-decision-process-engineering/",
+          "outside": 0,
+          "university": 33,
+          "total": 33,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Human Resource Management",
+          "path": "/degree-plans/wgu-master-of-science-human-resource-management/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Information Technology",
+          "path": "/degree-plans/wgu-master-of-science-information-technology/",
+          "outside": 0,
+          "university": 32,
+          "total": 32,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Information Technology Product Management",
+          "path": "/degree-plans/wgu-master-of-science-information-technology-product-management/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Management and Leadership",
+          "path": "/degree-plans/wgu-master-of-science-management-and-leadership/",
+          "outside": 0,
+          "university": 31,
+          "total": 31,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Software Engineering – AI Engineering",
+          "path": "/degree-plans/wgu-master-of-science-software-engineering-ai-engineering/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Software Engineering – DevOps Engineering",
+          "path": "/degree-plans/wgu-master-of-science-software-engineering-devops-engineering/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science, Software Engineering – Domain-Driven Design",
+          "path": "/degree-plans/wgu-master-of-science-software-engineering-domain-driven-design/",
+          "outside": 0,
+          "university": 30,
+          "total": 30,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "MBA Healthcare Administration",
+          "path": "/degree-plans/wgu-mba-healthcare-administration/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "MBA Information Technology Management",
+          "path": "/degree-plans/wgu-mba-information-technology-management/",
+          "outside": 0,
+          "university": 35,
+          "total": 35,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Project Management – B.S.",
+          "path": "/degree-plans/wgu-project-management/",
+          "outside": 63,
+          "university": 57,
+          "total": 120,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology – B.S.",
+          "path": "/degree-plans/wgu-psychology/",
+          "outside": 40,
+          "university": 66,
+          "total": 106,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Public Health – B.S.",
+          "path": "/degree-plans/wgu-public-health/",
+          "outside": 29,
+          "university": 75,
+          "total": 104,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Software Engineering",
+          "path": "/degree-plans/wgu-software-engineering/",
+          "outside": 61,
+          "university": 59,
+          "total": 120,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "Supply Chain and Operations Management – B.S.",
+          "path": "/degree-plans/wgu-supply-chain-and-operations-management/",
+          "outside": 61,
+          "university": 49,
+          "total": 110,
+          "unit": "competency units",
+          "format": "Online"
+        },
+        {
+          "title": "User Experience Design – B.S.",
+          "path": "/degree-plans/wgu-user-experience-design/",
+          "outside": 63,
+          "university": 52,
+          "total": 115,
+          "unit": "competency units",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Liberty University",
+      "shortName": "Liberty",
+      "schoolPath": "/schools/liberty-university/",
+      "plansPath": "/programs.html?school=Liberty%20University",
+      "publishedPlanCount": 29,
+      "unit": "semester credits",
+      "outsideMin": 32,
+      "outsideMax": 90,
+      "universityMin": 21,
+      "universityMax": 60,
+      "residency": [
+        15,
+        30
+      ],
+      "residencyLabel": "15–30 semester credits",
+      "transferCeiling": [
+        45,
+        90
+      ],
+      "transferCeilingLabel": "45–90 semester credits",
+      "equivalencyCount": 3563,
+      "providers": [
+        "Brightpoint Community College",
+        "Christian Leaders Institute",
+        "CLEP",
+        "Community Christian College",
+        "DSST",
+        "Sophia",
+        "StraighterLine",
+        "Study.com",
+        "Virginia Peninsula Community College",
+        "Virginia Western Community College",
+        "Wytheville Community College"
+      ],
+      "checkedOn": "2026-12-18",
+      "plans": [
+        {
+          "title": "Accounting (A.A.) — Online",
+          "path": "/degree-plans/liberty-accounting-aa-online-univ104/",
+          "outside": 39,
+          "university": 24,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Apologetics (A.A.) — Online",
+          "path": "/degree-plans/liberty-apologetics-aa-online-univ104/",
+          "outside": 32,
+          "university": 31,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Business (A.A.) — Online",
+          "path": "/degree-plans/liberty-business-aa-online-univ104/",
+          "outside": 39,
+          "university": 24,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Business Administration & Data Analysis",
+          "path": "/degree-plans/liberty-business-residential/",
+          "outside": 83,
+          "university": 37,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "On campus"
+        },
+        {
+          "title": "Business Administration & Data Analysis (B.S.) — Finance — Online",
+          "path": "/degree-plans/liberty-business-finance-bs-online/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Business Administration & Data Analysis (B.S.) — Human Resource Management — Online",
+          "path": "/degree-plans/liberty-business-hrm-bs-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Business Administration & Data Analysis (B.S.) — Marketing Analytics — Online",
+          "path": "/degree-plans/liberty-business-marketing-analytics-bs-online/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Criminal Justice — on campus",
+          "path": "/degree-plans/liberty-criminal-justice-residential/",
+          "outside": 74,
+          "university": 46,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "On campus"
+        },
+        {
+          "title": "Criminal Justice — online",
+          "path": "/degree-plans/liberty-criminal-justice-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Criminal Justice (A.A.) — Online",
+          "path": "/degree-plans/liberty-criminal-justice-aa-online-univ104/",
+          "outside": 39,
+          "university": 24,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Criminal Justice (B.S.) — Homeland Security — Online",
+          "path": "/degree-plans/liberty-criminal-justice-homeland-security-bs-online/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Healthcare Administration (B.S.) — Online",
+          "path": "/degree-plans/liberty-healthcare-administration-bs-online/",
+          "outside": 81,
+          "university": 39,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "History (B.S.) — Online",
+          "path": "/degree-plans/liberty-history-bs-online/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Human Services (B.S.) — Online",
+          "path": "/degree-plans/liberty-human-services-bs-online/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Information Systems (B.S.) — Online",
+          "path": "/degree-plans/liberty-information-systems-bs-online/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Interdisciplinary Studies (A.A.) — Online",
+          "path": "/degree-plans/liberty-interdisciplinary-aa-online/",
+          "outside": 39,
+          "university": 21,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Interdisciplinary Studies (B.S.) — Online",
+          "path": "/degree-plans/liberty-interdisciplinary-studies-bs-online/",
+          "outside": 90,
+          "university": 30,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Paralegal Studies (B.S.) — Online",
+          "path": "/degree-plans/liberty-paralegal-studies-bs-online/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Political Science (B.S.) — Online",
+          "path": "/degree-plans/liberty-political-science-bs-online/",
+          "outside": 63,
+          "university": 57,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (A.A.) — Online",
+          "path": "/degree-plans/liberty-psychology-aa-online-univ104/",
+          "outside": 39,
+          "university": 24,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Addictions & Recovery — Online",
+          "path": "/degree-plans/liberty-psychology-addictions-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Christian Counseling — Online",
+          "path": "/degree-plans/liberty-psychology-christian-counseling-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Criminal Psychology — Online",
+          "path": "/degree-plans/liberty-psychology-criminal-psychology-online/",
+          "outside": 63,
+          "university": 57,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Crisis Counseling — Online",
+          "path": "/degree-plans/liberty-psychology-crisis-counseling-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Developmental Psychology — Online",
+          "path": "/degree-plans/liberty-psychology-developmental-psychology-online/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Military Resilience — Online",
+          "path": "/degree-plans/liberty-psychology-military-resilience-online/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Online",
+          "path": "/degree-plans/liberty-psychology-bs-online/",
+          "outside": 81,
+          "university": 39,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Psychology (B.S.) — Residential",
+          "path": "/degree-plans/liberty-psychology-bs-residential/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "On campus"
+        },
+        {
+          "title": "Religion (A.A.) — Online",
+          "path": "/degree-plans/liberty-religion-aa-online-univ104/",
+          "outside": 35,
+          "university": 28,
+          "total": 63,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Southern New Hampshire University",
+      "shortName": "SNHU",
+      "schoolPath": "/schools/southern-new-hampshire-university/",
+      "plansPath": "/programs.html?school=Southern%20New%20Hampshire%20University",
+      "publishedPlanCount": 25,
+      "unit": "semester credits",
+      "outsideMin": 30,
+      "outsideMax": 90,
+      "universityMin": 24,
+      "universityMax": 57,
+      "residency": [
+        15,
+        30
+      ],
+      "residencyLabel": "15–30 semester credits",
+      "transferCeiling": [
+        45,
+        90
+      ],
+      "transferCeilingLabel": "45–90 semester credits",
+      "equivalencyCount": 803,
+      "providers": [
+        "CLEP",
+        "Sophia",
+        "StraighterLine",
+        "Study.com",
+        "UPI Study"
+      ],
+      "checkedOn": "2026-12-07",
+      "plans": [
+        {
+          "title": "Associate of Science in Accounting",
+          "path": "/degree-plans/snhu-as-accounting/",
+          "outside": 33,
+          "university": 27,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Science in Business Administration",
+          "path": "/degree-plans/snhu-as-business-administration/",
+          "outside": 36,
+          "university": 24,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Science in Cybersecurity",
+          "path": "/degree-plans/snhu-as-cybersecurity/",
+          "outside": 33,
+          "university": 27,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Science in Finance",
+          "path": "/degree-plans/snhu-as-finance/",
+          "outside": 30,
+          "university": 30,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Science in Marketing",
+          "path": "/degree-plans/snhu-as-marketing/",
+          "outside": 33,
+          "university": 27,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Communication",
+          "path": "/degree-plans/snhu-ba-communication/",
+          "outside": 78,
+          "university": 42,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in English",
+          "path": "/degree-plans/snhu-ba-english/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in History",
+          "path": "/degree-plans/snhu-ba-history/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Human Services",
+          "path": "/degree-plans/snhu-ba-human-services/",
+          "outside": 63,
+          "university": 57,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Psychology",
+          "path": "/degree-plans/snhu-ba-psychology/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Sociology",
+          "path": "/degree-plans/snhu-ba-sociology/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Accounting",
+          "path": "/degree-plans/snhu-bs-accounting/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business Administration",
+          "path": "/degree-plans/snhu-bs-business-administration/",
+          "outside": 90,
+          "university": 30,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Computer Science",
+          "path": "/degree-plans/snhu-bs-computer-science/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Criminal Justice",
+          "path": "/degree-plans/snhu-bs-criminal-justice/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Cybersecurity",
+          "path": "/degree-plans/snhu-bs-cybersecurity/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Data Analytics",
+          "path": "/degree-plans/snhu-bs-data-analytics/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Finance",
+          "path": "/degree-plans/snhu-bs-finance/",
+          "outside": 78,
+          "university": 42,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Health Sciences",
+          "path": "/degree-plans/snhu-bs-health-sciences/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Healthcare Administration",
+          "path": "/degree-plans/snhu-bs-healthcare-administration/",
+          "outside": 63,
+          "university": 57,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Human Resource Management",
+          "path": "/degree-plans/snhu-bs-human-resource-management/",
+          "outside": 81,
+          "university": 39,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Information Technologies",
+          "path": "/degree-plans/snhu-bs-information-technologies/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Marketing",
+          "path": "/degree-plans/snhu-bs-marketing/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Operations Management",
+          "path": "/degree-plans/snhu-bs-operations-management/",
+          "outside": 81,
+          "university": 39,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Sport Management",
+          "path": "/degree-plans/snhu-bs-sport-management/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "University of Maryland Global Campus",
+      "shortName": "University of Maryland Global Campus",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=University%20of%20Maryland%20Global%20Campus",
+      "publishedPlanCount": 17,
+      "unit": "semester credits",
+      "outsideMin": 61,
+      "outsideMax": 88,
+      "universityMin": 32,
+      "universityMax": 59,
+      "residency": [
+        30
+      ],
+      "residencyLabel": "30 semester credits",
+      "transferCeiling": [
+        90
+      ],
+      "transferCeilingLabel": "90 semester credits",
+      "equivalencyCount": 51,
+      "providers": [
+        "Sophia",
+        "Study.com"
+      ],
+      "checkedOn": "2026-12-07",
+      "plans": [
+        {
+          "title": "Bachelor of Arts in Communication Studies",
+          "path": "/degree-plans/umgc-bachelor-of-arts-in-communication-studies/",
+          "outside": 82,
+          "university": 38,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in History",
+          "path": "/degree-plans/umgc-bachelor-of-arts-in-history/",
+          "outside": 88,
+          "university": 32,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Accounting",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-accounting/",
+          "outside": 79,
+          "university": 41,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Artificial Intelligence — AI Applications",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-artificial-intelligence-ai-applications/",
+          "outside": 86,
+          "university": 34,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business Administration and Management",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-business-administration-and-management/",
+          "outside": 61,
+          "university": 59,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Computer Information Systems",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-computer-information-systems/",
+          "outside": 88,
+          "university": 32,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Computer Science",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-computer-science/",
+          "outside": 86,
+          "university": 34,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Criminal Justice",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-criminal-justice/",
+          "outside": 85,
+          "university": 35,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Cybersecurity Management and Policy",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-cybersecurity-management-and-policy/",
+          "outside": 88,
+          "university": 32,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Cybersecurity Technology",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-cybersecurity-technology/",
+          "outside": 82,
+          "university": 38,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Data Science",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-data-science/",
+          "outside": 79,
+          "university": 41,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Finance",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-finance/",
+          "outside": 61,
+          "university": 59,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Health Services Management",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-health-services-management/",
+          "outside": 73,
+          "university": 47,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Human Resource Management",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-human-resource-management/",
+          "outside": 79,
+          "university": 41,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Marketing",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-marketing/",
+          "outside": 79,
+          "university": 41,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Psychology",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-psychology/",
+          "outside": 88,
+          "university": 32,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Social Science",
+          "path": "/degree-plans/umgc-bachelor-of-science-in-social-science/",
+          "outside": 88,
+          "university": 32,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Excelsior University",
+      "shortName": "Excelsior",
+      "schoolPath": "/schools/excelsior-university/",
+      "plansPath": "/programs.html?school=Excelsior%20University",
+      "publishedPlanCount": 11,
+      "unit": "semester credits",
+      "outsideMin": 60,
+      "outsideMax": 90,
+      "universityMin": 30,
+      "universityMax": 60,
+      "residency": [
+        7
+      ],
+      "residencyLabel": "7 semester credits",
+      "transferCeiling": [
+        113
+      ],
+      "transferCeilingLabel": "113 semester credits",
+      "equivalencyCount": 701,
+      "providers": [
+        "Sophia",
+        "StraighterLine",
+        "Study.com"
+      ],
+      "checkedOn": "2026-11-20",
+      "plans": [
+        {
+          "title": "Bachelor of Professional Studies in Business and Management",
+          "path": "/degree-plans/excelsior-bps-business-and-management/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business (Accounting)",
+          "path": "/degree-plans/excelsior-bs-business-accounting/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business (Finance)",
+          "path": "/degree-plans/excelsior-bs-business-finance/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business (Human Resources Management)",
+          "path": "/degree-plans/excelsior-bs-business-human-resources-management/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business (Marketing)",
+          "path": "/degree-plans/excelsior-bs-business-marketing/",
+          "outside": 84,
+          "university": 36,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business (No Concentration)",
+          "path": "/degree-plans/excelsior-bs-business-no-concentration/",
+          "outside": 87,
+          "university": 33,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Criminal Justice (No Concentration)",
+          "path": "/degree-plans/excelsior-bs-criminal-justice-no-concentration/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Health Sciences (No Concentration)",
+          "path": "/degree-plans/excelsior-bs-health-sciences-no-concentration/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Liberal Arts (No Concentration)",
+          "path": "/degree-plans/excelsior-bs-liberal-arts-no-concentration/",
+          "outside": 90,
+          "university": 30,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in National Security (No Concentration)",
+          "path": "/degree-plans/excelsior-bs-national-security-no-concentration/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Psychology",
+          "path": "/degree-plans/excelsior-bs-psychology/",
+          "outside": 78,
+          "university": 42,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Purdue University Global",
+      "shortName": "Purdue Global",
+      "schoolPath": "/schools/purdue-global/",
+      "plansPath": "/programs.html?school=Purdue%20University%20Global",
+      "publishedPlanCount": 10,
+      "unit": "quarter credits",
+      "outsideMin": 90,
+      "outsideMax": 130,
+      "universityMin": 50,
+      "universityMax": 90,
+      "residency": [
+        45
+      ],
+      "residencyLabel": "45 quarter credits",
+      "transferCeiling": [
+        135
+      ],
+      "transferCeilingLabel": "135 quarter credits",
+      "equivalencyCount": 130,
+      "providers": [
+        "CLEP",
+        "DSST"
+      ],
+      "checkedOn": "2026-12-18",
+      "plans": [
+        {
+          "title": "Bachelor of Science in Accounting and Analytics",
+          "path": "/degree-plans/purdue-global-bs-accounting-and-analytics/",
+          "outside": 90,
+          "university": 90,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Aviation Management",
+          "path": "/degree-plans/purdue-global-bs-aviation-management/",
+          "outside": 95,
+          "university": 85,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Business Administration",
+          "path": "/degree-plans/purdue-global-bs-business-administration/",
+          "outside": 95,
+          "university": 85,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Communication",
+          "path": "/degree-plans/purdue-global-bs-communication/",
+          "outside": 90,
+          "university": 90,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Cybersecurity",
+          "path": "/degree-plans/purdue-global-bs-cybersecurity/",
+          "outside": 90,
+          "university": 90,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Health Care Administration",
+          "path": "/degree-plans/purdue-global-bs-health-care-administration/",
+          "outside": 105,
+          "university": 75,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Human Resource Management",
+          "path": "/degree-plans/purdue-global-bs-human-resource-management/",
+          "outside": 95,
+          "university": 85,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Organizational Management",
+          "path": "/degree-plans/purdue-global-bs-organizational-management/",
+          "outside": 130,
+          "university": 50,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Professional Studies",
+          "path": "/degree-plans/purdue-global-bs-professional-studies/",
+          "outside": 115,
+          "university": 65,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Sustainability",
+          "path": "/degree-plans/purdue-global-bs-sustainability/",
+          "outside": 125,
+          "university": 55,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Thomas Edison State University",
+      "shortName": "TESU",
+      "schoolPath": "/schools/thomas-edison-state-university/",
+      "plansPath": "/programs.html?school=Thomas%20Edison%20State%20University",
+      "publishedPlanCount": 9,
+      "unit": "semester credits",
+      "outsideMin": 66,
+      "outsideMax": 75,
+      "universityMin": 45,
+      "universityMax": 54,
+      "residency": [
+        15
+      ],
+      "residencyLabel": "15 semester credits",
+      "transferCeiling": [
+        105
+      ],
+      "transferCeilingLabel": "105 semester credits",
+      "equivalencyCount": 917,
+      "providers": [
+        "CLEP",
+        "Sophia",
+        "Study.com",
+        "UPI Study"
+      ],
+      "checkedOn": "2026-11-27",
+      "plans": [
+        {
+          "title": "B.A. in English",
+          "path": "/degree-plans/tesu-ba-english/",
+          "outside": 66,
+          "university": 54,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.A. in Humanities — Liberal Studies",
+          "path": "/degree-plans/tesu-ba-liberal-studies/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.A. in Psychology",
+          "path": "/degree-plans/tesu-ba-psychology/",
+          "outside": 75,
+          "university": 45,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S. in Computer Information Systems",
+          "path": "/degree-plans/tesu-bs-computer-information-systems/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S. in General Management",
+          "path": "/degree-plans/tesu-bs-general-management/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S. in Healthcare Management",
+          "path": "/degree-plans/tesu-bs-healthcare-management/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S.B.A. in Accounting",
+          "path": "/degree-plans/tesu-bsba-accounting/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S.B.A. in Finance",
+          "path": "/degree-plans/tesu-bsba-finance/",
+          "outside": 69,
+          "university": 51,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S.B.A. in Human Resources/Organizational Management",
+          "path": "/degree-plans/tesu-bsba-human-resources-organizational-management/",
+          "outside": 72,
+          "university": 48,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "University of Maine at Presque Isle",
+      "shortName": "UMPI",
+      "schoolPath": "/schools/university-of-maine-at-presque-isle/",
+      "plansPath": "/programs.html?school=University%20of%20Maine%20at%20Presque%20Isle",
+      "publishedPlanCount": 7,
+      "unit": "semester credits",
+      "outsideMin": 0,
+      "outsideMax": 42,
+      "universityMin": 36,
+      "universityMax": 87,
+      "residency": [
+        30
+      ],
+      "residencyLabel": "30 semester credits",
+      "transferCeiling": [
+        6,
+        90
+      ],
+      "transferCeilingLabel": "6–90 semester credits",
+      "equivalencyCount": 37,
+      "providers": [
+        "CLEP",
+        "Sophia",
+        "Study.com"
+      ],
+      "checkedOn": "2026-12-19",
+      "plans": [
+        {
+          "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
+          "path": "/degree-plans/umpi-ba-business-accounting/",
+          "outside": 33,
+          "university": 87,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
+          "path": "/degree-plans/umpi-ba-business-leadership/",
+          "outside": 33,
+          "university": 87,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
+          "path": "/degree-plans/umpi-ba-business-marketing/",
+          "outside": 33,
+          "university": 87,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
+          "path": "/degree-plans/umpi-ba-business-project-management/",
+          "outside": 33,
+          "university": 87,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Criminal Justice",
+          "path": "/degree-plans/umpi-ba-criminal-justice/",
+          "outside": 36,
+          "university": 84,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Arts in Psychology — General Concentration",
+          "path": "/degree-plans/umpi-ba-psychology/",
+          "outside": 42,
+          "university": 78,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Arts in Organizational Leadership (MAOL) — YourPace",
+          "path": "/degree-plans/umpi-maol-yourpace/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "American Public University",
+      "shortName": "American Public University",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=American%20Public%20University",
+      "publishedPlanCount": 4,
+      "unit": "semester credits",
+      "outsideMin": 30,
+      "outsideMax": 60,
+      "universityMin": 30,
+      "universityMax": 60,
+      "residency": [
+        15,
+        30
+      ],
+      "residencyLabel": "15–30 semester credits",
+      "transferCeiling": [
+        45,
+        90
+      ],
+      "transferCeilingLabel": "45–90 semester credits",
+      "equivalencyCount": 21,
+      "providers": [
+        "Sophia"
+      ],
+      "checkedOn": "2026-12-07",
+      "plans": [
+        {
+          "title": "Associate of Arts in Business Administration",
+          "path": "/degree-plans/apus-associate-of-arts-in-business-administration-reviewed-2026/",
+          "outside": 30,
+          "university": 30,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Arts in Criminal Justice",
+          "path": "/degree-plans/apus-associate-of-arts-in-criminal-justice-reviewed-2026/",
+          "outside": 30,
+          "university": 30,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Associate of Science in Cybersecurity",
+          "path": "/degree-plans/apus-associate-of-science-in-cybersecurity-reviewed-2026/",
+          "outside": 30,
+          "university": 30,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Bachelor of Science in Sports Management",
+          "path": "/degree-plans/apus-bachelor-of-science-in-sports-management/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "University of Phoenix",
+      "shortName": "University of Phoenix",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=University%20of%20Phoenix",
+      "publishedPlanCount": 4,
+      "unit": "semester credits / competency units",
+      "outsideMin": 0,
+      "outsideMax": 0,
+      "universityMin": 33,
+      "universityMax": 36,
+      "residency": [
+        33,
+        36
+      ],
+      "residencyLabel": "33–36 semester credits / competency units",
+      "transferCeiling": [
+        0
+      ],
+      "transferCeilingLabel": "0 semester credits / competency units",
+      "equivalencyCount": 0,
+      "providers": [],
+      "checkedOn": "2026-12-01",
+      "plans": [
+        {
+          "title": "Master of Business Administration (Competency Based-CB)",
+          "path": "/degree-plans/phoenix-cb-mba/",
+          "outside": 0,
+          "university": 33,
+          "total": 33,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Health Administration (Competency Based-CB)",
+          "path": "/degree-plans/phoenix-cb-mha/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Information Systems (Competency Based-CB)",
+          "path": "/degree-plans/phoenix-cb-mis/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "Master of Science in Psychology (Direct Assessment)",
+          "path": "/degree-plans/phoenix-da-ms-psychology/",
+          "outside": 0,
+          "university": 36,
+          "total": 36,
+          "unit": "competency units",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Walden University",
+      "shortName": "Walden University",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=Walden%20University",
+      "publishedPlanCount": 4,
+      "unit": "quarter credits",
+      "outsideMin": 5,
+      "outsideMax": 95,
+      "universityMin": 86,
+      "universityMax": 175,
+      "residency": [
+        45
+      ],
+      "residencyLabel": "45 quarter credits",
+      "transferCeiling": [
+        135
+      ],
+      "transferCeilingLabel": "135 quarter credits",
+      "equivalencyCount": 72,
+      "providers": [
+        "Sophia"
+      ],
+      "checkedOn": "2026-12-06",
+      "plans": [
+        {
+          "title": "BS in Business Administration",
+          "path": "/degree-plans/walden-university-bs-business-administration/",
+          "outside": 95,
+          "university": 86,
+          "total": 181,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "BS in Criminal Justice (Tempo Learning®)",
+          "path": "/degree-plans/walden-university-bs-criminal-justice-tempo/",
+          "outside": 5,
+          "university": 175,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "BS in Early Childhood Studies (Tempo Learning®)",
+          "path": "/degree-plans/walden-university-bs-early-childhood-studies-tempo/",
+          "outside": 10,
+          "university": 170,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        },
+        {
+          "title": "BS in Public Health (Tempo Learning®)",
+          "path": "/degree-plans/walden-university-bs-public-health-tempo/",
+          "outside": 5,
+          "university": 175,
+          "total": 180,
+          "unit": "quarter credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Columbia Southern University",
+      "shortName": "Columbia Southern University",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=Columbia%20Southern%20University",
+      "publishedPlanCount": 3,
+      "unit": "semester credits",
+      "outsideMin": 45,
+      "outsideMax": 60,
+      "universityMin": 15,
+      "universityMax": 60,
+      "residency": [
+        15,
+        30
+      ],
+      "residencyLabel": "15–30 semester credits",
+      "transferCeiling": [
+        45,
+        90
+      ],
+      "transferCeilingLabel": "45–90 semester credits",
+      "equivalencyCount": 37,
+      "providers": [
+        "Sophia",
+        "StraighterLine",
+        "Study.com"
+      ],
+      "checkedOn": "2026-12-07",
+      "plans": [
+        {
+          "title": "A.S. Business",
+          "path": "/degree-plans/columbia-southern-a-s-business-reviewed-2026/",
+          "outside": 45,
+          "university": 15,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "A.S. Information Technology",
+          "path": "/degree-plans/columbia-southern-a-s-information-technology-reviewed-2026/",
+          "outside": 45,
+          "university": 15,
+          "total": 60,
+          "unit": "semester credits",
+          "format": "Online"
+        },
+        {
+          "title": "B.S. Business Administration – Sport Management",
+          "path": "/degree-plans/columbia-southern-b-s-business-administration-sport-management/",
+          "outside": 60,
+          "university": 60,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "University of Arizona Global Campus",
+      "shortName": "University of Arizona Global Campus",
+      "schoolPath": null,
+      "plansPath": "/programs.html?school=University%20of%20Arizona%20Global%20Campus",
+      "publishedPlanCount": 1,
+      "unit": "semester credits",
+      "outsideMin": 90,
+      "outsideMax": 90,
+      "universityMin": 30,
+      "universityMax": 30,
+      "residency": [
+        30
+      ],
+      "residencyLabel": "30 semester credits",
+      "transferCeiling": [
+        90
+      ],
+      "transferCeilingLabel": "90 semester credits",
+      "equivalencyCount": 245,
+      "providers": [
+        "Sophia"
+      ],
+      "checkedOn": "2026-12-01",
+      "plans": [
+        {
+          "title": "Bachelor of Arts in Business Administration",
+          "path": "/degree-plans/uagc-ba-business-administration/",
+          "outside": 90,
+          "university": 30,
+          "total": 120,
+          "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    }
+  ]
+}
