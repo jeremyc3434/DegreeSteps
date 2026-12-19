@@ -2,7 +2,7 @@
   "kind": "school-transfer-map-index",
   "version": 1,
   "totalSchools": 13,
-  "totalPublishedPlans": 168,
+  "totalPublishedPlans": 174,
   "totalEquivalencies": 6740,
   "schools": [
     {
@@ -336,15 +336,24 @@
       "schoolSlug": "umpi",
       "schoolName": "University of Maine at Presque Isle",
       "creditSystem": "semester",
-      "latestCheckedOn": "2026-11-25",
+      "latestCheckedOn": "2026-12-19",
       "pathwayKitDir": "content/pathway-kits/umpi",
-      "publishedPlanCount": 1,
+      "publishedPlanCount": 7,
       "equivalencyCount": 0,
-      "genEdCourseCount": 0,
+      "genEdCourseCount": 17,
       "levels": [
+        "bachelor",
         "master"
       ],
       "policiesByLevel": {
+        "bachelor": {
+          "planCount": 6,
+          "totalCredits": 120,
+          "externalMaxCredits": 90,
+          "alternativeMaxCredits": 30,
+          "institutionMinCredits": 30,
+          "majorInstitutionFraction": null
+        },
         "master": {
           "planCount": 1,
           "totalCredits": 36,
