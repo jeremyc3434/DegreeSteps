@@ -1,7 +1,7 @@
 {
   "schemaRevision": "provider-coverage-v1",
-  "revision": "provider-coverage-v1:8fb757f52a2b2b60e2415810f0bf0612b9ee89e2ee378022ddd220206025c6c7",
-  "registryRevision": "academic-v1:378c88a63a5c8949e9f2bd5e823b58210a1efce829cfe9c7148d90b75320e2f0",
+  "revision": "provider-coverage-v1:b30af5443b6f23eea6355a9ad184360339e5333e0c6ef61021260b8b8597f042",
+  "registryRevision": "academic-v1:fabac084df47fdc4c830fd1e09c83d9c193a7fa9f9c0d9102764bfd93ef0956e",
   "asOf": "2026-12-19",
   "privateStudentRecordsIncluded": false,
   "runtimeAiCalls": 0,
@@ -242,19 +242,19 @@
       "receivingClaims": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 143,
-        "total": 143
+        "unresolved": 155,
+        "total": 155
       },
       "placements": {
         "institutionSourceBound": 0,
         "providerPublished": 0,
-        "unresolved": 1552,
-        "total": 1552
+        "unresolved": 1595,
+        "total": 1595
       },
-      "modelsWithOptions": 86,
+      "modelsWithOptions": 92,
       "modelsEnabledByDefault": 71,
-      "publicationReadyAlternativeModels": 65,
-      "publicationReadyBaselineModels": 19,
+      "publicationReadyAlternativeModels": 71,
+      "publicationReadyBaselineModels": 24,
       "assessment": {
         "knownIndexedIdentities": 36,
         "unknownIndexedIdentities": 17
@@ -985,19 +985,19 @@
       "receivingClaims": {
         "institutionSourceBound": 540,
         "providerPublished": 665,
-        "unresolved": 472,
-        "total": 1677
+        "unresolved": 485,
+        "total": 1690
       },
       "placements": {
         "institutionSourceBound": 2415,
         "providerPublished": 2865,
-        "unresolved": 6039,
-        "total": 11319
+        "unresolved": 6093,
+        "total": 11373
       },
-      "modelsWithOptions": 234,
+      "modelsWithOptions": 240,
       "modelsEnabledByDefault": 188,
-      "publicationReadyAlternativeModels": 124,
-      "publicationReadyBaselineModels": 117,
+      "publicationReadyAlternativeModels": 130,
+      "publicationReadyBaselineModels": 123,
       "assessment": {
         "knownIndexedIdentities": 98,
         "unknownIndexedIdentities": 69
@@ -1062,19 +1062,19 @@
       "receivingClaims": {
         "institutionSourceBound": 516,
         "providerPublished": 6,
-        "unresolved": 764,
-        "total": 1286
+        "unresolved": 772,
+        "total": 1294
       },
       "placements": {
         "institutionSourceBound": 1151,
         "providerPublished": 79,
-        "unresolved": 7393,
-        "total": 8623
+        "unresolved": 7427,
+        "total": 8657
       },
-      "modelsWithOptions": 128,
+      "modelsWithOptions": 134,
       "modelsEnabledByDefault": 85,
-      "publicationReadyAlternativeModels": 115,
-      "publicationReadyBaselineModels": 108,
+      "publicationReadyAlternativeModels": 121,
+      "publicationReadyBaselineModels": 110,
       "assessment": {
         "knownIndexedIdentities": 168,
         "unknownIndexedIdentities": 14
@@ -1545,10 +1545,10 @@
   ],
   "inputFingerprints": {
     "directory": "a4bd6cdae87e58f807cc6b59adb8ef3d3dcb88870e234432b61d282638b79a42",
-    "courseCatalogs": "4bb6c8b604853bc810e8a10b6b95045586668f9525cfface678ba1c75412f69f",
-    "models": "906fd90df0c19c0fb5aad231b2324388fa6b1bd3f5c48cb99dea637aa6823fdb",
-    "publication": "ac589b4b13f3a62810d89d34b4ab8d470cc47331af967251417baa86de436288",
-    "baselines": "81d1ff92ddbfa1b74ca79ce6f90abd91adced9f4e9a7f6314748ff66d4fd48c7",
+    "courseCatalogs": "1907bb99d1dc5605886116885eb07c338b3a2be17e5eef112461176a5298de24",
+    "models": "e5d8ee535ec1610b4f58afaf26127a3e914df78999511dc9deade40d825a0189",
+    "publication": "125b91424637bdea3aed829f7efe00fd0c1d44cbb8fcc446eef42a57b22f8b07",
+    "baselines": "2cf3c9cb32df3a10689faa0083bcaaed9709f3d7c3ffc7eba40bc19eccbcf9e0",
     "rates": "e6c9303903249c88fef91c8468d1f342c1fff114983071b4671aae871d2fb99e",
     "assessment": "a8fa43c6dd65d81c7be2557d34d3ab63e4cb0e7e23429377fdd0d59d2ad59d34"
   }

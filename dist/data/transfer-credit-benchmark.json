@@ -5,7 +5,7 @@
   "dataPath": "/data/transfer-credit-benchmark.json",
   "schoolCount": 13,
   "publishedPlanCount": 174,
-  "equivalencyCount": 6740,
+  "equivalencyCount": 6777,
   "providers": [
     "Brightpoint Community College",
     "Christian Leaders Institute",
@@ -1642,9 +1642,9 @@
       "publishedPlanCount": 7,
       "unit": "semester credits",
       "outsideMin": 0,
-      "outsideMax": 0,
+      "outsideMax": 42,
       "universityMin": 36,
-      "universityMax": 120,
+      "universityMax": 87,
       "residency": [
         30
       ],
@@ -1654,15 +1654,19 @@
         90
       ],
       "transferCeilingLabel": "6–90 semester credits",
-      "equivalencyCount": 0,
-      "providers": [],
+      "equivalencyCount": 37,
+      "providers": [
+        "CLEP",
+        "Sophia",
+        "Study.com"
+      ],
       "checkedOn": "2026-12-19",
       "plans": [
         {
           "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
           "path": "/degree-plans/umpi-ba-business-accounting/",
-          "outside": 0,
-          "university": 120,
+          "outside": 33,
+          "university": 87,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"
@@ -1670,8 +1674,8 @@
         {
           "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
           "path": "/degree-plans/umpi-ba-business-leadership/",
-          "outside": 0,
-          "university": 120,
+          "outside": 33,
+          "university": 87,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"
@@ -1679,8 +1683,8 @@
         {
           "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
           "path": "/degree-plans/umpi-ba-business-marketing/",
-          "outside": 0,
-          "university": 120,
+          "outside": 33,
+          "university": 87,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"
@@ -1688,8 +1692,8 @@
         {
           "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
           "path": "/degree-plans/umpi-ba-business-project-management/",
-          "outside": 0,
-          "university": 120,
+          "outside": 33,
+          "university": 87,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"
@@ -1697,8 +1701,8 @@
         {
           "title": "Bachelor of Arts in Criminal Justice",
           "path": "/degree-plans/umpi-ba-criminal-justice/",
-          "outside": 0,
-          "university": 120,
+          "outside": 36,
+          "university": 84,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"
@@ -1706,8 +1710,8 @@
         {
           "title": "Bachelor of Arts in Psychology — General Concentration",
           "path": "/degree-plans/umpi-ba-psychology/",
-          "outside": 0,
-          "university": 120,
+          "outside": 42,
+          "university": 78,
           "total": 120,
           "unit": "semester credits",
           "format": "Online"

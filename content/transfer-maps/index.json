@@ -3,7 +3,7 @@
   "version": 1,
   "totalSchools": 13,
   "totalPublishedPlans": 174,
-  "totalEquivalencies": 6740,
+  "totalEquivalencies": 6777,
   "schools": [
     {
       "schoolSlug": "apus",
@@ -339,7 +339,7 @@
       "latestCheckedOn": "2026-12-19",
       "pathwayKitDir": "content/pathway-kits/umpi",
       "publishedPlanCount": 7,
-      "equivalencyCount": 0,
+      "equivalencyCount": 37,
       "genEdCourseCount": 17,
       "levels": [
         "bachelor",
@@ -350,7 +350,7 @@
           "planCount": 6,
           "totalCredits": 120,
           "externalMaxCredits": 90,
-          "alternativeMaxCredits": 30,
+          "alternativeMaxCredits": 90,
           "institutionMinCredits": 30,
           "majorInstitutionFraction": null
         },
@@ -363,7 +363,11 @@
           "majorInstitutionFraction": null
         }
       },
-      "providers": {},
+      "providers": {
+        "CLEP": 13,
+        "Sophia": 15,
+        "Study.com": 9
+      },
       "file": "content/transfer-maps/umpi.json"
     },
     {
