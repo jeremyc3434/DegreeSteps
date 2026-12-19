@@ -1204,6 +1204,88 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "credit_post_report_flags",
+    "columns": [
+      {
+        "name": "report_id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "reason",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "resolved_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "credit_post_reports",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "school_id",
+        "type": "text"
+      },
+      {
+        "name": "course_key",
+        "type": "text"
+      },
+      {
+        "name": "outcome",
+        "type": "text"
+      },
+      {
+        "name": "term_season",
+        "type": "text"
+      },
+      {
+        "name": "term_year",
+        "type": "integer"
+      },
+      {
+        "name": "term_other",
+        "type": "text"
+      },
+      {
+        "name": "note",
+        "type": "text"
+      },
+      {
+        "name": "review_status",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      },
+      {
+        "name": "deleted_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "curriculum_source_cache",
     "columns": [
       {
@@ -3322,6 +3404,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "credit_post_report_flags_queue",
+    "tbl_name": "credit_post_report_flags",
+    "sql": "CREATE INDEX `credit_post_report_flags_queue` ON `credit_post_report_flags` (`resolved_at`,`report_id`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_course",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_course` ON `credit_post_reports` (`course_key`,`deleted_at`,`review_status`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_queue",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_queue` ON `credit_post_reports` (`review_status`,`deleted_at`,`updated_at`,`id`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_scope",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_scope` ON `credit_post_reports` (`school_id`,`course_key`,`deleted_at`,`review_status`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_user_scope",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE UNIQUE INDEX `credit_post_reports_user_scope` ON `credit_post_reports` (`user_id`,`school_id`,`course_key`)"
+  },
+  {
+    "type": "index",
     "name": "curriculum_source_cache_expiry",
     "tbl_name": "curriculum_source_cache",
     "sql": "CREATE INDEX `curriculum_source_cache_expiry` ON `curriculum_source_cache` (`expires_at`)"
@@ -3886,6 +3998,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "sqlite_autoindex_credit_post_report_flags_1",
+    "tbl_name": "credit_post_report_flags",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_credit_post_reports_1",
+    "tbl_name": "credit_post_reports",
+    "sql": null
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_curriculum_source_cache_1",
     "tbl_name": "curriculum_source_cache",
     "sql": null
@@ -4422,7 +4546,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "community_rate_limits",
     "tbl_name": "community_rate_limits",
-    "sql": "CREATE TABLE `community_rate_limits` (\n\t`user_id` text NOT NULL,\n\t`action` text NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `action`),\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"community_rate_action\" CHECK(\"community_rate_limits\".\"action\" IN ('publish','comment','reaction','report','profile','moderation')),\n\tCONSTRAINT \"community_rate_positive\" CHECK(\"community_rate_limits\".\"count\">0)\n)"
+    "sql": "CREATE TABLE \"community_rate_limits\" (\n\t`user_id` text NOT NULL,\n\t`action` text NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `action`),\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"community_rate_action\" CHECK(\"community_rate_limits\".\"action\" IN ('publish','comment','reaction','report','profile','moderation','credit_post')),\n\tCONSTRAINT \"community_rate_positive\" CHECK(\"community_rate_limits\".\"count\">0)\n)"
   },
   {
     "type": "table",
@@ -4441,6 +4565,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "community_users",
     "tbl_name": "community_users",
     "sql": "CREATE TABLE `community_users` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`alias` text DEFAULT 'Community member' NOT NULL,\n\t`role` text DEFAULT 'member' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"community_user_alias_length\" CHECK(length(\"community_users\".\"alias\") BETWEEN 2 AND 40),\n\tCONSTRAINT \"community_user_role\" CHECK(\"community_users\".\"role\" IN ('member','moderator','owner'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "credit_post_report_flags",
+    "tbl_name": "credit_post_report_flags",
+    "sql": "CREATE TABLE `credit_post_report_flags` (\n\t`report_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`reason` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`resolved_at` integer,\n\tPRIMARY KEY(`report_id`, `user_id`),\n\tFOREIGN KEY (`report_id`) REFERENCES `credit_post_reports`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"credit_post_report_flag_reason_length\" CHECK(length(\"credit_post_report_flags\".\"reason\") BETWEEN 3 AND 1000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "credit_post_reports",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE TABLE `credit_post_reports` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`school_id` text NOT NULL,\n\t`course_key` text NOT NULL,\n\t`outcome` text NOT NULL,\n\t`term_season` text NOT NULL,\n\t`term_year` integer NOT NULL,\n\t`term_other` text,\n\t`note` text,\n\t`review_status` text DEFAULT 'visible' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`deleted_at` integer,\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"credit_post_reports_school\" CHECK(length(\"credit_post_reports\".\"school_id\") BETWEEN 1 AND 80 AND \"credit_post_reports\".\"school_id\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"credit_post_reports_course\" CHECK(length(\"credit_post_reports\".\"course_key\") BETWEEN 3 AND 122),\n\tCONSTRAINT \"credit_post_reports_outcome\" CHECK(\"credit_post_reports\".\"outcome\" IN ('posted','not_posted','partial')),\n\tCONSTRAINT \"credit_post_reports_season\" CHECK(\"credit_post_reports\".\"term_season\" IN ('fall','spring','summer','other')),\n\tCONSTRAINT \"credit_post_reports_year\" CHECK(\"credit_post_reports\".\"term_year\" BETWEEN 1990 AND 2100),\n\tCONSTRAINT \"credit_post_reports_other\" CHECK(\"credit_post_reports\".\"term_other\" IS NULL OR length(\"credit_post_reports\".\"term_other\") BETWEEN 1 AND 40),\n\tCONSTRAINT \"credit_post_reports_note\" CHECK(\"credit_post_reports\".\"note\" IS NULL OR length(\"credit_post_reports\".\"note\") BETWEEN 1 AND 280),\n\tCONSTRAINT \"credit_post_reports_review\" CHECK(\"credit_post_reports\".\"review_status\" IN ('visible','hidden'))\n)"
   },
   {
     "type": "table",
@@ -4694,4 +4830,4 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "tbl_name": "welcome_tokens",
     "sql": "CREATE TABLE `welcome_tokens` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`series_id` text NOT NULL,\n\t`stage` integer NOT NULL,\n\tFOREIGN KEY (`series_id`) REFERENCES `welcome_series`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"welcome_token\" CHECK(length(\"welcome_tokens\".\"token_hash\")=64 AND \"welcome_tokens\".\"token_hash\" NOT GLOB '*[^0-9a-f]*' AND \"welcome_tokens\".\"stage\" BETWEEN 0 AND 3)\n)"
   }
-].map(row=>Object.freeze(row)));
+].map(row=>Object.freeze({...row})));

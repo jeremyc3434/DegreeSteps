@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS community_reports (
 CREATE INDEX IF NOT EXISTS community_reports_queue ON community_reports(status, created_at DESC, id DESC);
 CREATE TABLE IF NOT EXISTS community_rate_limits (
   user_id TEXT NOT NULL REFERENCES community_users(id),
-  action TEXT NOT NULL CHECK(action IN ('publish','comment','reaction','report','profile','moderation')),
+  action TEXT NOT NULL CHECK(action IN ('publish','comment','reaction','report','profile','moderation','credit_post')),
   window_start INTEGER NOT NULL,
   count INTEGER NOT NULL CHECK(count > 0),
   PRIMARY KEY(user_id, action)
@@ -106,3 +106,31 @@ CREATE TABLE IF NOT EXISTS community_evidence_flags (
   PRIMARY KEY(evidence_id,user_id)
 );
 CREATE INDEX IF NOT EXISTS community_evidence_flags_queue ON community_evidence_flags(resolved_at,evidence_id);
+CREATE TABLE IF NOT EXISTS credit_post_reports (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES community_users(id),
+  school_id TEXT NOT NULL CHECK(length(school_id) BETWEEN 1 AND 80 AND school_id NOT GLOB '*[^a-z0-9-]*'),
+  course_key TEXT NOT NULL CHECK(length(course_key) BETWEEN 3 AND 122),
+  outcome TEXT NOT NULL CHECK(outcome IN ('posted','not_posted','partial')),
+  term_season TEXT NOT NULL CHECK(term_season IN ('fall','spring','summer','other')),
+  term_year INTEGER NOT NULL CHECK(term_year BETWEEN 1990 AND 2100),
+  term_other TEXT CHECK(term_other IS NULL OR length(term_other) BETWEEN 1 AND 40),
+  note TEXT CHECK(note IS NULL OR length(note) BETWEEN 1 AND 280),
+  review_status TEXT NOT NULL DEFAULT 'visible' CHECK(review_status IN ('visible','hidden')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted_at INTEGER,
+  UNIQUE(user_id, school_id, course_key)
+);
+CREATE INDEX IF NOT EXISTS credit_post_reports_scope ON credit_post_reports(school_id, course_key, deleted_at, review_status);
+CREATE INDEX IF NOT EXISTS credit_post_reports_course ON credit_post_reports(course_key, deleted_at, review_status);
+CREATE INDEX IF NOT EXISTS credit_post_reports_queue ON credit_post_reports(review_status, deleted_at, updated_at, id);
+CREATE TABLE IF NOT EXISTS credit_post_report_flags (
+  report_id TEXT NOT NULL REFERENCES credit_post_reports(id),
+  user_id TEXT NOT NULL REFERENCES community_users(id),
+  reason TEXT NOT NULL CHECK(length(reason) BETWEEN 3 AND 1000),
+  created_at INTEGER NOT NULL,
+  resolved_at INTEGER,
+  PRIMARY KEY(report_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS credit_post_report_flags_queue ON credit_post_report_flags(resolved_at, report_id);

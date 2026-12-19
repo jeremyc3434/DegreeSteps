@@ -20,7 +20,7 @@ function publicAuthor(authorId,alias,user) {
   return {alias:guide||alias,isYou:authorId===user?.id,...(guide?{kind:'degreesteps-guide'}:{})};
 }
 const starterOrigin = authorId => STARTER_GUIDES.has(authorId)?{origin:'degreesteps-starter'}:{};
-const LIMITS = { publish: 12, comment: 40, reaction: 120, report: 15, profile: 12, moderation: 120 };
+const LIMITS = { publish: 12, comment: 40, reaction: 120, report: 15, profile: 12, moderation: 120, credit_post: 12 };
 const WINDOW = 60 * 60 * 1000;
 class ApiError extends Error { constructor(status, message) { super(message); this.status = status; } }
 const fail = (status, message) => { throw new ApiError(status, message); };
@@ -423,6 +423,94 @@ async function evidenceResponse(db,scope,user,url) {
 function evidenceQuery(url,keys) {
   for (const key of url.searchParams.keys()) if (!keys.includes(key) || url.searchParams.getAll(key).length !== 1) fail(400,'Unsupported or repeated evidence query field.');
 }
+const CREDIT_POST_DISCLAIMER = 'Student reports. The school decides transfer credit.';
+const CREDIT_POST_PUBLIC = `r.deleted_at IS NULL AND r.review_status='visible' AND NOT EXISTS(SELECT 1 FROM credit_post_report_flags f WHERE f.report_id=r.id AND f.resolved_at IS NULL)`;
+function creditPostQuery(url,keys) {
+  for (const key of url.searchParams.keys()) if (!keys.includes(key) || url.searchParams.getAll(key).length !== 1) fail(400,'Unsupported or repeated posting-report query field.');
+}
+function creditPostSchoolId(value) {
+  if (typeof value !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}$/.test(value)) fail(400,'Choose a valid school.');
+  return value;
+}
+function creditPostCourseKey(value) {
+  if (typeof value !== 'string' || !/^[a-z0-9][a-z0-9-]{0,79}:[a-z0-9]{1,40}$/.test(value)) fail(400,'Choose a valid course.');
+  return value;
+}
+function creditPostYear(value) {
+  const year = typeof value === 'number' ? value : Number(value);
+  if (!Number.isInteger(year) || year < 1990 || year > 2100) fail(400,'Choose a posting year from 1990 to 2100.');
+  return year;
+}
+function creditPostNote(value) {
+  const content = text(value,'Note',1,280);
+  if (/<\/?[A-Za-z][^>]*>/.test(content)) fail(400,'Note must be plain text.');
+  return content;
+}
+function creditPostTermLabel(row) {
+  if (row.term_season === 'other') return row.term_other;
+  return row.term_season.slice(0,1).toUpperCase()+row.term_season.slice(1)+' '+row.term_year;
+}
+function creditPostSummary(row) {
+  const reportCount=Number(row?.report_count||0),posted=Number(row?.posted||0),partial=Number(row?.partial||0),notPosted=Number(row?.not_posted||0);
+  return {reportCount,posted,partial,notPosted,latestAt:row?.latest_at || null};
+}
+const creditPostSelect = `SELECT r.*,u.alias,
+  (SELECT COUNT(*) FROM credit_post_report_flags f WHERE f.report_id=r.id AND f.resolved_at IS NULL) AS open_flags,
+  EXISTS(SELECT 1 FROM credit_post_report_flags f WHERE f.report_id=r.id AND f.user_id=? AND f.resolved_at IS NULL) AS flagged_by_you
+  FROM credit_post_reports r JOIN community_users u ON u.id=r.user_id`;
+function creditPostView(row,user) {
+  const own=row.user_id===user?.id;
+  const result={id:row.id,schoolId:row.school_id,courseKey:row.course_key,outcome:row.outcome,termSeason:row.term_season,termYear:row.term_year,termOther:row.term_other,termLabel:creditPostTermLabel(row),note:row.note,reviewStatus:row.review_status,author:{alias:row.alias,isYou:own},createdAt:row.created_at,updatedAt:row.updated_at,canDelete:own||!!isMod(user),canFlag:!!user&&!own&&!row.flagged_by_you,flaggedByYou:!!row.flagged_by_you};
+  if (isMod(user)) { result.canReview=!own; result.flagCount=Number(row.open_flags); }
+  return result;
+}
+async function getCreditPost(db,recordId,user) {
+  const row=await first(db,`${creditPostSelect} WHERE r.id=? AND r.deleted_at IS NULL`,user?.id||'',id(recordId));
+  if (!row) fail(404,'Posting report not found.');
+  return row;
+}
+async function creditPostAggregate(db,schoolId,courseKey) {
+  return first(db,`SELECT COUNT(*) AS report_count,
+    SUM(CASE WHEN outcome='posted' THEN 1 ELSE 0 END) AS posted,
+    SUM(CASE WHEN outcome='partial' THEN 1 ELSE 0 END) AS partial,
+    SUM(CASE WHEN outcome='not_posted' THEN 1 ELSE 0 END) AS not_posted,
+    MAX(updated_at) AS latest_at
+    FROM credit_post_reports r WHERE r.school_id=? AND r.course_key=? AND ${CREDIT_POST_PUBLIC}`,schoolId,courseKey);
+}
+async function creditPostScope(db,schoolId,courseKey,user) {
+  const [aggregate,own]=await Promise.all([
+    creditPostAggregate(db,schoolId,courseKey),
+    user?first(db,`${creditPostSelect} WHERE r.school_id=? AND r.course_key=? AND r.user_id=? AND r.deleted_at IS NULL`,user.id,schoolId,courseKey,user.id):Promise.resolve(null)
+  ]);
+  return {schoolId,courseKey,summary:creditPostSummary(aggregate),own:own?creditPostView(own,user):null,disclaimer:CREDIT_POST_DISCLAIMER};
+}
+async function creditPostCourseSummaries(db,courseKey,user) {
+  const rows=await all(db,`SELECT r.school_id, COUNT(*) AS report_count,
+    SUM(CASE WHEN r.outcome='posted' THEN 1 ELSE 0 END) AS posted,
+    SUM(CASE WHEN r.outcome='partial' THEN 1 ELSE 0 END) AS partial,
+    SUM(CASE WHEN r.outcome='not_posted' THEN 1 ELSE 0 END) AS not_posted,
+    MAX(r.updated_at) AS latest_at
+    FROM credit_post_reports r WHERE r.course_key=? AND ${CREDIT_POST_PUBLIC}
+    GROUP BY r.school_id`,courseKey);
+  const ownRows=user?await all(db,`${creditPostSelect} WHERE r.course_key=? AND r.user_id=? AND r.deleted_at IS NULL`,user.id,courseKey,user.id):[];
+  const ownBySchool=new Map(ownRows.map(row=>[row.school_id,creditPostView(row,user)]));
+  const schools=new Set([...rows.map(row=>row.school_id),...ownBySchool.keys()]);
+  const bySchool=new Map(rows.map(row=>[row.school_id,creditPostSummary(row)]));
+  return {courseKey,items:[...schools].sort().map(schoolId=>({schoolId,summary:bySchool.get(schoolId)||creditPostSummary(null),own:ownBySchool.get(schoolId)||null})),disclaimer:CREDIT_POST_DISCLAIMER};
+}
+async function creditPostBatchSummaries(db,schoolId,courseKeys,user) {
+  const rows=await all(db,`SELECT r.course_key, COUNT(*) AS report_count,
+    SUM(CASE WHEN r.outcome='posted' THEN 1 ELSE 0 END) AS posted,
+    SUM(CASE WHEN r.outcome='partial' THEN 1 ELSE 0 END) AS partial,
+    SUM(CASE WHEN r.outcome='not_posted' THEN 1 ELSE 0 END) AS not_posted,
+    MAX(r.updated_at) AS latest_at
+    FROM credit_post_reports r WHERE r.school_id=? AND r.course_key IN (SELECT value FROM json_each(?)) AND ${CREDIT_POST_PUBLIC}
+    GROUP BY r.course_key`,schoolId,JSON.stringify(courseKeys));
+  const ownRows=user?await all(db,`${creditPostSelect} WHERE r.school_id=? AND r.course_key IN (SELECT value FROM json_each(?)) AND r.user_id=? AND r.deleted_at IS NULL`,user.id,schoolId,JSON.stringify(courseKeys),user.id):[];
+  const byKey=new Map(rows.map(row=>[row.course_key,creditPostSummary(row)]));
+  const ownByKey=new Map(ownRows.map(row=>[row.course_key,creditPostView(row,user)]));
+  return courseKeys.map(courseKey=>({schoolId,courseKey,summary:byKey.get(courseKey)||creditPostSummary(null),own:ownByKey.get(courseKey)||null}));
+}
 async function api(request,env) {
   const url = new URL(request.url); const path = url.pathname.replace(/\/$/,''); const method = request.method;
   if (!env.DB) fail(503,'Community storage is not configured.');
@@ -653,6 +741,102 @@ async function api(request,env) {
     const statements=[stmt(db,'UPDATE community_reports SET status=?,reviewed_at=?,reviewed_by=? WHERE id=?',body.status,stamp,user.id,report.id)];
     if (body.removeTarget) { const table=report.target_type==='post'?'community_posts':'community_comments'; statements.push(stmt(db,`UPDATE ${table} SET deleted_at=?,updated_at=? WHERE id=? AND deleted_at IS NULL`,stamp,stamp,report.target_id)); }
     await db.batch(statements); return json({reviewed:true});
+  }
+  if (path === `${PREFIX}/credit-posts/course` && method === 'GET') {
+    creditPostQuery(url,['courseKey']);
+    return json(await creditPostCourseSummaries(db,creditPostCourseKey(url.searchParams.get('courseKey')),user));
+  }
+  if (path === `${PREFIX}/credit-posts/batch` && method === 'GET') {
+    creditPostQuery(url,['schoolId','courseKeys']);
+    const schoolId=creditPostSchoolId(url.searchParams.get('schoolId'));
+    const keys=String(url.searchParams.get('courseKeys')||'').split(',').filter(Boolean);
+    if (!keys.length || keys.length>80) fail(400,'Choose 1–80 course keys.');
+    const courseKeys=[...new Set(keys.map(creditPostCourseKey))];
+    return json({schoolId,items:await creditPostBatchSummaries(db,schoolId,courseKeys,user),disclaimer:CREDIT_POST_DISCLAIMER});
+  }
+  if (path === `${PREFIX}/credit-posts`) {
+    if (method === 'GET') {
+      creditPostQuery(url,['schoolId','courseKey']);
+      const schoolId=creditPostSchoolId(url.searchParams.get('schoolId')),courseKey=creditPostCourseKey(url.searchParams.get('courseKey'));
+      return json(await creditPostScope(db,schoolId,courseKey,user));
+    }
+    if (method === 'POST') {
+      requireUser(user); const body=await payload(request);
+      only(body,['schoolId','courseKey','outcome','termSeason','termYear','termOther','note']);
+      const schoolId=creditPostSchoolId(body.schoolId),courseKey=creditPostCourseKey(body.courseKey);
+      if (!['posted','not_posted','partial'].includes(body.outcome)) fail(400,'Choose Yes, No, or Partial.');
+      if (!['fall','spring','summer','other'].includes(body.termSeason)) fail(400,'Choose Fall, Spring, Summer, or Other term.');
+      const termYear=creditPostYear(body.termYear);
+      const termOther=body.termSeason==='other'?text(body.termOther,'Other term',1,40):null;
+      if (body.termSeason!=='other' && body.termOther!=null && body.termOther!=='') fail(400,'Other term is only used with Other term.');
+      const note=body.note==null || body.note===''?null:creditPostNote(body.note);
+      await rate(db,user,'credit_post'); const stamp=now();
+      await run(db,`INSERT INTO credit_post_reports
+        (id,user_id,school_id,course_key,outcome,term_season,term_year,term_other,note,review_status,created_at,updated_at)
+        VALUES (?,?,?,?,?,?,?,?,?,'visible',?,?)
+        ON CONFLICT(user_id,school_id,course_key) DO UPDATE SET
+          outcome=excluded.outcome,term_season=excluded.term_season,term_year=excluded.term_year,term_other=excluded.term_other,
+          note=excluded.note,updated_at=MAX(credit_post_reports.updated_at+1,excluded.updated_at),deleted_at=NULL`,
+        uuid(),user.id,schoolId,courseKey,body.outcome,body.termSeason,termYear,termOther,note,stamp,stamp);
+      return json(await creditPostScope(db,schoolId,courseKey,user),201);
+    }
+  }
+  if (path === `${PREFIX}/moderation/credit-posts` && method === 'GET') {
+    requireUser(user); if (!isMod(user)) fail(403,'Moderator access required.');
+    creditPostQuery(url,['status','limit','cursor']);
+    const status=url.searchParams.get('status');
+    if (status && !['flagged','hidden','visible'].includes(status)) fail(400,'Invalid posting-report review status.');
+    const {limit,before}=page(url); const args=[user.id];
+    const flagExists='EXISTS(SELECT 1 FROM credit_post_report_flags f WHERE f.report_id=r.id AND f.resolved_at IS NULL)';
+    let where='r.deleted_at IS NULL';
+    if (!status) where+=` AND (r.review_status='hidden' OR ${flagExists})`;
+    else if (status==='flagged') where+=` AND ${flagExists}`;
+    else { where+=' AND r.review_status=?'; args.push(status); }
+    if (before) { where+=' AND (r.created_at < ? OR (r.created_at = ? AND r.id < ?))'; args.push(before[0],before[0],before[1]); }
+    args.push(limit+1);
+    const rows=await all(db,`${creditPostSelect} WHERE ${where} ORDER BY r.created_at DESC,r.id DESC LIMIT ?`,...args);
+    const response=paged(rows,limit,row=>creditPostView(row,user));
+    for (const item of response.items) item.flags=await all(db,'SELECT reason,created_at AS createdAt FROM credit_post_report_flags WHERE report_id=? AND resolved_at IS NULL ORDER BY created_at DESC LIMIT 50',item.id);
+    return json(response);
+  }
+  const creditPostMatch=path.match(/^\/api\/community\/credit-posts\/([A-Za-z0-9_-]+)(?:\/(flags|review))?$/);
+  if (creditPostMatch) {
+    const recordId=id(creditPostMatch[1]),action=creditPostMatch[2];
+    if (!action && method==='DELETE') {
+      requireUser(user); const row=await getCreditPost(db,recordId,user);
+      if (row.user_id!==user.id && !isMod(user)) fail(403,'Only the author or a moderator can remove this posting report.');
+      await rate(db,user,isMod(user)?'moderation':'credit_post');
+      await run(db,'UPDATE credit_post_reports SET deleted_at=?,updated_at=MAX(updated_at+1,?) WHERE id=? AND deleted_at IS NULL',now(),now(),recordId);
+      return json({deleted:true});
+    }
+    if (action==='flags' && method==='POST') {
+      requireUser(user); const body=await payload(request); only(body,['reason']);
+      const reason=evidencePlain(body.reason,'Flag reason',3,1000),row=await getCreditPost(db,recordId,user);
+      if (row.review_status==='hidden') fail(404,'Posting report not found.');
+      if (row.user_id===user.id) fail(403,'Remove or edit your own posting report.');
+      await rate(db,user,'report');
+      await run(db,`INSERT INTO credit_post_report_flags (report_id,user_id,reason,created_at) VALUES (?,?,?,?)
+        ON CONFLICT(report_id,user_id) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at,resolved_at=NULL
+        WHERE credit_post_report_flags.resolved_at IS NOT NULL`,recordId,user.id,reason,now());
+      return json({flagged:true},201);
+    }
+    if (action==='review' && method==='PATCH') {
+      requireUser(user); if (!isMod(user)) fail(403,'Moderator access required.');
+      const body=await payload(request); only(body,['status']);
+      if (!['visible','hidden'].includes(body.status)) fail(400,'Choose visible or hidden.');
+      const row=await getCreditPost(db,recordId,user);
+      if (row.user_id===user.id) fail(403,'You cannot review your own posting report.');
+      await rate(db,user,'moderation'); const stamp=now();
+      const results=await db.batch([
+        stmt(db,`UPDATE credit_post_reports SET review_status=?,updated_at=MAX(updated_at+1,?)
+          WHERE id=? AND updated_at=? AND deleted_at IS NULL
+          AND (SELECT COUNT(*) FROM credit_post_report_flags WHERE report_id=? AND resolved_at IS NULL)=?`,
+          body.status,stamp,recordId,row.updated_at,recordId,Number(row.open_flags)),
+        stmt(db,'UPDATE credit_post_report_flags SET resolved_at=? WHERE report_id=? AND resolved_at IS NULL AND changes()=1',stamp,recordId)
+      ]);
+      if (!changes(results[0])) fail(409,'This posting report changed. Reload it before reviewing.');
+      return json({item:creditPostView(await getCreditPost(db,recordId,user),user)});
+    }
   }
   fail(404,'Community endpoint not found.');
 }
