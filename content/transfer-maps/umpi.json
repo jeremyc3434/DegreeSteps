@@ -4,15 +4,23 @@
   "schoolSlug": "umpi",
   "schoolName": "University of Maine at Presque Isle",
   "creditSystem": "semester",
-  "latestCheckedOn": "2026-11-25",
+  "latestCheckedOn": "2026-12-19",
   "pathwayKitDir": "content/pathway-kits/umpi",
   "stats": {
-    "publishedPlanCount": 1,
+    "publishedPlanCount": 7,
     "equivalencyCount": 0,
-    "genEdCourseCount": 0,
+    "genEdCourseCount": 17,
     "providers": {}
   },
   "policiesByLevel": {
+    "bachelor": {
+      "planCount": 6,
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": null
+    },
     "master": {
       "planCount": 1,
       "totalCredits": 36,
@@ -23,6 +31,19 @@
     }
   },
   "pricing": [
+    {
+      "model": "subscription",
+      "amount": 1800,
+      "period": "8 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.umpi.edu/yourpace/tuition/",
+      "checkedOn": "2026-12-19",
+      "assumptions": null,
+      "levels": [
+        "bachelor"
+      ]
+    },
     {
       "model": "subscription",
       "amount": 2450,
@@ -38,6 +59,86 @@
     }
   ],
   "officialUrls": [
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+      "title": "UMPI Spring 2027 catalog: Academic and University Policies, residency requirements",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+      "title": "UMPI Spring 2027 catalog: YourPace undergraduate program offerings",
+      "checked": null,
+      "roles": [
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+      "title": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+      "title": "UMPI Spring 2027 catalog: General Education Curriculum",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "general-education"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+      "title": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
     {
       "url": "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
       "title": "University of Maine System Board academic affairs materials: UMPI MAOL proposal, October 2019",
@@ -57,6 +158,69 @@
       ]
     },
     {
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "title": "UMPI Credit for Prior Learning options and bachelor limits",
+      "checked": null,
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/academics/general-education-curriculum/",
+      "title": "UMPI General Education Curriculum transition for 2026–2027",
+      "checked": null,
+      "roles": [
+        "general-education"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/offices/student-records/transfer-credits/",
+      "title": "UMPI transfer credit policies",
+      "checked": null,
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+      "title": "UMPI YourPace Accounting program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+      "title": "UMPI YourPace Criminal Justice program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+      "title": "UMPI YourPace Leadership program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+      "title": "UMPI YourPace Marketing program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
       "url": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
       "title": "UMPI current YourPace Master of Arts in Organizational Leadership program, admissions, graduate transfer policy and pricing",
       "checked": null,
@@ -69,6 +233,25 @@
       ]
     },
     {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+      "title": "UMPI YourPace Project Management program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+      "title": "UMPI YourPace Psychology program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
       "url": "https://www.umpi.edu/yourpace/faqs/",
       "title": "UMPI current YourPace FAQ: graduate degree total, session length and assessment proficiency",
       "checked": null,
@@ -77,13 +260,413 @@
         "curriculum-total",
         "pace"
       ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "title": "UMPI YourPace tuition 2026–2027",
+      "checked": null,
+      "roles": [
+        "pricing"
+      ]
     }
   ],
   "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": "BIO 203",
+        "title": "Human Health, Immunity, and the Microbiome",
+        "credits": 4,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG 101",
+        "title": "College Composition",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG 121",
+        "title": "College Composition II",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG 151",
+        "title": "Introduction to Literature",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG 211",
+        "title": "Introduction to Creative Writing",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MCS 240",
+        "title": "Media and the Environment",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PHI 151",
+        "title": "Introduction to Philosophy",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "SOC 100",
+        "title": "Introduction to Sociology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "UNV 101",
+        "title": "University Experience",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "BUS 210",
+        "title": "Organizational Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MAT 201",
+        "title": "Probability and Statistics I",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PSY 100",
+        "title": "General Psychology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "BUS 207",
+        "title": "Macro and Micro Economics",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 0.67,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "HTY 115",
+        "title": "World Civilization I",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.33,
+        "sourcePlans": [
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ART 235",
+        "title": "Digital Media Production",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MAT 117",
+        "title": "College Algebra",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "POS 101",
+        "title": "American Government",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      }
+    ],
     "master": []
   },
   "equivalencies": [],
   "publishedPlans": [
+    {
+      "modelId": "curriculum-umpi-ba-business-accounting",
+      "routeIds": [
+        "umpi-ba-business-accounting",
+        "umpi-catalog-c2765b1320787fe2"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-leadership",
+      "routeIds": [
+        "umpi-ba-business-leadership",
+        "umpi-catalog-a0b9644535a60c98"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-marketing",
+      "routeIds": [
+        "umpi-ba-business-marketing",
+        "umpi-catalog-3412db1a978fcbe9"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-project-management",
+      "routeIds": [
+        "umpi-ba-business-project-management",
+        "umpi-baba-project-management",
+        "umpi-catalog-81b5d80948802726"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-criminal-justice",
+      "routeIds": [
+        "umpi-ba-criminal-justice",
+        "umpi-catalog-2b068b8651593c4e"
+      ],
+      "title": "Bachelor of Arts in Criminal Justice",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-psychology",
+      "routeIds": [
+        "umpi-ba-psychology",
+        "umpi-catalog-2046f1498dc61ddd"
+      ],
+      "title": "Bachelor of Arts in Psychology — General Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 30,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
     {
       "modelId": "curriculum-umpi-maol-yourpace",
       "routeIds": [
@@ -97,7 +680,7 @@
       "alternativeMaxCredits": null,
       "institutionMinCredits": 30,
       "catalog": "Current official MAOL academic map (reviewed 2026-11-25)",
-      "checkedOn": "2026-11-25"
+      "checkedOn": "2026-12-19"
     }
   ]
 }

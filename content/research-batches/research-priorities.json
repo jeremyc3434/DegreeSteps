@@ -1,30 +1,30 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:c2dd3284fea414add00c74031355768474e09c88e0b76b259ce142b3a9775da4",
+  "revision": "research-priorities-v1:cb5364d0dd84752d11e2112134e96176cba15cd2aab6d64703271169957ba1d2",
   "asOf": "2026-12-19",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "c5bb4b6de2a978a7ddeddd292a6c95f70d5a0ee2e7e846a9786a6b4462b936e5",
+    "models": "b049280e934ea5726648022c56bdc4755bbb5203ed062eda2f06e5526ba69630",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "43f2f514f93f2776857e64dccc3ce9dfe57e0f0899ff50a89b06fa316ba9cc65",
-    "providerCoverage": "abf06017abfd7f8f87ffbb49ac90a3ae691840e58a26dec115331bfc8b9f4999",
+    "providerCoverage": "441a4a230ffc4f7ab219bc7b0879269c0da88e0ccb705e28ca7f7433a7d5f396",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "da5d77f2a9ad35e810507541f6304642cac97f83ce054b8d6c8a5cb10df4101e",
-    "registry": "e00d6ade6759fccb3f11efc77e8c1533962dc632c0560c6428f073383f55c311",
+    "quality": "ba77e44e5868919842854665159deb846e25fd1b192c9d642b1ebc02881c5e7f",
+    "registry": "b87a76d578f0e8ced9636aa51e570f06debcc67e067ee3d3999f54feaa05087d",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:85f5103a42ce7aca48e9c9888e4e047fd67ce33956b10977361dbed14728d516",
+  "academicRegistryRevision": "academic-v1:378c88a63a5c8949e9f2bd5e823b58210a1efce829cfe9c7148d90b75320e2f0",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
     "schools": 31,
-    "programs": 1900,
+    "programs": 1906,
     "directoryPrograms": 1637,
-    "modelPrograms": 292,
-    "availableTemplates": 285,
-    "publicationReady": 168,
-    "unmappedPrograms": 1592,
+    "modelPrograms": 305,
+    "availableTemplates": 291,
+    "publicationReady": 174,
+    "unmappedPrograms": 1585,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
     "careerStageGuides": 3
@@ -62,7 +62,7 @@
       "reason": "Published self-paced or competency formats have missing degree maps or review findings. Source eligibility and graduate rules remain program-specific.",
       "order": 2,
       "schoolCount": 3,
-      "programCount": 93,
+      "programCount": 86,
       "inventoryCandidateCount": 0
     },
     {
@@ -107,7 +107,7 @@
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
       "schoolCount": 2,
-      "programCount": 169,
+      "programCount": 182,
       "inventoryCandidateCount": 0
     },
     {
@@ -1420,6 +1420,12 @@
         "https://www.umpi.edu/yourpace/wp-content/uploads/sites/73/2025/11/YourPace-Student-Handbook.pdf"
       ],
       "programIds": [
+        "umpi-ba-business-accounting",
+        "umpi-ba-business-leadership",
+        "umpi-ba-business-marketing",
+        "umpi-ba-business-project-management",
+        "umpi-ba-criminal-justice",
+        "umpi-ba-psychology",
         "umpi-baba-project-management",
         "umpi-bls-management",
         "umpi-catalog-1c4744fe88ff2631",
@@ -1449,11 +1455,11 @@
       ],
       "coverage": {
         "directoryPrograms": 23,
-        "programCount": 26,
-        "models": 1,
-        "availableTemplates": 1,
-        "publicationReady": 1,
-        "unmappedPrograms": 24,
+        "programCount": 32,
+        "models": 7,
+        "availableTemplates": 7,
+        "publicationReady": 7,
+        "unmappedPrograms": 17,
         "needsResearchPrograms": 0
       },
       "groupId": "competency-self-paced-map-gap",
@@ -1485,7 +1491,7 @@
         },
         {
           "id": "map-directory-gaps",
-          "label": "Build exact degree maps for 24 directory or curated program entries without models.",
+          "label": "Build exact degree maps for 17 directory or curated program entries without models.",
           "kind": "map-directory-gaps"
         }
       ],
@@ -17879,50 +17885,6 @@
       "limitsAreNotCoursePlacements": true
     },
     {
-      "id": "umpi-catalog-c2765b1320787fe2",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Accounting — Bachelor of Business Administration (BBA)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
       "id": "umpi-catalog-685c0e95b06d061d",
       "parentId": null,
       "schoolId": "umpi",
@@ -17995,51 +17957,6 @@
       "evidenceUrls": [
         "https://www.umpi.edu/yourpace/academic_programs/applied-science/",
         "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umpi-baba-project-management",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "BABA with a Project Management concentration",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://degreeforum.miraheze.org/wiki/UMPI_BABA_Project_Management_Degree_Plan",
-        "https://www.umpi.edu/academics/general-education-curriculum/",
-        "https://www.umpi.edu/yourpace/faqs/"
       ],
       "nextActions": [
         {
@@ -18237,50 +18154,6 @@
       "parentId": null,
       "schoolId": "umpi",
       "title": "Criminal Justice — Bachelor of Applied Science (BAS)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umpi-catalog-2b068b8651593c4e",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Criminal Justice — Bachelor of Arts (BA)",
       "level": "bachelor",
       "catalog": null,
       "modalities": [
@@ -18629,94 +18502,6 @@
       "limitsAreNotCoursePlacements": true
     },
     {
-      "id": "umpi-catalog-a0b9644535a60c98",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Management & Leadership — Bachelor of Business Administration (BBA)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/management-leadership/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umpi-catalog-3412db1a978fcbe9",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Marketing — Bachelor of Business Administration (BBA)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
       "id": "umpi-catalog-6f847b3e07d4b797",
       "parentId": null,
       "schoolId": "umpi",
@@ -18744,94 +18529,6 @@
       },
       "evidenceUrls": [
         "https://www.umpi.edu/yourpace/academic_programs/english-media-studies/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umpi-catalog-81b5d80948802726",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Project Management — Bachelor of Business Administration (BBA)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
-        "https://www.umpi.edu/yourpace/yourpace-programs/"
-      ],
-      "nextActions": [
-        {
-          "id": "map-degree-requirements",
-          "label": "Capture the exact degree requirements, catalog and remaining university coursework.",
-          "kind": "map-degree-requirements"
-        },
-        {
-          "id": "map-transfer-options",
-          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
-          "kind": "map-transfer-options"
-        }
-      ],
-      "limitsAreNotCoursePlacements": true
-    },
-    {
-      "id": "umpi-catalog-2046f1498dc61ddd",
-      "parentId": null,
-      "schoolId": "umpi",
-      "title": "Psychology — Bachelor of Arts (BA)",
-      "level": "bachelor",
-      "catalog": null,
-      "modalities": [
-        "online"
-      ],
-      "sourceStatus": "curated-pathway",
-      "coverageStatus": "directory-only",
-      "groupId": "competency-self-paced-map-gap",
-      "modelId": null,
-      "availableTemplate": false,
-      "publicationReady": false,
-      "publicationReasonCodes": [],
-      "programPolicy": {
-        "scope": "Exact degree model only; not a school-wide acceptance claim.",
-        "degreeQuantity": null,
-        "unit": null,
-        "totalTransferMaximum": null,
-        "alternativeCreditMaximum": null,
-        "totalLimitSourceUrls": [],
-        "alternativeLimitSourceUrls": []
-      },
-      "evidenceUrls": [
-        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
         "https://www.umpi.edu/yourpace/yourpace-programs/"
       ],
       "nextActions": [
@@ -110287,6 +109984,716 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "umpi-catalog-c2765b1320787fe2",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Accounting — Bachelor of Business Administration (BBA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-accounting",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-baba-project-management",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "BABA with a Project Management concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-project-management",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://degreeforum.miraheze.org/wiki/UMPI_BABA_Project_Management_Degree_Plan",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-business-accounting",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-accounting",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-business-leadership",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-leadership",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-business-marketing",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-marketing",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-business-project-management",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-project-management",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-criminal-justice",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Criminal Justice",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-criminal-justice",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-ba-psychology",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Bachelor of Arts in Psychology — General Concentration",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-psychology",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-catalog-2b068b8651593c4e",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Criminal Justice — Bachelor of Arts (BA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-criminal-justice",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-catalog-a0b9644535a60c98",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Management & Leadership — Bachelor of Business Administration (BBA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-leadership",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/management-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-catalog-3412db1a978fcbe9",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Marketing — Bachelor of Business Administration (BBA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-marketing",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "umpi-catalog-22746d64f0509cd3",
       "parentId": null,
       "schoolId": "umpi",
@@ -110315,10 +110722,159 @@
         "alternativeLimitSourceUrls": []
       },
       "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
         "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
         "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
         "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
         "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-catalog-81b5d80948802726",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Project Management — Bachelor of Business Administration (BBA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-business-project-management",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
+        "https://www.umpi.edu/yourpace/yourpace-programs/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "umpi-catalog-2046f1498dc61ddd",
+      "parentId": null,
+      "schoolId": "umpi",
+      "title": "Psychology — Bachelor of Arts (BA)",
+      "level": "bachelor",
+      "catalog": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-umpi-ba-psychology",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 30,
+        "totalLimitSourceUrls": [
+          "https://www.umpi.edu/yourpace/faqs/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.umpi.edu/academics/credit-for-prior-learning/"
+        ]
+      },
+      "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+        "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+        "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+        "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/",
         "https://www.umpi.edu/yourpace/yourpace-programs/"
       ],
       "nextActions": [
@@ -110359,13 +110915,32 @@
         "alternativeLimitSourceUrls": []
       },
       "evidenceUrls": [
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+        "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+        "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
         "https://degreeforum.miraheze.org/wiki/Competency-Based_Programs",
         "https://degreeforum.miraheze.org/wiki/Graduate_Studies",
         "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
         "https://www.umpi.edu/academics/academic-maps/maol/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/",
+        "https://www.umpi.edu/academics/general-education-curriculum/",
+        "https://www.umpi.edu/offices/student-records/transfer-credits/",
         "https://www.umpi.edu/yourpace/",
+        "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+        "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+        "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+        "https://www.umpi.edu/yourpace/academic_programs/marketing/",
         "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
-        "https://www.umpi.edu/yourpace/faqs/"
+        "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+        "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+        "https://www.umpi.edu/yourpace/faqs/",
+        "https://www.umpi.edu/yourpace/tuition/"
       ],
       "nextActions": [
         {
@@ -135670,8 +136245,8 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:720a57d4e79358568b9e62a7c04173d922790642a56a953bd0ff93fd1718e192",
-    "registryRevision": "academic-v1:85f5103a42ce7aca48e9c9888e4e047fd67ce33956b10977361dbed14728d516",
+    "revision": "provider-coverage-v1:8fb757f52a2b2b60e2415810f0bf0612b9ee89e2ee378022ddd220206025c6c7",
+    "registryRevision": "academic-v1:378c88a63a5c8949e9f2bd5e823b58210a1efce829cfe9c7148d90b75320e2f0",
     "asOf": "2026-12-19",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
@@ -135695,7 +136270,7 @@
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 12,
       "indexedIdentities": 677,
-      "publicationReadyPlans": 168
+      "publicationReadyPlans": 174
     },
     "providers": [
       {
@@ -137215,11 +137790,11 @@
     ],
     "inputFingerprints": {
       "directory": "a4bd6cdae87e58f807cc6b59adb8ef3d3dcb88870e234432b61d282638b79a42",
-      "courseCatalogs": "65790792b2a5814a378502f9dce032870ba887f71256d8be4f41fb098c059034",
-      "models": "3c99c4f0cf9312d695798b69c5f92c3e19507ccaeaf376382f7e85b486ef65ad",
-      "publication": "3828d259a1fb723b6fa29bfe858a7e8fa1e6afa8393de837f5e01d09d6aa2db3",
-      "baselines": "6d5ccca2c06e7208a4e826a1c42895db16d7a8546e2de0f92a06f249c6350793",
-      "rates": "50015637582bceb74b165ab8e954cb79e957bb0137cd89f5887e6ac5ef13ef86",
+      "courseCatalogs": "4bb6c8b604853bc810e8a10b6b95045586668f9525cfface678ba1c75412f69f",
+      "models": "906fd90df0c19c0fb5aad231b2324388fa6b1bd3f5c48cb99dea637aa6823fdb",
+      "publication": "ac589b4b13f3a62810d89d34b4ab8d470cc47331af967251417baa86de436288",
+      "baselines": "81d1ff92ddbfa1b74ca79ce6f90abd91adced9f4e9a7f6314748ff66d4fd48c7",
+      "rates": "e6c9303903249c88fef91c8468d1f342c1fff114983071b4671aae871d2fb99e",
       "assessment": "a8fa43c6dd65d81c7be2557d34d3ab63e4cb0e7e23429377fdd0d59d2ad59d34"
     }
   }

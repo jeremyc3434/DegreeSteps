@@ -2616,6 +2616,14 @@
       "quotes": [
         "The test fee is $100 per exam. This fee does not include any administrative costs the testing site may require."
       ]
+    },
+    {
+      "id": "umpi-yourpace-undergrad-tuition-2026-12-19",
+      "title": "UMPI YourPace undergraduate tuition 2026–2027: $1,800 per eight-week session",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "checkedOn": "2026-12-19",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/036c8718b2baa84d.txt",
+      "sha256": "036c8718b2baa84ddc308cadb6ea1e3996b5a69f5f07e0a63a30c53c21450d5a"
     }
   ],
   "providers": [
@@ -5250,6 +5258,64 @@
       "notes": [
         "Current MAOL page states no hidden fees or additional textbook costs. Tuition is $2,450 per eight-week session, not a guaranteed degree total.",
         "The completion rate and paid-session count are student scenarios; UMPI controls the actual degree progress report and enrollment sequence. Calendar-month conversion is not assumed for an eight-week billing session."
+      ]
+    },
+    {
+      "id": "umpi-yourpace-undergrad-current-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-psychology",
+        "curriculum-umpi-ba-criminal-justice"
+      ],
+      "school": "University of Maine at Presque Isle",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027",
+        "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Criminal Justice, B.A."
+      ],
+      "tuition": {
+        "type": "paid-term",
+        "termRate": 1800,
+        "defaultBeforeTerms": 6,
+        "defaultAfterTerms": 6
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Application fee (published as no additional textbook costs)",
+          "amount": 0,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 36,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "8-week YourPace session",
+      "termMonths": null,
+      "termWeeks": 8,
+      "sourceIds": [
+        "umpi-yourpace-undergrad-tuition-2026-12-19"
+      ],
+      "missing": [
+        "External transcript or international credential-evaluation charges, when applicable."
+      ],
+      "notes": [
+        "Academic year 2026–2027 undergraduate YourPace tuition is $1,800 per eight-week session. This is a session rate, not a guaranteed degree total.",
+        "The $10,200 promotional sentence is not used as a six-session completion promise."
       ]
     },
     {

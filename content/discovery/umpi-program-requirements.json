@@ -17,7 +17,7 @@
       "url": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
       "title": "Current UMPI MAOL graduate admission requirements",
       "checkedOn": "2026-11-25",
-      "quote": "a conferred bachelor’s degree from an accredited U.S. institution or an equivalent international institution",
+      "quote": "a conferred bachelor\u2019s degree from an accredited U.S. institution or an equivalent international institution",
       "capture": "content/source-captures/a1b2500b6f89526e.txt",
       "sha256": "a1b2500b6f89526e079c5774690c606c283c510a2af998454f09a2ae47c94208"
     },
@@ -30,12 +30,84 @@
       "quote": "a minimum score of 80 is required to pass the course.",
       "capture": "content/source-captures/dcdb80a8ff024f38.txt",
       "sha256": "dcdb80a8ff024f3831fec2492e0807af14101a1df822fc054399596bd0365eef"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-baba-leadership-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Leadership Concentration - 12 Credit Hours",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/58b3f9f76fe37fa9.txt",
+      "sha256": "58b3f9f76fe37fa9179743efa30f2c19fbc51e7ca60b88b9ef402dbefcc0df67"
+    },
+    {
+      "id": "umpi-yourpace-faq-undergrad-2026-12-19",
+      "kind": "university",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "UMPI YourPace FAQ: residency, degree totals, session tuition and pacing",
+      "checkedOn": "2026-12-19",
+      "quote": "a minimum score of 80 is required to pass the course.",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/c75eb6e450e6f7ce.txt",
+      "sha256": "c75eb6e450e6f7ce4869dc6ce78ca60656c083b3d8b1e8cf4a08b4e17316961c"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-baba-project-management-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Project Management - 12 Credit Hours",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/4ddc2c50d454eb80.txt",
+      "sha256": "4ddc2c50d454eb80320dfcf26926dc5c1f7e215b35cb073281322f5d4ab43ded"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-baba-accounting-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Accounting Concentration - 12 Credit Hours",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/e89003dec33620a6.txt",
+      "sha256": "e89003dec33620a6be79c4e1e82865af78ceb17c963c57a342e665cb0ecca373"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-baba-marketing-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Marketing Concentration - 12 Credit Hours",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/f024cb7f89c63249.txt",
+      "sha256": "f024cb7f89c6324933b275482181c6d26a957c11af5ebd161b7493a3554b22da"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-psychology-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+      "title": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Psychology Major Requirements - 45 Credits",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/3e8f786fa17530d3.txt",
+      "sha256": "3e8f786fa17530d397d9d351d6b5e1c95c6abce4f45e75311ad588ab96510dfb"
+    },
+    {
+      "id": "umpi-catalog-spring-2027-criminal-justice-requirements",
+      "kind": "university",
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+      "title": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "checkedOn": "2026-12-19",
+      "quote": "Criminal Justice Major Requirements - 39 Credit Hours",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/29862b216c2acf17.txt",
+      "sha256": "29862b216c2acf17e57a081151df1c8c3471acd8ff3b705933c72683baadf2e9"
     }
   ],
   "reviews": [
     {
       "id": "umpi-maol-graduate-requirements-2026-11-25",
-      "modelIds": ["curriculum-umpi-maol-yourpace"],
+      "modelIds": [
+        "curriculum-umpi-maol-yourpace"
+      ],
       "catalogIdentity": {
         "kind": "reviewed-current-catalog",
         "label": "Current official MAOL academic map (reviewed 2026-11-25)",
@@ -46,7 +118,10 @@
       },
       "modality": "online",
       "programBindings": [
-        {"modelId": "curriculum-umpi-maol-yourpace", "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/"}
+        {
+          "modelId": "curriculum-umpi-maol-yourpace",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/"
+        }
       ],
       "facts": [
         {
@@ -54,8 +129,10 @@
           "kind": "admission",
           "scope": "program",
           "label": "Graduate degree and admission records",
-          "detail": "MAOL applicants need a conferred bachelor’s degree from an accredited U.S. institution or an equivalent international institution and the required official records. Applicants below the published 3.0 GPA guideline must provide a personal statement. UMPI makes the individual admission decision.",
-          "sourceIds": ["umpi-maol-current-program-2026-11-25"],
+          "detail": "MAOL applicants need a conferred bachelor\u2019s degree from an accredited U.S. institution or an equivalent international institution and the required official records. Applicants below the published 3.0 GPA guideline must provide a personal statement. UMPI makes the individual admission decision.",
+          "sourceIds": [
+            "umpi-maol-current-program-2026-11-25"
+          ],
           "prominent": false
         },
         {
@@ -64,7 +141,237 @@
           "scope": "program",
           "label": "Final-assessment proficiency",
           "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold; it does not establish a transfer grade, a graduation GPA or whether an assessment is monitored.",
-          "sourceIds": ["umpi-yourpace-current-faq-2026-11-25"],
+          "sourceIds": [
+            "umpi-yourpace-current-faq-2026-11-25"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-business-leadership-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-leadership"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-business-leadership",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/leadership/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-business-leadership-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-business-leadership-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-business-project-management-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-project-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-business-project-management",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/project-management/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-business-project-management-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-business-project-management-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-business-accounting-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-accounting"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-business-accounting",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/accounting/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-business-accounting-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-business-accounting-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-business-marketing-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-marketing"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-business-marketing",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/marketing/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-business-marketing-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-business-marketing-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-psychology-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-psychology"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-psychology",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/psychology/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-psychology-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-psychology-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        }
+      ]
+    },
+    {
+      "id": "umpi-ba-criminal-justice-requirements-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-criminal-justice"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-umpi-ba-criminal-justice",
+          "degreeUrl": "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "umpi-ba-criminal-justice-residency",
+          "kind": "attendance",
+          "scope": "program",
+          "label": "UMPI residency",
+          "detail": "Complete at least 30 credits through UMPI, including 12 credits in the major and 9 of those 12 at the 300-level or above. UMPI evaluates transfer credit.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
+          "prominent": false
+        },
+        {
+          "id": "umpi-ba-criminal-justice-assessment",
+          "kind": "assessment",
+          "scope": "program",
+          "label": "Final-assessment proficiency",
+          "detail": "YourPace requires at least 80 on the required final assessment. This is an assessment threshold, not a transfer grade or graduation GPA.",
+          "sourceIds": [
+            "umpi-yourpace-faq-undergrad-2026-12-19"
+          ],
           "prominent": false
         }
       ]
