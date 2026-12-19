@@ -67,6 +67,7 @@
       formNode.querySelectorAll('.ds-plan-email-label,.ds-plan-email-row,.ds-plan-email-check,.ds-plan-email-note,.ds-plan-email-send').forEach(node=>{node.hidden=true;});
       show(status,(data.sent?'<strong>Sent.</strong> Check your inbox for the link.':'<strong>Copy your private link.</strong> We couldn’t confirm email delivery. Keep this link to reopen your copy for 365 days.')+updates+link,'success');
       if(estimate&&data.reopenUrl)box.dispatchEvent?.(new root.CustomEvent('DegreeSteps:estimateLink',{bubbles:true}));
+      try{root.DegreeSocialUtm?.track?.('email_capture');}catch{}
       (status.querySelector('input')||status).focus?.();
     }catch{show(status,'Email is temporarily unavailable. Please try again.','error');}
     finally{input.disabled=formNode.elements.updates.disabled=button.disabled=false;button.textContent=sendLabel;}

@@ -438,7 +438,13 @@ async function ownerPublicReport(kind,env){
   if(kind==='settings')return{...operations,publicOrigin:'https://degreesteps.com',studentHelpUrl:'/help.html',sitemapUrl:'https://degreesteps.com/sitemap.xml',authProvider:'supabase'};
   return null;
 }
-function ownerEnvironment(env,business){return{...env,OWNER_PUBLIC_ORIGIN:'https://degreesteps.com',OWNER_PUBLIC_DATA:kind=>ownerPublicReport(kind,env),OWNER_GET_OFFER_REGISTRY:()=>ownerPublicReport('offers',env),OWNER_OFFER_POLICY:business.ownerOfferPolicy};}
+function ownerEnvironment(env,business){return{...env,OWNER_PUBLIC_ORIGIN:'https://degreesteps.com',OWNER_PUBLIC_DATA:kind=>ownerPublicReport(kind,env),OWNER_GET_OFFER_REGISTRY:()=>ownerPublicReport('offers',env),OWNER_OFFER_POLICY:business.ownerOfferPolicy,SOCIAL_PUBLIC_DATA:()=>socialPublicCatalog()};}
+async function socialPublicCatalog(){
+  const plans=JSON.parse(await decodeStaticAsset(assets['/data/savings-assessment.json']))?.plans||[];
+  const doctoral=(JSON.parse(await decodeStaticAsset(assets['/data/doctoral-programs.json']))?.programs||[]).map(program=>({id:program.id,school:program.school,title:program.title,estimate:program.estimate,transferShare:program.transferShare}));
+  const transfers=[{path:'/transfer/sophia/soph-0015-english-composition-i/',title:'Sophia English Composition I'},{path:'/transfer/',title:'DegreeSteps transfer course hub'}];
+  return{plans,doctoral,transfers};
+}
 async function ownerPublicResponse(request,env){
   const url=new URL(request.url),path=url.pathname;
   const content=path==='/insights/'||/^\/insights\/[a-z0-9-]+\/$/.test(path)||['/api/content/articles','/api/content/faqs','/data/student-offers.json'].includes(path);
@@ -528,7 +534,7 @@ export default {
   async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();
     if(minute===0)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.pruneWelcome(env)).catch(()=>{}));
     if(env?.WELCOME_EMAILS_ENABLED==='1'&&minute%10===4)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.runWelcome(env)).catch(()=>{}));
-    if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
+    if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}ctx?.waitUntil?.(loadOwnerModule().then(module=>module.runDueSocialPosts(env)).catch(()=>{}));return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
   async fetch(request, env, ctx) {
     const target = new URL(request.url);
     // Previously sent links carried a bearer token in the query. Move it to a
@@ -588,6 +594,10 @@ export default {
       const business=await loadOwnerModule();return business.handleSupport(request,{...env,PORTAL_USER:null});
     }
     if(target.pathname==='/api/growth/events')return handleGrowthMetrics(request,{...env,GROWTH_PLAN_IDS:growthPlanIds});
+    if(target.pathname==='/api/social/attribution'){
+      if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
+      return (await loadOwnerModule()).handleSocialAttribution(request,env);
+    }
     if(target.pathname.startsWith('/api/operations/'))return await (await loadOwnerModule()).handleOperatorSnapshot(request,env)||Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow'}});
     if(target.pathname==='/api/catalog/degree-link'){
       const headers={'Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'};

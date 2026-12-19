@@ -436,6 +436,7 @@
   }
   function trackSignup(){
     try {window.DegreeGrowth?.milestone?.('signup');} catch { /* Analytics must never interrupt sign-in. */ }
+    try {window.DegreeSocialUtm?.track?.('signup');} catch { /* Attribution must never interrupt sign-in. */ }
   }
   async function load({continueToRequested = false,confirmingEmail = false,confirmedCallback = false} = {}) {
     user = null; verifiedIdentity = null;

@@ -2879,6 +2879,218 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "social_accounts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "platform",
+        "type": "text"
+      },
+      {
+        "name": "handle",
+        "type": "text"
+      },
+      {
+        "name": "display_name",
+        "type": "text"
+      },
+      {
+        "name": "profile_url",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "last_published_at",
+        "type": "integer"
+      },
+      {
+        "name": "last_synced_at",
+        "type": "integer"
+      },
+      {
+        "name": "last_error",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "social_post_metrics",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "post_id",
+        "type": "text"
+      },
+      {
+        "name": "captured_at",
+        "type": "integer"
+      },
+      {
+        "name": "impressions",
+        "type": "integer"
+      },
+      {
+        "name": "likes",
+        "type": "integer"
+      },
+      {
+        "name": "comments",
+        "type": "integer"
+      },
+      {
+        "name": "shares",
+        "type": "integer"
+      },
+      {
+        "name": "saves",
+        "type": "integer"
+      },
+      {
+        "name": "clicks",
+        "type": "integer"
+      },
+      {
+        "name": "source",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "social_posts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "platform",
+        "type": "text"
+      },
+      {
+        "name": "pillar",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "type": "text"
+      },
+      {
+        "name": "media_url",
+        "type": "text"
+      },
+      {
+        "name": "target_path",
+        "type": "text"
+      },
+      {
+        "name": "utm_campaign",
+        "type": "text"
+      },
+      {
+        "name": "utm_content",
+        "type": "text"
+      },
+      {
+        "name": "tracked_url",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "scheduled_for",
+        "type": "text"
+      },
+      {
+        "name": "published_at",
+        "type": "integer"
+      },
+      {
+        "name": "external_post_id",
+        "type": "text"
+      },
+      {
+        "name": "external_post_url",
+        "type": "text"
+      },
+      {
+        "name": "last_error",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "social_utm_events",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "utm_source",
+        "type": "text"
+      },
+      {
+        "name": "utm_medium",
+        "type": "text"
+      },
+      {
+        "name": "utm_campaign",
+        "type": "text"
+      },
+      {
+        "name": "utm_content",
+        "type": "text"
+      },
+      {
+        "name": "event_type",
+        "type": "text"
+      },
+      {
+        "name": "path",
+        "type": "text"
+      },
+      {
+        "name": "session_hash",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "support_messages",
     "columns": [
       {
@@ -3806,6 +4018,42 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "social_accounts_platform",
+    "tbl_name": "social_accounts",
+    "sql": "CREATE UNIQUE INDEX `social_accounts_platform` ON `social_accounts` (`platform`)"
+  },
+  {
+    "type": "index",
+    "name": "social_post_metrics_post",
+    "tbl_name": "social_post_metrics",
+    "sql": "CREATE INDEX `social_post_metrics_post` ON `social_post_metrics` (`post_id`,`captured_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_posts_platform",
+    "tbl_name": "social_posts",
+    "sql": "CREATE INDEX `social_posts_platform` ON `social_posts` (`platform`,`status`,`created_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_posts_queue",
+    "tbl_name": "social_posts",
+    "sql": "CREATE INDEX `social_posts_queue` ON `social_posts` (`status`,`scheduled_for`,`id`)"
+  },
+  {
+    "type": "index",
+    "name": "social_utm_events_campaign",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE INDEX `social_utm_events_campaign` ON `social_utm_events` (`utm_source`,`utm_campaign`,`event_type`,`created_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_utm_events_funnel",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE INDEX `social_utm_events_funnel` ON `social_utm_events` (`utm_content`,`event_type`,`created_at`)"
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_academic_fact_review_events_1",
     "tbl_name": "academic_fact_review_events",
     "sql": null
@@ -4204,6 +4452,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_school_inquiries_1",
     "tbl_name": "school_inquiries",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_accounts_1",
+    "tbl_name": "social_accounts",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_post_metrics_1",
+    "tbl_name": "social_post_metrics",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_posts_1",
+    "tbl_name": "social_posts",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_utm_events_1",
+    "tbl_name": "social_utm_events",
     "sql": null
   },
   {
@@ -4775,6 +5047,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "school_inquiries",
     "tbl_name": "school_inquiries",
     "sql": "CREATE TABLE `school_inquiries` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`plan_id` text NOT NULL,\n\t`plan_title` text NOT NULL,\n\t`school` text NOT NULL,\n\t`first_name` text NOT NULL,\n\t`email` text NOT NULL,\n\t`phone` text DEFAULT '' NOT NULL,\n\t`location` text NOT NULL,\n\t`start_timing` text NOT NULL,\n\t`prior_credit` text NOT NULL,\n\t`consent_version` text NOT NULL,\n\t`consent_text` text NOT NULL,\n\tCONSTRAINT \"school_inquiry_plan_format\" CHECK(length(\"school_inquiries\".\"plan_id\") BETWEEN 1 AND 128 AND \"school_inquiries\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"school_inquiry_text_lengths\" CHECK(length(\"school_inquiries\".\"plan_title\") BETWEEN 1 AND 200 AND length(\"school_inquiries\".\"school\") BETWEEN 1 AND 160 AND length(\"school_inquiries\".\"first_name\") BETWEEN 1 AND 60 AND length(\"school_inquiries\".\"email\") BETWEEN 3 AND 254 AND length(\"school_inquiries\".\"phone\")<=40 AND length(\"school_inquiries\".\"location\") BETWEEN 2 AND 80),\n\tCONSTRAINT \"school_inquiry_start_timing\" CHECK(\"school_inquiries\".\"start_timing\" IN ('this-term','next-6-months','later')),\n\tCONSTRAINT \"school_inquiry_prior_credit\" CHECK(\"school_inquiries\".\"prior_credit\" IN ('yes','no')),\n\tCONSTRAINT \"school_inquiry_consent\" CHECK(length(\"school_inquiries\".\"consent_version\") BETWEEN 1 AND 40 AND length(\"school_inquiries\".\"consent_text\") BETWEEN 20 AND 600)\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_accounts",
+    "tbl_name": "social_accounts",
+    "sql": "CREATE TABLE `social_accounts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`platform` text NOT NULL,\n\t`handle` text NOT NULL,\n\t`display_name` text NOT NULL,\n\t`profile_url` text,\n\t`status` text DEFAULT 'disconnected' NOT NULL,\n\t`last_published_at` integer,\n\t`last_synced_at` integer,\n\t`last_error` text,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"social_accounts_platform\" CHECK(\"social_accounts\".\"platform\" IN ('x','instagram','tiktok','linkedin')),\n\tCONSTRAINT \"social_accounts_status\" CHECK(\"social_accounts\".\"status\" IN ('disconnected','connected','needs_review','error')),\n\tCONSTRAINT \"social_accounts_handle\" CHECK(length(\"social_accounts\".\"handle\") BETWEEN 1 AND 80),\n\tCONSTRAINT \"social_accounts_display\" CHECK(length(\"social_accounts\".\"display_name\") BETWEEN 1 AND 120)\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_post_metrics",
+    "tbl_name": "social_post_metrics",
+    "sql": "CREATE TABLE `social_post_metrics` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`post_id` text NOT NULL,\n\t`captured_at` integer NOT NULL,\n\t`impressions` integer DEFAULT 0 NOT NULL,\n\t`likes` integer DEFAULT 0 NOT NULL,\n\t`comments` integer DEFAULT 0 NOT NULL,\n\t`shares` integer DEFAULT 0 NOT NULL,\n\t`saves` integer DEFAULT 0 NOT NULL,\n\t`clicks` integer DEFAULT 0 NOT NULL,\n\t`source` text NOT NULL,\n\tFOREIGN KEY (`post_id`) REFERENCES `social_posts`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"social_post_metrics_source\" CHECK(\"social_post_metrics\".\"source\" IN ('api','manual'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_posts",
+    "tbl_name": "social_posts",
+    "sql": "CREATE TABLE `social_posts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`platform` text NOT NULL,\n\t`pillar` text NOT NULL,\n\t`title` text NOT NULL,\n\t`body` text NOT NULL,\n\t`media_url` text,\n\t`target_path` text NOT NULL,\n\t`utm_campaign` text NOT NULL,\n\t`utm_content` text NOT NULL,\n\t`tracked_url` text NOT NULL,\n\t`status` text DEFAULT 'draft' NOT NULL,\n\t`scheduled_for` text,\n\t`published_at` integer,\n\t`external_post_id` text,\n\t`external_post_url` text,\n\t`last_error` text,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"social_posts_platform\" CHECK(\"social_posts\".\"platform\" IN ('x','instagram','tiktok','linkedin')),\n\tCONSTRAINT \"social_posts_pillar\" CHECK(\"social_posts\".\"pillar\" IN ('plan_breakdown','transfer_hack','myth_bust','interactive_hook','doctorate_fast_track')),\n\tCONSTRAINT \"social_posts_status\" CHECK(\"social_posts\".\"status\" IN ('draft','scheduled','publishing','published','failed')),\n\tCONSTRAINT \"social_posts_title\" CHECK(length(\"social_posts\".\"title\") BETWEEN 1 AND 120),\n\tCONSTRAINT \"social_posts_body\" CHECK(length(\"social_posts\".\"body\") BETWEEN 1 AND 3000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_utm_events",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE TABLE `social_utm_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`utm_source` text NOT NULL,\n\t`utm_medium` text NOT NULL,\n\t`utm_campaign` text NOT NULL,\n\t`utm_content` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`path` text NOT NULL,\n\t`session_hash` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tCONSTRAINT \"social_utm_events_medium\" CHECK(\"social_utm_events\".\"utm_medium\"='social'),\n\tCONSTRAINT \"social_utm_events_type\" CHECK(\"social_utm_events\".\"event_type\" IN ('visit','plan_view','email_capture','plan_save','signup','course_help_start')),\n\tCONSTRAINT \"social_utm_events_hash\" CHECK(length(\"social_utm_events\".\"session_hash\")=64)\n)"
   },
   {
     "type": "table",

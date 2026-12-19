@@ -250,6 +250,7 @@
       model.next=savedNext(model.review.draft);
       model.saving=false;model.success=true;model.linkWarning=result.linkSaved===false;clearPending();
       measure('account_plan_saved');
+      try { root.DegreeSocialUtm?.track?.('plan_save'); } catch {}
       try {
         if (model.next.key==='plan' && root.DegreeGrowth?.nextStepVariant?.()==='b') model.next.label='What should I do next?';
       } catch {}
