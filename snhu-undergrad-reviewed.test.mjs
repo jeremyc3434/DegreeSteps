@@ -9,7 +9,7 @@ import {kitsRoot,loadKit,root} from './scripts/pathway-factory/lib.mjs';
 import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 
-const asOf='2026-12-17',kit=await loadKit(join(kitsRoot,'snhu'));
+const asOf='2026-12-19',kit=await loadKit(join(kitsRoot,'snhu'));
 const {doc}=compileKit(kit).documents.find(item=>item.path==='content/curricula/snhu-pathway-kit.json');
 const plain=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 
