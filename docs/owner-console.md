@@ -10,7 +10,7 @@ The private business workspace is `/owner.html`. Every business API independentl
 | Students & support | Read-only account directory, portal support replies, follow-up for existing consented requests | `/api/owner/students`, `/api/owner/support`, `/api/owner/leads` |
 | Degrees & courses | Academic coverage, degree research and college access administration | Existing `/coverage.html` and `/admin.html` workspaces, embedded in the console and protected by the owner API guard |
 | Community | Existing moderation and editorial starter-guide management | Existing moderation API; `/api/owner/content/starters` |
-| Marketing & content | Articles, FAQs, campaign drafts, manual Search Console imports and aggregate site activity | `/api/owner/content/{articles,faqs,campaigns}`; `/api/owner/search-console`; existing `/growth.html` |
+| Marketing & content | Articles, FAQs, campaign drafts, Social scheduling/publishing, manual Search Console imports and aggregate site activity | `/api/owner/content/{articles,faqs,campaigns}`; `/api/owner/social`; `/api/owner/search-console`; existing `/growth.html` |
 | Partners & revenue | Private partner records, reviewed student offers, manual financial ledger | `/api/owner/partners`, `/api/owner/content/offers`, `/api/owner/finance` |
 | AI & operations | Existing AI connection controls, runtime configuration checks and business audit history | Existing `/admin.html`; `GET /api/owner/operations`; `GET /api/owner/activity` |
 | Settings & security | Separate administrative directory connection and owner security status | `/api/owner/connections`; `GET /api/owner/settings` |

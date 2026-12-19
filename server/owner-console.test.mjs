@@ -19,7 +19,7 @@ function fixture(t,overrides={}){
 const account=(n,extra={})=>({id:'00000000-0000-4000-8000-'+String(n).padStart(12,'0'),email:'student'+n+'@example.edu',email_confirmed_at:'2026-11-20T12:00:00Z',created_at:'2026-11-20T12:00:00Z',last_sign_in_at:'2026-11-24T12:00:00Z',...extra});
 
 test('subject-hash authorization is required before any business query, including unknown and bare owner routes',async t=>{
- const f=fixture(t);for(const path of ['', '/session','/overview','/email','/students','/connections','/operations','/settings','/activity','/tasks','/content/articles','/search-console','/unknown']){
+ const f=fixture(t);for(const path of ['', '/session','/overview','/email','/students','/connections','/operations','/settings','/activity','/tasks','/content/articles','/search-console','/social','/unknown']){
   assert.equal((await f.call(path,{user:null})).status,401,path);
   assert.equal((await f.call(path,{user:{id:other,email:'owner@example.edu',role:'owner',user_metadata:{role:'owner'}}})).status,403,path);
  }

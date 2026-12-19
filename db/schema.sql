@@ -134,3 +134,65 @@ CREATE TABLE IF NOT EXISTS credit_post_report_flags (
   PRIMARY KEY(report_id, user_id)
 );
 CREATE INDEX IF NOT EXISTS credit_post_report_flags_queue ON credit_post_report_flags(resolved_at, report_id);
+CREATE TABLE IF NOT EXISTS social_accounts (
+  id TEXT PRIMARY KEY,
+  platform TEXT NOT NULL CHECK(platform IN ('x','instagram','tiktok','linkedin')),
+  handle TEXT NOT NULL CHECK(length(handle) BETWEEN 1 AND 80),
+  display_name TEXT NOT NULL CHECK(length(display_name) BETWEEN 1 AND 120),
+  profile_url TEXT,
+  status TEXT NOT NULL DEFAULT 'disconnected' CHECK(status IN ('disconnected','connected','needs_review','error')),
+  last_published_at INTEGER,
+  last_synced_at INTEGER,
+  last_error TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS social_accounts_platform ON social_accounts(platform);
+CREATE TABLE IF NOT EXISTS social_posts (
+  id TEXT PRIMARY KEY,
+  platform TEXT NOT NULL CHECK(platform IN ('x','instagram','tiktok','linkedin')),
+  pillar TEXT NOT NULL CHECK(pillar IN ('plan_breakdown','transfer_hack','myth_bust','interactive_hook','doctorate_fast_track')),
+  title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 120),
+  body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 3000),
+  media_url TEXT,
+  target_path TEXT NOT NULL,
+  utm_campaign TEXT NOT NULL,
+  utm_content TEXT NOT NULL,
+  tracked_url TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','scheduled','publishing','published','failed')),
+  scheduled_for TEXT,
+  published_at INTEGER,
+  external_post_id TEXT,
+  external_post_url TEXT,
+  last_error TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS social_posts_queue ON social_posts(status, scheduled_for, id);
+CREATE INDEX IF NOT EXISTS social_posts_platform ON social_posts(platform, status, created_at);
+CREATE TABLE IF NOT EXISTS social_post_metrics (
+  id TEXT PRIMARY KEY,
+  post_id TEXT NOT NULL REFERENCES social_posts(id),
+  captured_at INTEGER NOT NULL,
+  impressions INTEGER NOT NULL DEFAULT 0,
+  likes INTEGER NOT NULL DEFAULT 0,
+  comments INTEGER NOT NULL DEFAULT 0,
+  shares INTEGER NOT NULL DEFAULT 0,
+  saves INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL CHECK(source IN ('api','manual'))
+);
+CREATE INDEX IF NOT EXISTS social_post_metrics_post ON social_post_metrics(post_id, captured_at);
+CREATE TABLE IF NOT EXISTS social_utm_events (
+  id TEXT PRIMARY KEY,
+  utm_source TEXT NOT NULL,
+  utm_medium TEXT NOT NULL CHECK(utm_medium='social'),
+  utm_campaign TEXT NOT NULL,
+  utm_content TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('visit','plan_view','email_capture','plan_save','signup','course_help_start')),
+  path TEXT NOT NULL,
+  session_hash TEXT NOT NULL CHECK(length(session_hash)=64),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS social_utm_events_funnel ON social_utm_events(utm_content, event_type, created_at);
+CREATE INDEX IF NOT EXISTS social_utm_events_campaign ON social_utm_events(utm_source, utm_campaign, event_type, created_at);
