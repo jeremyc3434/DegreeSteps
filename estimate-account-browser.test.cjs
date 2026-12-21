@@ -4,10 +4,12 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA,emulateHumanVisitor}=require('./test-support/human-visitor.cjs');
 const origin='http://127.0.0.1:8133';
 const DRAFT='degreepath-guide-v3', INTENT='degreesteps-plan-save-intent-v1';
 async function check(browser,width){
-  const context=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:850},serviceWorkers:'block',reducedMotion:'reduce',userAgent:HUMAN_VISITOR_UA});
+  await emulateHumanVisitor(context);
   const saves=[],events=[],errors=[];
   let user=null;
   try{

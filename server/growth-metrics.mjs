@@ -28,6 +28,28 @@ const DegreeGrowthMetrics=(()=>{
   const PLAN_FORMAT=/^[a-z0-9][a-z0-9-]{0,127}$/;
   const KEYS=['event','context','planId','provider','action'];
   const MAX_BODY=1024,MAX_BUCKET=1000000,MAX_PER_MINUTE=1200,RETENTION_DAYS=90;
+  // Named crawlers plus generic automation tokens. Matching stays case-insensitive
+  // and never treats ordinary desktop or mobile browsers as bots. CUBOT phone
+  // model names contain "bot" as a substring, so "bot" is matched as a token.
+  const NAMED_AUTOMATION=['meta-webindexer','meta-externalagent','meta-externalfetcher','oai-searchbot','chatgpt-user','gptbot','claudebot','claude-web','anthropic-ai','perplexitybot','perplexity-user','bytespider','amazonbot','keenablebot','googlebot','google-inspectiontool','storebot-google','bingbot','adidxbot','applebot','duckduckbot','duckassistbot','yandexbot','yandeximages','ahrefsbot','semrushbot','facebookexternalhit','facebot','linkedinbot','twitterbot','slackbot','telegrambot','baiduspider','petalbot','dotbot','mj12bot','sogou web spider','sogou inst spider','ia_archiver'];
+  const AUTOMATION_TOKEN=/(?:crawler|spider|slurp|scraper|headlesschrome|headless|playwright|puppeteer|lighthouse|phantomjs|selenium|webdriver|python-requests|python-urllib|go-http-client|node-fetch|undici)/i;
+  const SCRIPT_AGENT=/(?:^|[\s;])(?:curl|wget)(?:\/|\s|$)/i;
+  function automatedAgent(ua){
+    const value=typeof ua==='string'?ua.trim():'';
+    if(!value)return true;
+    const lower=value.toLowerCase();
+    if(lower.startsWith('degreesteps-'))return true;
+    if(NAMED_AUTOMATION.some(name=>lower.includes(name)))return true;
+    if(AUTOMATION_TOKEN.test(value)||SCRIPT_AGENT.test(value))return true;
+    for(const token of lower.split(/[^a-z0-9]+/)){
+      if(token&&token!=='cubot'&&(token==='bot'||token.endsWith('bot')))return true;
+    }
+    return false;
+  }
+  function automatedRequest(request){
+    if(request?.cf?.botManagement?.verifiedBot===true)return true;
+    return automatedAgent(request?.headers?.get?.('User-Agent'));
+  }
   let windowMinute=-1,windowCount=0;const pruneDays=new WeakMap();
   class Problem extends Error{constructor(status,message){super(message);this.status=status;}}
   const fail=(status,message)=>{throw new Problem(status,message);};
@@ -88,6 +110,8 @@ const DegreeGrowthMetrics=(()=>{
         if(event.planId){const plans=await knownPlans(env);if(plans&&!plans.has(event.planId))fail(400,'Choose a supported public event.');if(!plans)event.planId='';}
         // Privacy signals are respected at the server as well as in the client.
         if(request.headers.get('DNT')==='1'||request.headers.get('Sec-GPC')==='1'||env.GROWTH_METRICS_DISABLED==='1')return response(null,204);
+        // Authoritative bot filter: ignore crawlers and automated checks without writing a counter.
+        if(automatedRequest(request))return response(null,204);
         if(!env.DB)fail(503,'Aggregate measurement is temporarily unavailable.');
         const now=clock(context),minute=Math.floor(now/60000);if(minute!==windowMinute){windowMinute=minute;windowCount=0;}
         if(++windowCount>MAX_PER_MINUTE)return response(null,204);
@@ -102,7 +126,7 @@ const DegreeGrowthMetrics=(()=>{
       const now=clock(context),end=day(now),start=day(now-(days-1)*86400000);
       const rows=(await stmt(env.DB,'SELECT day,event,context,plan_id AS planId,detail,count FROM growth_daily_counts WHERE day>=? AND day<=? ORDER BY day DESC,event,context,plan_id,detail',start,end).all()).results||[];
       const totals=ALL_EVENTS.map(event=>({event,count:rows.filter(row=>row.event===event).reduce((sum,row)=>sum+Number(row.count),0)}));
-      const result=response({period:{start,end,days},events:totals,rows,dimensions:{providers:PROVIDERS,schoolEmailActions:SCHOOL_EMAIL_ACTIONS,schoolInquiryActions:SCHOOL_INQUIRY_ACTIONS,alertUnsubscribeMethods:ALERT_UNSUBSCRIBE_METHODS,planEmailResults:PLAN_EMAIL_RESULTS,planEmailUnsubscribeMethods:PLAN_EMAIL_UNSUBSCRIBE_METHODS},methodology:{unit:'aggregate events',uniquePeopleMeasured:false,conversionRateMeasured:false,visitorIdentifiersStored:false,cookiesUsed:false,privateRecordsIncluded:false,retentionDays:RETENTION_DAYS,milestones:'The browser counts each milestone at most once per UTC day. Returns count on the day observed. Shared or cleared storage and other devices can affect these counts.',limits:'Counts exclude visitors who opt out or send browser privacy signals. Duplicate visits, blocked requests and rate limits affect totals. These are directional event counts, not unique students or linked conversion rates.'}});
+      const result=response({period:{start,end,days},events:totals,rows,dimensions:{providers:PROVIDERS,schoolEmailActions:SCHOOL_EMAIL_ACTIONS,schoolInquiryActions:SCHOOL_INQUIRY_ACTIONS,alertUnsubscribeMethods:ALERT_UNSUBSCRIBE_METHODS,planEmailResults:PLAN_EMAIL_RESULTS,planEmailUnsubscribeMethods:PLAN_EMAIL_UNSUBSCRIBE_METHODS},methodology:{unit:'aggregate events',uniquePeopleMeasured:false,conversionRateMeasured:false,visitorIdentifiersStored:false,cookiesUsed:false,privateRecordsIncluded:false,retentionDays:RETENTION_DAYS,milestones:'The browser counts each milestone at most once per UTC day. Returns count on the day observed. Shared or cleared storage and other devices can affect these counts.',limits:'Counts exclude visitors who opt out or send browser privacy signals, and they ignore known bots, AI crawlers, missing User-Agent values and automated checks. Duplicate visits, blocked requests and rate limits affect totals. These are directional event counts, not unique students or linked conversion rates.'}});
       result.headers.set('Vary','Cookie');return result;
     }catch(error){return response({error:error instanceof Problem?error.message:'Aggregate measurement is temporarily unavailable.'},error instanceof Problem?error.status:503);}
   }
@@ -116,8 +140,10 @@ const DegreeGrowthMetrics=(()=>{
     await stmt(env.DB,'INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES(?,?,?,?,?,1) ON CONFLICT(day,event,context,plan_id,detail) DO UPDATE SET count=count+1 WHERE count<?',day(clock(context)),event,where,planId,detail,MAX_BUCKET).run();
     return true;
   }
-  return{handle,prune,record};
+  return{handle,prune,record,automatedAgent,automatedRequest};
 })();
 export async function handleGrowthMetrics(request,env,context={}){return DegreeGrowthMetrics.handle(request,env,context);}
 export async function pruneGrowthMetrics(env,context={}){return DegreeGrowthMetrics.prune(env,context);}
 export async function recordGrowthEvent(env,value,context={}){return DegreeGrowthMetrics.record(env,value,context);}
+export function isAutomatedGrowthAgent(userAgent){return DegreeGrowthMetrics.automatedAgent(userAgent);}
+export function isAutomatedGrowthRequest(request){return DegreeGrowthMetrics.automatedRequest(request);}

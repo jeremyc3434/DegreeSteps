@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { mountOfflineSite } = require('./test-support/offline-site.cjs');
+const { HUMAN_VISITOR_UA, emulateHumanVisitor } = require('./test-support/human-visitor.cjs');
 const { collegeTranscriptPrograms } = require('./content/high-school-dual-enrollment.json');
 
 const origin = 'http://127.0.0.1:8133';
@@ -24,7 +25,8 @@ function programLinks(options) {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox'] });
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: HUMAN_VISITOR_UA });
+    await emulateHumanVisitor(context);
     await mountOfflineSite(context, { origin });
     const page = await context.newPage();
     const errors = [];

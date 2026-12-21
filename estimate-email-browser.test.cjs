@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA,emulateHumanVisitor}=require('./test-support/human-visitor.cjs');
 const {plans}=require('./dist/data/savings-assessment.json');
 const origin='http://127.0.0.1:8133';
 const byId=id=>plans.find(plan=>plan.id===id);
@@ -28,7 +29,8 @@ async function check(browser,width){
       return Response.json({id:'synthetic-message'});
     }};
   async function fresh(){
-    const context=await browser.newContext({viewport:{width,height:870},serviceWorkers:'block'});
+    const context=await browser.newContext({viewport:{width,height:870},serviceWorkers:'block',userAgent:HUMAN_VISITOR_UA});
+    await emulateHumanVisitor(context);
     contexts.push(context);
     await mountOfflineSite(context,{origin});
     await context.route(origin+'/api/plan-email**',async route=>{

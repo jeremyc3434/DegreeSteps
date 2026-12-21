@@ -8,6 +8,7 @@ import {resolve} from 'node:path';
 import {createTrustedDatabase} from './scripts/d1-snapshot.mjs';
 
 const origin='https://growth.synthetic.invalid',uuid='11111111-1111-4111-8111-111111111111',owner='sb-'+uuid;
+const BROWSER_UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const workers=await Promise.all([['Sites','./outputs/site/dist/server/index.js'],['native','./outputs/cloudflare/runtime/worker.mjs']].map(async([kind,path])=>({kind,worker:(await import(pathToFileURL(resolve(import.meta.dirname,path)).href)).default})));
 function fixture(t,{role='owner',frozen=false}={}){
  const sqlite=createTrustedDatabase();t.after(()=>sqlite.close());sqlite.prepare('INSERT INTO community_users(id,alias,role,created_at,updated_at) VALUES(?,?,?,?,?)').run(owner,'Synthetic member',role,1,1);
@@ -24,10 +25,10 @@ function fixture(t,{role='owner',frozen=false}={}){
  t.mock.method(globalThis,'fetch',async()=>{throw Error('No live provider calls are allowed in this test');});
  return{sqlite,env,calls,verifyConfiguredOwner(){verifiedUuid=uuid;},ctx:{waitUntil(){throw Error('No background work belongs to an event request');}}};
 }
-const eventRequest=(headers={})=>new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1',Cookie:'__Host-degreepath_access=verified-access',...headers},body:JSON.stringify({event:'plan_started',context:'workspace',planId:'liberty-business-residential'})});
+const eventRequest=(headers={})=>new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1','User-Agent':BROWSER_UA,Cookie:'__Host-degreepath_access=verified-access',...headers},body:JSON.stringify({event:'plan_started',context:'workspace',planId:'liberty-business-residential'})});
 
 const indexPlans=Object.keys(JSON.parse(readFileSync(new URL('./dist/data/plan-library-index.json',import.meta.url),'utf8')).plans);
-const planRequest=(planId,event='plan_built')=>new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1'},body:JSON.stringify({event,context:'workspace',planId})});
+const planRequest=(planId,event='plan_built')=>new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1','User-Agent':BROWSER_UA},body:JSON.stringify({event,context:'workspace',planId})});
 for(const {kind,worker}of workers){
  test(kind+': estimate emails only use the reviewed calculator and open the same plan without account access',async t=>{
   const f=fixture(t),plans=JSON.parse(readFileSync(new URL('./dist/data/savings-assessment.json',import.meta.url),'utf8')).plans;
@@ -74,7 +75,7 @@ for(const {kind,worker}of workers){
  });
  test(kind+': conversion events have fixed, dimension-free payloads and never touch private data',async t=>{
   const f=fixture(t);
-  const post=payload=>worker.fetch(new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1'},body:JSON.stringify(payload)}),f.env,f.ctx);
+  const post=payload=>worker.fetch(new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1','User-Agent':BROWSER_UA},body:JSON.stringify(payload)}),f.env,f.ctx);
   assert.equal((await post({event:'assessment_started',context:'home'})).status,204);
   assert.equal((await post({event:'save_requested',context:'workspace'})).status,204);
   assert.equal((await post({event:'email_link_opened',context:'workspace',token:'secret'})).status,400);

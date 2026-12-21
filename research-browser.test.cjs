@@ -10,6 +10,7 @@ const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
 const {mountOfflineSite} = require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA, emulateHumanVisitor} = require('./test-support/human-visitor.cjs');
 const {researchConcurrency, runDevicePool} = require('./test-support/browser-device-pool.cjs');
 const Cost = require('./dist/cost-engine.js');
 const costData = require('./dist/data/cost-comparisons.json');
@@ -526,7 +527,8 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
       const result = deviceResults[index], deviceStartedAt = performance.now();
       let context, page;
       try {
-        context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true});
+        context = await browser.newContext({viewport, javaScriptEnabled, serviceWorkers: 'block', acceptDownloads: true, userAgent: HUMAN_VISITOR_UA});
+        await emulateHumanVisitor(context);
         await mount(context, device, events, downloadServer.paths);
         page = await context.newPage();
         if (!javaScriptEnabled) KEYBOARD_PAGES.add(page);

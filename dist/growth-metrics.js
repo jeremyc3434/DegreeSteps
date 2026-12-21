@@ -23,6 +23,24 @@
   const sent=new Set(),watched=new WeakSet();let memoryChoice=null;
   const signals=()=>root.navigator?.globalPrivacyControl===true||root.navigator?.doNotTrack==='1'||root.doNotTrack==='1';
   const internal=()=>/^\/(?:admin|coverage|growth|owner|plan-starter-review|student-test|ui-demo)\.html$/.test(root.location?.pathname||'');
+  // Obvious automation never contributes student visitor counts. The server repeats this check.
+  const NAMED_AUTOMATION=['meta-webindexer','meta-externalagent','meta-externalfetcher','oai-searchbot','chatgpt-user','gptbot','claudebot','claude-web','anthropic-ai','perplexitybot','perplexity-user','bytespider','amazonbot','keenablebot','googlebot','google-inspectiontool','storebot-google','bingbot','adidxbot','applebot','duckduckbot','duckassistbot','yandexbot','yandeximages','ahrefsbot','semrushbot','facebookexternalhit','facebot','linkedinbot','twitterbot','slackbot','telegrambot','baiduspider','petalbot','dotbot','mj12bot','sogou web spider','sogou inst spider','ia_archiver'];
+  const AUTOMATION_TOKEN=/(?:crawler|spider|slurp|scraper|headlesschrome|headless|playwright|puppeteer|lighthouse|phantomjs|selenium|webdriver|python-requests|python-urllib|go-http-client|node-fetch|undici)/i;
+  const SCRIPT_AGENT=/(?:^|[\s;])(?:curl|wget)(?:\/|\s|$)/i;
+  function automatedAgent(ua){
+    const value=typeof ua==='string'?ua.trim():'';
+    if(!value)return true;
+    const lower=value.toLowerCase();
+    if(lower.startsWith('degreesteps-'))return true;
+    if(NAMED_AUTOMATION.some(name=>lower.includes(name)))return true;
+    if(AUTOMATION_TOKEN.test(value)||SCRIPT_AGENT.test(value))return true;
+    for(const token of lower.split(/[^a-z0-9]+/)){
+      if(token&&token!=='cubot'&&(token==='bot'||token.endsWith('bot')))return true;
+    }
+    return false;
+  }
+  const automated=()=>root.navigator?.webdriver===true||automatedAgent(root.navigator?.userAgent);
+  const skip=()=>internal()||automated();
   function enabled(){
     if(signals())return false;if(memoryChoice!==null)return memoryChoice;
     try{return root.localStorage?.getItem(CHOICE)!=='off';}catch{return false;}
@@ -42,7 +60,7 @@
     try{if(root.sessionStorage.getItem(TIMER)!=null)root.sessionStorage.removeItem(TIMER);}catch{}
   }
   function milestone(kind){
-    if(internal() || !root.fetch || !enabled() || context()==='homeschool')return;
+    if(skip() || !root.fetch || !enabled() || context()==='homeschool')return;
     try{
       const storage=root.localStorage;
       const now=Date.now(),day=Math.floor(now/86400000);
@@ -113,7 +131,7 @@
   function track(event,source=context(),dimensions){
     const dims=typeof dimensions==='string'?{planId:dimensions}:dimensions&&typeof dimensions==='object'?dimensions:{};
     const {planId,provider,action}=dims;
-    if(internal()||!enabled()||!EVENTS.includes(event)||!CONTEXTS.includes(source)||planId!==undefined&&!(typeof planId==='string'&&PLAN.test(planId))||!root.fetch)return false;
+    if(skip()||!enabled()||!EVENTS.includes(event)||!CONTEXTS.includes(source)||planId!==undefined&&!(typeof planId==='string'&&PLAN.test(planId))||!root.fetch)return false;
     if((ASSESSMENT_EVENTS.includes(event)||SAVE_EVENTS.includes(event)) &&
        (planId!==undefined || Object.keys(dims).length>0 || Array.isArray(dims) ||
         (dimensions!==undefined && (!dimensions || typeof dimensions!=='object'))))return false;
@@ -139,7 +157,7 @@
     }
     if(!first)return false;
     // An id outside the public index is never sent; without the index the event is counted without a plan.
-    planIds().then(ids=>{if(internal()||!enabled())return;if(!ids){delete payload.planId;send(payload);}else if(ids.has(planId))send(payload);},()=>{});
+    planIds().then(ids=>{if(skip()||!enabled())return;if(!ids){delete payload.planId;send(payload);}else if(ids.has(planId))send(payload);},()=>{});
     return true;
   }
   function controls(){
@@ -166,7 +184,7 @@
   function init(){
     controls();
     root.document?.querySelectorAll?.('[data-growth-toggle]').forEach(input=>input.addEventListener('change',()=>setEnabled(input.checked)));
-    if(internal())return;
+    if(skip())return;
     observeVisit();
     root.addEventListener?.('pageshow',observeVisit);
     root.addEventListener?.('storage',ev=>{if(ev.key===CHOICE||ev.key===null){memoryChoice=null;observeVisit();controls();}});
