@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createTrustedDatabase} from '../scripts/d1-snapshot.mjs';
 import {readFileSync} from 'node:fs';
-import {handleGrowthMetrics,pruneGrowthMetrics} from './growth-metrics.mjs';
+import {handleGrowthMetrics,pruneGrowthMetrics,isAutomatedGrowthAgent,isAutomatedGrowthRequest} from './growth-metrics.mjs';
 
 const libraryPlans=Object.keys(JSON.parse(readFileSync(new URL('../dist/data/plan-library-index.json',import.meta.url),'utf8')).plans);
 
 const origin='https://degreesteps.example',plan='liberty-business-residential';let minute=0;
+const BROWSER_UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 function fixture(t){
  const sqlite=createTrustedDatabase();t.after(()=>sqlite.close());
  for(const [id,role]of[['owner','owner'],['moderator','moderator'],['member','member']])sqlite.prepare('INSERT INTO community_users(id,alias,role,created_at,updated_at) VALUES(?,?,?,?,?)').run(id,'Synthetic '+role,role,1,1);
@@ -19,7 +20,7 @@ function fixture(t){
  }};
  return{sqlite,DB,env:{DB,PORTAL_USER:{id:'owner'},COMMUNITY_ADMIN_EMAIL:'configured@example.com',GROWTH_PLAN_IDS:async()=>new Set(libraryPlans)},now:Date.UTC(2026,10,19)+60000*(++minute)};
 }
-const request=(path='/api/growth/events',{method='POST',body={event:'landing_view',context:'home'},headers={}}={})=>new Request(origin+path,{method,headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1',...headers},...(['GET','HEAD'].includes(method)?{}:{body:typeof body==='string'?body:JSON.stringify(body)})});
+const request=(path='/api/growth/events',{method='POST',body={event:'landing_view',context:'home'},headers={}}={})=>new Request(origin+path,{method,headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1','User-Agent':BROWSER_UA,...headers},...(['GET','HEAD'].includes(method)?{}:{body:typeof body==='string'?body:JSON.stringify(body)})});
 const count=f=>f.sqlite.prepare('SELECT coalesce(sum(count),0) AS n FROM growth_daily_counts').get().n;
 const send=(f,body,options={})=>handleGrowthMetrics(request('/api/growth/events',{body,...options}),f.env,{now:f.now});
 
@@ -317,4 +318,95 @@ test('migration 0033 preserves anonymous history and restricts milestone counts 
  assert.equal(history().length,before.length+milestones.length);
  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+});
+
+const AI_CRAWLERS=[
+ 'meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+ 'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)',
+ 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)',
+ 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot',
+ 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)',
+ 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +https://www.anthropic.com)',
+ 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)',
+ 'Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; https://zhanzhang.toutiao.com/)',
+ 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/600.2.5 (KHTML, like Gecko) Version/8.0.2 Safari/600.2.5 (Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)',
+ 'Mozilla/5.0 (compatible; KeenableBot/1.0; +https://keenable.com/bot)'
+];
+const SEARCH_CRAWLERS=[
+ 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+ 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/W.X.Y.Z Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+ 'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)',
+ 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)',
+ 'DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)',
+ 'Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)',
+ 'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)',
+ 'Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)'
+];
+const AUTOMATED_CLIENTS=[
+ 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36',
+ 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Playwright/1.49.0',
+ 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Puppeteer',
+ 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36 Chrome-Lighthouse',
+ 'curl/8.5.0',
+ 'Wget/1.21.4',
+ 'python-requests/2.32.3',
+ 'Go-http-client/1.1',
+ 'node-fetch/1.0 (+https://github.com/bitinn/node-fetch)',
+ 'undici',
+ 'DegreeSteps-Release-Verification/1.0 (+https://degreesteps.com)'
+];
+const HUMAN_BROWSERS=[
+ BROWSER_UA,
+ 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15',
+ 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0',
+ 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
+ 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+ 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.135 Mobile Safari/537.36',
+ 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/480.0.0.0.0;]',
+ 'Mozilla/5.0 (Linux; Android 13; CUBOT_NOTE_20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.144 Mobile Safari/537.36',
+ 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.51 Safari/537.36',
+ 'Mozilla/5.0 (Linux; Android 12; SM-A125F) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/23.0 Chrome/115.0.0.0 Mobile Safari/537.36',
+ 'Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.87 Safari/537.36 SE 2.X MetaSr 1.0'
+];
+
+test('bot filtering recognizes AI crawlers, search crawlers, headless tools and scripted clients without blocking real browsers',()=>{
+ for(const ua of [...AI_CRAWLERS,...SEARCH_CRAWLERS,...AUTOMATED_CLIENTS,'','   ',null,undefined])assert.equal(isAutomatedGrowthAgent(ua),true,String(ua));
+ for(const ua of HUMAN_BROWSERS)assert.equal(isAutomatedGrowthAgent(ua),false,ua);
+ const human=new Request(origin+'/api/growth/events',{headers:{'User-Agent':BROWSER_UA}});
+ assert.equal(isAutomatedGrowthRequest(human),false);
+ const missing=new Request(origin+'/api/growth/events');
+ assert.equal(isAutomatedGrowthRequest(missing),true);
+ const verified=new Request(origin+'/api/growth/events',{headers:{'User-Agent':BROWSER_UA}});
+ verified.cf={botManagement:{verifiedBot:true}};
+ assert.equal(isAutomatedGrowthRequest(verified),true);
+ const unverified=new Request(origin+'/api/growth/events',{headers:{'User-Agent':BROWSER_UA}});
+ unverified.cf={botManagement:{verifiedBot:false,score:99}};
+ assert.equal(isAutomatedGrowthRequest(unverified),false);
+});
+
+test('the growth counter ignores bots, crawlers, missing User-Agent and verified Cloudflare bots with a normal 204 and no D1 write',async t=>{
+ const f=fixture(t);
+ const post=(headers={},cf)=>{
+  const req=request('/api/growth/events',{headers});
+  if(cf)req.cf=cf;
+  return handleGrowthMetrics(req,f.env,{now:f.now});
+ };
+ for(const ua of [...AI_CRAWLERS,...SEARCH_CRAWLERS,...AUTOMATED_CLIENTS]){
+  const response=await post({'User-Agent':ua});
+  assert.equal(response.status,204,ua);assert.equal(await response.text(),'');
+ }
+ const omitted=new Request(origin+'/api/growth/events',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Growth-Request':'1'},body:JSON.stringify({event:'landing_view',context:'home'})});
+ assert.equal((await handleGrowthMetrics(omitted,f.env,{now:f.now})).status,204);
+ assert.equal((await post({'User-Agent':''})).status,204);
+ assert.equal((await post({'User-Agent':BROWSER_UA},{botManagement:{verifiedBot:true}})).status,204);
+ assert.equal((await post({'User-Agent':BROWSER_UA},{botManagement:{verifiedBot:true}})).status,204);
+ assert.equal(count(f),0);assert.equal(f.DB.prepared.length,0);
+ for(const ua of HUMAN_BROWSERS)assert.equal((await post({'User-Agent':ua})).status,204,ua);
+ assert.equal(count(f),HUMAN_BROWSERS.length);
+ assert.equal((await post({'User-Agent':BROWSER_UA},{botManagement:{verifiedBot:false}})).status,204);
+ assert.equal(count(f),HUMAN_BROWSERS.length+1);
+ const sibling=await handleGrowthMetrics(request('/api/growth/events',{body:{event:'plan_started',context:'workspace'},headers:{'User-Agent':'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'}}),f.env,{now:f.now});
+ assert.equal(sibling.status,204);assert.equal(count(f),HUMAN_BROWSERS.length+1);
+ const summary=await (await handleGrowthMetrics(request('/api/admin/growth-summary?days=7',{method:'GET'}),f.env,{now:f.now})).json();
+ assert.match(summary.methodology.limits,/bots, AI crawlers, missing User-Agent/);
 });

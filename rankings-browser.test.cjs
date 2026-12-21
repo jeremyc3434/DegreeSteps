@@ -9,6 +9,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const {mountOfflineSite} = require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA, emulateHumanVisitor} = require('./test-support/human-visitor.cjs');
 const {runDevicePool} = require('./test-support/browser-device-pool.cjs');
 
 const ROOT = __dirname, ORIGIN = 'http://127.0.0.1:8133';
@@ -584,7 +585,8 @@ async function schoolHandoffs(page, device, data) {
 }
 
 async function sourceOutage(device, viewport) {
-  const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+  const context = await browser.newContext({viewport, serviceWorkers: 'block', userAgent: HUMAN_VISITOR_UA});
+  await emulateHumanVisitor(context);
   let page;
   try {
     const fixture = await mount(context, device + '-source-outage', {sourceFailure: true});
@@ -622,7 +624,8 @@ async function sourceOutage(device, viewport) {
   try {
     browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
     const settled = await runDevicePool(devices, async ([device, viewport], index) => {
-      const context = await browser.newContext({viewport, serviceWorkers: 'block'});
+      const context = await browser.newContext({viewport, serviceWorkers: 'block', userAgent: HUMAN_VISITOR_UA});
+      await emulateHumanVisitor(context);
       let page;
       try {
         await mount(context, device);

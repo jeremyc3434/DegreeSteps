@@ -1,14 +1,15 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const code=fs.readFileSync('dist/growth-metrics.js','utf8'),choice='degreesteps-growth-choice-v1';
+const BROWSER_UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function fixture({path='/',growthContext,dnt='0',gpc=false,storedChoice,blockedStorage=false,visibility='visible',plans=[],failFetch=false,planIndex=['liberty-business-residential','tesu-bsba-accounting']}={}){
+function fixture({path='/',growthContext,dnt='0',gpc=false,storedChoice,blockedStorage=false,visibility='visible',plans=[],failFetch=false,planIndex=['liberty-business-residential','tesu-bsba-accounting'],userAgent=BROWSER_UA,webdriver=false}={}){
  const calls=[],reads=[],writes=[],handlers=new Map(),observers=[],indexReads=[];
  const toggle={checked:false,disabled:false,addEventListener(name,fn){this.handler=fn;}},status={textContent:''};
  const document={readyState:'complete',visibilityState:visibility,body:{dataset:{growthContext}},querySelectorAll(selector){return selector==='[data-growth-toggle]'?[toggle]:selector==='[data-growth-status]'?[status]:selector==='[data-growth-plan]'?plans:[];},addEventListener(name,fn){handlers.set('document:'+name,fn);}};
  Object.defineProperty(document,'referrer',{get(){throw Error('Referrer must never be read');}});Object.defineProperty(document,'cookie',{get(){throw Error('Cookies must never be read');}});
  const location={pathname:path};Object.defineProperty(location,'search',{get(){throw Error('Private query values must never be read');}});
- const context={document,location,navigator:{doNotTrack:dnt,globalPrivacyControl:gpc},localStorage:{getItem(key){reads.push(key);if(blockedStorage)throw Error('Unavailable');return key===choice?storedChoice:JSON.stringify({transcript:'PRIVATE STUDENT TRANSCRIPT'});},setItem(key,value){writes.push([key,value]);}},fetch(url,options){if(failFetch)throw Error('Offline');if(url==='/data/plan-library-index.json'){indexReads.push(options);return planIndex?Promise.resolve({ok:true,json:async()=>({plans:Object.fromEntries(planIndex.map(id=>[id,{}]))})}):Promise.reject(Error('Unavailable'));}calls.push({url,options,payload:JSON.parse(options.body)});return Promise.resolve({status:204});},addEventListener(name,fn){handlers.set(name,fn);},IntersectionObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(node){this.node=node;}disconnect(){this.disconnected=true;}}};context.window=context;context.globalThis=context;vm.createContext(context);vm.runInContext(code,context);
+ const context={document,location,navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,userAgent,webdriver},localStorage:{getItem(key){reads.push(key);if(blockedStorage)throw Error('Unavailable');return key===choice?storedChoice:JSON.stringify({transcript:'PRIVATE STUDENT TRANSCRIPT'});},setItem(key,value){writes.push([key,value]);}},fetch(url,options){if(failFetch)throw Error('Offline');if(url==='/data/plan-library-index.json'){indexReads.push(options);return planIndex?Promise.resolve({ok:true,json:async()=>({plans:Object.fromEntries(planIndex.map(id=>[id,{}]))})}):Promise.reject(Error('Unavailable'));}calls.push({url,options,payload:JSON.parse(options.body)});return Promise.resolve({status:204});},addEventListener(name,fn){handlers.set(name,fn);},IntersectionObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(node){this.node=node;}disconnect(){this.disconnected=true;}}};context.window=context;context.globalThis=context;vm.createContext(context);vm.runInContext(code,context);
  return{api:context.DegreeGrowth,calls,reads,writes,document,handlers,observers,toggle,status,indexReads,dispatch(detail){handlers.get('DegreeSteps:growth')?.({detail});},click(target){handlers.get('document:click')?.({target});}};
 }
 
@@ -158,7 +159,7 @@ function journey(){
   const handlers={};
   const context={
    localStorage,sessionStorage,Date:{now:()=>clock.now},Math:{floor:Math.floor,random:()=>opts.random??0.8},
-   location:{pathname},navigator:{globalPrivacyControl:opts.gpc},
+   location:{pathname},navigator:{globalPrivacyControl:opts.gpc,userAgent:opts.userAgent||BROWSER_UA,webdriver:opts.webdriver===true},
    document:{readyState:'complete',visibilityState:opts.hidden?'hidden':'visible',addEventListener:(k,fn)=>{handlers[k]=fn;}},
    addEventListener:(k,fn)=>{handlers[k]=fn;},
    fetch:(url,init)=>{
@@ -248,6 +249,44 @@ test('privacy changes erase the local clock and steps, including settings from a
  home.api.setEnabled(true);
  visit('/',{gpc:true}).api.milestone('search');
  assert.equal(events.length,count);
+});
+
+test('obvious automation never fires growth beacons, while real desktop, mobile and in-app browsers still count',()=>{
+ const blocked=[
+  {webdriver:true},
+  {userAgent:''},
+  {userAgent:'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36'},
+  {userAgent:'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)'},
+  {userAgent:'meta-webindexer/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)'},
+  {userAgent:'meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)'},
+  {userAgent:'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'},
+  {userAgent:'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)'},
+  {userAgent:'curl/8.5.0'},
+  {userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Playwright/1.49.0'}
+ ];
+ for(const options of blocked){
+  const f=fixture({path:'/blog/old-credits/',...options});
+  assert.equal(f.calls.length,0,JSON.stringify(options));
+  assert.equal(f.api.track('course_saved','workspace'),false);
+  f.dispatch({event:'finder_used',context:'workspace'});
+  assert.equal(f.calls.length,0);
+ }
+ const humans=[
+  BROWSER_UA,
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+  'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.135 Mobile Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/480.0.0.0.0;]',
+  'Mozilla/5.0 (Linux; Android 13; CUBOT_NOTE_20) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.144 Mobile Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99.0.4844.51 Safari/537.36'
+ ];
+ for(const userAgent of humans){
+  const f=fixture({path:'/',userAgent});
+  assert.deepEqual(f.calls.map(call=>call.payload),[{event:'landing_view',context:'home'}],userAgent);
+ }
+ const admin=fixture({path:'/admin.html'});assert.equal(admin.calls.length,0);
+ const owner=fixture({path:'/owner.html'});assert.equal(owner.calls.length,0);
 });
 
 test('a second course on the same page can be the first after an account save',()=>{

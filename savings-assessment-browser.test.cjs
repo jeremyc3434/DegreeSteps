@@ -2,9 +2,11 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA,emulateHumanVisitor}=require('./test-support/human-visitor.cjs');
 const origin='http://127.0.0.1:8133';
 async function check(browser,width){
-  const context=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height:860},serviceWorkers:'block',userAgent:HUMAN_VISITOR_UA});
+  await emulateHumanVisitor(context);
   const issues=[],events=[],reads=[];
   await mountOfflineSite(context,{origin});
   await context.route(origin+'/api/growth/events',async route=>{
