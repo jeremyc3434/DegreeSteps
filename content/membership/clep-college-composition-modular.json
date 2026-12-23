@@ -1,0 +1,100 @@
+{
+  "code": "CLEP-0041",
+  "title": "College Composition Modular",
+  "aceId": "CLEP-0041",
+  "officialUrl": "https://clep.collegeboard.org/clep-exams/college-composition-modular",
+  "officialFacts": {
+    "format": "Multiple-choice",
+    "questions": 90,
+    "questionNote": "College Board states the exam contains approximately 90 multiple-choice questions, including some pretest questions that do not count toward the score.",
+    "minutes": 95,
+    "aceScore": 50,
+    "aceCredits": 3,
+    "examFeeUsd": 97,
+    "checkedOn": "2026-12-23"
+  },
+  "topics": [
+    {"id": "conventions", "title": "Conventions of Standard Written English", "weight": 10},
+    {"id": "revision", "title": "Revision Skills, Including Sentence-Level Skills", "weight": 40},
+    {"id": "sources", "title": "Ability to Use Source Materials", "weight": 25},
+    {"id": "rhetoric", "title": "Rhetorical Analysis", "weight": 25}
+  ],
+  "lessons": [
+    {
+      "id": "conventions",
+      "topic": "conventions",
+      "title": "Fix the sentence before you polish the essay",
+      "minutes": 12,
+      "points": [
+        "A complete sentence needs a subject and a finite verb. A fragment often starts with because, although, or a verb ending in -ing and never lands.",
+        "A comma splice joins two independent clauses with only a comma. Use a period, a semicolon, or a comma plus and, but, or, so, yet.",
+        "Make the verb agree with the subject, not with a noun that sits between them: The list of courses is long.",
+        "A pronoun needs a clear noun. If “they” could mean students or advisors, name the noun again.",
+        "Keep comparisons logical: Compare this draft with the earlier draft, not with the earlier writer.",
+        "Place modifiers next to the word they describe. “Walking across campus, the library was closed” makes the library walk."
+      ]
+    },
+    {
+      "id": "revision",
+      "topic": "revision",
+      "title": "Revise for purpose, order, and evidence",
+      "minutes": 18,
+      "points": [
+        "Read the assignment first. Audience, purpose, and tone decide which revision is better.",
+        "A thesis names a claim someone could dispute. “Social media is popular” is a topic, not a claim.",
+        "Each paragraph needs one job. If a sentence starts a new job, start a new paragraph or cut it.",
+        "Put the strongest reason where a reader can use it: often first for a busy reader, last when you are building to a conclusion.",
+        "Evidence has to match the claim. A vivid story is not proof of a campus-wide pattern.",
+        "Cut sentences that repeat the previous sentence in new words. Add a transition only when the relationship is not already clear.",
+        "Sentence variety is a revision skill: mix short claims with longer sentences that carry evidence."
+      ]
+    },
+    {
+      "id": "sources",
+      "topic": "sources",
+      "title": "Use sources without letting them write the paper",
+      "minutes": 14,
+      "points": [
+        "A useful source answers the question you are actually asking. Popularity is not the same as relevance.",
+        "Check who wrote it, when, and what evidence they used. A blog recap of a study is weaker than the study.",
+        "Quote sparingly. Paraphrase the idea in your own sentence, then cite it.",
+        "Introduce a source before the quotation so the reader knows why it is there.",
+        "MLA, APA, and Chicago differ in details. All three require a traceable author, title, and location or date.",
+        "A works-cited or reference list must match the in-text citations. An unused source does not belong on the list.",
+        "If two sources disagree, say so. Do not hide the conflict to make the paragraph smoother."
+      ]
+    },
+    {
+      "id": "rhetoric",
+      "topic": "rhetoric",
+      "title": "Name what the writer is doing to the reader",
+      "minutes": 14,
+      "points": [
+        "Ask four questions: Who is speaking? To whom? For what purpose? In what situation?",
+        "Ethos is credibility, pathos is feeling, logos is reasoning. Most passages use more than one.",
+        "Tone is the writer’s attitude, shown by word choice. “Cheap” and “affordable” can describe the same price.",
+        "Organization is a rhetorical choice. A problem-then-solution essay is doing different work from a narrative.",
+        "Look at what the writer leaves out. A one-sided comparison may be advocacy, not a survey.",
+        "Evidence can be strong and still be used for a weak claim. Separate the quality of the facts from the leap the writer makes."
+      ]
+    }
+  ],
+  "diagnostic": [
+    {"id":"d1","topic":"conventions","prompt":"Which revision fixes the fragment? “Because the lab closed early.”","choices":["Because the lab closed early.","The lab closed early.","Because the lab closed early, the students left.","Closing early, the lab."],"answer":2,"explanation":"The original has a subordinating word and no independent clause. Adding the main clause makes a complete sentence."},
+    {"id":"d2","topic":"conventions","prompt":"Choose the sentence with correct agreement.","choices":["The box of lab reports are on the desk.","The box of lab reports is on the desk.","The box of lab reports were on the desk.","The box of lab reports have been on the desk."],"answer":1,"explanation":"The subject is box, not reports. The verb is is."},
+    {"id":"d3","topic":"conventions","prompt":"Which sentence avoids a comma splice?","choices":["The draft is late, the advisor still wants it.","The draft is late the advisor still wants it.","The draft is late, but the advisor still wants it.","The draft is late; but, the advisor still wants it."],"answer":2,"explanation":"Two independent clauses need a period, a semicolon, or a comma plus a coordinating conjunction."},
+    {"id":"d4","topic":"revision","prompt":"Which sentence is a usable thesis for a first-year essay?","choices":["This essay is about campus jobs.","Campus jobs are interesting.","A 10-hour campus job can help first-year students practice time limits without replacing study blocks.","Many students work."],"answer":2,"explanation":"A thesis makes a claim a reader could dispute and that the essay can support."},
+    {"id":"d5","topic":"revision","prompt":"A paragraph opens with a claim about library hours, then spends four sentences on cafeteria prices. What is the best revision?","choices":["Add a joke about the cafeteria.","Move the cafeteria sentences to a paragraph about food costs, or cut them.","Make the cafeteria sentences longer.","Change the claim to “campus life is busy.”"],"answer":1,"explanation":"Each paragraph should do one job. Unrelated detail belongs elsewhere or should be cut."},
+    {"id":"d6","topic":"revision","prompt":"The assignment asks for a recommendation to the registrar. Which closing sentence fits that audience?","choices":["Anyway, that is my opinion.","Please post evening hours on the registrar page before registration week.","Libraries have existed for centuries.","I hope you liked this essay."],"answer":1,"explanation":"The close should complete the purpose for the named audience."},
+    {"id":"d7","topic":"sources","prompt":"You need the unemployment rate used in a 2024 government report. Which source is the best first stop?","choices":["A social-media post that quotes a friend.","The 2024 report itself, or the agency table it cites.","An undated blog that says “experts agree.”","A textbook chapter from 1998."],"answer":1,"explanation":"Go to the source that actually published the figure."},
+    {"id":"d8","topic":"sources","prompt":"Which sentence uses a source without letting the quotation replace the writer’s point?","choices":["“Evening hours rose 12 percent.”","Lee reports that evening visits rose 12 percent after the library added two late nights, which supports keeping the pilot.","The article is very interesting and has many facts.","According to the internet, libraries matter."],"answer":1,"explanation":"Introduce the source, use the finding, and say how it supports the claim."},
+    {"id":"d9","topic":"sources","prompt":"A works-cited list includes a book that never appears in the essay. What should the writer do?","choices":["Leave it; extra sources look thorough.","Cite it once in a footnote even if unused.","Remove it, or add a real use of that book in the essay.","Change the title so it matches another source."],"answer":2,"explanation":"The list should match the sources actually used."},
+    {"id":"d10","topic":"rhetoric","prompt":"A college president writes, “If we cut tutoring, first-generation students will lose the one office that answers after 5 p.m.” Which appeal is strongest here?","choices":["A joke about office hours.","A pathos appeal tied to a concrete loss for a named group.","A list of building names.","A definition of the word college."],"answer":1,"explanation":"The sentence tries to move the reader by showing a human cost."},
+    {"id":"d11","topic":"rhetoric","prompt":"The writer calls a fee “a modest investment” rather than “an extra charge.” What is the writer mainly doing?","choices":["Citing a source.","Choosing diction to shape tone.","Fixing a comma splice.","Adding a topic sentence."],"answer":1,"explanation":"Word choice changes the reader’s attitude toward the same fee."},
+    {"id":"d12","topic":"rhetoric","prompt":"A passage presents only the benefits of a new schedule and never mentions cost. What is the fairest analysis?","choices":["The schedule has no costs.","The writer is organizing the passage as advocacy and leaving out a relevant counterpoint.","The passage is a lab report.","The missing cost proves the writer used MLA."],"answer":1,"explanation":"Omission can be a rhetorical choice. Analysis names what is missing."}
+  ],
+  "practiceExam": {
+    "minutes": 95,
+    "questions": []
+  }
+}

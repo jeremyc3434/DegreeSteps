@@ -13,6 +13,7 @@ import { handlePortal } from './portal.mjs';
 import { handleAuth, resolvePortalIdentity } from './auth.mjs';
 import { handleCoach } from './coach.mjs';
 import { handleGrowthMetrics } from './growth-metrics.mjs';
+import { handleMembership } from './membership.mjs';
 import { handleCollegeAccess } from './college-access.mjs';
 import { handleLeads, isLeadsPath } from './leads.mjs';
 import { handlePlanAlerts } from './plan-alerts.mjs';
@@ -89,6 +90,14 @@ const server=http.createServer(async(req,res)=>{
       res.writeHead(response.status,Object.fromEntries(response.headers));res.end(req.method==='HEAD'?undefined:Buffer.from(await response.arrayBuffer()));return;
     }
     if(target.pathname.startsWith('/plan-review')&&process.env.PLAN_REVIEW_ENABLED!=='1'){res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found.');return;}
+    if(target.pathname==='/api/membership'||target.pathname.startsWith('/api/membership/')){
+      const headers=new Headers();for(const [key,value]of Object.entries(req.headers))if(value&&!key.startsWith('oai-authenticated-'))headers.set(key,String(value));
+      const chunks=[];let bytes=0;for await(const chunk of req){bytes+=chunk.length;if(bytes>64*1024){res.writeHead(413);res.end('Too large');return;}chunks.push(chunk);}
+      const request=new Request(target,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)&&chunks.length?{body:Buffer.concat(chunks)}:{})});
+      const match=(req.headers.cookie||'').match(/(?:^|;\s*)degreepath_preview_user=([A-Za-z0-9_-]+)/),user=users[match?.[1]]||null;
+      const response=await handleMembership(request,{...env,PORTAL_USER:user,MEMBERSHIP_TEST_MODE:process.env.MEMBERSHIP_TEST_MODE||'1',LEARNING_ENABLED:process.env.LEARNING_ENABLED||'1',LEARNING_PAYMENTS_ENABLED:process.env.LEARNING_PAYMENTS_ENABLED||'0',LEARNING_STRIPE_MODE:process.env.LEARNING_STRIPE_MODE||'test',LEARNING_STRIPE_SECRET_KEY:process.env.LEARNING_STRIPE_SECRET_KEY,LEARNING_STRIPE_WEBHOOK_SECRET:process.env.LEARNING_STRIPE_WEBHOOK_SECRET,LEARNING_STRIPE_PRICE_ID:process.env.LEARNING_STRIPE_PRICE_ID,MEMBERSHIP_STRIPE_PRICE_ID:process.env.MEMBERSHIP_STRIPE_PRICE_ID});
+      res.writeHead(response.status,Object.fromEntries(response.headers));res.end(req.method==='HEAD'?undefined:Buffer.from(await response.arrayBuffer()));return;
+    }
     if(target.pathname==='/api/growth/events'||target.pathname==='/api/admin/growth-summary'||target.pathname==='/api/colleges/status'){
       // Aggregate counters and the owner report, as in the Worker. Signed-in preview users come from the loopback cookie only.
       const headers=new Headers();for(const [key,value]of Object.entries(req.headers))if(value&&!key.startsWith('oai-authenticated-'))headers.set(key,String(value));
