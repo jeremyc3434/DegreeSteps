@@ -57,7 +57,7 @@ export function renderHome({cta,articleCard,guides,costSection='',example,estima
   if(estimate&&(estimate.scope!=='plan-estimate'||!shownEstimate||Object.entries(example.choices).some(([id,choice])=>{const value=estimate.choices?.[id];return !value||value.outside!==choice.outside||value.university!==choice.university||![value.min,value.max,value.outsideMonths?.min,value.outsideMonths?.max,value.universityTerms?.min,value.universityTerms?.max].every(Number.isFinite)||value.min>value.max||value.min<=0;})))throw Error('The homepage estimate must match every course-choice scenario.');
   const questions=[
     ['Can I start without college credits?','Yes. Pick a degree, then add courses as you finish them.'],
-    ['I already have credits. Where do I start?','<a href="/import-courses.html">Upload a transcript or spreadsheet</a> to compare where your courses fit, or <a href="/credits-worth.html">estimate what your credits could save</a>.'],
+    ['I already have credits. Where do I start?','<a href="/credit-matcher/">Match the credits you already have</a> to published degree plans, <a href="/import-courses.html">upload a transcript or spreadsheet</a>, or <a href="/credits-worth.html">estimate what your credits could save</a>.'],
     ['Can I earn credits in high school?','Explore <a href="/high-school/dual-enrollment/">college credit options</a> or <a href="/homeschool/">homeschool resources</a>.'],
     ['Can I finish on campus?','Yes. Look for on-campus plans in the degree finder.'],
     ['Who decides what transfers?','Your college makes the final decision. Each researched plan links to the school’s published requirements.'],

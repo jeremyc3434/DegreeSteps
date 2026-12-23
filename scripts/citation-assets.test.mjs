@@ -41,6 +41,7 @@ test('the transfer credit benchmark uses published plans, excludes Lone Star and
   assert.match(html,/Lone Star College and the University of New Hampshire College of Professional Studies/);
   const llms=renderLlmsTxt({origin:'https://degreesteps.com',benchmark,guides:[]});
   assert.match(llms,/https:\/\/degreesteps.com\/transfer-credit-benchmark\//);
+  assert.match(llms,/https:\/\/degreesteps.com\/credit-matcher\//);
   assert.match(llms,new RegExp(String(benchmark.publishedPlanCount)+' published degree plans'));
   assert.equal(BENCHMARK_PATH,'/transfer-credit-benchmark/');
 });

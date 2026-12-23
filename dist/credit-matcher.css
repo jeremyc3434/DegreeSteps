@@ -1,0 +1,39 @@
+.matcher-page{overflow-x:clip}
+.matcher-toolbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin:12px 0}
+.matcher-search,.matcher-subject{display:grid;gap:6px;min-width:0}
+.matcher-search span,.matcher-subject span{font-size:.875rem;color:#3d4d63}
+.matcher-search input,.matcher-subject select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #9eacbf;border-radius:8px;background:#fff;font:inherit}
+.matcher-providers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.matcher-provider{min-height:44px;padding:8px 12px;border:1px solid #9eacbf;border-radius:999px;background:#fff;color:#192c43;font:inherit}
+.matcher-provider[aria-pressed="true"]{border-color:#0f7a4a;background:#f4faf6;font-weight:650}
+.matcher-selected,.matcher-result-count,.matcher-course-empty{margin:8px 0 12px}
+.matcher-course-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-height:28rem;overflow:auto;padding:4px;border:1px solid var(--public-line,#d9e1ea);border-radius:8px;background:#fff}
+.matcher-course{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:8px 10px;border-radius:6px}
+.matcher-course input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#0f7a4a}
+.matcher-course span{min-width:0}
+.matcher-course strong,.matcher-course small{display:block;overflow-wrap:anywhere}
+.matcher-course small{color:#4e5e74;font-size:.8125rem}
+.matcher-subhead{margin:16px 0 8px;font-size:1.05rem}
+.matcher-school-list{margin:0 0 16px;padding-left:1.2em}
+.matcher-card{margin:0 0 12px;padding:14px 16px;border:1px solid var(--public-line,#d9e1ea);border-radius:8px;background:#fff}
+.matcher-card-school{margin:0;color:#4e5e74;font-size:.875rem}
+.matcher-card h3{margin:4px 0 10px;font-size:1.125rem;overflow-wrap:anywhere}
+.matcher-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 10px}
+.matcher-stats dt{color:#4e5e74;font-size:.8125rem}
+.matcher-stats dd{margin:2px 0 0;font-weight:650;overflow-wrap:anywhere}
+.matcher-accepted{margin:8px 0}
+.matcher-accepted ul{margin:8px 0 0;padding-left:1.2em}
+.matcher-caveat{margin:8px 0 0;padding:8px 10px;border-left:3px solid #c9d3e2;background:#f6f8fb;color:#3d4d63;font-size:.875rem;line-height:1.45}
+.matcher-card-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.matcher-notes{display:grid;gap:12px;margin:24px 0 32px}
+.matcher-notes>details{padding:12px 14px;border:1px solid var(--public-line,#d9e1ea);border-radius:8px;background:#fff}
+.matcher-more-wrap{margin:8px 0 24px}
+.public-page .plan-progress-handoff{display:grid;gap:8px;padding:10px 12px;border:1px solid #c9d3e2;border-radius:8px;background:#f6f8fb}
+.public-page .plan-progress-handoff[hidden]{display:none}
+.public-page .plan-progress-handoff p{margin:0}
+.public-page .plan-progress-handoff-actions{display:flex;flex-wrap:wrap;gap:8px}
+.public-page .plan-progress-handoff button{min-height:44px;padding:8px 12px;border:1px solid #9eacbf;border-radius:6px;background:#fff;color:#192c43;font:inherit}
+@media (max-width:760px){
+ .matcher-toolbar,.matcher-stats{grid-template-columns:1fr}
+ .matcher-course-list{grid-template-columns:1fr;max-height:22rem}
+}

@@ -64,6 +64,8 @@ test('public plan pages render the tracker, checkboxes and compact saved-progres
  assert.match(html,/id="plan-progress-data"/);
  assert.match(html,/before WGU evaluates transfer credit for term 1/);
  assert.match(html,/<details class="public-plan-about"><summary>How progress is saved<\/summary>/);
+ assert.match(html,/data-progress-handoff/);
+ assert.match(html,/Apply matched courses/);
  assert.equal((html.match(/data-progress-course="/g)||[]).length,plan.model.requirements.length);
 });
 

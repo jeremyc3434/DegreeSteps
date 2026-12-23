@@ -190,6 +190,7 @@ export function renderLlmsTxt({origin,benchmark,guides=[]}){
     '- [Degree plan catalog]('+origin+'/degree-plans/): '+benchmark.publishedPlanCount+' published plans at '+benchmark.schoolCount+' schools.',
     '- [Plan finder]('+origin+'/programs.html): available degree templates.',
     '- [Transfer Credit Benchmark]('+origin+BENCHMARK_PATH+'): school-by-school comparison of published plans, outside-credit ranges, residency, and verified providers.',
+    '- [Credits you already have]('+origin+'/credit-matcher/): match Sophia, Study.com, CLEP, StraighterLine, and other listed credits to published degree plans.',
     '- [Benchmark data]('+origin+BENCHMARK_DATA_PATH+'): machine-readable copy of the same figures.',
     '- [School resources]('+origin+'/schools/): school hubs and transfer notes.',
     '- [Transfer course directory]('+origin+'/transfer/): outside courses and the published plans that list them.',
