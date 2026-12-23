@@ -18,7 +18,7 @@ const bundle=read('./content/reuse/liberty-undergraduate-awards.json'),report=re
 const packs=new Map(),modelFor=id=>{const entry=registry.models.find(entry=>entry.id===id);assert(entry,id);if(!packs.has(entry.path))packs.set(entry.path,read('./dist/'+entry.path));const pack=packs.get(entry.path);return (pack.models||[pack]).find(model=>model.id===id);};
 const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(read('./dist/data/pathways.json'),read('./dist/data/program-catalog.json')),registry),read('./dist/data/publication-index.json'),registry);
 const newPrograms=new Map([
- ['BSMKT',{outside:69,university:43,total:112}],['BSFIN',{outside:78,university:43,total:121}],['BSUXD',{outside:60,university:55,total:115}],['BSC',{outside:60,university:55,total:115}]
+ ['BSMKT',{outside:72,university:40,total:112}],['BSFIN',{outside:78,university:43,total:121}],['BSUXD',{outside:63,university:52,total:115}],['BSC',{outside:63,university:52,total:115}]
 ]);
 
 test('the actual school batch applies one approved fact bundle across several degrees with auditable source lineage',()=>{
@@ -89,7 +89,7 @@ test('Accounting and IT Management need their exact current-ledger residency pro
 });
 
 test('earlier published degrees retain exact degree totals while reviewed source expansion improves transfer coverage without personal awards',()=>{
- const expected=[['curriculum-wgu-catalog-ecceaa488637ac83',69,41,110],['liberty-business-residential',83,37,120],['liberty-criminal-justice-online',72,48,120],['liberty-criminal-justice-residential',74,46,120],['curriculum-liberty-healthcare-administration-bs-online',72,48,120],['curriculum-liberty-psychology-bs-online',81,39,120],['curriculum-wgu-catalog-2e49db64c32dfc79',78,39,117]];
+ const expected=[['curriculum-wgu-catalog-ecceaa488637ac83',69,41,110],['liberty-business-residential',83,37,120],['liberty-criminal-justice-online',72,48,120],['liberty-criminal-justice-residential',74,46,120],['curriculum-liberty-healthcare-administration-bs-online',81,39,120],['curriculum-liberty-psychology-bs-online',81,39,120],['curriculum-wgu-catalog-2e49db64c32dfc79',78,39,117]];
  for(const [id,outside,university,total]of expected){
   const baseline=Object.values(baselines.baselines).find(item=>item.modelId===id),model=modelFor(id);assert(baseline,id);
   assert.equal(quality.programs.find(program=>program.modelId===id).publication.ready,true);assert.equal(model.totalCredits,total);

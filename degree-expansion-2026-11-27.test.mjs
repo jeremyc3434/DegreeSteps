@@ -23,7 +23,7 @@ test('all fourteen reviewed editions open complete published plans without award
  const catalog=Catalog.attachPublicationIndex(Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),registry),publication,registry);
  for(const fixture of harness.fixtures){
   const original=harness.seed(),next=Journey.selectRoute(original,fixture.route,catalog),scenario=Sheet.scenario(next,fixture.modelId);
-  next.scenarios={...next.scenarios,[fixture.modelId]:{...scenario,providers:[...new Set([...scenario.providers,...fixture.baseline.rows.map(row=>row.provider).filter(provider=>provider!=='University')])],optionSelections:Object.fromEntries(fixture.baseline.rows.map(row=>[row.requirementId,row.optionId]))}};
+  next.scenarios={...next.scenarios,[fixture.modelId]:{...scenario,providers:[...new Set([...scenario.providers,...fixture.baseline.rows.map(row=>row.provider).filter(provider=>provider!=='University')])],optionSelections:harness.baselineSelections(fixture)}};
   harness.assertAdopted(next,fixture,original);
  }
 });

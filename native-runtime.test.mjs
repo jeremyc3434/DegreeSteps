@@ -62,7 +62,7 @@ test('production release checks agree with the built native Worker before deploy
 
 test('the native Worker separates public assets from server code instead of embedding the website',async()=>{
   const native=readFileSync(nativePath),managed=readFileSync(resolve(root,'outputs/site/dist/server/index.js'));
-  assert(native.byteLength<1024*1024,'Keep the native module bounded as the public library grows');assert(native.byteLength<managed.byteLength/4);
+  assert(native.byteLength<1536*1024,'Keep the native module bounded as the public library grows');assert(native.byteLength<managed.byteLength/4);
   const source=native.toString();assert(source.includes('external:true')||source.includes('"external":true'));assert(!source.includes('Add your courses in one upload.</h1>'),'The private workspace document must live in the asset directory');
   assert(readFileSync(resolve(publicRoot,'import-courses.html'),'utf8').includes('Add your courses in one upload.'));
   // Check the real ESM interface once without populating another public cache.
@@ -99,7 +99,7 @@ test('native public degree resolution loads only the reviewed public build data 
 
 for(const [degreeUrl,modelId,total,outside,university,modality,level='bachelor']of [
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/business-administration-bs-interdisciplinary-business-resident/','liberty-business-residential',120,83,37,'campus'],
-  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/','curriculum-liberty-healthcare-administration-bs-online',120,72,48,'online'],
+  ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/healthcare-administration-major-bs/healthcare-administration-online/','curriculum-liberty-healthcare-administration-bs-online',120,81,39,'online'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/behavioral-sciences/psychology-major-bs/psychology-online/','curriculum-liberty-psychology-bs-online',120,81,39,'online'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/','curriculum-liberty-interdisciplinary-aa-online',60,39,21,'online','associate'],
   ['https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/','curriculum-liberty-accounting-aa-online-univ104',63,39,24,'online','associate'],
@@ -211,6 +211,36 @@ test('native coverage loads compact indexes after admin authorization and hydrat
   for(const [sourceId]of [...impact].sort((a,b)=>b[1]-a[1]).slice(0,5)){
     const response=await call('/api/admin/academic-coverage/sources/'+sourceId);assert.equal(response.status,200,'A shared guide must stay within the evidence budget');const source=await response.json();assert.equal(source.factsAreSummaries,true);assert(source.facts.length);assert(source.facts.every(item=>item.label&&item.facts===undefined));
   }
+});
+
+test('consolidated transfer URLs and retired Study.com slugs redirect to the current row',async t=>{
+  const f=await fixture(t);
+  const index=JSON.parse(readFileSync(resolve(publicRoot,'data/transfer-redirects.json'),'utf8'));
+  let checked=0;
+  for(const [provider,bag] of Object.entries(index.slugs)){
+    const folded=index.fold.includes(provider);
+    for(const slug of bag.split('|').filter(Boolean)){
+      const destination=(folded?'/transfer/':'/transfer/'+provider+'/')+'#'+slug;
+      const response=await f.call('/transfer/'+provider+'/'+slug+'/');
+      assert.equal(response.status,301,provider+'/'+slug);
+      assert.equal(response.headers.get('Location'),origin+destination);
+      checked++;
+    }
+  }
+  assert.equal(checked,135);
+  for(const [key,destination] of Object.entries(index.legacy)){
+    const response=await f.call('/transfer/'+key+'/');
+    assert.equal(response.status,301,key);
+    const hash=destination.indexOf('#');
+    const expected=hash<0?destination:destination.slice(0,hash)+destination.slice(hash);
+    assert.equal(response.headers.get('Location'),origin+expected,key);
+  }
+  const legacy=await f.call('/transfer/study-com/sdcm-0055-public-speaking/?from=legacy');
+  assert.equal(legacy.status,301);
+  assert.equal(legacy.headers.get('Location'),origin+'/transfer/study-com/sdcm-0055-communications-101-public-speaking/?from=legacy');
+  assert.equal((await f.call('/transfer/study-com/sdcm-0055-communications-101-public-speaking/')).status,200);
+  assert.equal((await f.call('/transfer/sophia/')).status,200);
+  assert.equal((await f.call('/transfer/study-com/sdcm-0055-public-speaking/',{method:'HEAD'})).status,301);
 });
 
 test('native queue and scheduled entry points preserve bounded dispatch without credentials or paid calls',async t=>{

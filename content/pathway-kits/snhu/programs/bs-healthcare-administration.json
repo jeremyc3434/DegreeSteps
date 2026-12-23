@@ -12,8 +12,8 @@
   "totalCredits": 120,
   "review": {
     "status": "reviewed",
-    "reviewer": "Grok Bot (research round 2)",
-    "reviewedOn": "2026-12-03"
+    "reviewer": "DegreeSteps SNHU undergraduate curriculum and placement review",
+    "reviewedOn": "2026-12-17"
   },
   "policies": {
     "transferMaxCredits": {
@@ -292,8 +292,8 @@
       "snhu-catalog-fall-2026-degree-requirements-policy"
     ],
     "coverage": "complete",
-    "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Healthcare Administration ledger from SNHU’s Fall 2026 catalog, with outside options only from SNHU’s own Credit for Prior Learning catalog.",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Online Healthcare Administration BS with named courses for all 120 credits. This route uses healthcare electives in place of a concentration.",
     "curriculumSections": [
       {
         "id": "general-education",
@@ -370,14 +370,25 @@
     ],
     "rulesNotes": [
       "Credits are semester credits.",
-      "Outside options come only from SNHU’s Credit for Prior Learning (Experiences) catalog. When the awarded SNHU course is one this program names, the option is a school-published match; elective and rule-based placements need SNHU’s confirmation.",
+      "The plan uses SNHU’s published prior learning awards. The university evaluates each official transcript or score report. Other elective placements marked for review need individual confirmation.",
       "SNHU awards no duplicate transfer credit: two outside courses that equal the same SNHU course count once.",
       "At least 30 credits must be SNHU institutional credit, including 12 in the major; up to 90 transfer credits can apply.",
       "First Year Cornerstone: with 12 or more transferable credits, meet Cornerstone Sustainability or Cornerstone Social Justice with a direct equivalent or an SNHU course.",
-      "SNHU’s Degree and Certificate Requirements policy requires a grade of B- or better in all NUR and IHP required program courses.",
-      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms."
+      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms.",
+      "Choose three major electives (9 credits) from CHE, HCM, HIM, IHP, OL, PHE or QSO numbered 100–499, with at least 6 credits at the 300 level or above."
     ],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "id": "snhu-bs-healthcare-administration-transfer-request",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "school-preapproval",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-transfer-credit-policy"
+        ],
+        "message": "If you are already enrolled at SNHU, submit the Request to Take Courses at Another Institution before taking a course elsewhere and send the official transcript after completing it."
+      }
+    ],
     "policyReview": [
       {
         "field": "alternativeMaxCredits",
@@ -393,14 +404,86 @@
             "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
           },
           {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Credit for Prior Learning may fulfill up to 25% of the total credit requirements for certificates or degrees of 30 credits or fewer."
+          },
+          {
             "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
             "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
           }
         ],
-        "checkedOn": "2026-12-03",
-        "message": "SNHU publishes no separate Credit for Prior Learning cap for bachelor’s degrees; the 30-credit institutional requirement limits outside credit to 90 of 120."
+        "checkedOn": "2026-12-07",
+        "message": "The separate 25% Credit for Prior Learning limit applies to programs of 30 credits or less. SNHU requires 30 institutional credits, including 12 in the major, for this bachelor’s degree."
       }
-    ]
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "snhu-bs-had-online-2026-12-17",
+      "preferForPublication": true,
+      "modelId": "curriculum-snhu-bs-healthcare-administration",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "2026-2027",
+      "checkedOn": "2026-12-17",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-bs-healthcare-administration",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+        "snhu-catalog-fall-2026-institutional-credit-policy",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+        "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+        "snhu-catalog-fall-2026-degree-requirements-policy"
+      ],
+      "optionSelections": {
+        "gen-csoj": "university-ids105",
+        "gen-chum": "university-hum102",
+        "gen-ceng-1": "sophia-soph-0015-gen-ceng-1",
+        "gen-ceng-2": "sophia-soph-0030-gen-ceng-2",
+        "gen-cmat": "university-ihp340",
+        "gen-csst": "university-ids150",
+        "gen-eeth": "sophia-soph-0020-gen-eeth",
+        "gen-ecce": "study-com-sdcm-0055-gen-ecce",
+        "gen-ehps": "study-com-sdcm-0237-gen-ehps",
+        "gen-esmf": "university-bio210",
+        "gen-espe": "sophia-soph-0011-gen-espe",
+        "gen-exploration-elective-1": "university-it210",
+        "gen-exploration-elective-2": "sophia-soph-0012-gen-exploration-elective-2",
+        "gen-clme": "university-ids405",
+        "bus210": "study-com-sdcm-0027-bus210",
+        "hcm320": "university-hcm320",
+        "hcm325": "university-hcm325",
+        "hcm340": "university-hcm340",
+        "hcm345": "university-hcm345",
+        "hcm400": "university-hcm400",
+        "hcm415": "university-hcm415",
+        "hcm440": "university-hcm440",
+        "hcm490": "university-hcm490",
+        "hrm200": "sophia-soph-0089-hrm200",
+        "ihp330": "university-ihp330",
+        "ihp410": "university-ihp410",
+        "ihp420": "university-ihp420",
+        "ihp430": "university-ihp430",
+        "ol342": "study-com-sdcm-0009-ol342",
+        "major-elective-1": "sophia-soph-0013-major-elective-1",
+        "major-elective-2": "sophia-soph-0086-major-elective-2",
+        "major-elective-3": "sophia-soph-0054-major-elective-3",
+        "free-elective-1": "sophia-soph-0010-free-elective-1",
+        "free-elective-2": "sophia-soph-0016-free-elective-2",
+        "free-elective-3": "sophia-soph-0022-free-elective-3",
+        "free-elective-4": "sophia-soph-0023-free-elective-4",
+        "free-elective-5": "sophia-soph-0001-free-elective-5",
+        "free-elective-6": "sophia-soph-0006-free-elective-6",
+        "free-elective-7": "sophia-soph-0008-free-elective-7",
+        "free-elective-8": "sophia-soph-0009-free-elective-8"
+      }
+    }
   },
   "requirements": [
     {
@@ -2080,6 +2163,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0055-com212@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-hum215",
@@ -2767,6 +2851,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0237-lit318@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-his217",
@@ -4596,8 +4681,8 @@
       ],
       "notes": "Exploration electives: 6 credits from any of the five Exploration categories (EETH, ECCE, EHPS, ESMF, ESPE).",
       "areaRequirement": true,
-      "selectionRequired": true,
       "optionRows": [
+        "snhu-cpl-sophia-soph-0012@snhu-undergrad-reviewed-exploration",
         "snhu-cpl-sophia-soph-0005@snhu-rule-placement",
         "snhu-cpl-sophia-soph-0069@snhu-rule-placement",
         "snhu-cpl-straighterline-oosl-0011@snhu-rule-placement",
@@ -4606,7 +4691,36 @@
         "snhu-cpl-study-com-sdcm-0068@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0216@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0225@snhu-rule-placement",
-        "snhu-cpl-upi-study-upis-0007@snhu-rule-placement"
+        "snhu-cpl-upi-study-upis-0007@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-eco202",
+            "provider": "University",
+            "code": "ECO202",
+            "title": "Macroeconomics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eco202"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ECO202",
+          "title": "Macroeconomics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-general-education",
+            "snhu-2026-12-06-course-eco202"
+          ]
+        }
       ]
     },
     {
@@ -5636,6 +5750,7 @@
       "notes": "Required course.",
       "code": "BUS210",
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0027-bus210@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-bus210",
@@ -6424,7 +6539,6 @@
       "subgroup": "major-elective",
       "upper": true,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration"
@@ -6445,8 +6559,37 @@
       ],
       "notes": "9 credits from CHE, HCM, HIM, IHP, OL, PHE or QSO courses (100–499, or the listed graduate courses), at least 6 of them numbered 300 or above. This spot is one of the upper-level (300+) credits the rule requires.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0013@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0086@snhu-rule-placement"
+        "snhu-cpl-sophia-soph-0013@snhu-undergrad-reviewed-major",
+        "snhu-cpl-study-com-sdcm-0086@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-qso340",
+            "provider": "University",
+            "code": "QSO340",
+            "title": "Project Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-bs-bad-fall-2026-course-qso340"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "QSO340",
+          "title": "Project Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-bs-bad-fall-2026-course-qso340"
+          ]
+        }
       ]
     },
     {
@@ -6458,7 +6601,6 @@
       "subgroup": "major-elective",
       "upper": true,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration"
@@ -6479,7 +6621,36 @@
       ],
       "notes": "9 credits from CHE, HCM, HIM, IHP, OL, PHE or QSO courses (100–499, or the listed graduate courses), at least 6 of them numbered 300 or above. This spot is one of the upper-level (300+) credits the rule requires.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0086@snhu-rule-placement"
+        "snhu-cpl-sophia-soph-0086@snhu-undergrad-reviewed-major",
+        {
+          "inline": {
+            "id": "university-qso330",
+            "provider": "University",
+            "code": "QSO330",
+            "title": "Supply Chain Management",
+            "credits": 3,
+            "upper": true,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-bs-bad-fall-2026-course-qso330"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "QSO330",
+          "title": "Supply Chain Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-bs-bad-fall-2026-course-qso330"
+          ]
+        }
       ]
     },
     {
@@ -6491,7 +6662,6 @@
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration"
@@ -6512,16 +6682,45 @@
       ],
       "notes": "9 credits from CHE, HCM, HIM, IHP, OL, PHE or QSO courses (100–499, or the listed graduate courses), at least 6 of them numbered 300 or above.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0054@snhu-undergrad-reviewed-major",
         "snhu-cpl-clep-clep-0028@snhu-rule-placement",
         "snhu-cpl-sophia-soph-0014@snhu-rule-placement",
-        "snhu-cpl-sophia-soph-0054@snhu-rule-placement",
         "snhu-cpl-sophia-soph-0091@snhu-rule-placement",
         "snhu-cpl-straighterline-oosl-0001@snhu-rule-placement",
         "snhu-cpl-straighterline-oosl-0125@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0006@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0024@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0026@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0050@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0050@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-ol215",
+            "provider": "University",
+            "code": "OL215",
+            "title": "Principles of Management",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-ol215"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "OL215",
+          "title": "Principles of Management",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-ol215"
+          ]
+        }
       ]
     },
     {
@@ -6533,11 +6732,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-h1g9-6m8j"
       ],
       "quotes": [
         {
@@ -6551,15 +6750,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0010@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0013@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0010@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0033@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0073@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0044@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0025@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0115@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0249@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0249@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-2",
@@ -6570,11 +6800,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-hjssvrer8"
       ],
       "quotes": [
         {
@@ -6588,15 +6818,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0016@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0021@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0016@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0034@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0078@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0045@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0028@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0196@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0259@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0259@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-3",
@@ -6607,11 +6868,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-r1sgi0xci"
       ],
       "quotes": [
         {
@@ -6625,15 +6886,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0022@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0025@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0022@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0043@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0079@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0048@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0033@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0199@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0012@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0012@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-4",
@@ -6644,11 +6936,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-hjdsb0e0l"
       ],
       "quotes": [
         {
@@ -6662,15 +6954,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
+        "snhu-cpl-sophia-soph-0023@snhu-undergrad-reviewed-free",
         "snhu-cpl-clep-clep-0039@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0023@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0047@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0084@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0052@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0052@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0201@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0015@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0015@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-5",
@@ -6681,11 +7004,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-hjkuv0gri"
       ],
       "quotes": [
         {
@@ -6699,15 +7022,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0001@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0001@snhu-undergrad-reviewed-free",
         "snhu-cpl-sophia-soph-0024@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0055@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0090@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0055@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0058@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0212@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0016@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0016@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-6",
@@ -6718,11 +7072,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-b1h74cgrl"
       ],
       "quotes": [
         {
@@ -6736,15 +7090,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0006@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0006@snhu-undergrad-reviewed-free",
         "snhu-cpl-sophia-soph-0025@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0059@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0002@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0108@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0064@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0213@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0020@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0020@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-7",
@@ -6755,11 +7140,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-bjdf4clai"
       ],
       "quotes": [
         {
@@ -6773,15 +7158,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0008@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0008@snhu-undergrad-reviewed-free",
         "snhu-cpl-sophia-soph-0029@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0062@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0028@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0001@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0076@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0218@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0024@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0024@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-8",
@@ -6792,11 +7208,11 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-healthcare-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-cpl-experience-ryhqualal"
       ],
       "quotes": [
         {
@@ -6810,15 +7226,46 @@
       ],
       "notes": "Free electives (24 credits): any college-level credit SNHU accepts.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0009@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0009@snhu-undergrad-reviewed-free",
         "snhu-cpl-sophia-soph-0032@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0065@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0039@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0013@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0085@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0220@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0026@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0026@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-healthcare-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-healthcare-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     }
   ]
 }

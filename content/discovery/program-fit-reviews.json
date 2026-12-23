@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedOn": "2026-11-27",
+  "checkedOn": "2026-12-13",
   "scope": "Exact reviewed program editions and delivery formats for discovery filters only. These records do not alter degree requirements, transfer awards, publication decisions, student progress or prices.",
   "reviews": [
     {
@@ -18,7 +18,15 @@
         "curriculum-liberty-criminal-justice-aa-online-univ104",
         "curriculum-liberty-apologetics-aa-online-univ104",
         "curriculum-liberty-religion-aa-online-univ104",
-        "curriculum-liberty-accounting-aa-online-univ104"
+        "curriculum-liberty-accounting-aa-online-univ104",
+        "curriculum-liberty-business-finance-bs-online",
+        "curriculum-liberty-business-hrm-bs-online",
+        "curriculum-liberty-business-marketing-analytics-bs-online",
+        "curriculum-liberty-criminal-justice-homeland-security-bs-online",
+        "curriculum-liberty-information-systems-bs-online",
+        "curriculum-liberty-interdisciplinary-studies-bs-online",
+        "curriculum-liberty-paralegal-studies-bs-online",
+        "curriculum-liberty-political-science-bs-online"
       ],
       "catalogYear": "2026-2027",
       "modality": "online",
@@ -101,6 +109,38 @@
         {
           "modelId": "curriculum-liberty-accounting-aa-online-univ104",
           "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/accounting-major-aa/accounting-aa-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-business-finance-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/finance-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-business-hrm-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/human-resource-management-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-business-marketing-analytics-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/marketing-analytics-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-criminal-justice-homeland-security-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-bs/homeland-security-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-information-systems-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/information-systems-major-bs/information-systems-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-interdisciplinary-studies-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/interdisciplinary-studies-bs-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-paralegal-studies-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/paralegal-studies-major-bs/paralegal-studies-online/"
+        },
+        {
+          "modelId": "curriculum-liberty-political-science-bs-online",
+          "degreeUrl": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/political-science-major-bs/political-science-bs/"
         }
       ],
       "notes": [
@@ -491,6 +531,576 @@
         "e-Pack, TECEP, prior learning assessment and accelerated sections are separate credit-earning options with different pacing; their availability is not inferred for every selected course.",
         "Asynchronous discussions have no specified login time, while standard online courses retain a week-by-week assignment schedule. No live class time, universal proctoring requirement, absence of exams, section availability or completion date is inferred.",
         "Exact e-Pack or alternative-format selections retain their own course-specific evidence; this school-wide standard-online classification does not replace it."
+      ]
+    },
+    {
+      "id": "snhu-bs-business-administration-online-schedule-20261213",
+      "modelIds": [
+        "curriculum-snhu-bs-business-administration"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-business-administration",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-business-administration"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-business-administration",
+        "kind": "university",
+        "title": "SNHU: Online BS in Business Administration (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-business-administration",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/3e29906183a363a5.txt",
+        "sha256": "3e29906183a363a5fd93390d204c3a348dc85baa5da8f3cf5b74b27fc51a25c5",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online Business Administration BS page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online BS coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-psychology-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-ba-psychology"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-psychology",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-psychology"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-psychology",
+        "kind": "university",
+        "title": "SNHU: Online BA in Psychology (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-psychology",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/017fe49807be3f19.txt",
+        "sha256": "017fe49807be3f195971b2db920a327a5ad0741756893c45193e85cb5d8ef92f",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online BA in Psychology page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-information-technologies-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-information-technologies"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-information-technologies",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-information-technologies"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-information-technologies",
+        "kind": "university",
+        "title": "SNHU: Online BS in Information Technologies (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-information-technologies",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/bac7635ce3646fcd.txt",
+        "sha256": "bac7635ce3646fcd1307c04725aa113ebdcdc1e59e0060d5086350595863dd06",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online BS in Information Technologies page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-healthcare-administration-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-healthcare-administration"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-healthcare-administration",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-healthcare-administration"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-healthcare-administration",
+        "kind": "university",
+        "title": "SNHU: Online BS in Healthcare Administration (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-healthcare-administration",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/d7508cf094bba91c.txt",
+        "sha256": "d7508cf094bba91c1db0f30b467eaad14b75641280d3be7e5f0fd102a0d10594",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online BS in Healthcare Administration page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-criminal-justice-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-criminal-justice"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-criminal-justice",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-criminal-justice"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-criminal-justice",
+        "kind": "university",
+        "title": "SNHU: Online BS in Criminal Justice (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-criminal-justice",
+        "checkedOn": "2026-12-03",
+        "capture": "content/source-captures/2b1a1ec01bc0a52b.txt",
+        "sha256": "2b1a1ec01bc0a52b9e8193cd23d8131dfe290bfffdf7e6e929b161daba7302bb",
+        "quote": "Schedule of weekly assignments",
+        "reviewMethod": "Reviewed the retained online BS in Criminal Justice page for the eight-week term length and the weekly assignment schedule in Brightspace."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-accounting-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-accounting"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-accounting",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-accounting"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-accounting",
+        "kind": "university",
+        "title": "SNHU: Online BS in Accounting (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-accounting",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/6d5c1b13811cde90.txt",
+        "sha256": "6d5c1b13811cde90557ac9087263d9dc899a061822ffeb111c1e6202a784ec8b",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Accounting page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-finance-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-finance"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-finance",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-finance"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-finance",
+        "kind": "university",
+        "title": "SNHU: Online BS in Finance (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-finance",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/e785c3ad0084fe4d.txt",
+        "sha256": "e785c3ad0084fe4dfc77d2ff8c45682243ed2e56fc2b80c11844a894b07fecb1",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Finance page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-marketing-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-marketing"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-marketing",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-marketing"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-marketing",
+        "kind": "university",
+        "title": "SNHU: Online BS in Marketing (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-marketing",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/2bd383191b36d6c0.txt",
+        "sha256": "2bd383191b36d6c0df05f7f93d8308c65e25268cd4ac9cbcfc6cf687a44a0b14",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Marketing page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-human-resource-management-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-human-resource-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-human-resource-management",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-human-resource-management"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-human-resource-management",
+        "kind": "university",
+        "title": "SNHU: Online BS in Human Resource Management (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-human-resource-management",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/97d4076454b8bff5.txt",
+        "sha256": "97d4076454b8bff5d0193b4b02b98e2ffef962ae99dabfedd082198ea47e072a",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Human Resource Management page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-operations-management-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-operations-management"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-operations-management",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-operations-management"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-operations-management",
+        "kind": "university",
+        "title": "SNHU: Online BS in Operations Management (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-operations-management",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/8db2a21e6d532151.txt",
+        "sha256": "8db2a21e6d532151ecc04e679913963d679b01cfb82a712361245a6ae14f1a3d",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Operations Management page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-cybersecurity-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-cybersecurity"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-cybersecurity",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-cyber-security"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-cybersecurity",
+        "kind": "university",
+        "title": "SNHU: Online BS in Cybersecurity (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-cyber-security",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/6d62a84a1f1453b8.txt",
+        "sha256": "6d62a84a1f1453b88c5b6b699175884880061f4ebb821bdd936073cc2df5b91b",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Cybersecurity page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-computer-science-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-computer-science"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-computer-science",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-computer-science"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-computer-science",
+        "kind": "university",
+        "title": "SNHU: Online BS in Computer Science (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-computer-science",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/57b20c954d67e592.txt",
+        "sha256": "57b20c954d67e592546cfc2513d16ff713890bb237a239d018f055aba10f0c2c",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Computer Science page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-data-analytics-online-schedule-20261217",
+      "modelIds": [
+        "curriculum-snhu-bs-data-analytics"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-data-analytics",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-data-analytics"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-data-analytics",
+        "kind": "university",
+        "title": "SNHU: Online BS in Data Analytics (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-data-analytics",
+        "checkedOn": "2026-12-17",
+        "capture": "content/source-captures/snhu-batch3-2026-12-17/c20b5ef1ba9ae22b.txt",
+        "sha256": "c20b5ef1ba9ae22b184f5ff158aea9a07bec95cdb5242d803c5dd93386087c08",
+        "quote": "Term length 8 weeks",
+        "reviewMethod": "Reviewed the official SNHU online Bachelor of Science in Data Analytics page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-communication-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-ba-communication"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-communication",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-communication"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-communication",
+        "kind": "university",
+        "title": "SNHU: Online Communication (BA) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-communication",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/3ce186c6152499a5.txt",
+        "sha256": "3ce186c6152499a5d47c03425e6f05d0a1be52d3a6e4ad26ccf9dd6854d939b4",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online Communication (BA) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-english-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-ba-english"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-english",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-english-language-and-literature"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-english",
+        "kind": "university",
+        "title": "SNHU: Online English (BA) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-english-language-and-literature",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/a3173ab3e9aab412.txt",
+        "sha256": "a3173ab3e9aab412fc702f9c8fe56cb0f985d867f89efd2201a00e32b33b7279",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online English (BA) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-human-services-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-ba-human-services"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-human-services",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-human-services"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-human-services",
+        "kind": "university",
+        "title": "SNHU: Online Human Services (BA) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-human-services",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/b3d77a3f14576222.txt",
+        "sha256": "b3d77a3f1457622268ed28361515416911843dda9fcd7d6ed238dc5bf78ef253",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online Human Services (BA) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-sociology-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-ba-sociology"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-sociology",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-sociology"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-sociology",
+        "kind": "university",
+        "title": "SNHU: Online Sociology (BA) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-sociology",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/7443f212fb11d7b4.txt",
+        "sha256": "7443f212fb11d7b40fa3954a4a64a6189b460481df119425e8b4a01a4912a755",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online Sociology (BA) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-ba-history-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-ba-history"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-ba-history",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/ba-in-history"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-ba-history",
+        "kind": "university",
+        "title": "SNHU: Online History (BA) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/ba-in-history",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/066efc7688b55db5.txt",
+        "sha256": "066efc7688b55db5be7a2a4c0cc6e54b5675ace0775c8d756bfa4561f1da568e",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online History (BA) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
+      ]
+    },
+    {
+      "id": "snhu-bs-health-sciences-online-schedule-20261219",
+      "modelIds": [
+        "curriculum-snhu-bs-health-sciences"
+      ],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-snhu-bs-health-sciences",
+          "degreeUrl": "https://www.snhu.edu/online-degrees/bachelors/bs-in-health-science"
+        }
+      ],
+      "paceModel": "course-term",
+      "baselineFormat": "standard-online-coursework",
+      "source": {
+        "id": "snhu-page-bs-health-sciences",
+        "kind": "university",
+        "title": "SNHU: Online Health Sciences (BS) (cost per credit, term length)",
+        "url": "https://www.snhu.edu/online-degrees/bachelors/bs-in-health-science",
+        "checkedOn": "2026-12-19",
+        "capture": "content/source-captures/snhu-batch8-2026-12-19/b66822ebee23d475.txt",
+        "sha256": "b66822ebee23d47532c7af1e95d658d179b93bc47ca6ad85911bf06e65e4f237",
+        "quote": "8-week terms",
+        "reviewMethod": "Reviewed the official SNHU online Health Sciences (BS) page for the eight-week term length and online coursework format."
+      },
+      "notes": [
+        "The schedule applies to the online bachelor’s coursework at SNHU. Outside providers set their own completion schedules."
       ]
     }
   ]

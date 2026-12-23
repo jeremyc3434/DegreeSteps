@@ -129,7 +129,19 @@ async function journey(name, fn) {
   assert(cliTarget, 'The reviewed Psychology CLI target is required.');
   const psychology = fixture(cliTarget.modelId, cliTarget.requirementId, cliTarget.newOptionId);
   const humanServices = fixture(studyPlacement.modelId, studyPlacement.requirementId, studyTarget.newOptionId);
+  const humanTheology = fixture(studyPlacement.modelId, 'theo-104', humanServices.model.reviewedBaselineChoices.optionSelections['theo-104']);
+  const humanBalanceIds = humanTheology.model.degreeCreditBalancePolicy.balanceRequirementIds;
+  assert.equal(humanBalanceIds.length, 1);
+  assert.equal(humanTheology.option.provider, 'Christian Leaders Institute');
+  assert.equal(humanTheology.option.sourceCredits, 3);
+  assert.equal(humanTheology.option.sourceCreditSystem, 'semester');
+  assert.equal(humanTheology.option.universityMapRecord.credits, 4);
   const wgu = fixture('curriculum-wgu-catalog-689e417cff765fc9', 'bsmkt-organizational-behavior', 'wgu-business-bsmkt-soph-0083-c715');
+  const business = [
+    [fixture('curriculum-snhu-bs-business-administration', 'gen-ecce', 'study-com-sdcm-0055-gen-ecce'), 90],
+    [fixture('curriculum-umgc-bachelor-of-science-in-human-resource-management', 'bachelor-of-science-in-human-resource-management-wrtg-112', 'umgc-hrm-sdcm-0089-wrtg-112'), 79],
+    [fixture('curriculum-umgc-bachelor-of-science-in-marketing', 'bachelor-of-science-in-marketing-wrtg-112', 'umgc-marketing-sdcm-0089-wrtg-112'), 79]
+  ];
   assert.equal(psychology.option.sourceCredits, 3);
   assert.equal(psychology.option.sourceCreditSystem, 'semester');
   assert.equal(psychology.option.universityMapRecord.credits, 4, 'The raw receiving map stays separate from earned source credit.');
@@ -140,6 +152,16 @@ async function journey(name, fn) {
     for (const [device, viewport] of [['desktop', {width: 1440, height: 1000}], ['phone', {width: 390, height: 844}]]) {
       let currentPage;
       try {
+        for (const [config, outside] of business) {
+          await journey(device + ' ' + config.model.title + ' shows its complete proposed allocation', async () => {
+            const page = currentPage = await open(config, freshState(config), device, viewport);
+            const {state} = await ledger(page, {outside, university:120-outside, total:120});
+            assert.deepEqual(state.learning, []);
+            assert.match(await row(page, config.requirement.id).innerText(), /Study\.com/);
+            assert.equal(await page.locator('tr.course-plan-row[data-kind=unmapped]').count(), 0);
+            assert.equal(await page.locator('tr.course-plan-row').count(), config.model.requirements.length);
+          });
+        }
         await journey(device + ': new Psychology plan uses the reviewed CLI choice and named one-credit balance', async () => {
           const page = currentPage = await open(psychology, freshState(psychology), device, viewport);
           const initial = await ledger(page, {outside: 81, university: 39, total: 120});
@@ -182,16 +204,39 @@ async function journey(name, fn) {
           await screenshot(page, `psychology-university-saved-${device}`, {fullPage: true});
         });
 
-        await journey(device + ': new Human Services plan uses the actual reviewed Study.com course', async () => {
+        await journey(device + ': Human Services keeps its Study.com course when switching THEO 104 back to Liberty', async () => {
           const page = currentPage = await open(humanServices, freshState(humanServices), device, viewport);
-          const result = await ledger(page, {outside: 63, university: 57, total: 120});
+          const result = await ledger(page, {outside: 66, university: 54, total: 120});
           assert.equal(result.draft.plan.rows.find(item => item.requirementId === studyPlacement.requirementId).option.id, studyTarget.newOptionId);
           assert.match(await row(page, studyPlacement.requirementId).innerText(), /Study\.com/);
           assert.equal(text(await row(page, studyPlacement.requirementId).locator('.course-plan-credits').innerText()), '3');
           assert.deepEqual(result.state.learning, []);
-          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '27 credits');
+          const balance = row(page, humanBalanceIds[0]), theology = row(page, humanTheology.requirement.id);
+          assert.match(await theology.innerText(), /Christian Leaders Institute/);
+          assert.equal(text(await theology.locator('.course-plan-credits').innerText()), '3');
+          assert.equal(await balance.count(), 1);
+          assert.match(await balance.innerText(), /INFT\s*151/);
+          assert.equal(text(await balance.locator('.course-plan-credits').innerText()), '1');
+          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '24 credits');
           await screenshot(page, `human-services-reviewed-${device}`);
           await screenshot(page, `human-services-reviewed-complete-${device}`, {fullPage: true});
+          await compare(page, humanTheology, humanTheology.university);
+          assert.match(text(await page.locator('[data-comparison-mix]').innerText()), /63 outside credits planned.*57 university credits planned/);
+          assert.deepEqual((await saved(page)).scenarios, result.state.scenarios, 'Preview preserves the saved course choices.');
+          const apply = page.locator('[data-apply-course="theo-104"][data-option="' + humanTheology.university.id + '"]');
+          assert(await apply.isEnabled()); await apply.click(); await closeDialog(page);
+          await ledger(page, {outside: 63, university: 57, total: 120});
+          assert.equal(text(await theology.locator('.course-plan-credits').innerText()), '4');
+          assert.equal(await balance.count(), 0, 'The one-credit elective is inactive when Liberty teaches THEO 104.');
+          assert.equal(text(await page.locator('#sheet-transfer-capacity .starter-capacity-room dd').innerText()), '27 credits');
+          await page.waitForFunction(() => document.querySelector('[data-summary-cost]')?.textContent === '$25,868–$27,472');
+          await page.reload({waitUntil: 'networkidle'});
+          await theology.waitFor({state:'visible'});
+          const restored = await ledger(page, {outside: 63, university: 57, total: 120});
+          assert.equal(restored.state.scenarios[humanServices.model.id].optionSelections['theo-104'], humanTheology.university.id);
+          assert.equal(restored.draft.plan.rows.find(item => item.requirementId === studyPlacement.requirementId).option.id, studyTarget.newOptionId);
+          assert.equal(await balance.count(), 0);
+          assert.deepEqual(restored.state.learning, []);
         });
 
         await journey(device + ': explicit empty source preferences and original finished records survive reload', async () => {
@@ -222,7 +267,7 @@ async function journey(name, fn) {
           await compare(page, wgu, wgu.option);
           const dialog = page.locator('#sheet-dialog-content');
           assert.match(text(await dialog.locator('.sheet-comparison-heading').innerText()), /3 degree competency units/);
-          assert.match(text(await dialog.locator('[data-comparison-mix]').innerText()), /69 outside competency units planned.*43 university competency units planned/);
+          assert.match(text(await dialog.locator('[data-comparison-mix]').innerText()), /72 outside competency units planned.*40 university competency units planned/);
           const facts = await dialog.locator('.sheet-course-pick-facts').allTextContents();
           assert(facts.length > 1, 'The comparison renders actual university and outside alternatives.');
           for (const fact of facts) assert.match(text(fact), /^3 competency units · /);
@@ -241,7 +286,7 @@ async function journey(name, fn) {
     assert.deepEqual(errors, [], 'Student journeys produce no browser errors.');
     assert.deepEqual(writes, [], 'No account, provider or other unexpected writes are sent.');
     assert.deepEqual(remote, [], 'All requests remain inside the local checked-out build.');
-    const summary = {transferCoverageJourneys: journeys, viewports: [1440, 390], browserErrors: 0, unexpectedWrites: 0, realAccounts: 0, remoteProviderCalls: 0, psychology: {outside: 81, university: 39, total: 120, afterUniversityChoice: {outside: 78, university: 42, total: 120}}, humanServices: {outside: 63, university: 57, total: 120}, screenshots: 'outputs/transfer-coverage/browser'};
+    const summary = {transferCoverageJourneys: journeys, viewports: [1440, 390], browserErrors: 0, unexpectedWrites: 0, realAccounts: 0, remoteProviderCalls: 0, psychology: {outside: 81, university: 39, total: 120, afterUniversityChoice: {outside: 78, university: 42, total: 120}}, humanServices: {outside: 66, university: 54, total: 120, afterUniversityChoice: {outside: 63, university: 57, total: 120}}, screenshots: 'outputs/transfer-coverage/browser'};
     await fs.writeFile(path.join(OUTPUT, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
     console.log(JSON.stringify(summary));
   } finally {

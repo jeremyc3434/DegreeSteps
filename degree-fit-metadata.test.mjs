@@ -14,6 +14,33 @@ const rates=read('dist/data/plan-estimate-rates.json'),reviews=read('content/dis
 const scheduledCohorts=['dec06-reviewed-growth','dec07-sport-management','dec07-csu-associates','dec10-purdue-global'];
 const growth=new Set(scheduledCohorts.flatMap(name=>read('test-support/fixtures/degree-expansion/'+name+'.json').programs.map(program=>program.modelId)));
 growth.add('curriculum-umgc-bachelor-of-science-in-artificial-intelligence-ai-applications');
+growth.add('curriculum-umgc-bachelor-of-science-in-marketing');
+growth.add('curriculum-umgc-bachelor-of-science-in-human-resource-management');
+growth.add('curriculum-umgc-bachelor-of-science-in-accounting');
+growth.add('curriculum-umgc-bachelor-of-science-in-psychology');
+growth.add('curriculum-umgc-bachelor-of-science-in-criminal-justice');
+growth.add('curriculum-umgc-bachelor-of-science-in-health-services-management');
+growth.add('curriculum-umgc-bachelor-of-science-in-computer-science');
+growth.add('curriculum-umgc-bachelor-of-science-in-cybersecurity-technology');
+growth.add('curriculum-umgc-bachelor-of-science-in-cybersecurity-management-and-policy');
+growth.add('curriculum-umgc-bachelor-of-science-in-data-science');
+growth.add('curriculum-umgc-bachelor-of-science-in-computer-information-systems');
+growth.add('curriculum-umgc-bachelor-of-arts-in-communication-studies');
+growth.add('curriculum-umgc-bachelor-of-science-in-social-science');
+growth.add('curriculum-umgc-bachelor-of-arts-in-history');
+growth.add('curriculum-excelsior-bps-business-and-management');
+growth.add('curriculum-excelsior-bs-national-security-no-concentration');
+growth.add('curriculum-excelsior-bs-health-sciences-no-concentration');
+growth.add('curriculum-excelsior-bs-business-accounting');
+growth.add('curriculum-excelsior-bs-business-finance');
+growth.add('curriculum-excelsior-bs-business-human-resources-management');
+growth.add('curriculum-excelsior-bs-business-marketing');
+growth.add('curriculum-purdue-global-bs-sustainability');
+growth.add('curriculum-purdue-global-bs-professional-studies');
+growth.add('curriculum-purdue-global-bs-health-care-administration');
+growth.add('curriculum-purdue-global-bs-aviation-management');
+growth.add('curriculum-purdue-global-bs-accounting-and-analytics');
+growth.add('curriculum-purdue-global-bs-cybersecurity');
 const catalog=Catalog.attachRegistry(Catalog.merge(read('dist/data/pathways.json'),read('dist/data/program-catalog.json')),registry);
 const edition=value=>String(value||'').replace(/[–—]/g,'-').trim();
 const packs=new Map(),fixtures=new Map();
@@ -100,7 +127,7 @@ test('all currently published degree editions receive independent, source-bound 
       assert(evidence.length&&evidence.every(source=>source?.kind==='university'&&source.capture),model.id);
       assert(evidence.some(source=>new URL(source.url).href===fit.sources.learning.url),model.id);
     }else{
-      assert(['Liberty University','Thomas Edison State University','American Public University'].includes(model.school),model.id+' has an independently reviewed course schedule');assert.equal(fit.selfPaced,model.school==='American Public University'?null:false);
+      assert(['Liberty University','Thomas Edison State University','American Public University'].includes(model.school)||['curriculum-snhu-bs-business-administration','curriculum-snhu-ba-psychology','curriculum-snhu-bs-information-technologies','curriculum-snhu-bs-healthcare-administration','curriculum-snhu-bs-criminal-justice','curriculum-snhu-bs-accounting','curriculum-snhu-bs-finance','curriculum-snhu-bs-marketing','curriculum-snhu-bs-human-resource-management','curriculum-snhu-bs-operations-management','curriculum-snhu-bs-cybersecurity','curriculum-snhu-bs-computer-science','curriculum-snhu-bs-data-analytics','curriculum-snhu-ba-communication','curriculum-snhu-ba-english','curriculum-snhu-ba-human-services','curriculum-snhu-ba-sociology','curriculum-snhu-ba-history','curriculum-snhu-bs-health-sciences'].includes(model.id),model.id+' has an independently reviewed course schedule');assert.equal(fit.selfPaced,model.school==='American Public University'?null:false);
       assert.equal(fit.competencyBased,null,'A professor deadline is not evidence for or against CBE assessment');
       if(model.school==='American Public University')assert.match(fit.paceLabel,/needs confirmation/);else assert.match(fit.paceLabel,/term schedule/);
       if(model.school==='American Public University'){
@@ -128,6 +155,15 @@ test('all currently published degree editions receive independent, source-bound 
         assert(body.includes(review.source.quote));
         assert.match(body,/detailed week-by-week assignment schedule/i);
         assert(review.notes.some(note=>/e-Pack.*TECEP.*accelerated/i.test(note)),'The review does not classify every TESU credit method as scheduled coursework');
+      }else if(['curriculum-snhu-bs-business-administration','curriculum-snhu-ba-psychology','curriculum-snhu-bs-information-technologies','curriculum-snhu-bs-healthcare-administration','curriculum-snhu-bs-criminal-justice','curriculum-snhu-bs-accounting','curriculum-snhu-bs-finance','curriculum-snhu-bs-marketing','curriculum-snhu-bs-human-resource-management','curriculum-snhu-bs-operations-management','curriculum-snhu-bs-cybersecurity','curriculum-snhu-bs-computer-science','curriculum-snhu-bs-data-analytics','curriculum-snhu-ba-communication','curriculum-snhu-ba-english','curriculum-snhu-ba-human-services','curriculum-snhu-ba-sociology','curriculum-snhu-ba-history','curriculum-snhu-bs-health-sciences'].includes(model.id)){
+        assert.equal(model.school,'Southern New Hampshire University');
+        assert.equal(review.source.kind,'university');
+        assert.equal(review.source.url,binding.degreeUrl);
+        const body=readFileSync(new URL(review.source.capture,import.meta.url),'utf8');
+        assert.equal(createHash('sha256').update(body).digest('hex'),review.source.sha256);
+        assert(body.includes(review.source.quote));
+        assert.match(body,/8-week terms/);
+        assert.match(body,/Schedule of weekly assignments/);
       }else assert.equal(model.school,'Liberty University');
       }
     }

@@ -12,7 +12,14 @@
     "bs-business-no-concentration",
     "bs-psychology",
     "bs-liberal-arts-no-concentration",
-    "bs-criminal-justice-no-concentration"
+    "bs-criminal-justice-no-concentration",
+    "bps-business-and-management",
+    "bs-national-security-no-concentration",
+    "bs-health-sciences-no-concentration",
+    "bs-business-accounting",
+    "bs-business-finance",
+    "bs-business-human-resources-management",
+    "bs-business-marketing"
   ],
   "programDefaults": {
     "format": "Online",
@@ -271,6 +278,170 @@
       "creditUnit": "semester",
       "status": "listed",
       "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-national-security-no-concentration",
+      "parentId": "excelsior-bs-national-security",
+      "title": "Bachelor of Science in National Security (No Concentration)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "criminal-justice",
+      "fields": [
+        "criminal-justice"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-national-security/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-health-sciences-no-concentration",
+      "parentId": "excelsior-bs-health-sciences",
+      "title": "Bachelor of Science in Health Sciences (No Concentration)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "health",
+      "fields": [
+        "health"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/online-bachelors-degree-health-sciences/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-business-accounting",
+      "parentId": "excelsior-bs-business",
+      "title": "Bachelor of Science in Business (Accounting)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "accounting-finance",
+      "fields": [
+        "accounting-finance",
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-business-finance",
+      "parentId": "excelsior-bs-business",
+      "title": "Bachelor of Science in Business (Finance)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "accounting-finance",
+      "fields": [
+        "accounting-finance",
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-business-human-resources-management",
+      "parentId": "excelsior-bs-business",
+      "title": "Bachelor of Science in Business (Human Resources Management)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
+    },
+    {
+      "id": "excelsior-bs-business-marketing",
+      "parentId": "excelsior-bs-business",
+      "title": "Bachelor of Science in Business (Marketing)",
+      "school": "Excelsior University",
+      "schoolId": "excelsior",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-business/",
+      "sourceId": "excelsior-catalog-2026-11",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-01"
     }
   ],
   "sources": [
@@ -371,6 +542,75 @@
       "title": "Excelsior BS in Criminal Justice program page (transfer ceiling and degree totals)",
       "url": "https://www.excelsior.edu/program/bachelor-of-science-in-criminal-justice/",
       "capture": "content/source-captures/feae42484bf99f39.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-transfer-guide-bps-business-and-management",
+      "title": "Excelsior BPS in Business and Management transfer guide (requirement areas and Excelsior-only courses)",
+      "url": "https://www.excelsior.edu/transfer-guide/bachelor-of-professional-studies-in-business-and-management/",
+      "capture": "content/source-captures/c66f632c237c8447.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-program-bps-business-and-management",
+      "title": "Excelsior BPS in Business and Management program page (transfer ceiling and degree totals)",
+      "url": "https://www.excelsior.edu/program/bachelor-of-professional-studies-business-management/",
+      "capture": "content/source-captures/305cc4345eba8a99.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-transfer-guide-bs-national-security",
+      "title": "Excelsior BS in National Security (No Concentration) transfer guide (requirement areas and Excelsior-only courses)",
+      "url": "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-national-security/",
+      "capture": "content/source-captures/5825b70737f4f61d.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-program-bs-national-security",
+      "title": "Excelsior BS in National Security (No Concentration) program page (transfer ceiling and degree totals)",
+      "url": "https://www.excelsior.edu/program/bachelor-of-science-in-national-security/",
+      "capture": "content/source-captures/8192e347ea7479fc.txt",
+      "kind": "university",
+      "roles": [
+        "policy",
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-transfer-guide-bs-health-sciences",
+      "title": "Excelsior BS in Health Sciences (No Concentration) transfer guide (requirement areas and Excelsior-only courses)",
+      "url": "https://www.excelsior.edu/transfer-guide/bachelor-of-science-in-health-sciences/",
+      "capture": "content/source-captures/cfe0f8f38955fd3b.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "excelsior-program-bs-health-sciences",
+      "title": "Excelsior BS in Health Sciences (No Concentration) program page (transfer ceiling and degree totals)",
+      "url": "https://www.excelsior.edu/program/online-bachelors-degree-health-sciences/",
+      "capture": "content/source-captures/6ac20a86fe669794.txt",
       "kind": "university",
       "roles": [
         "policy",

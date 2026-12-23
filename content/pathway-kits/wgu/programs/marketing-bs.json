@@ -263,12 +263,13 @@
       "programId": 242,
       "catalog": "202607",
       "receivingClaimsReviewed": 77,
-      "sourceIdentitiesReusedByExactProviderCode": 70,
+      "sourceIdentitiesReusedByExactProviderCode": 82,
       "sourceIds": [
         "wgu-business-bsmkt-sophia-7112-v186",
         "wgu-business-bsmkt-study-4429-v114",
         "wgu-business-bsmkt-straighterline-550-v66",
-        "wgu-business-bsmkt-saylor-668-v78"
+        "wgu-business-bsmkt-saylor-668-v78",
+        "wgu-business-bsmkt-sophia-7112-v190"
       ],
       "studentCreditsAwarded": 0,
       "scope": "exact-program-receiving-awards-with-independent-shared-provider-identities",
@@ -280,6 +281,7 @@
             "SOPH-0002",
             "SOPH-0005",
             "SOPH-0006",
+            "SOPH-0009",
             "SOPH-0011",
             "SOPH-0012",
             "SOPH-0013",
@@ -299,6 +301,7 @@
             "SOPH-0059",
             "SOPH-0063",
             "SOPH-0065",
+            "SOPH-0076",
             "SOPH-0079",
             "SOPH-0080",
             "SOPH-0083",
@@ -311,6 +314,7 @@
             "SOPH-0002",
             "SOPH-0005",
             "SOPH-0006",
+            "SOPH-0009",
             "SOPH-0011",
             "SOPH-0012",
             "SOPH-0013",
@@ -330,6 +334,7 @@
             "SOPH-0059",
             "SOPH-0063",
             "SOPH-0065",
+            "SOPH-0076",
             "SOPH-0079",
             "SOPH-0080",
             "SOPH-0083",
@@ -338,16 +343,14 @@
             "SOPH-0089",
             "SOPH-0091"
           ],
-          "selectableReceivingPlacements": 32,
+          "selectableReceivingPlacements": 35,
           "unknownSourceIdentityCodesHeld": [
             "SOPH-0008",
-            "SOPH-0009",
             "SOPH-0020",
             "SOPH-0070",
             "SOPH-0071",
             "SOPH-0073",
             "SOPH-0074",
-            "SOPH-0076",
             "SOPH-0081",
             "SOPH-0095",
             "SOPH-0096"
@@ -355,20 +358,28 @@
           "multiSourceRequirementsHeld": [],
           "agreementId": 7112,
           "agreementRecordVersion": 186,
-          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112"
+          "sourceUrl": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112",
+          "supplementalAgreementRecordVersions": [
+            190
+          ]
         },
         "Study.com": {
           "officialReceivingClaimsReviewed": 23,
           "approvedSourceCodeCount": 89,
           "independentlyVerifiedSourceCodes": [
             "SDCM-0001",
+            "SDCM-0006",
             "SDCM-0009",
             "SDCM-0025",
             "SDCM-0026",
+            "SDCM-0028",
+            "SDCM-0034",
+            "SDCM-0042",
             "SDCM-0047",
             "SDCM-0050",
             "SDCM-0052",
             "SDCM-0057",
+            "SDCM-0068",
             "SDCM-0076",
             "SDCM-0115",
             "SDCM-0142",
@@ -377,17 +388,23 @@
             "SDCM-0168",
             "SDCM-0185",
             "SDCM-0187",
-            "SDCM-0225"
+            "SDCM-0225",
+            "SDCM-0255"
           ],
           "independentlyVerifiedSelectableSourceCodes": [
             "SDCM-0001",
+            "SDCM-0006",
             "SDCM-0009",
             "SDCM-0025",
             "SDCM-0026",
+            "SDCM-0028",
+            "SDCM-0034",
+            "SDCM-0042",
             "SDCM-0047",
             "SDCM-0050",
             "SDCM-0052",
             "SDCM-0057",
+            "SDCM-0068",
             "SDCM-0076",
             "SDCM-0115",
             "SDCM-0142",
@@ -396,29 +413,26 @@
             "SDCM-0168",
             "SDCM-0185",
             "SDCM-0187",
-            "SDCM-0225"
+            "SDCM-0225",
+            "SDCM-0255"
           ],
-          "selectableReceivingPlacements": 18,
+          "selectableReceivingPlacements": 24,
           "unknownSourceIdentityCodesHeld": [
             "SDCM-0002",
             "SDCM-0003",
             "SDCM-0004",
             "SDCM-0005",
-            "SDCM-0006",
             "SDCM-0011",
             "SDCM-0012",
             "SDCM-0023",
-            "SDCM-0028",
             "SDCM-0029",
             "SDCM-0031",
             "SDCM-0032",
-            "SDCM-0034",
             "SDCM-0035",
             "SDCM-0038",
             "SDCM-0039",
             "SDCM-0040",
             "SDCM-0041",
-            "SDCM-0042",
             "SDCM-0048",
             "SDCM-0051",
             "SDCM-0053",
@@ -429,7 +443,6 @@
             "SDCM-0062",
             "SDCM-0065",
             "SDCM-0066",
-            "SDCM-0068",
             "SDCM-0069",
             "SDCM-0071",
             "SDCM-0073",
@@ -469,7 +482,6 @@
             "SDCM-0247",
             "SDCM-0248",
             "SDCM-0252",
-            "SDCM-0255",
             "SDCM-0259",
             "SDCM-0260"
           ],
@@ -481,9 +493,17 @@
         "StraighterLine": {
           "officialReceivingClaimsReviewed": 17,
           "approvedSourceCodeCount": 40,
-          "independentlyVerifiedSourceCodes": [],
-          "independentlyVerifiedSelectableSourceCodes": [],
-          "selectableReceivingPlacements": 0,
+          "independentlyVerifiedSourceCodes": [
+            "OOSL-0015",
+            "OOSL-0041",
+            "OOSL-0048"
+          ],
+          "independentlyVerifiedSelectableSourceCodes": [
+            "OOSL-0015",
+            "OOSL-0041",
+            "OOSL-0048"
+          ],
+          "selectableReceivingPlacements": 3,
           "unknownSourceIdentityCodesHeld": [
             "OOSL-0005",
             "OOSL-0007",
@@ -491,7 +511,6 @@
             "OOSL-0010",
             "OOSL-0011",
             "OOSL-0014",
-            "OOSL-0015",
             "OOSL-0017",
             "OOSL-0023",
             "OOSL-0028",
@@ -501,13 +520,11 @@
             "OOSL-0035",
             "OOSL-0039",
             "OOSL-0040",
-            "OOSL-0041",
             "OOSL-0042",
             "OOSL-0043",
             "OOSL-0044",
             "OOSL-0046",
             "OOSL-0047",
-            "OOSL-0048",
             "OOSL-0051",
             "OOSL-0052",
             "OOSL-0055",
@@ -583,7 +600,19 @@
         }
       },
       "allPossibleSourcesGloballyReviewed": false,
-      "retiredInvalidSingleCourseOptions": []
+      "retiredInvalidSingleCourseOptions": [],
+      "supplementalReviews": [
+        {
+          "id": "wgu-business-retained-options-2026-12-13",
+          "reviewedOn": "2026-12-13",
+          "sourceIds": [
+            "wgu-business-bsmkt-study-4429-v114",
+            "wgu-business-bsmkt-straighterline-550-v66",
+            "wgu-business-bsmkt-sophia-7112-v190"
+          ],
+          "addedPlacements": 12
+        }
+      ]
     }
   },
   "requirements": [
@@ -1408,6 +1437,35 @@
         "catalogTerm": "202607",
         "ledgerSha256": "d66485f0bdbde2fa5a0dcc66bd5500d181ca250c3d8c3a57072a2f4545c28e31"
       }
+    }
+  ],
+  "sources": [
+    {
+      "id": "wgu-business-bsmkt-sophia-7112-v190",
+      "title": "WGU approved Sophia receiving map for BSMKT 202607",
+      "url": "https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/7112",
+      "kind": "university",
+      "roles": [
+        "receiving-map"
+      ],
+      "scope": {
+        "schoolName": "Western Governors University",
+        "programName": "Marketing – B.S.",
+        "level": "bachelor",
+        "modality": "online",
+        "catalogYear": "202607"
+      },
+      "provider": "Sophia",
+      "checked": "2026-11-23",
+      "evidenceType": "official-receiving-school-equivalency",
+      "programId": 242,
+      "catalogTerm": "202607",
+      "agreementId": 7112,
+      "agreementRecordVersion": 190,
+      "published": true,
+      "approvalStatus": "APPROVED",
+      "sha256": "2d9765176d6e88abace4842e0c371e12c0bf42cb5b4dabfcf0679711c6a1f2b0",
+      "capture": "content/source-captures/2d9765176d6e88ab.txt"
     }
   ]
 }

@@ -532,6 +532,9 @@
       // Retain a prior provisional interpretation for saved/evaluated records,
       // while preventing a new plan from treating native weight as earned credit.
       if (balance?.kind === 'liberty-reviewed-credit-shortfall-v1' && balance.historicalOnlyOptionIds.includes(option.id)) return false;
+      // QSO321 is mandatory in this catalog. Preserve the historical award
+      // in the model and completed records, but never offer it a second time.
+      if (excludedTransferOption(program,option)) return false;
       if (option.creditSystem && option.creditSystem !== creditSystem(program)) return false;
       if (!['published', 'conditional'].includes(option.evidence)) return false;
       if(requirement.upperOnly===true&&option.upper!==true)return false;
@@ -581,7 +584,7 @@
   }
 
   function totals(program, rows) {
-    const available = rows.filter(row => row.option);
+    const available = countableRows(program,rows).filter(row => row.option);
     return {
       required: number(program.totalCredits), accounted: sum(available, row => row.credits),
       confirmed: sum(available.filter(row => row.status === 'confirmed'), row => row.credits),
@@ -621,7 +624,7 @@
       }
       row.fundingStatus = row.placementReason;
     }
-    const outside = rows.filter(row => row.option && !hasInstitutionalCredit(row));
+    const outside = countableRows(program,rows).filter(row => row.option && !hasInstitutionalCredit(row));
     const mapped = outside.filter(row => ['published', 'conditional'].includes(row.option.evidence) || row.status === 'confirmed');
     const knownPriorInstitutional = sum(outside.filter(row => row.status === 'confirmed' && ['College', 'Community college', 'Four-year college', 'Institutional transfer'].includes(row.option.provider) && !row.unknownProvenance), row => row.credits);
     const residencyMinimum = institutionResidencyMinimum(program),derivedResidency = program.residencyPolicy?.interpretationStatus === 'verified-additional-capstone' && residencyMinimum !== null;
@@ -706,8 +709,44 @@
     return ids.every(id=>{try {const url=new URL(sources.get(id)?.url);return url.protocol==='https:'&&!url.username&&!url.password&&['tesu.edu','www.tesu.edu','tesu.smartcatalogiq.com'].includes(url.hostname);}catch{return false;}});
   }
 
+  // This is an exception for one prior-learning award. A similarly numbered
+  // course from a different provider has no such documented restriction.
+  const snhuOverlapMessage = 'Sophia Operations Management (QSO300) overlaps the required QSO321. Choose another business elective to earn those three credits.';
+  function isSNHUBusiness(program) {
+    return program.id === 'curriculum-snhu-bs-business-administration' && program.school === 'Southern New Hampshire University' &&
+      program.catalogYear === '2026-2027' && program.format === 'Online' && creditSystem(program) === 'semester';
+  }
+  function sophiaOperations(option) {
+    return /^sophia(?: learning)?$/i.test(option?.provider || '') &&
+      (/^(?:SOPH[- ]?0086|BUSI[- ]?2030|QSO[- ]?300)$/i.test(option.code || '') || /^QSO[- ]?300$/i.test(option.receivingCode || ''));
+  }
+  function excludedTransferOption(program,option) {
+    return isSNHUBusiness(program) && sophiaOperations(option);
+  }
+  function snhuOverlap(program,rows) {
+    if (!isSNHUBusiness(program) || !rows.some(row => row.requirementId === 'qso321' && row.option)) return null;
+    return rows.find(row => row.requirementId !== 'qso321' && sophiaOperations(row.option));
+  }
+  function countableRows(program,rows) {
+    // Keep even a confirmed historical evaluation on screen, intact. While
+    // both rows are present, the extra elective earns no additional credit.
+    return snhuOverlap(program,rows) ? rows.filter(row => row.requirementId === 'qso321' || !sophiaOperations(row.option)) : rows;
+  }
+  function reviewedSNHUExclusion(program,rule) {
+    if (!isSNHUBusiness(program) || rule.provider !== 'Sophia' || rule.providerCourseCode !== 'SOPH-0086' ||
+        !Array.isArray(rule.codes) || rule.codes.length !== 2 || rule.codes[0] !== 'QSO300' || rule.codes[1] !== 'QSO321' ||
+        !Array.isArray(rule.sourceIds) || rule.sourceIds.length !== 2) return false;
+    const [awardId,coreId] = rule.sourceIds;
+    const award = program.sources?.find(source => source.id === awardId), core = program.sources?.find(source => source.id === coreId);
+    const elective = program.requirements.find(req => req.id === 'major-elective-2')?.options?.find(option => option.provider === rule.provider && option.code === rule.providerCourseCode);
+    const required = program.requirements.find(req => req.id === 'qso321');
+    return award?.url === 'https://snhu.kuali.co/api/v1/catalog/experience/62d0386e064ce7001cec61d1/r1HZXP5O1l' &&
+      core?.url === 'https://snhu.kuali.co/api/v1/catalog/program/69e917a2592741290eff3c61/NJXciDa5g' &&
+      elective?.receivingCode === 'QSO300' && elective.sourceIds?.includes(awardId) &&
+      required?.code === 'QSO321' && required.sourceIds?.includes(coreId);
+  }
   function receivingPolicyErrors(program, rows) {
-    if (program.liberalArtsAllocation===undefined && program.courseCreditExclusions===undefined) return [];
+    if (program.liberalArtsAllocation===undefined && program.courseCreditExclusions===undefined && !isSNHUBusiness(program)) return [];
     const errors = [], requirements = new Map((program.requirements || []).map(row=>[row.id,row]));
     const policy = program.liberalArtsAllocation;
     if (policy !== undefined) {
@@ -737,9 +776,15 @@
         if (subjects.size<policy.minimumSubjects) errors.push({code:'liberal_arts_subjects',message:'The Liberal Studies selection needs at least two distinct liberal-arts subjects; its capstone does not create a second subject.'});
       }
     }
+    const conflict = snhuOverlap(program,rows);
+    if (conflict) errors.push({code:'excluded_course_credit',requirementId:conflict.requirementId,message:snhuOverlapMessage});
     if (program.courseCreditExclusions !== undefined) {
       if (!Array.isArray(program.courseCreditExclusions)) errors.push({code:'credit_exclusion_policy',message:'The course overlap rule needs its reviewed receiving-course identities and sources.'});
       else for (const rule of program.courseCreditExclusions) {
+        if (rule?.kind === 'snhu-bs-bad-sophia-operations') {
+          if (!reviewedSNHUExclusion(program,rule)) errors.push({code:'credit_exclusion_policy',message:'The SNHU overlap needs both its original Sophia award and the required business core.'});
+          continue;
+        }
         const codes = rule?.codes, normalized=Array.isArray(codes)?codes.map(code=>receivingCourse({provider:'University',code})?.code):[];
         if (!tesuPolicySources(program,rule?.sourceIds)||normalized.length<2||normalized.some(code=>!code)||new Set(normalized).size!==normalized.length) {errors.push({code:'credit_exclusion_policy',message:'The course overlap rule needs its reviewed receiving-course identities and sources.'});continue;}
         const used = new Set(rows.filter(row=>row.option).map(row=>receivingCourse(row.option)?.code).filter(code=>normalized.includes(code)));
@@ -1399,6 +1444,17 @@
   }
   function generateInContext(program, inputValue, withoutReviewedDefaults=false) {
     const input = normalizedInput(inputValue), setupIssues = [], warnings = [], requirements = program.requirements || [];
+    // An old saved selection must not disable the reviewed starter. Remove it
+    // only from this request's working copy, keeping student history intact.
+    if (isSNHUBusiness(program) && input.optionSelections && typeof input.optionSelections === 'object' && !Array.isArray(input.optionSelections)) {
+      for (const [requirementId,optionId] of Object.entries(input.optionSelections)) {
+        const req = requirements.find(row => row.id === requirementId);
+        if (!req?.options?.some(item => item.id === optionId && sophiaOperations(item))) continue;
+        input.optionSelections = {...input.optionSelections};
+        delete input.optionSelections[requirementId];
+        setupIssues.push({code:'invalid_selection',message:snhuOverlapMessage,requirementId});
+      }
+    }
     let reviewedCandidate = null;
     if(!withoutReviewedDefaults){
       const defaults=reviewedDefaults(program,input);
@@ -1424,6 +1480,11 @@
       ...Object.keys(input.optionSelections || {}),
       ...(input.completed || []).filter(item => ['reported','confirmed'].includes(item.status)).map(item => item.requirementId)
     ]);
+    const priorOverlap = isSNHUBusiness(program) && (input.completed || []).find(item => {
+      if (!['reported','confirmed'].includes(item.status) || item.requirementId === 'qso321') return false;
+      const requirement = requirements.find(req => req.id === item.requirementId);
+      return requirement && sophiaOperations(requirement.options?.find(option => option.id === item.optionId) || {...item,provider:item.sourceProvider});
+    });
     const namedReviewedStarter = reviewedCandidate && reviewedCandidate.rows.every(row => personalRequirements.has(row.requirementId) || !row.selectionRequired);
     const reviewedResearchComplete = reviewedCandidate && reviewedCandidate.validation.errors.every(issue => issue.requirementId && personalRequirements.has(issue.requirementId));
     const optionsForRequirement = requirement => {
@@ -1438,7 +1499,7 @@
         eligibleOptions.set(requirement, optionsFor(program, requirement, input).filter(option =>
           input.optionSelections?.[requirement.id] === option.id ||
           ((!namedReviewedStarter || !option.selectionRequired) &&
-          (!reviewedResearchComplete || option.evidence === 'published' && !unresolvedItems(program,[makeRow(requirement,option,'planned',program,balance)]).errors.length))));
+          ((!reviewedResearchComplete && !priorOverlap) || option.evidence === 'published' && !unresolvedItems(program,[makeRow(requirement,option,'planned',program,balance)]).errors.length))));
       }
       return eligibleOptions.get(requirement);
     };
@@ -1512,7 +1573,12 @@
     const immutableCreditGap = researchGaps.size > 0 || !near(sum(requirements, reqCredits), number(program.totalCredits));
     // A known unsupported row stays a visible blocker. It must not veto every
     // otherwise eligible substitution in the supported part of the ledger.
-    const usableErrors = rows => academicErrors(program, normalize(rows)).filter(error => !(error.code === 'unfilled_requirement' && researchGaps.has(error.requirementId)) && !(error.code === 'total_credits' && immutableCreditGap));
+    // A fixed Sophia overlap is also immutable during optimization. Permit
+    // substitutions elsewhere while keeping both errors in final validation.
+    const usableErrors = rows => academicErrors(program, normalize(rows)).filter(error =>
+      !(error.code === 'unfilled_requirement' && researchGaps.has(error.requirementId)) &&
+      !(error.code === 'total_credits' && (immutableCreditGap || priorOverlap)) &&
+      !(priorOverlap && error.code === 'excluded_course_credit' && error.requirementId === priorOverlap.requirementId));
     // Start with institutional options, then choose eligible external substitutions
     // while preserving academic minima. Enumerating provider sets captures shared
     // subscription costs without pricing every course as another membership.
@@ -1738,7 +1804,7 @@
   function openSlotPlaceholder(requirement, option) {
     return Boolean(isOpenSlot(requirement) && option && option.provider === 'University' && option.selectionRequired === true && !(typeof option.code === 'string' && option.code.trim()) && Math.abs(Number(option.credits) - Number(requirement.credits)) < 0.001 && (requirement.options || []).some(item => item.id === option.id && item.provider === 'University'));
   }
-  const api = Object.freeze({ generate, compare, validate, availableOptions, assessmentFor, assessmentAllowsOption, providerPricing, providerQuoteKeys, institutionResidencyMinimum, creditBalancePolicy, isOpenSlot, openSlotPlaceholder, contentOverlapCount });
+  const api = Object.freeze({ generate, compare, validate, availableOptions, excludedTransferOption, assessmentFor, assessmentAllowsOption, providerPricing, providerQuoteKeys, institutionResidencyMinimum, creditBalancePolicy, isOpenSlot, openSlotPlaceholder, contentOverlapCount });
   root.DegreePlanner = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

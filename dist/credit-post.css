@@ -1,0 +1,21 @@
+.credit-post { margin: 8px 0 0; max-width: 36rem; }
+.credit-post-kicker { margin: 0; font-size: .75rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: #526174; }
+.credit-post-summary, .credit-post-own, .credit-post-note { margin: 4px 0 0; font-size: .875rem; line-height: 1.45; }
+.credit-post-note { color: #526174; }
+.credit-post-open, .credit-post-choice, .credit-post-save, .credit-post-review button { min-height: 44px; padding: 8px 12px; border: 1px solid #d5dbe3; border-radius: 8px; background: #fff; color: #0b1220; font: inherit; cursor: pointer; }
+.credit-post-open { margin-top: 8px; }
+.credit-post-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.credit-post-choice.is-selected, .credit-post-choice[aria-pressed="true"] { border-color: #0b1220; font-weight: 650; }
+.credit-post-fields { display: grid; gap: 12px; margin-top: 10px; }
+.credit-post-fields fieldset { margin: 0; padding: 0; border: 0; }
+.credit-post-fields legend { margin: 0 0 8px; font-weight: 650; }
+.credit-post-other, .credit-post-details { display: grid; gap: 6px; }
+.credit-post-other input, .credit-post-details textarea { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 10px; }
+.credit-post-save { justify-self: start; background: #0b1220; color: #fff; border-color: #0b1220; }
+.credit-post-save:disabled { opacity: .55; cursor: not-allowed; }
+.credit-post-moderation { max-width: 40rem; width: calc(100% - 24px); padding: 16px; }
+.credit-post-review { margin: 0 0 12px; padding: 12px; border: 1px solid #e6e2da; border-radius: 12px; }
+body[data-growth-context="transfer"] .credit-post { margin-top: 10px; }
+@media (max-width: 640px) {
+  body[data-growth-context="transfer"] .transfer-table td[data-label="Student reports"] { grid-column: 1 / -1; }
+}

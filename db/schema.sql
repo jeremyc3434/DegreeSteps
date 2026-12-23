@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS community_reports (
 CREATE INDEX IF NOT EXISTS community_reports_queue ON community_reports(status, created_at DESC, id DESC);
 CREATE TABLE IF NOT EXISTS community_rate_limits (
   user_id TEXT NOT NULL REFERENCES community_users(id),
-  action TEXT NOT NULL CHECK(action IN ('publish','comment','reaction','report','profile','moderation')),
+  action TEXT NOT NULL CHECK(action IN ('publish','comment','reaction','report','profile','moderation','credit_post')),
   window_start INTEGER NOT NULL,
   count INTEGER NOT NULL CHECK(count > 0),
   PRIMARY KEY(user_id, action)
@@ -106,3 +106,93 @@ CREATE TABLE IF NOT EXISTS community_evidence_flags (
   PRIMARY KEY(evidence_id,user_id)
 );
 CREATE INDEX IF NOT EXISTS community_evidence_flags_queue ON community_evidence_flags(resolved_at,evidence_id);
+CREATE TABLE IF NOT EXISTS credit_post_reports (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES community_users(id),
+  school_id TEXT NOT NULL CHECK(length(school_id) BETWEEN 1 AND 80 AND school_id NOT GLOB '*[^a-z0-9-]*'),
+  course_key TEXT NOT NULL CHECK(length(course_key) BETWEEN 3 AND 122),
+  outcome TEXT NOT NULL CHECK(outcome IN ('posted','not_posted','partial')),
+  term_season TEXT NOT NULL CHECK(term_season IN ('fall','spring','summer','other')),
+  term_year INTEGER NOT NULL CHECK(term_year BETWEEN 1990 AND 2100),
+  term_other TEXT CHECK(term_other IS NULL OR length(term_other) BETWEEN 1 AND 40),
+  note TEXT CHECK(note IS NULL OR length(note) BETWEEN 1 AND 280),
+  review_status TEXT NOT NULL DEFAULT 'visible' CHECK(review_status IN ('visible','hidden')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  deleted_at INTEGER,
+  UNIQUE(user_id, school_id, course_key)
+);
+CREATE INDEX IF NOT EXISTS credit_post_reports_scope ON credit_post_reports(school_id, course_key, deleted_at, review_status);
+CREATE INDEX IF NOT EXISTS credit_post_reports_course ON credit_post_reports(course_key, deleted_at, review_status);
+CREATE INDEX IF NOT EXISTS credit_post_reports_queue ON credit_post_reports(review_status, deleted_at, updated_at, id);
+CREATE TABLE IF NOT EXISTS credit_post_report_flags (
+  report_id TEXT NOT NULL REFERENCES credit_post_reports(id),
+  user_id TEXT NOT NULL REFERENCES community_users(id),
+  reason TEXT NOT NULL CHECK(length(reason) BETWEEN 3 AND 1000),
+  created_at INTEGER NOT NULL,
+  resolved_at INTEGER,
+  PRIMARY KEY(report_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS credit_post_report_flags_queue ON credit_post_report_flags(resolved_at, report_id);
+CREATE TABLE IF NOT EXISTS social_accounts (
+  id TEXT PRIMARY KEY,
+  platform TEXT NOT NULL CHECK(platform IN ('x','instagram','tiktok','linkedin')),
+  handle TEXT NOT NULL CHECK(length(handle) BETWEEN 1 AND 80),
+  display_name TEXT NOT NULL CHECK(length(display_name) BETWEEN 1 AND 120),
+  profile_url TEXT,
+  status TEXT NOT NULL DEFAULT 'disconnected' CHECK(status IN ('disconnected','connected','needs_review','error')),
+  last_published_at INTEGER,
+  last_synced_at INTEGER,
+  last_error TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS social_accounts_platform ON social_accounts(platform);
+CREATE TABLE IF NOT EXISTS social_posts (
+  id TEXT PRIMARY KEY,
+  platform TEXT NOT NULL CHECK(platform IN ('x','instagram','tiktok','linkedin')),
+  pillar TEXT NOT NULL CHECK(pillar IN ('plan_breakdown','transfer_hack','myth_bust','interactive_hook','doctorate_fast_track')),
+  title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 120),
+  body TEXT NOT NULL CHECK(length(body) BETWEEN 1 AND 3000),
+  media_url TEXT,
+  target_path TEXT NOT NULL,
+  utm_campaign TEXT NOT NULL,
+  utm_content TEXT NOT NULL,
+  tracked_url TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','scheduled','publishing','published','failed')),
+  scheduled_for TEXT,
+  published_at INTEGER,
+  external_post_id TEXT,
+  external_post_url TEXT,
+  last_error TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS social_posts_queue ON social_posts(status, scheduled_for, id);
+CREATE INDEX IF NOT EXISTS social_posts_platform ON social_posts(platform, status, created_at);
+CREATE TABLE IF NOT EXISTS social_post_metrics (
+  id TEXT PRIMARY KEY,
+  post_id TEXT NOT NULL REFERENCES social_posts(id),
+  captured_at INTEGER NOT NULL,
+  impressions INTEGER NOT NULL DEFAULT 0,
+  likes INTEGER NOT NULL DEFAULT 0,
+  comments INTEGER NOT NULL DEFAULT 0,
+  shares INTEGER NOT NULL DEFAULT 0,
+  saves INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  source TEXT NOT NULL CHECK(source IN ('api','manual'))
+);
+CREATE INDEX IF NOT EXISTS social_post_metrics_post ON social_post_metrics(post_id, captured_at);
+CREATE TABLE IF NOT EXISTS social_utm_events (
+  id TEXT PRIMARY KEY,
+  utm_source TEXT NOT NULL,
+  utm_medium TEXT NOT NULL CHECK(utm_medium='social'),
+  utm_campaign TEXT NOT NULL,
+  utm_content TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('visit','plan_view','email_capture','plan_save','signup','course_help_start')),
+  path TEXT NOT NULL,
+  session_hash TEXT NOT NULL CHECK(length(session_hash)=64),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS social_utm_events_funnel ON social_utm_events(utm_content, event_type, created_at);
+CREATE INDEX IF NOT EXISTS social_utm_events_campaign ON social_utm_events(utm_source, utm_campaign, event_type, created_at);

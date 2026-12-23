@@ -3,12 +3,14 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA,emulateHumanVisitor}=require('./test-support/human-visitor.cjs');
 const {shortlist}=require('./dist/savings-assessment-engine.js');
 const catalog=require('./dist/data/savings-assessment.json');
 const origin='http://127.0.0.1:8133';
 const match=priority=>shortlist(catalog,{level:'bachelor',subject:'business',modality:'online',priority}).plans;
 async function check(browser,width){
-  const context=await browser.newContext({viewport:{width,height:width===320?620:850},serviceWorkers:'block',reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:width===320?620:850},serviceWorkers:'block',reducedMotion:'reduce',userAgent:HUMAN_VISITOR_UA});
+  await emulateHumanVisitor(context);
   const events=[],errors=[];
   try{
     await mountOfflineSite(context,{origin});

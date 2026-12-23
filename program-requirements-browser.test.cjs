@@ -50,6 +50,8 @@ async function preservedRecords(page,initial){
  const actual=await saved(page);assert.deepEqual(actual.learning,initial.learning,'Original course quantities, units and statuses remain unchanged');assert.deepEqual(actual.sheet.notes,initial.sheet.notes);assert.equal(actual.selectedPathwayId,initial.selectedPathwayId);
  for(const key of['scenarios','savings'])for(const[id,value]of Object.entries(initial[key]||{}))assert.deepEqual(actual[key]?.[id],value,'Existing '+key+' remain recoverable for '+id);
 }
+// Liberty now publishes more online bachelor's plans than the first page of results shows, so reveal later pages like a student would.
+async function revealStartCard(page,target){for(let i=0;i<8&&!(await target.count())&&await page.locator('#start-more').isVisible();i++){const before=await page.locator('.start-card').count();await page.locator('#start-more').click();await page.waitForFunction(before=>document.querySelectorAll('.start-card').length>before,before);}}
 const startCard=(page,program)=>page.locator('.start-card[data-plan="'+program.id+'"]');
 const finderCard=(page,program)=>page.locator('.pf-program[data-program="'+program.id+'"]');
 async function noOverflow(page){assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Program facts and source controls fit the viewport');}
@@ -84,13 +86,17 @@ async function run(name,fn){
  for(const width of[390,1440]){
   await run('builder keeps Human requirements scoped and personal-course filters usable at '+width+'px',async()=>{
    const{page,initial}=await open('start.html?q=Liberty&level=bachelor&format=online&confirm=0&fit=0',width);
-   const humanCard=startCard(page,human);await humanCard.waitFor();const panel=await sourceFacts(humanCard,human);
+   const humanCard=startCard(page,human);
+   await page.locator('.start-card').first().waitFor();await revealStartCard(page,humanCard);
+   await humanCard.waitFor();const panel=await sourceFacts(humanCard,human);
    assert.equal(await panel.locator('[data-program-requirement="'+HUMAN_LIVE+'"]').count(),1);assert.equal(await panel.locator('[data-program-requirement="'+HUMAN_COMMUNITY+'"]').count(),1);
    assert.equal(await startCard(page,history).locator('[data-program-requirement="'+HUMAN_LIVE+'"],[data-program-requirement="'+HUMAN_COMMUNITY+'"]').count(),0,'Human community/live requirements do not leak into History');
    await capture(humanCard,'builder-human-requirements-'+width);await preserved(page,initial);
-   await page.reload({waitUntil:'domcontentloaded'});await sourceFacts(startCard(page,human),human);await page.locator('#start-personal').check();await startCard(page,human).locator('[data-personal-state="ready"]').waitFor();
+   await page.reload({waitUntil:'domcontentloaded'});await page.locator('.start-card').first().waitFor();await revealStartCard(page,humanCard);await sourceFacts(startCard(page,human),human);await page.locator('#start-personal').check();await page.waitForFunction(()=>{const status=document.querySelector('#start-personal-status');return status&&status.getAttribute('aria-busy')!=='true'&&/checked against/.test(status.textContent);});await revealStartCard(page,humanCard);await startCard(page,human).locator('[data-personal-state="ready"]').waitFor();
    assert.equal((await startCard(page,human).locator('[data-personal-earned]').innerText()).trim(),'3','Published entry facts do not change academic credit matches');await sourceFacts(startCard(page,human),human);
-   await page.locator('#start-cbe').check();assert.equal(await page.locator('.start-card').count(),0);await page.locator('[data-clear-filter="cbe"]').click();await startCard(page,human).waitFor();
+   // On phones the Filters drawer starts collapsed, so open it before using the CBE filter.
+   if(!(await page.locator('#start-cbe').isVisible()))await page.locator('#start-filters-drawer > summary').click();
+   await page.locator('#start-cbe').check();assert.equal(await page.locator('.start-card').count(),0);await page.locator('[data-clear-filter="cbe"]').click();await page.locator('.start-card').first().waitFor();await revealStartCard(page,humanCard);await startCard(page,human).waitFor();
    await preserved(page,initial);await noOverflow(page);
   });
   await run('finder explains Cyber alternatives HIM practice and campus admission separately at '+width+'px',async()=>{

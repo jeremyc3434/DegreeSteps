@@ -169,7 +169,11 @@ const schoolPageLinksApi=(await readFile(resolve(root,'scripts/school-page-links
 assert(!/^(?:import|export)\s/m.test(schoolPageLinksApi),'Bundle school page link imports explicitly before building');
 const schoolPageData=JSON.parse(await readFile(resolve(root,'dist/data/school-pages.json'),'utf8'));
 const schoolPagesBundle='const {schoolPageFor}=(()=>{'+schoolPageLinksApi+'\nreturn {schoolPageFor};})();\nconst schoolPageIndex='+JSON.stringify({keys:schoolPageData.keys})+';\n';
-const core=iconMetadata+'\n'+schoolPagesBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+planEmailBundle+'\n'+leadsBundle;
+const transferRedirectApi=(await readFile(resolve(root,'scripts/transfer-redirects.mjs'),'utf8')).replace(/^export\s+(?=(?:const|function))/gm,'');
+assert(!/^(?:import|export)\s/m.test(transferRedirectApi),'Bundle transfer redirect imports explicitly before building');
+const transferRedirectData=JSON.parse(await readFile(resolve(root,'dist/data/transfer-redirects.json'),'utf8'));
+const transferRedirectBundle='const {transferRedirectTarget}=(()=>{'+transferRedirectApi+'\nreturn {transferRedirectTarget};})();\nconst transferRedirectIndex='+JSON.stringify(transferRedirectData)+';\n';
+const core=iconMetadata+'\n'+schoolPagesBundle+transferRedirectBundle+api+'\n'+postgresPortal+'\n'+portal+'\n'+transcriptImport+'\n'+auth+'\n'+catalogApi+'\n'+curriculumBundle+'\n'+collegeApi+'\n'+degreeIdentityApi+'\n'+researchReferencesApi+'\n'+creditSourceDiscoveryApi+'\n'+academicPlannerBundle+programCatalogBundle+academicApi+'\n'+aiConnectionsApiSource+'\n'+researchJobs+'\n'+templateApi+'\n'+publicCacheBundle+'\n'+coverageApi+'\n'+growthBundle+'\n'+coachBundle+'\n'+emailBundle+'\n'+alertsBundle+planEmailBundle+'\n'+leadsBundle;
 // Keep business tooling out of the student entry module. The managed archive
 // remains self-contained; Cloudflare receives an actual lazy ES module.
 const businessBuild={entryPoints:[resolve(root,'server/owner-business.mjs')],bundle:true,platform:'browser',target:'es2022',write:false,legalComments:'none'};
@@ -214,7 +218,7 @@ await writeFile(resolve(cloudflareOutput,'runtime/staging.mjs'),(await readFile(
 await cp(resolve(root,'dist'),resolve(cloudflareOutput,'public'),{recursive:true});
 const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 assert.equal(typeof module.default?.fetch,'function');
-for (const path of ['/','/portal.html','/account.html','/saved.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/community.html','/school.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
+for (const path of ['/','/portal.html','/account.html','/saved.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/llms.txt','/transfer-credit-benchmark/','/community.html','/school.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
   const response=await module.default.fetch(new Request('https://degreepath.test'+path),{},{});assert.equal(response.status,200,path);
 }
 const authStatus=await module.default.fetch(new Request('https://degreepath.test/api/auth/status'),{},{});assert.equal(authStatus.status,200);assert.equal((await authStatus.json()).configured,false);

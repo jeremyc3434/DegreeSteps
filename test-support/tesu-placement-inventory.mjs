@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {assertHumanCultures,cultures} from '../scripts/tesu-human-cultures.mjs';
 import {createProgramManifestRegistry,selectProgramManifests,groupProgramManifestBindings} from '../scripts/pathway-factory/program-manifest.mjs';
 export const TESU_PLACEMENT_COUNTS=Object.freeze({
  'curriculum-tesu-ba-english':253,
@@ -18,7 +19,17 @@ export const TESU_ADDITIONAL_PLACEMENT_COUNTS=Object.freeze({
  'curriculum-tesu-bs-computer-information-systems':103,
  'curriculum-tesu-bs-healthcare-management':99
 });
+// Compare the historical cohorts independently, after checking every new placement.
+function originalCohort(models){
+ return models.map(model=>{
+  assertHumanCultures(model);
+  return {...model,requirements:model.requirements.map(row=>({...row,options:row.options.filter(option=>option.coursePlacementReviewId!==cultures.id)}))};
+ });
+}
 export function assertTESUPlacementInventory(models){
+ return assertOriginalPlacementInventory(originalCohort(models));
+}
+function assertOriginalPlacementInventory(models){
  const counts=Object.fromEntries(models.map(model=>[model.id,model.requirements.flatMap(row=>row.options).filter(option=>option.courseEligibilityResolution).length]));
  assert.deepEqual(counts,TESU_PLACEMENT_COUNTS);
  const old=['ba-english','ba-liberal-studies','ba-psychology','bsba-accounting','bsba-finance'];
@@ -30,10 +41,13 @@ export function assertTESUPlacementInventory(models){
 /** Preserve the old inventory as its own assertion; additions must also agree
  * with their independent November 27 placement packet, never just a new total. */
 export function assertTESUExpandedPlacementInventory(models){
+ return assertOriginalExpandedInventory(originalCohort(models));
+}
+function assertOriginalExpandedInventory(models){
  const oldIds=new Set(Object.keys(TESU_PLACEMENT_COUNTS)),newIds=new Set(Object.keys(TESU_ADDITIONAL_PLACEMENT_COUNTS));
  assert.deepEqual(models.map(model=>model.id).sort(),[...oldIds,...newIds].sort(),'Every old and new ledger is present exactly once');
  const historical=models.filter(model=>oldIds.has(model.id)),additions=models.filter(model=>newIds.has(model.id));
- const historicalCounts=assertTESUPlacementInventory(historical);
+ const historicalCounts=assertOriginalPlacementInventory(historical);
  const packet=JSON.parse(readFileSync(new URL('../content/pathway-kits/tesu/course-placements-review-2026-11-27.json',import.meta.url),'utf8'));
  assert.equal(packet.checkedOn,'2026-11-27');assert.equal(packet.courseEligibilityReviewId,'tesu-exact-course-eligibility-2026-11-26');
  assert.deepEqual(packet.models.map(model=>model.modelId).sort(),[...newIds].sort());
@@ -53,10 +67,11 @@ const digest=body=>createHash('sha256').update(body).digest('hex');
 const readPacket=reference=>{const body=readFileSync(new URL('../'+reference.path,import.meta.url));assert.equal(digest(body),reference.sha256,'The current inventory must use the exact retained placement review');return JSON.parse(body);};
 const key=(requirementId,optionId)=>requirementId+'|'+optionId;
 
-export function assertTESUCurrentPlacementInventory(models){
+export function assertTESUCurrentPlacementInventory(currentModels){
+ const models=originalCohort(currentModels);
  const roster=TESU_CURRENT_PLACEMENT_ROSTER,oldIds=new Set([...Object.keys(TESU_PLACEMENT_COUNTS),...Object.keys(TESU_ADDITIONAL_PLACEMENT_COUNTS)]);
  assert.deepEqual(models.map(model=>model.id).sort(),roster.map(entry=>entry.modelId).sort(),'The current inventory is exactly the explicitly reviewed placement roster');
- const previous=assertTESUExpandedPlacementInventory(models.filter(model=>oldIds.has(model.id)));
+ const previous=assertOriginalExpandedInventory(models.filter(model=>oldIds.has(model.id)));
  const eligibility=JSON.parse(readFileSync(new URL('../content/pathway-kits/tesu/course-specific-eligibility-review-2026-11-26.json',import.meta.url),'utf8'));
  assert.equal(eligibility.checkedOn,'2026-11-26');assert.equal(eligibility.claims.length,35);assert.equal(eligibility.providerApprovalStatusChanged,false);assert.equal(eligibility.individualCreditAwards,0);
  const cohorts=[],byModel={};

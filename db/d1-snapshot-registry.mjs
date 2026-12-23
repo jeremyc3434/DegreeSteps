@@ -1204,6 +1204,88 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "credit_post_report_flags",
+    "columns": [
+      {
+        "name": "report_id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "reason",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "resolved_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "credit_post_reports",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "school_id",
+        "type": "text"
+      },
+      {
+        "name": "course_key",
+        "type": "text"
+      },
+      {
+        "name": "outcome",
+        "type": "text"
+      },
+      {
+        "name": "term_season",
+        "type": "text"
+      },
+      {
+        "name": "term_year",
+        "type": "integer"
+      },
+      {
+        "name": "term_other",
+        "type": "text"
+      },
+      {
+        "name": "note",
+        "type": "text"
+      },
+      {
+        "name": "review_status",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      },
+      {
+        "name": "deleted_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "curriculum_source_cache",
     "columns": [
       {
@@ -2797,6 +2879,218 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "social_accounts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "platform",
+        "type": "text"
+      },
+      {
+        "name": "handle",
+        "type": "text"
+      },
+      {
+        "name": "display_name",
+        "type": "text"
+      },
+      {
+        "name": "profile_url",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "last_published_at",
+        "type": "integer"
+      },
+      {
+        "name": "last_synced_at",
+        "type": "integer"
+      },
+      {
+        "name": "last_error",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "social_post_metrics",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "post_id",
+        "type": "text"
+      },
+      {
+        "name": "captured_at",
+        "type": "integer"
+      },
+      {
+        "name": "impressions",
+        "type": "integer"
+      },
+      {
+        "name": "likes",
+        "type": "integer"
+      },
+      {
+        "name": "comments",
+        "type": "integer"
+      },
+      {
+        "name": "shares",
+        "type": "integer"
+      },
+      {
+        "name": "saves",
+        "type": "integer"
+      },
+      {
+        "name": "clicks",
+        "type": "integer"
+      },
+      {
+        "name": "source",
+        "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "social_posts",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "platform",
+        "type": "text"
+      },
+      {
+        "name": "pillar",
+        "type": "text"
+      },
+      {
+        "name": "title",
+        "type": "text"
+      },
+      {
+        "name": "body",
+        "type": "text"
+      },
+      {
+        "name": "media_url",
+        "type": "text"
+      },
+      {
+        "name": "target_path",
+        "type": "text"
+      },
+      {
+        "name": "utm_campaign",
+        "type": "text"
+      },
+      {
+        "name": "utm_content",
+        "type": "text"
+      },
+      {
+        "name": "tracked_url",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "scheduled_for",
+        "type": "text"
+      },
+      {
+        "name": "published_at",
+        "type": "integer"
+      },
+      {
+        "name": "external_post_id",
+        "type": "text"
+      },
+      {
+        "name": "external_post_url",
+        "type": "text"
+      },
+      {
+        "name": "last_error",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "social_utm_events",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "utm_source",
+        "type": "text"
+      },
+      {
+        "name": "utm_medium",
+        "type": "text"
+      },
+      {
+        "name": "utm_campaign",
+        "type": "text"
+      },
+      {
+        "name": "utm_content",
+        "type": "text"
+      },
+      {
+        "name": "event_type",
+        "type": "text"
+      },
+      {
+        "name": "path",
+        "type": "text"
+      },
+      {
+        "name": "session_hash",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "support_messages",
     "columns": [
       {
@@ -3322,6 +3616,36 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "credit_post_report_flags_queue",
+    "tbl_name": "credit_post_report_flags",
+    "sql": "CREATE INDEX `credit_post_report_flags_queue` ON `credit_post_report_flags` (`resolved_at`,`report_id`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_course",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_course` ON `credit_post_reports` (`course_key`,`deleted_at`,`review_status`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_queue",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_queue` ON `credit_post_reports` (`review_status`,`deleted_at`,`updated_at`,`id`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_scope",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE INDEX `credit_post_reports_scope` ON `credit_post_reports` (`school_id`,`course_key`,`deleted_at`,`review_status`)"
+  },
+  {
+    "type": "index",
+    "name": "credit_post_reports_user_scope",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE UNIQUE INDEX `credit_post_reports_user_scope` ON `credit_post_reports` (`user_id`,`school_id`,`course_key`)"
+  },
+  {
+    "type": "index",
     "name": "curriculum_source_cache_expiry",
     "tbl_name": "curriculum_source_cache",
     "sql": "CREATE INDEX `curriculum_source_cache_expiry` ON `curriculum_source_cache` (`expires_at`)"
@@ -3694,6 +4018,42 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "social_accounts_platform",
+    "tbl_name": "social_accounts",
+    "sql": "CREATE UNIQUE INDEX `social_accounts_platform` ON `social_accounts` (`platform`)"
+  },
+  {
+    "type": "index",
+    "name": "social_post_metrics_post",
+    "tbl_name": "social_post_metrics",
+    "sql": "CREATE INDEX `social_post_metrics_post` ON `social_post_metrics` (`post_id`,`captured_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_posts_platform",
+    "tbl_name": "social_posts",
+    "sql": "CREATE INDEX `social_posts_platform` ON `social_posts` (`platform`,`status`,`created_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_posts_queue",
+    "tbl_name": "social_posts",
+    "sql": "CREATE INDEX `social_posts_queue` ON `social_posts` (`status`,`scheduled_for`,`id`)"
+  },
+  {
+    "type": "index",
+    "name": "social_utm_events_campaign",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE INDEX `social_utm_events_campaign` ON `social_utm_events` (`utm_source`,`utm_campaign`,`event_type`,`created_at`)"
+  },
+  {
+    "type": "index",
+    "name": "social_utm_events_funnel",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE INDEX `social_utm_events_funnel` ON `social_utm_events` (`utm_content`,`event_type`,`created_at`)"
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_academic_fact_review_events_1",
     "tbl_name": "academic_fact_review_events",
     "sql": null
@@ -3882,6 +4242,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_community_users_1",
     "tbl_name": "community_users",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_credit_post_report_flags_1",
+    "tbl_name": "credit_post_report_flags",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_credit_post_reports_1",
+    "tbl_name": "credit_post_reports",
     "sql": null
   },
   {
@@ -4080,6 +4452,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_school_inquiries_1",
     "tbl_name": "school_inquiries",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_accounts_1",
+    "tbl_name": "social_accounts",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_post_metrics_1",
+    "tbl_name": "social_post_metrics",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_posts_1",
+    "tbl_name": "social_posts",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_social_utm_events_1",
+    "tbl_name": "social_utm_events",
     "sql": null
   },
   {
@@ -4422,7 +4818,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "community_rate_limits",
     "tbl_name": "community_rate_limits",
-    "sql": "CREATE TABLE `community_rate_limits` (\n\t`user_id` text NOT NULL,\n\t`action` text NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `action`),\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"community_rate_action\" CHECK(\"community_rate_limits\".\"action\" IN ('publish','comment','reaction','report','profile','moderation')),\n\tCONSTRAINT \"community_rate_positive\" CHECK(\"community_rate_limits\".\"count\">0)\n)"
+    "sql": "CREATE TABLE \"community_rate_limits\" (\n\t`user_id` text NOT NULL,\n\t`action` text NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `action`),\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"community_rate_action\" CHECK(\"community_rate_limits\".\"action\" IN ('publish','comment','reaction','report','profile','moderation','credit_post')),\n\tCONSTRAINT \"community_rate_positive\" CHECK(\"community_rate_limits\".\"count\">0)\n)"
   },
   {
     "type": "table",
@@ -4441,6 +4837,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "community_users",
     "tbl_name": "community_users",
     "sql": "CREATE TABLE `community_users` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`alias` text DEFAULT 'Community member' NOT NULL,\n\t`role` text DEFAULT 'member' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"community_user_alias_length\" CHECK(length(\"community_users\".\"alias\") BETWEEN 2 AND 40),\n\tCONSTRAINT \"community_user_role\" CHECK(\"community_users\".\"role\" IN ('member','moderator','owner'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "credit_post_report_flags",
+    "tbl_name": "credit_post_report_flags",
+    "sql": "CREATE TABLE `credit_post_report_flags` (\n\t`report_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`reason` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`resolved_at` integer,\n\tPRIMARY KEY(`report_id`, `user_id`),\n\tFOREIGN KEY (`report_id`) REFERENCES `credit_post_reports`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"credit_post_report_flag_reason_length\" CHECK(length(\"credit_post_report_flags\".\"reason\") BETWEEN 3 AND 1000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "credit_post_reports",
+    "tbl_name": "credit_post_reports",
+    "sql": "CREATE TABLE `credit_post_reports` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`school_id` text NOT NULL,\n\t`course_key` text NOT NULL,\n\t`outcome` text NOT NULL,\n\t`term_season` text NOT NULL,\n\t`term_year` integer NOT NULL,\n\t`term_other` text,\n\t`note` text,\n\t`review_status` text DEFAULT 'visible' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`deleted_at` integer,\n\tFOREIGN KEY (`user_id`) REFERENCES `community_users`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"credit_post_reports_school\" CHECK(length(\"credit_post_reports\".\"school_id\") BETWEEN 1 AND 80 AND \"credit_post_reports\".\"school_id\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"credit_post_reports_course\" CHECK(length(\"credit_post_reports\".\"course_key\") BETWEEN 3 AND 122),\n\tCONSTRAINT \"credit_post_reports_outcome\" CHECK(\"credit_post_reports\".\"outcome\" IN ('posted','not_posted','partial')),\n\tCONSTRAINT \"credit_post_reports_season\" CHECK(\"credit_post_reports\".\"term_season\" IN ('fall','spring','summer','other')),\n\tCONSTRAINT \"credit_post_reports_year\" CHECK(\"credit_post_reports\".\"term_year\" BETWEEN 1990 AND 2100),\n\tCONSTRAINT \"credit_post_reports_other\" CHECK(\"credit_post_reports\".\"term_other\" IS NULL OR length(\"credit_post_reports\".\"term_other\") BETWEEN 1 AND 40),\n\tCONSTRAINT \"credit_post_reports_note\" CHECK(\"credit_post_reports\".\"note\" IS NULL OR length(\"credit_post_reports\".\"note\") BETWEEN 1 AND 280),\n\tCONSTRAINT \"credit_post_reports_review\" CHECK(\"credit_post_reports\".\"review_status\" IN ('visible','hidden'))\n)"
   },
   {
     "type": "table",
@@ -4642,6 +5050,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "table",
+    "name": "social_accounts",
+    "tbl_name": "social_accounts",
+    "sql": "CREATE TABLE `social_accounts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`platform` text NOT NULL,\n\t`handle` text NOT NULL,\n\t`display_name` text NOT NULL,\n\t`profile_url` text,\n\t`status` text DEFAULT 'disconnected' NOT NULL,\n\t`last_published_at` integer,\n\t`last_synced_at` integer,\n\t`last_error` text,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"social_accounts_platform\" CHECK(\"social_accounts\".\"platform\" IN ('x','instagram','tiktok','linkedin')),\n\tCONSTRAINT \"social_accounts_status\" CHECK(\"social_accounts\".\"status\" IN ('disconnected','connected','needs_review','error')),\n\tCONSTRAINT \"social_accounts_handle\" CHECK(length(\"social_accounts\".\"handle\") BETWEEN 1 AND 80),\n\tCONSTRAINT \"social_accounts_display\" CHECK(length(\"social_accounts\".\"display_name\") BETWEEN 1 AND 120)\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_post_metrics",
+    "tbl_name": "social_post_metrics",
+    "sql": "CREATE TABLE `social_post_metrics` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`post_id` text NOT NULL,\n\t`captured_at` integer NOT NULL,\n\t`impressions` integer DEFAULT 0 NOT NULL,\n\t`likes` integer DEFAULT 0 NOT NULL,\n\t`comments` integer DEFAULT 0 NOT NULL,\n\t`shares` integer DEFAULT 0 NOT NULL,\n\t`saves` integer DEFAULT 0 NOT NULL,\n\t`clicks` integer DEFAULT 0 NOT NULL,\n\t`source` text NOT NULL,\n\tFOREIGN KEY (`post_id`) REFERENCES `social_posts`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"social_post_metrics_source\" CHECK(\"social_post_metrics\".\"source\" IN ('api','manual'))\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_posts",
+    "tbl_name": "social_posts",
+    "sql": "CREATE TABLE `social_posts` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`platform` text NOT NULL,\n\t`pillar` text NOT NULL,\n\t`title` text NOT NULL,\n\t`body` text NOT NULL,\n\t`media_url` text,\n\t`target_path` text NOT NULL,\n\t`utm_campaign` text NOT NULL,\n\t`utm_content` text NOT NULL,\n\t`tracked_url` text NOT NULL,\n\t`status` text DEFAULT 'draft' NOT NULL,\n\t`scheduled_for` text,\n\t`published_at` integer,\n\t`external_post_id` text,\n\t`external_post_url` text,\n\t`last_error` text,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"social_posts_platform\" CHECK(\"social_posts\".\"platform\" IN ('x','instagram','tiktok','linkedin')),\n\tCONSTRAINT \"social_posts_pillar\" CHECK(\"social_posts\".\"pillar\" IN ('plan_breakdown','transfer_hack','myth_bust','interactive_hook','doctorate_fast_track')),\n\tCONSTRAINT \"social_posts_status\" CHECK(\"social_posts\".\"status\" IN ('draft','scheduled','publishing','published','failed')),\n\tCONSTRAINT \"social_posts_title\" CHECK(length(\"social_posts\".\"title\") BETWEEN 1 AND 120),\n\tCONSTRAINT \"social_posts_body\" CHECK(length(\"social_posts\".\"body\") BETWEEN 1 AND 3000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "social_utm_events",
+    "tbl_name": "social_utm_events",
+    "sql": "CREATE TABLE `social_utm_events` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`utm_source` text NOT NULL,\n\t`utm_medium` text NOT NULL,\n\t`utm_campaign` text NOT NULL,\n\t`utm_content` text NOT NULL,\n\t`event_type` text NOT NULL,\n\t`path` text NOT NULL,\n\t`session_hash` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tCONSTRAINT \"social_utm_events_medium\" CHECK(\"social_utm_events\".\"utm_medium\"='social'),\n\tCONSTRAINT \"social_utm_events_type\" CHECK(\"social_utm_events\".\"event_type\" IN ('visit','plan_view','email_capture','plan_save','signup','course_help_start')),\n\tCONSTRAINT \"social_utm_events_hash\" CHECK(length(\"social_utm_events\".\"session_hash\")=64)\n)"
+  },
+  {
+    "type": "table",
     "name": "support_messages",
     "tbl_name": "support_messages",
     "sql": "CREATE TABLE `support_messages` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`ticket_id` text NOT NULL,\n\t`ticket_revision` integer NOT NULL,\n\t`author_id` text NOT NULL,\n\t`author_role` text NOT NULL,\n\t`visibility` text DEFAULT 'student' NOT NULL,\n\t`body` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`ticket_id`) REFERENCES `support_tickets`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT \"support_messages_revision\" CHECK(\"support_messages\".\"ticket_revision\">0),\n\tCONSTRAINT \"support_messages_role\" CHECK(\"support_messages\".\"author_role\" IN ('owner','student')),\n\tCONSTRAINT \"support_messages_visibility\" CHECK(\"support_messages\".\"visibility\" IN ('student','internal') AND (\"support_messages\".\"author_role\"!='student' OR \"support_messages\".\"visibility\"='student')),\n\tCONSTRAINT \"support_messages_body\" CHECK(length(\"support_messages\".\"body\") BETWEEN 1 AND 6000)\n)"
@@ -4694,4 +5126,4 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "tbl_name": "welcome_tokens",
     "sql": "CREATE TABLE `welcome_tokens` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`series_id` text NOT NULL,\n\t`stage` integer NOT NULL,\n\tFOREIGN KEY (`series_id`) REFERENCES `welcome_series`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"welcome_token\" CHECK(length(\"welcome_tokens\".\"token_hash\")=64 AND \"welcome_tokens\".\"token_hash\" NOT GLOB '*[^0-9a-f]*' AND \"welcome_tokens\".\"stage\" BETWEEN 0 AND 3)\n)"
   }
-].map(row=>Object.freeze(row)));
+].map(row=>Object.freeze({...row})));

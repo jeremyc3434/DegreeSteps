@@ -1,0 +1,2175 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-health-care-administration",
+  "modelId": "curriculum-purdue-global-bs-health-care-administration",
+  "routeIds": [
+    "purdue-global-bs-health-care-administration"
+  ],
+  "title": "Bachelor of Science in Health Care Administration",
+  "level": "bachelor",
+  "catalog": "2026-2027",
+  "totalCredits": 180,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "Grok Bot (Batch 7 plan build)",
+    "reviewedOn": "2026-12-18"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "derived": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-prior-learning"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-prior-learning",
+          "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "Purdue Global’s charts match each exam to one course or elective, so each exam counts once in this plan.",
+      "sourceIds": [
+        "pg-credit-by-exam-crosswalk"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "CLEP Exam Purdue Global Course Match Quarter Credits"
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+      "text": "Bachelor of Science in Health Care Administration"
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+      "text": "TOTAL CREDITS 180"
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-prior-learning",
+      "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-prior-learning",
+      "text": "Program capstone courses are ineligible to be fulfilled by credit for prior learning."
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-prior-learning",
+      "text": "all eligible prior learning that can satisfy a requirement within your program will be awarded"
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-prior-learning",
+      "text": "All prior learning is reviewed on a case-by-case basis, and credit is awarded ultimately at the discretion of the University."
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-prior-learning",
+      "text": "You must provide official documentation to receive credit."
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-types-of-credit",
+      "text": "To be eligible for credit, the exam must have been recommended for credit by the American Council on Education (ACE) or other approved agency or recommended by Purdue Global faculty, and a minimum acceptable score must have been earned."
+    },
+    {
+      "sourceId": "pg-credit-by-exam-crosswalk",
+      "text": "Credit may be awarded for each eligible exam in which you meet the recommended minimum score (or higher) as long as it meets your program’s guidelines and course outcomes."
+    },
+    {
+      "sourceId": "pg-credit-by-exam-crosswalk",
+      "text": "Official results of standardized exams must be received by the University Office of the Registrar prior to your final term in order to receive credit."
+    },
+    {
+      "sourceId": "pg-credit-by-exam-crosswalk",
+      "text": "Review the chart below for information about the CLEP exams generally accepted for credit at Purdue Global when completed with a sufficient score (typically a 50 or higher). Credit may vary based on the version of the exam completed and the score earned."
+    },
+    {
+      "sourceId": "pg-credit-by-exam-crosswalk",
+      "text": "Review the chart below for information about the DSST exams generally accepted for credit at Purdue Global when completed with a sufficient score (typically a 400 or higher)."
+    },
+    {
+      "sourceId": "pg-catalog-2026-27-graduation-requirements",
+      "text": "Undergraduate non-nursing programs: 2.0"
+    }
+  ],
+  "modelFields": {
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Purdue University Global 2026-2027 Academic Catalog",
+      "sourceUrl": "https://catalog.purdueglobal.edu/undergraduate/health-sciences/health-care-administration-bs/",
+      "checkedOn": "2026-12-18"
+    },
+    "defaultProviders": [
+      "CLEP",
+      "DSST"
+    ],
+    "institutionMinCredits": 45,
+    "upperMinCredits": 0,
+    "majorMinInstitutionCredits": 0,
+    "paceModel": "course-term",
+    "termWeeks": 10,
+    "paceSourceUrl": "https://catalog.purdueglobal.edu/policy-information/academic-information/calendar/",
+    "paceSourceIds": [
+      "pg-catalog-2026-27-academic-calendar",
+      "pg-catalog-2026-27-registration"
+    ],
+    "paceCheckedOn": "2026-12-18",
+    "pacePolicy": {
+      "status": "reviewed-schedule",
+      "selfPaced": false,
+      "scheduleBasis": "academic-terms",
+      "sourceIds": [
+        "pg-catalog-2026-27-academic-calendar",
+        "pg-catalog-2026-27-registration"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-academic-calendar",
+          "text": "Calendars A, B, and C are based on a 10-week term and a 30-week academic year."
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-registration",
+          "text": "Undergraduate: Minimum 6 credits, maximum 18 credits per term"
+        }
+      ],
+      "checkedOn": "2026-12-18"
+    },
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "derived": true,
+        "sourceIds": [
+          "pg-catalog-2026-27-prior-learning"
+        ],
+        "quotes": [
+          {
+            "sourceId": "pg-catalog-2026-27-prior-learning",
+            "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+          }
+        ],
+        "scope": "Externally assessed prior learning (transfer, exam and other outside credit) is limited to 75 percent of the credits required: 135 of 180 quarter credits."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "derived": true,
+        "sourceIds": [
+          "pg-catalog-2026-27-prior-learning"
+        ],
+        "quotes": [
+          {
+            "sourceId": "pg-catalog-2026-27-prior-learning",
+            "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+          }
+        ],
+        "scope": "Derived from the 75 percent limit: at least 45 of 180 quarter credits are Purdue Global courses."
+      },
+      "alternativeMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "derived": true,
+        "sourceIds": [
+          "pg-catalog-2026-27-prior-learning"
+        ],
+        "quotes": [
+          {
+            "sourceId": "pg-catalog-2026-27-prior-learning",
+            "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+          }
+        ],
+        "checkedOn": "2026-12-18",
+        "scope": "The same 75 percent limit applies to any combination of externally assessed prior learning, including exam credit."
+      }
+    },
+    "pricing": {
+      "model": "per-credit",
+      "amount": 371,
+      "period": "quarter credit",
+      "currency": "USD",
+      "fees": [
+        {
+          "id": "resource-fee",
+          "label": "Resource fee",
+          "amount": 345,
+          "per": "term",
+          "currency": "USD"
+        }
+      ],
+      "sourceIds": [
+        "pg-tuition-and-fees-2026-27"
+      ],
+      "sourceUrl": "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+      "checkedOn": "2026-12-18",
+      "quotes": [
+        {
+          "sourceId": "pg-tuition-and-fees-2026-27",
+          "text": "$371.00 per quarter credit hour for undergraduate online programs"
+        },
+        {
+          "sourceId": "pg-tuition-and-fees-2026-27",
+          "text": "All students enrolled in a standard undergraduate program are required to pay a $345.00 resource fee per term"
+        },
+        {
+          "sourceId": "pg-tuition-and-fees-2026-27",
+          "text": "Undergraduate programs: Books and instructional materials are estimated at $50.00 to $250.00 per course."
+        },
+        {
+          "sourceId": "pg-tuition-and-fees-2026-27",
+          "text": "Tuition and fee information published on December 2, 2026."
+        }
+      ],
+      "notes": [
+        "$371 per quarter credit hour for undergraduate online programs, plus a $345 resource fee each 10-week term (standard undergraduate program).",
+        "Military, Indiana-resident and other reduced rates are not applied."
+      ],
+      "exclusions": [
+        "Undergraduate books and instructional materials are waived by Purdue Global (estimated at $50 to $250 per course).",
+        "CLEP and DSST exam and test-center fees are estimated separately."
+      ]
+    },
+    "policySourceIds": [
+      "pg-catalog-2026-27-prior-learning",
+      "pg-catalog-2026-27-types-of-credit",
+      "pg-credit-by-exam-crosswalk",
+      "pg-catalog-2026-27-general-education",
+      "pg-catalog-2026-27-graduation-requirements",
+      "pg-catalog-2026-27-health-sciences-policies"
+    ],
+    "coverage": "complete",
+    "completeExecutablePathway": false,
+    "coverageLabel": "Complete 180-quarter-credit Bachelor of Science in Health Care Administration ledger from the Purdue University Global 2026-2027 Academic Catalog, with outside options only from Purdue Global’s own CLEP and DSST credit-by-exam charts.",
+    "curriculumSections": [
+      {
+        "id": "core",
+        "title": "Core Requirements (45 credits)",
+        "parentId": "general",
+        "requirementIds": [
+          "cm107",
+          "cm220",
+          "cs212",
+          "gen-mathematics",
+          "gen-arts-humanities",
+          "gen-science",
+          "gen-social-science",
+          "gen-ed-elective-1",
+          "gen-ed-elective-2"
+        ],
+        "sourceId": "pg-catalog-2026-27-bs-health-care-administration"
+      },
+      {
+        "id": "major-requirements",
+        "title": "Major Requirements (70 credits)",
+        "parentId": "major",
+        "requirementIds": [
+          "ha255",
+          "hs230",
+          "ha400",
+          "ha410",
+          "ha415",
+          "ha425",
+          "hi300",
+          "hs440",
+          "hs450",
+          "major-elective-1",
+          "major-elective-2",
+          "ha499"
+        ],
+        "sourceId": "pg-catalog-2026-27-bs-health-care-administration"
+      },
+      {
+        "id": "open-electives",
+        "title": "Open Electives (65 credits)",
+        "parentId": "elective",
+        "requirementIds": [
+          "open-elective-1",
+          "open-elective-2",
+          "open-elective-3",
+          "open-elective-4",
+          "open-elective-5",
+          "open-elective-6",
+          "open-elective-7",
+          "open-elective-8",
+          "open-elective-9",
+          "open-elective-10",
+          "open-elective-11",
+          "open-elective-12",
+          "open-elective-13"
+        ],
+        "sourceId": "pg-catalog-2026-27-bs-health-care-administration"
+      }
+    ],
+    "rulesNotes": [
+      "Credit units are Purdue Global quarter credits throughout. Purdue Global counts 1 semester credit as 1.5 quarter credits; its exam charts list the quarter credits it awards for each exam.",
+      "Outside options come only from Purdue Global’s CLEP and DSST charts, which list exams “generally accepted for credit” with a sufficient score (typically 50 or higher for CLEP and 400 or higher for DSST). Credit may vary by exam version and score.",
+      "Purdue Global requires an ACE credit recommendation for exam credit; every DSST exam in this plan is on ACE’s current active DSST list.",
+      "Outside credit in this plan: 105 of 180 quarter credits, within Purdue Global’s 75 percent (135-credit) limit for externally assessed prior learning.",
+      "Send official exam results before your final term; Purdue Global awards credit only from official documentation and not for a course you are taking.",
+      "Program capstones cannot be satisfied by prior learning, so the capstone is a Purdue Global course in the last term.",
+      "Cost is an estimate: $371 per quarter credit plus the $345 resource fee per 10-week term, before grants, military or Indiana rates. Exam fees are estimated separately."
+    ],
+    "unresolved": [],
+    "policyReview": [
+      {
+        "field": "alternativeMaxCredits",
+        "status": "resolved",
+        "resolution": "published-current-catalog",
+        "sourceIds": [
+          "pg-catalog-2026-27-prior-learning"
+        ],
+        "quotes": [
+          {
+            "sourceId": "pg-catalog-2026-27-prior-learning",
+            "text": "Credits awarded in any combination of externally assessed prior learning may not exceed 75 percent of the credits required in an undergraduate credential"
+          }
+        ],
+        "checkedOn": "2026-12-18",
+        "message": "Purdue Global’s catalog limits any combination of externally assessed prior learning to 75 percent of an undergraduate credential (135 of 180 quarter credits)."
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "cm107",
+      "code": "CM107",
+      "title": "College Composition I",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-cm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "CM107 🌐 College Composition I 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cm",
+          "text": "CM107: 🌐 College Composition I"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cm",
+          "text": "Quarter Credit Hours: 5 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0041@pg-exact-named-course",
+        {
+          "inline": {
+            "id": "university-cm107",
+            "provider": "University",
+            "code": "CM107",
+            "title": "College Composition I",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-cm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cm220",
+      "code": "CM220",
+      "title": "College Composition II",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-cm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "CM220 🌐 College Composition II 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cm",
+          "text": "CM220: 🌐 College Composition II"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cm",
+          "text": "Quarter Credit Hours: 5 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0075@pg-exact-named-course",
+        {
+          "inline": {
+            "id": "university-cm220",
+            "provider": "University",
+            "code": "CM220",
+            "title": "College Composition II",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-cm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cs212",
+      "code": "CS212",
+      "title": "Communicating Professionalism",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-cs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "CS212 🌐 Communicating Professionalism 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cs",
+          "text": "CS212: 🌐 Communicating Professionalism"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-cs",
+          "text": "Quarter Credit Hours: 5 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-cs212",
+            "provider": "University",
+            "code": "CS212",
+            "title": "Communicating Professionalism",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-cs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gen-mathematics",
+      "title": "Mathematics requirement (MM150, MM207, MM212 or equivalent)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "mathematics",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level Mathematics Requirement 1 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-general-education",
+          "text": "Must be fulfilled by MM150 🌐 Survey of Mathematics , MM207 🌐 Statistics , MM212 🌐 College Algebra , or their equivalent (via credit for prior learning)."
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0013@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-mm150",
+            "provider": "University",
+            "code": "MM150",
+            "title": "Survey of Mathematics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-mm"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-mm207",
+            "provider": "University",
+            "code": "MM207",
+            "title": "Statistics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-mm"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-mm212",
+            "provider": "University",
+            "code": "MM212",
+            "title": "College Algebra",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-mm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Fulfilled by MM150, MM207, MM212 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches CLEP College Algebra to MM212."
+    },
+    {
+      "id": "gen-arts-humanities",
+      "title": "Arts and Humanities requirement (HU200, HU245, HU250 or equivalent)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "arts-humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level Arts and Humanities Requirement 1 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-general-education",
+          "text": "Must be fulfilled by HU200 🌐 Arts and Humanities - Modern Creative Expressions , HU245 🌐 Ethics , HU250 🌐 Humanities and Culture , or their equivalent (via credit for prior learning)."
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0018@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-hu200",
+            "provider": "University",
+            "code": "HU200",
+            "title": "Arts and Humanities - Modern Creative Expressions",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-hu"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-hu245",
+            "provider": "University",
+            "code": "HU245",
+            "title": "Ethics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-hu"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-hu250",
+            "provider": "University",
+            "code": "HU250",
+            "title": "Humanities and Culture",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-hu"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Fulfilled by HU200, HU245, HU250 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches DSST Ethics in America to HU245."
+    },
+    {
+      "id": "gen-science",
+      "title": "Science requirement (SC200, SC225, SC235, SC246 or equivalent)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level Science Requirement 1 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-general-education",
+          "text": "Must be fulfilled by SC200 🌐 Discovering Science - Current Issues in a Changing World , SC225 Environmental Science , SC235 🌐 Human Biology , SC246 🌐 Fundamentals of Microbiology , or their equivalent (via credit for prior learning)."
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0058@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-sc200",
+            "provider": "University",
+            "code": "SC200",
+            "title": "Discovering Science - Current Issues in a Changing World",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-sc"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-sc225",
+            "provider": "University",
+            "code": "SC225",
+            "title": "Environmental Science",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-sc"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-sc235",
+            "provider": "University",
+            "code": "SC235",
+            "title": "Human Biology",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-sc"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-sc246",
+            "provider": "University",
+            "code": "SC246",
+            "title": "Fundamentals of Microbiology",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-sc"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Fulfilled by SC200, SC225, SC235, SC246 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches DSST Environmental Science to SC225."
+    },
+    {
+      "id": "gen-social-science",
+      "title": "Social Science requirement (SS236, SS238, SS255 or equivalent)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "social-science",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level Social Science Requirement 1 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-general-education",
+          "text": "Must be fulfilled by SS236 🌐 American Government , SS238 🌐 Engagement - Civic- and Citizen-Driven Public Policy , SS255 Digital Citizenship , or their equivalent (via credit for prior learning)."
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0007@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-ss236",
+            "provider": "University",
+            "code": "SS236",
+            "title": "American Government",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-ss238",
+            "provider": "University",
+            "code": "SS238",
+            "title": "Engagement - Civic- and Citizen-Driven Public Policy",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        },
+        {
+          "inline": {
+            "id": "university-ss255",
+            "provider": "University",
+            "code": "SS255",
+            "title": "Digital Citizenship",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-general-education",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Fulfilled by SS236, SS238, SS255 “or their equivalent (via credit for prior learning)”. Purdue Global’s chart matches CLEP American Government to SS236."
+    },
+    {
+      "id": "gen-ed-elective-1",
+      "title": "General Education elective · course 1 of 2 (SS144)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "general-education-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education",
+        "pg-catalog-2026-27-courses-ss"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level General Education Electives 10"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0026@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-ss144",
+            "provider": "University",
+            "code": "SS144",
+            "title": "Sociology",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "100/200-level general education elective. Purdue Global’s CLEP chart matches Introductory Sociology to SS144 Sociology."
+    },
+    {
+      "id": "gen-ed-elective-2",
+      "title": "General Education elective · course 2 of 2 (PS124)",
+      "credits": 5,
+      "category": "general",
+      "group": "core",
+      "subgroup": "general-education-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "areaRequirement": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-general-education",
+        "pg-catalog-2026-27-courses-ps"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "100/200 Level General Education Electives 10"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0020@pg-literacy-named-course",
+        {
+          "inline": {
+            "id": "university-ps124",
+            "provider": "University",
+            "code": "PS124",
+            "title": "Introduction to Psychology",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ps"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "100/200-level general education elective. Purdue Global’s CLEP chart matches Introductory Psychology to PS124 Introduction to Psychology."
+    },
+    {
+      "id": "ha255",
+      "code": "HA255",
+      "title": "Human Resources for Health Care Organizations",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA255 🌐 Human Resources for Health Care Organizations 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA255: 🌐 Human Resources for Health Care Organizations"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 5 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha255",
+            "provider": "University",
+            "code": "HA255",
+            "title": "Human Resources for Health Care Organizations",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hs230",
+      "code": "HS230",
+      "title": "Health Care Administration",
+      "credits": 5,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-hs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HS230 🌐 Health Care Administration 5"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "HS230: 🌐 Health Care Administration"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "Quarter Credit Hours: 5 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hs230",
+            "provider": "University",
+            "code": "HS230",
+            "title": "Health Care Administration",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-hs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ha400",
+      "code": "HA400",
+      "title": "Health Care Ethics, Law, and Governance",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA400 🌐 Health Care Ethics, Law, and Governance 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA400: 🌐 Health Care Ethics, Law, and Governance"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha400",
+            "provider": "University",
+            "code": "HA400",
+            "title": "Health Care Ethics, Law, and Governance",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ha410",
+      "code": "HA410",
+      "title": "Health Care Leadership",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA410 🌐 Health Care Leadership 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA410: 🌐 Health Care Leadership"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha410",
+            "provider": "University",
+            "code": "HA410",
+            "title": "Health Care Leadership",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ha415",
+      "code": "HA415",
+      "title": "Health Care Policy and Economics",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA415 🌐 Health Care Policy and Economics 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA415: 🌐 Health Care Policy and Economics"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha415",
+            "provider": "University",
+            "code": "HA415",
+            "title": "Health Care Policy and Economics",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ha425",
+      "code": "HA425",
+      "title": "Operational Analysis and Quality Improvement",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA425 🌐 Operational Analysis and Quality Improvement 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA425: 🌐 Operational Analysis and Quality Improvement"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha425",
+            "provider": "University",
+            "code": "HA425",
+            "title": "Operational Analysis and Quality Improvement",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hi300",
+      "code": "HI300",
+      "title": "Information Systems for Health Care",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-hi"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HI300 🌐 Information Systems for Health Care 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hi",
+          "text": "HI300: 🌐 Information Systems for Health Care"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hi",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hi300",
+            "provider": "University",
+            "code": "HI300",
+            "title": "Information Systems for Health Care",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-hi"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hs440",
+      "code": "HS440",
+      "title": "Finance for Health Care",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-hs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HS440 🌐 Finance for Health Care 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "HS440: 🌐 Finance for Health Care"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hs440",
+            "provider": "University",
+            "code": "HS440",
+            "title": "Finance for Health Care",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-hs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hs450",
+      "code": "HS450",
+      "title": "Strategic Planning and Change Management for Health Care",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-hs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HS450 🌐 Strategic Planning and Change Management for Health Care 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "HS450: 🌐 Strategic Planning and Change Management for Health Care"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hs450",
+            "provider": "University",
+            "code": "HS450",
+            "title": "Strategic Planning and Change Management for Health Care",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-hs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ]
+    },
+    {
+      "id": "major-elective-1",
+      "code": "HA405",
+      "title": "Major elective · Leadership and Ethics in Health Care",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA405: Leadership and Ethics in Health Care"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha405",
+            "provider": "University",
+            "code": "HA405",
+            "title": "Leadership and Ethics in Health Care",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Sample 100/200/300/400-level health care major elective (6 quarter credits); confirm approved options with your advisor."
+    },
+    {
+      "id": "major-elective-2",
+      "code": "HS410",
+      "title": "Major elective · Organization and Management for Health Care",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-hs"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "HS410: 🌐 Organization and Management for Health Care"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-hs",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: None"
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-hs410",
+            "provider": "University",
+            "code": "HS410",
+            "title": "Organization and Management for Health Care",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-hs"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Sample 100/200/300/400-level health care major elective (6 quarter credits); confirm approved options with your advisor."
+    },
+    {
+      "id": "ha499",
+      "code": "HA499",
+      "title": "Bachelor's Capstone in Health Care Administration",
+      "credits": 6,
+      "category": "major",
+      "group": "major",
+      "subgroup": "major",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-catalog-2026-27-courses-ha",
+        "pg-catalog-2026-27-prior-learning"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "HA499 🌐 Bachelor's Capstone in Health Care Administration 6"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "HA499: 🌐 Bachelor's Capstone in Health Care Administration"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-courses-ha",
+          "text": "Quarter Credit Hours: 6 | Prerequisite: Last term"
+        },
+        {
+          "sourceId": "pg-catalog-2026-27-prior-learning",
+          "text": "Program capstone courses are ineligible to be fulfilled by credit for prior learning."
+        }
+      ],
+      "optionRows": [
+        {
+          "inline": {
+            "id": "university-ha499",
+            "provider": "University",
+            "code": "HA499",
+            "title": "Bachelor's Capstone in Health Care Administration",
+            "credits": 6,
+            "upper": true,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ha"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "prerequisites": [
+        "cm107",
+        "cm220",
+        "cs212",
+        "gen-mathematics",
+        "gen-arts-humanities",
+        "gen-science",
+        "gen-social-science",
+        "gen-ed-elective-1",
+        "gen-ed-elective-2",
+        "ha255",
+        "hs230",
+        "ha400",
+        "ha410",
+        "ha415",
+        "ha425",
+        "hi300",
+        "hs440",
+        "hs450",
+        "major-elective-1",
+        "major-elective-2",
+        "open-elective-1",
+        "open-elective-2",
+        "open-elective-3",
+        "open-elective-4",
+        "open-elective-5",
+        "open-elective-6",
+        "open-elective-7",
+        "open-elective-8",
+        "open-elective-9",
+        "open-elective-10",
+        "open-elective-11",
+        "open-elective-12",
+        "open-elective-13"
+      ],
+      "prerequisiteSourceIds": [
+        "pg-catalog-2026-27-courses-ha"
+      ]
+    },
+    {
+      "id": "open-elective-1",
+      "title": "Open elective · course 1 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-bu"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "Principles of Macroeconomics BU204 Macroeconomics 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0027@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-bu204",
+            "provider": "University",
+            "code": "BU204",
+            "title": "Macroeconomics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-bu"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards BU204 Macroeconomics for CLEP Principles of Macroeconomics; BU204 Macroeconomics is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-2",
+      "title": "Open elective · course 2 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-bu"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "Principles of Microeconomics BU224 Microeconomics 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0030@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-bu224",
+            "provider": "University",
+            "code": "BU224",
+            "title": "Microeconomics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-bu"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards BU224 Microeconomics for CLEP Principles of Microeconomics; BU224 Microeconomics is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-3",
+      "title": "Open elective · course 3 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-mt"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "Principles of Management MT140 Introduction to Management 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0028@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-mt140",
+            "provider": "University",
+            "code": "MT140",
+            "title": "Introduction to Management",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-mt"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT140 Introduction to Management for CLEP Principles of Management; MT140 Introduction to Management is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-4",
+      "title": "Open elective · course 4 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-mt"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "Principles of Marketing MT219 Marketing 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0029@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-mt219",
+            "provider": "University",
+            "code": "MT219",
+            "title": "Marketing",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-mt"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT219 Marketing for CLEP Principles of Marketing; MT219 Marketing is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-5",
+      "title": "Open elective · course 5 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-ac"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "Financial Accounting AC114 Accounting I and (Waiver) AC116 Accounting II 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0039@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-ac114",
+            "provider": "University",
+            "code": "AC114",
+            "title": "Accounting I",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ac"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards AC114 Accounting I for CLEP Financial Accounting; AC114 Accounting I is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-6",
+      "title": "Open elective · course 6 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-mt"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "MT203 Human Resource Management"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0067@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-mt203",
+            "provider": "University",
+            "code": "MT203",
+            "title": "Human Resource Management",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-mt"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MT203 Human Resource Management for DSST Human Resource Management; MT203 Human Resource Management is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-7",
+      "title": "Open elective · course 7 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-it"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "IT190X: Information Technology Concepts"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0028@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-it190",
+            "provider": "University",
+            "code": "IT190",
+            "title": "Information Technology Concepts",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-it"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards IT190 Information Technology Concepts for DSST Computing and Information Technology; IT190 Information Technology Concepts is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-8",
+      "title": "Open elective · course 8 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-mm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "MM207X: Statistics"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0046@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-mm207",
+            "provider": "University",
+            "code": "MM207",
+            "title": "Statistics",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-mm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards MM207 Statistics for DSST Principles of Statistics; MM207 Statistics is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-9",
+      "title": "Open elective · course 9 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-cm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "CM214X: Public Speaking for the Professional"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0069@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-cm214",
+            "provider": "University",
+            "code": "CM214",
+            "title": "Public Speaking for the Professional",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-cm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards CM214 Public Speaking for the Professional for DSST Principles of Public Speaking; CM214 Public Speaking for the Professional is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-10",
+      "title": "Open elective · course 10 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-cm"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "CM240 Technical Communication"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0072@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-cm240",
+            "provider": "University",
+            "code": "CM240",
+            "title": "Technical Communication",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-cm"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards CM240 Technical Communication for DSST Technical Writing; CM240 Technical Communication is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-11",
+      "title": "Open elective · course 11 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-it"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "IT104 Introduction to Cybersecurity"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-dsst-0053@pg-open-elective",
+        {
+          "inline": {
+            "id": "university-it104",
+            "provider": "University",
+            "code": "IT104",
+            "title": "Introduction to Cybersecurity",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-it"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards IT104 Introduction to Cybersecurity for DSST Fundamentals of Cybersecurity; IT104 Introduction to Cybersecurity is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-12",
+      "title": "Open elective · course 12 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-ss"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "History of the United States I: Early Colonization to 1877 100/200 Social Science Elective 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0008-bs-health-care-administration",
+        {
+          "inline": {
+            "id": "university-ss230",
+            "provider": "University",
+            "code": "SS230",
+            "title": "Colonial and Revolutionary America - The Making of a Nation",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards a 100/200 Social Science Elective for CLEP History of the United States I: Early Colonization to 1877; SS230 Colonial and Revolutionary America - The Making of a Nation is a Purdue Global alternative."
+    },
+    {
+      "id": "open-elective-13",
+      "title": "Open elective · course 13 of 13",
+      "credits": 5,
+      "category": "electives",
+      "group": "open-electives",
+      "subgroup": "open-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "selectionRequired": true,
+      "allocationOf": "open-electives",
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "sourceIds": [
+        "pg-catalog-2026-27-bs-health-care-administration",
+        "pg-credit-by-exam-crosswalk",
+        "pg-catalog-2026-27-courses-ss"
+      ],
+      "quotes": [
+        {
+          "sourceId": "pg-catalog-2026-27-bs-health-care-administration",
+          "text": "Open Electives 65"
+        },
+        {
+          "sourceId": "pg-credit-by-exam-crosswalk",
+          "text": "History of the United States II: 1865 to the Present 100/200 Social Science Elective 5"
+        }
+      ],
+      "optionRows": [
+        "pg-cbe-clep-0009-bs-health-care-administration",
+        {
+          "inline": {
+            "id": "university-ss238",
+            "provider": "University",
+            "code": "SS238",
+            "title": "Engagement - Civic- and Citizen-Driven Public Policy",
+            "credits": 5,
+            "upper": false,
+            "creditSystem": "quarter",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "pg-catalog-2026-27-bs-health-care-administration",
+              "pg-catalog-2026-27-courses-ss"
+            ],
+            "evidence": "published"
+          }
+        }
+      ],
+      "notes": "Open electives take any college-level credit. Purdue Global’s chart awards a 100/200 Social Science Elective for CLEP History of the United States II: 1865 to the Present; SS238 Engagement - Civic- and Citizen-Driven Public Policy is a Purdue Global alternative."
+    }
+  ],
+  "catalogUrl": "https://catalog.purdueglobal.edu/undergraduate/health-sciences/health-care-administration-bs/"
+}

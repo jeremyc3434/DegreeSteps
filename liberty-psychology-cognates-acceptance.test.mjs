@@ -7,16 +7,16 @@ import {assessPathwayQuality} from './scripts/pathway-quality.mjs';
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const packet=read('./content/curricula/snapshots/liberty/psychology-cognates-reviewed-2026-11-27.json'),registry=read('./dist/data/curriculum-registry.json');
 const expected={
- 'psychology-criminal-psychology-online':60,
- 'psychology-developmental-psychology-online':63,
- 'psychology-christian-counseling-online':69,
- 'psychology-crisis-counseling-online':69,
- 'psychology-military-resilience-online':69
+ 'psychology-criminal-psychology-online':63,
+ 'psychology-developmental-psychology-online':66,
+ 'psychology-christian-counseling-online':72,
+ 'psychology-crisis-counseling-online':72,
+ 'psychology-military-resilience-online':72
 };
 for(const item of packet.programs)test(item.slug+' is a usable publication-ready complete route with no fictional credit',()=>{
  const entry=registry.models.find(model=>model.id===item.modelId);assert(entry,'Run factory:refresh to publish the authored cohort before acceptance');
- const model=read('./dist/'+entry.path).models.find(model=>model.id===item.modelId),input={providers:['Sophia','Study.com','StraighterLine','CLEP','DSST'],allowConditional:false,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000};
- const plan=Planner.generate(model,input),quality=assessPathwayQuality({model,plan,asOf:'2026-11-27'});
+ const model=read('./dist/'+entry.path).models.find(model=>model.id===item.modelId),input={providers:['Sophia','Study.com','StraighterLine','CLEP','DSST','Christian Leaders Institute'],allowConditional:false,priority:'transfer',completed:[],optionSelections:model.reviewedBaselineChoices.optionSelections,optimizationNodeBudget:12000};
+ const plan=Planner.generate(model,input),quality=assessPathwayQuality({model,plan,asOf:'2026-12-13'});
  assert.equal(quality.publication.ready,true,JSON.stringify(quality.findings));assert.equal(quality.research.blockingFindings,0);assert.equal(quality.research.conditionalFindings,0);
  assert.equal(plan.totals.accounted,120);assert.equal(plan.totals.external,expected[item.slug]);assert.equal(plan.totals.institutional,120-expected[item.slug]);assert.equal(plan.totals.confirmed,0);assert.equal(plan.totals.reported,0);
  assert.equal(plan.validation.academicCountsValid,true);assert.equal(plan.validation.policyChecksComplete,true);assert.deepEqual(plan.validation.errors,[]);

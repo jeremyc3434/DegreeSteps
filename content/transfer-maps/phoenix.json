@@ -1,0 +1,398 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "phoenix",
+  "schoolName": "University of Phoenix",
+  "creditSystem": "semester",
+  "latestCheckedOn": "2026-12-01",
+  "pathwayKitDir": "content/pathway-kits/university-of-phoenix",
+  "stats": {
+    "publishedPlanCount": 4,
+    "equivalencyCount": 0,
+    "genEdCourseCount": 0,
+    "providers": {}
+  },
+  "policiesByLevel": {
+    "master": {
+      "planCount": 4,
+      "totalCredits": 36,
+      "externalMaxCredits": 0,
+      "alternativeMaxCredits": 0,
+      "institutionMinCredits": 36,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "per-credit",
+      "amount": 300,
+      "period": "credit",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.phoenix.edu/online-business-degrees/mba-competency-based-degree.html",
+      "checkedOn": "2026-11-27",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    },
+    {
+      "model": "per-credit",
+      "amount": 300,
+      "period": "credit",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.phoenix.edu/online-healthcare-degrees/health-administration-competency-based-masters.html",
+      "checkedOn": "2026-11-27",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    },
+    {
+      "model": "per-credit",
+      "amount": 300,
+      "period": "credit",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.phoenix.edu/online-information-technology-degrees/information-systems-competency-based-degree.html",
+      "checkedOn": "2026-11-27",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    },
+    {
+      "model": "subscription",
+      "amount": 2749,
+      "period": "12 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.phoenix.edu/online-psychology-degrees/psych-masters-competency-based-degree.html",
+      "checkedOn": "2026-11-27",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://phoenix.sophia.org/",
+      "title": "Sophia partner page for University of Phoenix: Sophia courses and their University of Phoenix Education Category",
+      "checked": "2026-12-01",
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/admissions.html",
+      "title": "University of Phoenix current graduate admissions page evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=442",
+      "title": "University of Phoenix 2026–2027 Online Academic Catalog: Master of Business Administration (Competency Based-CB)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=444",
+      "title": "University of Phoenix 2026–2027 Online Academic Catalog: Master of Information Systems (Competency Based-CB)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=446",
+      "title": "University of Phoenix 2026–2027 Online Academic Catalog: Master of Health Administration (Competency Based-CB)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=453",
+      "title": "Phoenix Direct Assessment competency-unit equivalence policy",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=458",
+      "title": "Phoenix Direct Assessment annual CU completion limits",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=460",
+      "title": "Phoenix 2026–2027 Direct Assessment degree and transfer requirements: Bachelor of Science in Information Technology (Direct Assessment)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=463",
+      "title": "Phoenix 2026–2027 Direct Assessment degree and transfer requirements: Bachelor of Science in Health Management (Direct Assessment)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#page=465",
+      "title": "University of Phoenix 2026–2027 Online Academic Catalog: Master of Science in Psychology (Competency Based-DA)",
+      "checked": "2026-11-09",
+      "roles": []
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1-2&columns=2",
+      "title": "University of Phoenix current graduate cover evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,121-122,148-151&columns=2",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: Acceptable Transfer Credit, Evaluation of Transfer Credit, Phoenix Success Series, University Proficiency, Mathematics General Education and General Education categories",
+      "checked": "2026-12-01",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,183-185&columns=2",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: Bachelor of Science in Business (BSB) program requirements, general education, residency and waivers",
+      "checked": "2026-12-01",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=1,22&columns=2",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: online course format (one five- or six-week course at a time)",
+      "checked": "2026-12-01",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=442-443&columns=2",
+      "title": "University of Phoenix current graduate mba catalog evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=444-445&columns=2",
+      "title": "University of Phoenix current graduate mis catalog evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=446-447&columns=2",
+      "title": "University of Phoenix current graduate mha catalog evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=451-453&columns=2",
+      "title": "University of Phoenix current graduate da policies evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=458-458&columns=2",
+      "title": "University of Phoenix current graduate da annual evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=465-466&columns=2",
+      "title": "University of Phoenix current graduate psychology catalog evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "curriculum",
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=468-469&columns=2",
+      "title": "University of Phoenix current graduate prices evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=471,475",
+      "title": "University of Phoenix Online Academic Catalog 2026-2027: online tuition rates and resource fees (Locked In Pricing Guarantee)",
+      "checked": "2026-12-01",
+      "roles": [
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf#pages=472-472&columns=2",
+      "title": "University of Phoenix current graduate fees evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "policy",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/online-business-degrees/mba-competency-based-degree.html",
+      "title": "University of Phoenix current graduate mba page evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/online-healthcare-degrees/health-administration-competency-based-masters.html",
+      "title": "University of Phoenix current graduate mha page evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/online-information-technology-degrees/information-systems-competency-based-degree.html",
+      "title": "University of Phoenix current graduate mis page evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/online-psychology-degrees/psych-masters-competency-based-degree.html",
+      "title": "University of Phoenix current graduate psychology page evidence",
+      "checked": "2026-11-27",
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/tuition-financial-aid/alternative-credit-options.html",
+      "title": "University of Phoenix: Alternative credit options (pre-evaluated partner courses; links Sophia’s course list)",
+      "checked": "2026-12-01",
+      "roles": [
+        "policy"
+      ]
+    },
+    {
+      "url": "https://www.phoenix.edu/tuition.html",
+      "title": "University of Phoenix: Tuition cost per course (students enrolling on or after November 2, 2026)",
+      "checked": "2026-12-01",
+      "roles": [
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "checked": null,
+      "roles": []
+    }
+  ],
+  "generalEducationTemplates": {
+    "master": []
+  },
+  "equivalencies": [],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-phoenix-cb-mba",
+      "routeIds": [
+        "phoenix-cb-mba"
+      ],
+      "title": "Master of Business Administration (Competency Based-CB)",
+      "level": "master",
+      "totalCredits": 33,
+      "externalMaxCredits": 0,
+      "alternativeMaxCredits": 0,
+      "institutionMinCredits": 33,
+      "catalog": "2026–2027, November 1, 2026 updates",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "modelId": "curriculum-phoenix-cb-mha",
+      "routeIds": [
+        "phoenix-cb-mha"
+      ],
+      "title": "Master of Health Administration (Competency Based-CB)",
+      "level": "master",
+      "totalCredits": 36,
+      "externalMaxCredits": 0,
+      "alternativeMaxCredits": 0,
+      "institutionMinCredits": 36,
+      "catalog": "2026–2027, November 1, 2026 updates",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "modelId": "curriculum-phoenix-cb-mis",
+      "routeIds": [
+        "phoenix-cb-mis"
+      ],
+      "title": "Master of Information Systems (Competency Based-CB)",
+      "level": "master",
+      "totalCredits": 36,
+      "externalMaxCredits": 0,
+      "alternativeMaxCredits": 0,
+      "institutionMinCredits": 36,
+      "catalog": "2026–2027, November 1, 2026 updates",
+      "checkedOn": "2026-11-27"
+    },
+    {
+      "modelId": "curriculum-phoenix-da-ms-psychology",
+      "routeIds": [
+        "phoenix-da-ms-psychology"
+      ],
+      "title": "Master of Science in Psychology (Direct Assessment)",
+      "level": "master",
+      "totalCredits": 36,
+      "externalMaxCredits": 0,
+      "alternativeMaxCredits": 0,
+      "institutionMinCredits": 36,
+      "catalog": "2026–2027, November 1, 2026 updates",
+      "checkedOn": "2026-11-27"
+    }
+  ]
+}

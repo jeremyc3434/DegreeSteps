@@ -1,0 +1,113 @@
+/** Public Transfer Credit Benchmark page. Figures come from published plans and transfer maps. */
+import {BENCHMARK_PATH,BENCHMARK_DATA_PATH} from './citation-assets.mjs';
+
+const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+export const WGU_TRANSFER_CAVEAT='WGU’s transfer ceiling is 75%, but some competencies in each degree cannot be transferred, and transfer work must be evaluated before the first term. The Project Management pathway lists 32 nontransferable competency units, so that degree’s limit is lower.';
+
+function outsideLabel(school){
+  if(school.outsideMin===school.outsideMax)return school.outsideMin+' '+school.unit;
+  return school.outsideMin+'–'+school.outsideMax+' '+school.unit;
+}
+
+function topOutsideShare(benchmark){
+  let best=null;
+  for(const school of benchmark.schools){
+    for(const plan of school.plans){
+      if(!(plan.total>0)||plan.outside<=0)continue;
+      const share=plan.outside/plan.total;
+      if(!best||share>best.share||(share===best.share&&plan.outside>best.plan.outside))best={school,plan,share};
+    }
+  }
+  return best;
+}
+
+function providerLabel(school){
+  return school.providers.length?school.providers.join(', '):'No verified outside-course matches in the published plans';
+}
+
+function schoolLink(school){
+  const href=school.schoolPath||school.plansPath;
+  return '<a href="'+esc(href)+'">'+esc(school.school)+'</a>';
+}
+
+export function benchmarkFaqs(benchmark){
+  const zero=benchmark.schools.filter(school=>school.outsideMax===0).map(school=>school.school);
+  return [
+    ['What does this Transfer Credit Benchmark compare?','It compares DegreeSteps’ '+benchmark.publishedPlanCount+' published degree plans at '+benchmark.schoolCount+' schools: plan counts, the outside-credit range in those plans, published residency minimums, and credit providers with verified transfer-map matches.'],
+    ['Does a higher outside-credit number mean my school will accept those credits?','No. The figures describe proposed coursework in published DegreeSteps plans. The receiving school evaluates your records and decides which credits apply.'],
+    ['Why do some schools show 0 outside credits?',zero.length?zero.join(' and ')+' currently have published plans whose proposed routes keep the listed work at the university. That is the published plan total, not a claim that the school accepts no transfer credit of any kind.':'Every school in this benchmark currently has at least one published plan with proposed outside credit.'],
+    ['Which credit providers are included?','Providers listed here are the ones with verified matches in the school transfer maps built from published plans: '+benchmark.providers.join(', ')+'.']
+  ];
+}
+
+export function renderTransferCreditBenchmark(benchmark){
+  const faqs=benchmarkFaqs(benchmark);
+  const rows=benchmark.schools.map(school=>{
+    const plans=school.plans.map(plan=>'<li><a href="'+esc(plan.path)+'">'+esc(plan.title)+'</a> · '+plan.outside+' outside + '+plan.university+' at the school = '+plan.total+' '+esc(plan.unit)+'</li>').join('');
+    return '<tr>'
+      +'<th scope="row">'+schoolLink(school)+'</th>'
+      +'<td data-label="Published plans">'+school.publishedPlanCount+'</td>'
+      +'<td data-label="Outside credit in plans">'+esc(outsideLabel(school))+'</td>'
+      +'<td data-label="Residency minimum">'+esc(school.residencyLabel)+'</td>'
+      +'<td data-label="Verified providers">'+esc(providerLabel(school))+'</td>'
+      +'<td data-label="Plans"><a href="'+esc(school.plans[0]?.path||school.plansPath)+'">Open a plan</a></td>'
+      +'</tr>'
+      +'<tr class="benchmark-plan-row"><td colspan="6"><details><summary>'+esc(school.shortName)+' published plans ('+school.publishedPlanCount+')</summary><ul>'+plans+'</ul>'
+      +(school.school==='Western Governors University'?'<p>'+esc(WGU_TRANSFER_CAVEAT)+'</p>':'')
+      +'</details></td></tr>';
+  }).join('');
+
+  const top=topOutsideShare(benchmark);
+  const body='<article class="benchmark-page">'
+    +'<section class="site-container page-intro">'
+    +'<p class="page-context">Transfer Credit Benchmark</p>'
+    +'<h1>Compare transfer-credit plans at '+benchmark.schoolCount+' schools</h1>'
+    +'<p class="page-lede">See how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
+    +'<ul class="benchmark-takeaways">'
+    +'<li><strong>'+benchmark.publishedPlanCount+'</strong> published plans across <strong>'+benchmark.schoolCount+'</strong> schools.</li>'
+    +(top?'<li>The highest outside-credit share in a published plan is <strong>'+top.plan.outside+' of '+top.plan.total+' '+esc(top.plan.unit)+'</strong> in <a href="'+esc(top.plan.path)+'">'+esc(top.school.shortName+' '+top.plan.title)+'</a>.</li>':'')
+    +'<li>Residency still applies. A transfer ceiling is not the same as credit that fits a specific degree.</li>'
+    +'</ul>'
+    +'<p class="intro-note">Checked '+esc(benchmark.checkedOn||'with the current published plans')+'. Your school decides each award. <a href="'+BENCHMARK_DATA_PATH+'">Download the figures</a>.</p>'
+    +'</section>'
+    +'<section class="site-container" aria-labelledby="benchmark-table-title">'
+    +'<h2 id="benchmark-table-title">School comparison</h2>'
+    +'<div class="benchmark-table-wrap" role="region" tabindex="0" aria-label="Transfer credit comparison by school">'
+    +'<table class="benchmark-table"><caption>Published DegreeSteps plans, outside-credit ranges, residency minimums, and verified providers</caption>'
+    +'<thead><tr><th scope="col">School</th><th scope="col">Published plans</th><th scope="col">Outside credit in plans</th><th scope="col">Residency minimum</th><th scope="col">Verified providers</th><th scope="col">Plans</th></tr></thead>'
+    +'<tbody>'+rows+'</tbody></table></div>'
+    +'</section>'
+    +'<section class="site-container benchmark-notes">'
+    +'<details><summary>How these figures are counted</summary>'
+    +'<p>Plan counts are the publication-ready DegreeSteps routes at each school. Outside-credit ranges are the proposed outside totals in those plans, in each school’s own credit unit. Residency minimums and transfer ceilings come from the same published curriculum models. Provider names come from verified transfer-map matches tied to those plans.</p>'
+    +'<p>Quarter credits, semester credits, and WGU competency units are not converted into one another. A higher outside-credit total is not a ranking and not a promise of savings.</p>'
+    +'<p>'+esc(WGU_TRANSFER_CAVEAT)+' WGU currently has '+benchmark.schools.find(school=>school.school==='Western Governors University')?.publishedPlanCount+' published plans in this benchmark.</p>'
+    +'<p>Lone Star College and the University of New Hampshire College of Professional Studies are excluded from this published-plan set.</p>'
+    +'</details>'
+    +'<details><summary>Common questions</summary><div class="faq-list">'+faqs.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></details>'
+    +'</section>'
+    +'<section class="site-container final-cta"><div><h2>Open a plan for your school</h2><p>See every requirement, the proposed outside courses, and the work that stays at the university.</p></div><div><a class="site-button" href="/degree-plans/">Browse degree plans</a></div></section>'
+    +'</article>';
+  return {path:BENCHMARK_PATH,body,faqs};
+}
+
+export function benchmarkDatasetSchema(benchmark,origin){
+  return {
+    '@context':'https://schema.org',
+    '@type':'Dataset',
+    name:'DegreeSteps Transfer Credit Benchmark',
+    description:'Published degree-plan counts, outside-credit ranges, residency minimums, and verified credit providers for '+benchmark.schoolCount+' schools.',
+    url:origin+BENCHMARK_PATH,
+    creator:{'@type':'Organization',name:'DegreeSteps',url:origin+'/'},
+    dateModified:benchmark.checkedOn||undefined,
+    license:origin+'/terms/',
+    distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:origin+BENCHMARK_DATA_PATH},
+    variableMeasured:[
+      {'@type':'PropertyValue',name:'Published plan count'},
+      {'@type':'PropertyValue',name:'Outside credit in published plans'},
+      {'@type':'PropertyValue',name:'Residency minimum'},
+      {'@type':'PropertyValue',name:'Verified credit providers'}
+    ]
+  };
+}

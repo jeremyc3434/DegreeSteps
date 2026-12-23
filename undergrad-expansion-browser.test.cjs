@@ -38,21 +38,21 @@ const cohort=cohortFlags.length?readCohortFixture(process.argv[process.argv.inde
 const ORIGIN='http://127.0.0.1:8133',KEY='degreepath-guide-v3',OUT=process.env.DEGREESTEPS_UNDERGRAD_ARTIFACTS||(cohort?'/workspace/audits/degreesteps-degree-expansion-2026-11-27/browser':'/workspace/audits/degreesteps-undergraduate-expansion-2026-11-26/browser');
 const clone=value=>JSON.parse(JSON.stringify(value)),modelCache=new Map();
 const defaultCases=[
- ['curriculum-tesu-ba-english',120,60],
- ['curriculum-tesu-ba-liberal-studies',120,72,true],
- ['curriculum-tesu-ba-psychology',120,69],
- ['curriculum-tesu-bsba-accounting',120,63],
- ['curriculum-tesu-bsba-finance',120,63],
+ ['curriculum-tesu-ba-english',120,66],
+ ['curriculum-tesu-ba-liberal-studies',120,75,true],
+ ['curriculum-tesu-ba-psychology',120,75],
+ ['curriculum-tesu-bsba-accounting',120,69],
+ ['curriculum-tesu-bsba-finance',120,69],
  ['curriculum-wgu-catalog-358f1e10651bf3d8',121,72],
  ['curriculum-wgu-catalog-bf14bd14e87ae7aa',112,64],
  ['curriculum-wgu-bs-computer-science-reviewed',121,51,true],
  ['curriculum-wgu-catalog-3a9fedcacbfcccae',120,61],
- ['curriculum-wgu-catalog-d734fb4b04eded7c',110,47],
+ ['curriculum-wgu-catalog-d734fb4b04eded7c',110,50],
  ['curriculum-wgu-catalog-b2a8a37d4fbedabd',34,0],
  ['curriculum-wgu-catalog-b83ee97289a0732a',35,0,true],
  ['curriculum-wgu-catalog-c4a7efe739d67a5c',36,0],
- ['curriculum-tesu-bsba-human-resources-organizational-management',120,66,true],
- ['curriculum-tesu-bs-general-management',120,66,true]
+ ['curriculum-tesu-bsba-human-resources-organizational-management',120,72,true],
+ ['curriculum-tesu-bs-general-management',120,72,true]
 ].map(([modelId,total,outside,mobile=false])=>({modelId,total,outside,mobile}));
 const cases=cohort?cohort.cases:defaultCases;
 
@@ -68,7 +68,15 @@ function fixture(config){
  for(const row of baseline.rows){
   const requirement=model.requirements.find(requirement=>requirement.id===row.requirementId),option=requirement?.options.find(option=>option.id===row.optionId);assert(option,config.modelId+' missing choice '+row.requirementId);
   assert.equal(row.status,'planned',config.modelId+' baseline never grants earned credit');assert.equal(option.evidence,'published',config.modelId+' '+row.requirementId+' cannot start with a conditional course');
-  assert.equal(row.provider,option.provider,config.modelId+' provider '+row.requirementId);assert.equal(row.code,option.code,config.modelId+' original code '+row.requirementId);assert.equal(row.credits,requirement.credits,config.modelId+' receiving quantity '+row.requirementId);assert.equal(option.credits,requirement.credits,config.modelId+' option quantity '+row.requirementId);assert.equal(option.creditSystem,model.creditSystem,config.modelId+' receiving units '+row.requirementId);
+  assert.equal(row.provider,option.provider,config.modelId+' provider '+row.requirementId);assert.equal(row.code,option.code,config.modelId+' original code '+row.requirementId);assert.equal(row.credits,option.credits,config.modelId+' receiving quantity '+row.requirementId);
+  const policy=model.degreeCreditBalancePolicy;
+  const reviewed=policy?.equivalencies.find(item=>item.requirementId===requirement.id&&item.options.some(o=>o.optionId===option.id));
+  if(reviewed){
+   assert.equal(requirement.credits,4);assert.equal(option.credits,3);assert.equal(reviewed.awardedCredits,3);
+  }else if(policy?.balanceRequirementIds.includes(requirement.id)){
+   assert.equal(requirement.credits,0);assert.equal(option.code,'INFT 151');assert.equal(option.credits,1);
+  }else assert.equal(option.credits,requirement.credits,config.modelId+' option quantity '+row.requirementId);
+  assert.equal(option.creditSystem,model.creditSystem,config.modelId+' receiving units '+row.requirementId);
   assert(option.sourceIds?.length&&option.sourceIds.every(id=>sources.has(id)),config.modelId+' bound receiving evidence '+row.requirementId);
   assert(!originalCourses.has(row.provider+'|'+row.code),config.modelId+' cannot reuse original course '+row.code);originalCourses.add(row.provider+'|'+row.code);total+=row.credits;
   if(row.provider!=='University'){
@@ -93,19 +101,27 @@ function seed(){
  state.journey={...state.journey,completed:true,intakeCompleted:true,profileFlowVersion:1,view:'home',step:'review',answers:{...state.journey.answers,start:'target',purpose:'any-degree',prior:'later',format:{modality:'online',classroomImportance:'open'}}};
  return state;
 }
+function baselineSelections(config){
+ // The portal pins course choices. The planner derives the balancing credit from the chosen award.
+ const derived=new Set(require('./dist/planner.js').creditBalancePolicy(config.model)?.balanceRequirementIds||[]);
+ return Object.fromEntries(config.baseline.rows.filter(row=>!derived.has(row.requirementId)).map(row=>[row.requirementId,row.optionId]));
+}
 function assertAdopted(current,config,original){
  assert.equal(current.selectedPathwayId,config.route.id,config.modelId+' selected through the public flow');
  assert.deepEqual(current.learning,original.learning,config.modelId+' preserves original quarter credits without converting or awarding them');assert.deepEqual(current.sheet.notes,original.sheet.notes,config.modelId+' preserves private notes');
  const selections=current.scenarios?.[config.modelId]?.optionSelections||{};
- assert.equal(Object.keys(selections).length,config.baseline.rows.length,config.modelId+' public adoption pins every baseline choice');
- for(const row of config.baseline.rows)assert.equal(selections[row.requirementId],row.optionId,config.modelId+' exact published choice '+row.requirementId);
+ assert.deepEqual(selections,baselineSelections(config),config.modelId+' pins each published choice except derived credits');
  const draft=Journey.buildDraft(current,catalog,[config.model]),plan=draft.plan;assert(plan,config.modelId+' opens a course plan');assert.equal(draft.targetReviewNeeded,false,config.modelId+' no preference dead end');assert.equal(plan.readiness,'review-ready',config.modelId+' no research dead end');assert.equal(plan.validation.academicCountsValid,true,config.modelId+' academic counts');assert.equal(plan.validation.policyChecksComplete,true,config.modelId+' policy checks');
  assert.equal(plan.totals.accounted,config.total,config.modelId+' complete receiving total');assert.equal(plan.totals.external,config.outside,config.modelId+' exact reviewed outside total');assert.equal(plan.totals.institutional,config.total-config.outside,config.modelId+' university total');assert.equal(plan.totals.confirmed,0,config.modelId+' source review never grants student credit');assert.equal(plan.totals.reported,0,config.modelId+' collecting a course never reports completion');
  if(cohort){
   assert.equal(draft.program.creditSystem,config.creditSystem,config.modelId+' adoption preserves receiving credit units');
   const estimate=require('./dist/plan-estimate-engine.js').calculate({program:draft.program,plan,rates:require('./dist/data/plan-estimate-rates.json')});
   assert.equal(estimate.available,true,config.modelId+' needs its reviewed planning estimate: '+JSON.stringify(estimate));
-  assert.equal(estimate.status,'planning-range',config.modelId+' every selected course has a priced baseline');
+  if(config.baseline.rows.some(row=>row.provider==='Christian Leaders Institute')){
+   assert.equal(estimate.status,'partial-range',config.modelId+' keeps unconfirmed academic fees out of the known subtotal');
+   assert.equal(estimate.costs.providerBreakdown.find(item=>item.provider==='Christian Leaders Institute').cost,null);
+   assert.equal(estimate.costs.outsideCourses,null);
+  }else assert.equal(estimate.status,'planning-range',config.modelId+' every selected course has a priced baseline');
   assert.equal(estimate.counts.creditSystem,config.creditSystem,config.modelId+' estimate keeps program credit units');
   assert.equal(estimate.counts.totalUnits,config.total,config.modelId+' estimate receiving total');assert.equal(estimate.counts.remainingUniversityUnits,config.total-config.outside,config.modelId+' saved original courses do not reduce university balance');
   assert.equal(estimate.costs.currency,'USD');assert(Number.isFinite(estimate.costs.knownRange.min)&&Number.isFinite(estimate.costs.knownRange.max)&&estimate.costs.knownRange.min>=0&&estimate.costs.knownRange.max>=estimate.costs.knownRange.min,config.modelId+' a finite ordered cost range');
@@ -116,7 +132,7 @@ function assertAdopted(current,config,original){
 
 async function run(){
  if(process.argv.includes('--fixtures-only')){
-  for(const config of fixtures){const original=seed(),next=Journey.selectRoute(original,config.route,catalog),scenario=Sheet.scenario(next,config.modelId);next.scenarios={...next.scenarios,[config.modelId]:{...scenario,providers:[...new Set([...scenario.providers,...config.baseline.rows.map(row=>row.provider).filter(provider=>provider!=='University')])],optionSelections:Object.fromEntries(config.baseline.rows.map(row=>[row.requirementId,row.optionId]))}};assertAdopted(next,config,original);}
+  for(const config of fixtures){const original=seed(),next=Journey.selectRoute(original,config.route,catalog),scenario=Sheet.scenario(next,config.modelId);next.scenarios={...next.scenarios,[config.modelId]:{...scenario,providers:[...new Set([...scenario.providers,...config.baseline.rows.map(row=>row.provider).filter(provider=>provider!=='University')])],optionSelections:baselineSelections(config)}};assertAdopted(next,config,original);}
   console.log('PASS '+fixtures.length+' published fixtures'+(cohort?' ('+cohort.id+')':'')+': exact credits, original units, sources, published-only choices and raw Journey readiness'+(cohort?', saved-course retention and priced native-unit estimates.':'.'));return;
  }
  const {chromium}=require('playwright'),browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -177,4 +193,4 @@ async function run(){
  }finally{await browser.close();}
 }
 if(require.main===module)run().catch(error=>{console.error(String(error.stack||error).slice(0,5000));process.exitCode=1;});
-module.exports={fixtures,seed,assertAdopted,readCohortFixture};
+module.exports={fixtures,seed,baselineSelections,assertAdopted,readCohortFixture};

@@ -90,6 +90,72 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
   snhuElectiveCodes.add(requirement.code);
   return true;
  }
+ const snhuBusiness=require('./content/pathway-kits/snhu/programs/bs-business-administration.json');
+ const snhuBusinessAwards=require('./content/pathway-kits/snhu/equivalencies.json').equivalencies;
+ const snhuBusinessPlacements=new Map();
+ for(const requirement of snhuBusiness.requirements){
+  for(const placement of requirement.optionRows.map(parsePlacement).filter(item=>item.mode==='snhu-business-reviewed-free')){
+   const row=snhuBusinessAwards.find(entry=>entry.id===placement.row);
+   snhuBusinessPlacements.set([requirement.id,row.provider,row.code].join('|'),row);
+  }
+ }
+ function reviewedSNHUBusinessElective(model,requirement,option){
+  if(model.id!==snhuBusiness.modelId||option.evidence!=='published')return false;
+  const key=[requirement.id,option.provider,option.code].join('|'),row=snhuBusinessPlacements.get(key);
+  assert(row,key);
+  const placement=option.degreePlacementEvidence;
+  assert.equal(requirement.freeElective,true);
+  assert.equal(requirement.excludeAlreadyUsed,true);
+  assert.equal(option.evidenceType,'official-receiving-school-equivalency');
+  assert.equal(option.receivingCode,row.receivingCode);
+  assert.equal(option.credits,requirement.credits);
+  assert.deepEqual([placement?.modelId,placement?.requirementId,placement?.catalogYear,placement?.modality,placement?.placementType],
+    [model.id,requirement.id,'2026-2027','online','free-elective']);
+  assert.deepEqual([placement.receivingCode,placement.credits,placement.creditSystem],[row.receivingCode,3,'semester']);
+  const award=model.sources.find(source=>source.id===row.sourceIds[0]);
+  assert(award?.capture&&new URL(award.url).hostname==='snhu.kuali.co');
+  const capture=fs.readFileSync(award.capture,'utf8');
+  assert.equal(createHash('sha256').update(capture).digest('hex'),award.captureSha256);
+  assert(JSON.parse(capture).rulesAchievementCriteria.includes(row.receivingCode+'</a>'));
+  assert(placement.sourceIds.includes('snhu-catalog-fall-2026-bs-business-administration'));
+  assert(placement.sourceIds.includes(award.id));
+  assert(placement.sourceIds.every(id=>option.sourceIds.includes(id)&&model.sources.some(source=>source.id===id)));
+  snhuBusinessPlacements.delete(key);
+  return true;
+ }
+ const snhuUndergradSlugs=['ba-psychology','bs-information-technologies','bs-healthcare-administration','bs-criminal-justice','bs-accounting','bs-finance','bs-marketing','bs-human-resource-management','bs-operations-management','bs-cybersecurity','bs-computer-science','bs-data-analytics','ba-communication','ba-english','ba-human-services','ba-sociology','ba-history','bs-health-sciences'];
+ const snhuUndergradPlacements=new Map();
+ const snhuUndergradModelIds=new Set();
+ for(const slug of snhuUndergradSlugs){
+  const prog=require('./content/pathway-kits/snhu/programs/'+slug+'.json');
+  snhuUndergradModelIds.add(prog.modelId);
+  for(const requirement of prog.requirements){
+   for(const placement of requirement.optionRows.map(parsePlacement).filter(item=>item.mode==='snhu-undergrad-reviewed-free')){
+    const row=snhuBusinessAwards.find(entry=>entry.id===placement.row);
+    snhuUndergradPlacements.set([prog.modelId,requirement.id,row.provider,row.code].join('|'),{row,slug});
+   }
+  }
+ }
+ function reviewedSNHUUndergradElective(model,requirement,option){
+  if(!snhuUndergradModelIds.has(model.id)||option.evidence!=='published')return false;
+  const key=[model.id,requirement.id,option.provider,option.code].join('|'),entry=snhuUndergradPlacements.get(key);
+  assert(entry,key);
+  const {row,slug}=entry,placement=option.degreePlacementEvidence;
+  assert.equal(requirement.freeElective,true);
+  assert.equal(requirement.excludeAlreadyUsed,true);
+  assert.equal(option.evidenceType,'official-receiving-school-equivalency');
+  assert.equal(placement.placementType,'free-elective');
+  assert.equal(placement.receivingCode,row.receivingCode);
+  const award=model.sources.find(source=>source.id===row.sourceIds[0]);
+  assert(award?.capture&&award.captureSha256);
+  const capture=fs.readFileSync(award.capture,'utf8');
+  assert.equal(createHash('sha256').update(capture).digest('hex'),award.captureSha256);
+  assert(placement.sourceIds.includes('snhu-catalog-fall-2026-'+slug));
+  assert(placement.sourceIds.includes(award.id));
+  assert(placement.sourceIds.every(id=>option.sourceIds.includes(id)&&model.sources.some(source=>source.id===id)));
+  snhuUndergradPlacements.delete(key);
+  return true;
+ }
  function reviewedPurdueGlobalElective(model,requirement,option){
   if(!model.id.startsWith('curriculum-purdue-global-bs-')||option.mappingReviewId!=='purdue-global-credit-by-exam-review-2026-12-10')return false;
   const placement=option.degreePlacementEvidence;
@@ -113,10 +179,14 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
   for(const source of scopedStudy.sources){const actual=m.sources.find(row=>row.id===source.id);assert(actual);assert.equal(actual.url,source.url);assert.equal(actual.nativeReceiptSha256,source.nativeReceiptSha256);}
   assert.equal(m.reviewedBaselineChoices.optionSelections[req.id],option.id);scopedStudyPlacements++;return true;
  }
+ const {cultures}=await import('./scripts/tesu-human-cultures.mjs');
+ let culturePlacements=0;
  const tesuReview=require('./content/pathway-kits/tesu/course-placements-review-2026-11-26.json'),tesuAdditionalReview=require('./content/pathway-kits/tesu/course-placements-review-2026-11-27.json'),tesuDecemberReview=require('./content/pathway-kits/tesu/course-placements-review-2026-12-05.json'),tesuReviews=[...new Set(TESU_CURRENT_PLACEMENT_ROSTER.map(entry=>entry.placementReview.path))].map(path=>JSON.parse(fs.readFileSync(path))),tesuModels=new Map(tesuReviews.flatMap(review=>review.models).map(model=>[model.modelId,model])),placementKey=(modelId,requirementId,optionId)=>JSON.stringify([modelId,requirementId,optionId]),tesuPlacements=new Map(tesuReviews.flatMap(review=>review.placements).map(placement=>[placementKey(placement.modelId,placement.requirementId,placement.optionId),placement]));
  assert.equal(tesuReview.id,'tesu-exact-course-placements-2026-11-26');assert.equal(tesuReview.courseEligibilityReviewId,'tesu-exact-course-eligibility-2026-11-26');assert.equal(tesuReview.providerApprovalStatusChanged,false);assert.equal(tesuReview.residencyCreditAwarded,0);assert.equal(tesuReview.placements.length,1297);assert.deepEqual(tesuReview.models.map(model=>model.modelId).sort(),Object.keys(TESU_PLACEMENT_COUNTS).sort());
  assert.equal(tesuAdditionalReview.id,'tesu-exact-course-placements-2026-11-27');assert.equal(tesuAdditionalReview.checkedOn,'2026-11-27');assert.equal(tesuAdditionalReview.courseEligibilityReviewId,tesuReview.courseEligibilityReviewId);assert.equal(tesuAdditionalReview.providerApprovalStatusChanged,false);assert.equal(tesuAdditionalReview.residencyCreditAwarded,0);assert.equal(tesuAdditionalReview.placements.length,202);assert.deepEqual(tesuAdditionalReview.models.map(model=>model.modelId).sort(),Object.keys(TESU_ADDITIONAL_PLACEMENT_COUNTS).sort());assert.equal(new Map(tesuReviews.slice(0,2).flatMap(review=>review.placements).map(placement=>[placementKey(placement.modelId,placement.requirementId,placement.optionId),placement])).size,1297+202);
  assert.equal(tesuDecemberReview.id,'tesu-exact-course-placements-2026-12-05');assert.equal(tesuDecemberReview.checkedOn,'2026-12-05');assert.equal(tesuDecemberReview.courseEligibilityReviewId,tesuReview.courseEligibilityReviewId);assert.equal(tesuDecemberReview.providerApprovalStatusChanged,false);assert.equal(tesuDecemberReview.residencyCreditAwarded,0);assert.equal(tesuDecemberReview.placements.length,103);assert.deepEqual(tesuDecemberReview.models.map(scope=>scope.modelId),['curriculum-tesu-bs-international-business']);assert.equal(tesuPlacements.size,tesuReviews.reduce((sum,review)=>sum+review.placements.length,0));
+ tesuReviews.push(cultures);
+ for(const placement of cultures.placements)tesuPlacements.set(placementKey(placement.modelId,placement.requirementId,placement.optionId),placement);
  for(const review of tesuReviews)for(const source of review.sources){assert.equal(source.kind,'university');const body=fs.readFileSync(source.capture,'utf8'),hash=createHash('sha256').update(body).digest('hex');assert.equal(hash,source.sha256);assert.equal(hash,review.sourceHashes[source.id]);}
  function reviewedTESUPlacement(m,req,option){
   const review=tesuReviews.find(review=>review.id===option.coursePlacementReviewId);if(!review)return false;
@@ -129,6 +199,11 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
   assert.equal(degree.modelId,m.id);assert.equal(degree.requirementId,req.id);assert.equal(degree.modality,'online');assert.equal(degree.receivingCode,option.receivingCode);assert.equal(degree.credits,placement.credits);assert.equal(degree.creditSystem,'semester');assert(placement.sourceIds.every(id=>degree.sourceIds.includes(id)));assert([...option.sourceIds,...option.identitySourceIds,...degree.sourceIds,...eligibility.sourceIds].every(id=>m.sources.some(source=>source.id===id)));
   if(placement.placementType==='elective'){assert.equal(req.freeElective,true);assert.equal(req.excludeAlreadyUsed,true);assert(scope.freeRequirementIds.includes(req.id));assert.equal(option.placementType,'elective');}
   else if(placement.placementType==='exact-course')assert.equal(req.code,option.receivingCode);
+  else if(review.id===cultures.id){
+   assert.equal(placement.placementType,'general-category');assert.equal(req.group,'human-cultures');
+   assert.equal(option.allocationType,'general-category');assert.equal(req.code,placement.featuredCode);
+   assert.equal(option.receivingCode,placement.receivingCode);culturePlacements++;
+  }
   else if(placement.placementType==='general-category'){assert(scope.scientificRequirementIds.includes(req.id));assert(scope.scientificPermittedReceivingCodes.includes(option.receivingCode));assert.equal(option.allocationType,'general-category');}
   else{assert.equal(placement.placementType,'liberal-arts-area');assert.equal(req.liberalArtsAllocation,true);assert.equal(option.allocationType,'liberal-arts-area');}
   if(review.id===tesuReview.id)tesuReviewedPlacements++;else if(review.id===tesuAdditionalReview.id)tesuAdditionalPlacements++;else if(review.id===tesuDecemberReview.id){assert.equal(m.id,'curriculum-tesu-bs-international-business');assert.equal(scope.degreeSourceId,'tesu-bs-international-business-current-2026-12-05');assert.equal(m.institutionMinCredits,15);assert.equal(m.externalMaxCredits,105);assert.equal(m.alternativeMaxCredits,90);tesuDecemberPlacements++;}return true;
@@ -189,6 +264,26 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
        const placement=option.degreePlacementEvidence;assert.equal(placement.modelId,m.id);assert.equal(placement.requirementId,req.id);assert.equal(placement.placementType,'free-elective');assert.equal(placement.receivingCode,award.receivingCode);assert.equal(placement.credits,req.credits);
        assert([...award.sourceIds,...award.scopeSourceIds,...rule.sourceIds].every(id=>option.sourceIds.includes(id)&&m.sources.some(source=>source.id===id)));
        assert(option.identitySourceIds.every(id=>!award.sourceIds.includes(id)&&m.sources.some(source=>source.id===id)));
+      }else if(option.categoryPlacementReviewed===true&&option.mappingReviewId==='liberty-residential-psychology-placements-2026-12-13'){
+       residentialReviewedElectives++;
+       const review=require('./content/research-batches/liberty-residential-psychology-placements-2026-12-13.json');
+       const award=review.outsideAwards.find(row=>row.requirementId===req.id);
+       assert.equal(m.id,'curriculum-liberty-psychology-bs-residential');
+       assert.equal(m.format,'Residential');assert.equal(m.catalogYear,'2026-2027');
+       assert.equal(review.modelId,m.id);assert.equal(review.personalAwardsCreated,0);
+       assert.equal(req.freeElective,true);assert.equal(req.excludeAlreadyUsed,true);
+       assert.equal(option.evidence,'published');assert.equal(option.mappingResearchClosed,true);
+       assert.equal(option.categoryPlacementReviewId,review.id);
+       assert.equal(option.receivingMapStatus,'published-residential-award-reviewed-placement');
+       assert.deepEqual([option.provider,option.code,option.receivingCode,option.sourceCredits,option.credits],
+        [award.provider,award.code,award.receivingCode,3,3]);
+       assert.equal(option.sourceCreditSystem,'semester');assert.equal(option.creditSystem,'semester');
+       const placement=option.degreePlacementEvidence;
+       assert.equal(placement.modelId,m.id);assert.equal(placement.requirementId,req.id);assert.equal(placement.modality,'campus');
+       assert.equal(placement.receivingCode,award.receivingCode);assert.equal(placement.placementType,'free-elective');
+       assert.equal(m.reviewedBaselineChoices.optionSelections[req.id],option.id);
+       assert(option.identitySourceIds.every(id=>!option.sourceIds.includes(id)&&m.sources.some(source=>source.id===id)));
+       assert(option.sourceIds.some(id=>m.sources.some(s=>s.id===id&&s.modality==='campus'&&s.url===award.receivingGuide.url&&s.captureSha256===award.receivingGuide.sha256)));
       }else if(option.categoryPlacementReviewed===true&&option.mappingReviewId==='liberty-residential-psychology-baseline-2026-11-25'){
        residentialReviewedElectives++;
        const review=require('./content/curricula/snapshots/liberty/liberty-residential-psychology-baseline-2026-11-25.json'),award=review.outsideAwards.find(award=>award.requirementId===req.id);
@@ -225,7 +320,7 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
        const guide=m.sources.find(source=>source.id==='liberty-online-sophia-guide-full-2026-11-18');
        assert(guide&&option.sourceIds.includes(guide.id));assert.equal(guide.url,'https://www.liberty.edu/online/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf');assert.equal(guide.modality,'online');assert.equal(guide.sha256,'c4eaeb58cc874354573a0c7fe5047c4138216e197fec270218a84326c36d3031');assert(!option.identitySourceIds.includes(guide.id));
        assert.equal(option.eligibilityReview.eligibleToStart,true);assert.equal(option.eligibilityReview.recommendationPeriodStatus,'reviewed-current-window');assert.equal(m.reviewedBaselineChoices.optionSelections[req.id],option.id);
-      }else if(option.categoryPlacementReviewed===true&&option.categoryPlacementReviewId===cognates.id){reviewedCognateElective(m,req,option);}else if(option.categoryPlacementReviewed===true){assert.equal(option.evidence,'published');assert.equal(option.receivingMapStatus,'published-institutional-category');assert.equal(option.mappingEvidence?.publisher,m.school);assert.equal(option.degreePlacementEvidence?.modelId,m.id);assert.equal(option.degreePlacementEvidence?.requirementId,req.id);assert.equal(option.degreePlacementEvidence?.actualAllocatedCredits,option.credits);assert(option.mappingEvidence?.sourceIds?.length&&option.degreePlacementEvidence?.sourceIds?.length);}else if(option.evidence==='published'&&option.receivingMapStatus==='published-online-receiving-award'){
+      }else if(option.categoryPlacementReviewed===true&&option.categoryPlacementReviewId===cognates.id){reviewedCognateElective(m,req,option);}else if(option.categoryPlacementReviewed===true){assert.equal(option.evidence,'published');assert.equal(option.receivingMapStatus,'published-institutional-category');assert.equal(option.mappingEvidence?.publisher,m.school);assert.equal(option.degreePlacementEvidence?.modelId,m.id);assert.equal(option.degreePlacementEvidence?.requirementId,req.id);assert.equal(option.degreePlacementEvidence?.actualAllocatedCredits,option.credits);assert(option.mappingEvidence?.sourceIds?.length&&option.degreePlacementEvidence?.sourceIds?.length);}else if(new Set(['curriculum-liberty-business-finance-bs-online','curriculum-liberty-business-hrm-bs-online','curriculum-liberty-business-marketing-analytics-bs-online','curriculum-liberty-criminal-justice-homeland-security-bs-online','curriculum-liberty-information-systems-bs-online','curriculum-liberty-interdisciplinary-studies-bs-online','curriculum-liberty-paralegal-studies-bs-online','curriculum-liberty-political-science-bs-online']).has(m.id)&&option.evidence==='published'){assert.equal(m.school,'Liberty University');assert.equal(m.format,'Online');assert.equal(m.catalogYear,'2026-2027');assert(option.sourceIds.length>0&&option.sourceIds.every(id=>m.sources.some(s=>s.id===id)));}else if(option.evidence==='published'&&option.receivingMapStatus==='published-online-receiving-award'){
        if(option.mappingReviewId==='liberty-online-baseline-awards-2026-11-24'){
         assert.equal(m.id,'curriculum-liberty-history-bs-online');
         const expected={'free-electives-11':'SOPH-0011','free-electives-12':'SOPH-0012','free-electives-13':'SOPH-0005','free-electives-14':'SOPH-0030'};
@@ -256,8 +351,10 @@ test('compiled ledgers retain conditional borrowed awards and admit only exact s
        assert(option.sourceIds.includes(guide.id));assert.equal(guide.evidenceType,'official-receiving-school-equivalency');assert.equal(guide.modality,'online');
        assert.equal(guide.url,'https://www.liberty.edu/online/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf');
        assert.equal(guide.sha256,'c4eaeb58cc874354573a0c7fe5047c4138216e197fec270218a84326c36d3031');
-      }else if(reviewedScopedStudy(m,req,option)||reviewedSNHUSportElective(m,req,option)||reviewedPurdueGlobalElective(m,req,option)){}else assert.equal(option.evidence,'conditional');}}}
+      }else if(reviewedScopedStudy(m,req,option)||reviewedSNHUSportElective(m,req,option)||reviewedSNHUBusinessElective(m,req,option)||reviewedSNHUUndergradElective(m,req,option)||reviewedPurdueGlobalElective(m,req,option)){}else assert.equal(option.evidence,'conditional');}}}
+ assert.deepEqual([...snhuBusinessPlacements.keys()],[],'The compiled ledger must include every reviewed BS.BAD free elective.');
+ assert.deepEqual([...snhuUndergradPlacements.keys()],[],'The compiled ledger must include every reviewed SNHU undergraduate free elective.');
  assert.deepEqual([...snhuElectiveCodes].sort(),['ENG220','OL215','OL342','PSY211','QSO330','QSO340']);
  assert.equal(scopedStudyPlacements,1,'The exact new published PSYC elective cannot expand into another model or requirement.');
- assert(borrowed>0);assert.equal(tesuReviewedPlacements,1297);assert.equal(tesuAdditionalPlacements,202);assert.equal(tesuDecemberPlacements,103);assert.equal(aaSeen.size,5);assert.deepEqual([...aaSeen].sort(),[...aaExpected.keys()].sort());assertTESUCurrentPlacementInventory(tesuRuntimeModels);const international=tesuRuntimeModels.filter(model=>model.id==='curriculum-tesu-bs-international-business');assert.equal(international.length,1);assert.equal(international[0].requirements.flatMap(row=>row.options).filter(option=>option.coursePlacementReviewId===tesuDecemberReview.id).length,103);const missing=international[0].requirements.filter(row=>row.transferRequired);assert.equal(missing.reduce((sum,row)=>sum+row.credits,0),12);assert(missing.every(row=>row.researchGap===true&&row.options.length===0),'Transfer-required gaps must remain empty; a synthetic University fallback would violate the published requirement');assert.deepEqual(cognateElectiveCounts,{'curriculum-liberty-psychology-christian-counseling-online':52,'curriculum-liberty-psychology-criminal-psychology-online':31,'curriculum-liberty-psychology-crisis-counseling-online':52,'curriculum-liberty-psychology-developmental-psychology-online':38,'curriculum-liberty-psychology-military-resilience-online':52});assert.equal(residentialReviewedElectives,5);assert.equal(interdisciplinaryReviewedElectives,5);const library=require('./dist/data/curriculum-course-index.json');for(const row of library.courses){assert(!row.credits||['semester','quarter','competency-unit'].includes(row.creditSystem));assert.notEqual(row.recommendationStatus,'approved');}
+ assert(borrowed>0);assert.equal(culturePlacements,25);assert.equal(tesuReviewedPlacements,1297);assert.equal(tesuAdditionalPlacements,202);assert.equal(tesuDecemberPlacements,103);assert.equal(aaSeen.size,5);assert.deepEqual([...aaSeen].sort(),[...aaExpected.keys()].sort());assertTESUCurrentPlacementInventory(tesuRuntimeModels);const international=tesuRuntimeModels.filter(model=>model.id==='curriculum-tesu-bs-international-business');assert.equal(international.length,1);assert.equal(international[0].requirements.flatMap(row=>row.options).filter(option=>option.coursePlacementReviewId===tesuDecemberReview.id).length,103);const missing=international[0].requirements.filter(row=>row.transferRequired);assert.equal(missing.reduce((sum,row)=>sum+row.credits,0),12);assert(missing.every(row=>row.researchGap===true&&row.options.length===0),'Transfer-required gaps must remain empty; a synthetic University fallback would violate the published requirement');assert.deepEqual(cognateElectiveCounts,{'curriculum-liberty-psychology-christian-counseling-online':52,'curriculum-liberty-psychology-criminal-psychology-online':31,'curriculum-liberty-psychology-crisis-counseling-online':52,'curriculum-liberty-psychology-developmental-psychology-online':38,'curriculum-liberty-psychology-military-resilience-online':52});assert.equal(residentialReviewedElectives,9);assert.equal(interdisciplinaryReviewedElectives,5);const library=require('./dist/data/curriculum-course-index.json');for(const row of library.courses){assert(!row.credits||['semester','quarter','competency-unit'].includes(row.creditSystem));assert.notEqual(row.recommendationStatus,'approved');}
 });

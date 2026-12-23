@@ -1,0 +1,1460 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "ba-psychology",
+  "modelId": "curriculum-umpi-ba-psychology",
+  "routeIds": [
+    "umpi-ba-psychology",
+    "umpi-catalog-2046f1498dc61ddd"
+  ],
+  "title": "Bachelor of Arts in Psychology — General Concentration",
+  "level": "bachelor",
+  "catalog": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+  "totalCredits": 120,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps UMPI YourPace undergraduate curriculum review",
+    "reviewedOn": "2026-12-19"
+  },
+  "policies": {
+    "alternativeMaxCredits": {
+      "value": 90,
+      "creditSystem": "semester",
+      "sourceIds": [
+        "umpi-catalog-spring-2027-transfer-credit",
+        "umpi-yourpace-faq-2026-12-19"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-transfer-credit",
+          "text": "Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI)."
+        },
+        {
+          "sourceId": "umpi-yourpace-faq-2026-12-19",
+          "text": "Students must complete at least 30 credit hours through UMPI."
+        }
+      ],
+      "scope": "Spring 2027 catalog classifies ACE-evaluated training as alternative transfer credit and accepts transfer credit only while the 30-credit UMPI residency remains. The separate Credit for Prior Learning maximum is 30 bachelor credits and applies to CPL methods such as CLEP, not as a 30-credit ceiling on Sophia or Study.com transfer. New-student alternative credit applies to GEC and general electives."
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "Each outside course in this plan counts for one UMPI requirement.",
+      "sourceIds": [
+        "umpi-catalog-spring-2027-academic-policies"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-academic-policies",
+          "text": "Duplication: No student may receive credit twice for the same learning experience."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "umpi-catalog-spring-2027-psychology",
+      "text": "Total credits required for degree: 120"
+    },
+    {
+      "sourceId": "umpi-catalog-spring-2027-gec",
+      "text": "Students seeking a Bachelors’ degree must complete 40 credits of the General Education Curriculum in total. There are eight learning outcomes (GLOs) distributed between three major fields of study (Arts and Humanities, Social Sciences, Math and Sciences) which help students engage with significant issues facing the world today from a breadth of perspectives and methodologies. Students can expect GenEd courses which provide experiential learning opportunities and consider essential questions of the discipline as a means of understanding the world, and you’ll tackle messy, real-world problems that don’t have simple answers!"
+    },
+    {
+      "sourceId": "umpi-yourpace-faq-2026-12-19",
+      "text": "All of our undergraduate YourPace programs lead to a Bachelor’s degree, which requires a total of 120 credit hours. The graduate YourPace program leads to a Master’s degree, which requires a total of 36 credit hours."
+    }
+  ],
+  "modelFields": {
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "catalogYear": "2026-2027",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "sourceUrl": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+      "checkedOn": "2026-12-19"
+    },
+    "paceSourceUrl": "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+    "institutionMinCredits": 30,
+    "externalMaxCredits": 90,
+    "alternativeMaxCredits": 90,
+    "upperMinCredits": 0,
+    "majorMinInstitutionCredits": 12,
+    "majorUpperMinInstitutionCredits": 9,
+    "policySourceIds": [
+      "umpi-yourpace-faq-2026-12-19",
+      "umpi-cpl-2026-12-19",
+      "umpi-transfer-credits-2026-12-19",
+      "umpi-catalog-spring-2027-academic-policies",
+      "umpi-catalog-spring-2027-transfer-credit"
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "derived": true,
+        "sourceIds": [
+          "umpi-yourpace-faq-2026-12-19"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umpi-yourpace-faq-2026-12-19",
+            "text": "There is no set limit to the number of credits you can transfer into UMPI. Transfer credits are evaluated to determine how they apply toward your chosen program and degree requirements."
+          }
+        ],
+        "scope": "The FAQ sets no transfer ceiling. A 120-credit bachelor’s still needs 30 UMPI credits, so at most 90 outside credits can fit. UMPI evaluates each award."
+      },
+      "institutionMinCredits": {
+        "value": 30,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umpi-yourpace-faq-2026-12-19"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umpi-yourpace-faq-2026-12-19",
+            "text": "Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above)."
+          }
+        ],
+        "scope": "At least 30 credits through UMPI, including 12 in the major and 9 of those 12 at the 300-level or above."
+      },
+      "alternativeMaxCredits": {
+        "value": 90,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umpi-catalog-spring-2027-transfer-credit",
+          "umpi-yourpace-faq-2026-12-19"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umpi-catalog-spring-2027-transfer-credit",
+            "text": "Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI)."
+          },
+          {
+            "sourceId": "umpi-yourpace-faq-2026-12-19",
+            "text": "Students must complete at least 30 credit hours through UMPI."
+          }
+        ],
+        "scope": "Spring 2027 catalog classifies ACE-evaluated training as alternative transfer credit and accepts transfer credit only while the 30-credit UMPI residency remains. The separate Credit for Prior Learning maximum is 30 bachelor credits and applies to CPL methods such as CLEP, not as a 30-credit ceiling on Sophia or Study.com transfer. New-student alternative credit applies to GEC and general electives."
+      },
+      "upperMinCredits": {
+        "value": 0,
+        "creditSystem": "semester",
+        "sourceIds": [
+          "umpi-catalog-spring-2027-academic-policies",
+          "umpi-catalog-spring-2027-psychology"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umpi-catalog-spring-2027-academic-policies",
+            "text": "All four-year degree candidates must complete at least 30 credit hours of study through UMPI in order to receive a baccalaureate degree. At least 12 of these credits must be in the major and at least 9 of these 12 must be at the upper level (300-level or above)."
+          },
+          {
+            "sourceId": "umpi-catalog-spring-2027-psychology",
+            "text": "Total credits required for degree: 120"
+          }
+        ],
+        "scope": "The Spring 2027 residency policy requires 9 upper-level major credits inside the 30-credit UMPI minimum. This review found no separate university-wide upper-level credit total for these bachelor degrees. Named 300- and 400-level courses in the ledger stay marked upper level."
+      },
+      "assessmentPassingPercent": {
+        "value": 80,
+        "sourceIds": [
+          "umpi-yourpace-faq-2026-12-19"
+        ],
+        "quotes": [
+          {
+            "sourceId": "umpi-yourpace-faq-2026-12-19",
+            "text": "Grades are based on the final exam. We utilize quizzes, practice questions, and interactive discussion questions for each objective within the course to help prepare you for the final. These exercises are not graded and can be taken as many times as needed to achieve mastery. Once you have completed each objective and take the final exam, a minimum score of 80 is required to pass the course. Learners will have the option to submit a draft of their final assessment prior to submitting their final exam."
+          }
+        ],
+        "scope": "Final assessment proficiency threshold."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 1800,
+      "currency": "USD",
+      "period": "8 weeks",
+      "sourceUrl": "https://www.umpi.edu/yourpace/tuition/",
+      "sourceIds": [
+        "umpi-yourpace-tuition-2026-12-19",
+        "umpi-yourpace-faq-2026-12-19"
+      ],
+      "checkedOn": "2026-12-19",
+      "notes": [
+        "Undergraduate YourPace tuition is $1,800 per eight-week session for academic year 2026–2027. Session count is a student scenario, not a guaranteed degree total."
+      ]
+    },
+    "pacePolicy": {
+      "sessionWeeks": 8,
+      "sourceIds": [
+        "umpi-yourpace-faq-2026-12-19",
+        "umpi-yourpace-psychology-page-2026-12-19"
+      ],
+      "basis": "YourPace is online, competency-based and self-paced within eight-week sessions. No fixed completion time is promised."
+    },
+    "admissionRequirements": [
+      {
+        "message": "Be at least 20 at application unless you already hold an accredited associate or bachelor’s degree, and submit official transcripts.",
+        "sourceIds": [
+          "umpi-yourpace-faq-2026-12-19"
+        ]
+      }
+    ],
+    "rulesNotes": [
+      "Start with the Sophia, Study.com, and CLEP options listed on each general-education or elective course. UMPI decides the final award.",
+      "A 120-credit bachelor’s needs 30 UMPI credits, including 12 in the major and 9 of those at the 300 level or above. Up to 90 outside credits can fit that residency rule.",
+      "For a new student, alternative credit applies to general education and general electives. It does not replace a major course unless that course is also general education.",
+      "CLEP stays inside the published 30-credit bachelor Credit for Prior Learning maximum.",
+      "UMPI evaluates official transcripts. Transfer credit from an accredited college requires a C- or higher.",
+      "The Spring 2027 catalog keeps the 40-credit General Education Curriculum. BUS 207 and BUS 210 count once where they also meet the business major.",
+      "YourPace tuition is $1,800 per eight-week session. Session count depends on how many competencies you finish, not a guaranteed calendar."
+    ],
+    "unresolved": [
+      {
+        "message": "Ask UMPI to evaluate official transcripts before paying for another outside course.",
+        "status": "personal-task",
+        "owner": "student",
+        "sourceIds": [
+          "umpi-transfer-credits-2026-12-19"
+        ]
+      },
+      {
+        "message": "Complete at least 30 credits through UMPI, including 12 major credits with 9 at the upper level.",
+        "status": "personal-task",
+        "owner": "student",
+        "sourceIds": [
+          "umpi-yourpace-faq-2026-12-19"
+        ]
+      }
+    ]
+  },
+  "modelSourceIds": [
+    "umpi-catalog-spring-2027-psychology",
+    "umpi-yourpace-psychology-page-2026-12-19",
+    "umpi-catalog-spring-2027-gec",
+    "umpi-yourpace-faq-2026-12-19",
+    "umpi-yourpace-tuition-2026-12-19",
+    "umpi-transfer-credits-2026-12-19",
+    "umpi-cpl-2026-12-19",
+    "umpi-gec-page-2026-12-19",
+    "umpi-catalog-spring-2027-yourpace-offerings",
+    "umpi-catalog-spring-2027-academic-policies",
+    "umpi-catalog-spring-2027-transfer-credit",
+    "umpi-sophia-partner-page-2026-12-19",
+    "umpi-mainestreet-credly-ace-receiving-2026-11-26",
+    "umpi-clep-page-2026-12-19",
+    "umpi-clep-award-table-2026-12-19"
+  ],
+  "requirements": [
+    {
+      "id": "eng-101",
+      "code": "ENG 101",
+      "title": "College Composition",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 1: Writing as Critical Thought",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ENG 101 - College Composition 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 1: Writing as Critical Thought. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "ENG 101",
+          "title": "College Composition",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng-121",
+      "code": "ENG 121",
+      "title": "College Composition II",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 1: Writing as Critical Thought",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ENG 121 - College Composition II 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 1: Writing as Critical Thought. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "ENG 121",
+          "title": "College Composition II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art-235",
+      "code": "ART 235",
+      "title": "Digital Media Production",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 2: Oral Communication",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ART 235 - Digital Media Production 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 2: Oral Communication. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "ART 235",
+          "title": "Digital Media Production",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng-151",
+      "code": "ENG 151",
+      "title": "Introduction to Literature",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 3: Inquiry and Analysis — Arts and Humanities",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ENG 151 - Introduction to Literature 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 3: Inquiry and Analysis — Arts and Humanities. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "ENG 151",
+          "title": "Introduction to Literature",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pos-101",
+      "code": "POS 101",
+      "title": "American Government",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 3: Inquiry and Analysis — Social Sciences",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "POS 101 - American Government 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 3: Inquiry and Analysis — Social Sciences. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "POS 101",
+          "title": "American Government",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-203",
+      "code": "BIO 203",
+      "title": "Human Health, Immunity, and the Microbiome",
+      "credits": 4,
+      "category": "general-education",
+      "group": "GLO 3: Inquiry and Analysis — Natural Sciences",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "BIO 203 - Human Health, Immunity, and the Microbiome 4 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 3: Inquiry and Analysis — Natural Sciences. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "BIO 203",
+          "title": "Human Health, Immunity, and the Microbiome",
+          "credits": 4,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eng-211",
+      "code": "ENG 211",
+      "title": "Introduction to Creative Writing",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 4: Creative and Innovative Thinking",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ENG 211 - Introduction to Creative Writing 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 4: Creative and Innovative Thinking. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "ENG 211",
+          "title": "Introduction to Creative Writing",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat-117",
+      "code": "MAT 117",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 5: Quantitative Literacy",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "MAT 117 - College Algebra 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 5: Quantitative Literacy. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "MAT 117",
+          "title": "College Algebra",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hty-115",
+      "code": "HTY 115",
+      "title": "World Civilization I",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 6: Global Learning",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "HTY 115 - World Civilization I 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 6: Global Learning. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "HTY 115",
+          "title": "World Civilization I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soc-100",
+      "code": "SOC 100",
+      "title": "Introduction to Sociology",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 7: Intercultural Analysis",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "SOC 100 - Introduction to Sociology 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 7: Intercultural Analysis. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "SOC 100",
+          "title": "Introduction to Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unv-101",
+      "code": "UNV 101",
+      "title": "University Experience",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 8: Integrative Learning",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "UNV 101 - University Experience 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 8: Integrative Learning. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "UNV 101",
+          "title": "University Experience",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mcs-240",
+      "code": "MCS 240",
+      "title": "Media and the Environment",
+      "credits": 3,
+      "category": "general-education",
+      "group": "GLO 8: Integrative Learning",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "MCS 240 - Media and the Environment 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for GLO 8: Integrative Learning. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "MCS 240",
+          "title": "Media and the Environment",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phi-151",
+      "code": "PHI 151",
+      "title": "Introduction to Philosophy",
+      "credits": 3,
+      "category": "general-education",
+      "group": "Remaining GEC credits",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "PHI 151 - Introduction to Philosophy 3 Credits"
+        }
+      ],
+      "notes": "Spring 2027 GEC course for Remaining GEC credits. The catalog still requires GLO 1, 3 and 8 more than once, so both writing courses stay in the 40-credit GEC.",
+      "institutionOptions": [
+        {
+          "code": "PHI 151",
+          "title": "Introduction to Philosophy",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-100",
+      "code": "PSY 100",
+      "title": "General Psychology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 100 - General Psychology 3 Credits"
+        }
+      ],
+      "notes": "Psychology core requirement from the Spring 2027 catalog.",
+      "institutionOptions": [
+        {
+          "code": "PSY 100",
+          "title": "General Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-205",
+      "code": "PSY 205",
+      "title": "Lifespan Development",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 205 - Lifespan Development 3 Credits"
+        }
+      ],
+      "notes": "Psychology core requirement from the Spring 2027 catalog.",
+      "institutionOptions": [
+        {
+          "code": "PSY 205",
+          "title": "Lifespan Development",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-311",
+      "code": "PSY 311",
+      "title": "Research Methods I",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 311 - Research Methods I 3 Credits"
+        }
+      ],
+      "notes": "Psychology core requirement from the Spring 2027 catalog.",
+      "institutionOptions": [
+        {
+          "code": "PSY 311",
+          "title": "Research Methods I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-446",
+      "code": "PSY 446",
+      "title": "Psychobiology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 446 - Psychobiology 3 Credits"
+        }
+      ],
+      "notes": "Psychology core requirement from the Spring 2027 catalog.",
+      "institutionOptions": [
+        {
+          "code": "PSY 446",
+          "title": "Psychobiology",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat-201",
+      "code": "MAT 201",
+      "title": "Probability and Statistics I",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "MAT 201 - Probability and Statistics I 3 Credits"
+        }
+      ],
+      "notes": "Psychology core requirement from the Spring 2027 catalog.",
+      "institutionOptions": [
+        {
+          "code": "MAT 201",
+          "title": "Probability and Statistics I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-200",
+      "code": "PSY 200",
+      "title": "Social Psychology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 200 - Social Psychology 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 200",
+          "title": "Social Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-235",
+      "code": "PSY 235",
+      "title": "Abnormal Psychology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 235 - Abnormal Psychology 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 235",
+          "title": "Abnormal Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-312",
+      "code": "PSY 312",
+      "title": "Research Methods II",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 312 - Research Methods II 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 312",
+          "title": "Research Methods II",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-341",
+      "code": "PSY 341",
+      "title": "Drugs and Behavior",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 341 - Drugs and Behavior 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 341",
+          "title": "Drugs and Behavior",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-370",
+      "code": "PSY 370",
+      "title": "Personality",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 370 - Personality 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 370",
+          "title": "Personality",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-375",
+      "code": "PSY 375",
+      "title": "Sex and Gender",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 375 - Sex and Gender 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 375",
+          "title": "Sex and Gender",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-380",
+      "code": "PSY 380",
+      "title": "Principles of Counseling",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 380 - Principles of Counseling 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 380",
+          "title": "Principles of Counseling",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-382",
+      "code": "PSY 382",
+      "title": "Substance Abuse Counseling",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 382 - Substance Abuse Counseling 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 382",
+          "title": "Substance Abuse Counseling",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-404",
+      "code": "PSY 404",
+      "title": "Psychology of Learning",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 404 - Psychology of Learning 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 404",
+          "title": "Psychology of Learning",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psy-448",
+      "code": "PSY 448",
+      "title": "Cognitive Psychology",
+      "credits": 3,
+      "category": "major",
+      "group": "psychology-general-concentration",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-psychology"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-psychology",
+          "text": "PSY 448 - Cognitive Psychology 3 Credits"
+        }
+      ],
+      "notes": "General Concentration: select 10 courses; at least 1 must be at 400-level. This baseline names 10 catalog courses, including PSY 404 and PSY 448.",
+      "institutionOptions": [
+        {
+          "code": "PSY 448",
+          "title": "Cognitive Psychology",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-bio-105",
+      "title": "General elective · BIO 105",
+      "credits": 4,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "BIO 105 - Biology for Everyday Life 4 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "BIO 105",
+          "title": "Biology for Everyday Life",
+          "credits": 4,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-bio-112",
+      "title": "General elective · BIO 112",
+      "credits": 4,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "BIO 112 - General Biology I 4 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "BIO 112",
+          "title": "General Biology I",
+          "credits": 4,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-phi-152",
+      "title": "General elective · PHI 152",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "PHI 152 - Introduction to Ethics 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "PHI 152",
+          "title": "Introduction to Ethics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-pos-211",
+      "title": "General elective · POS 211",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "POS 211 - Introduction to Political Thought 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "POS 211",
+          "title": "Introduction to Political Thought",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-mat-104",
+      "title": "General elective · MAT 104",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "MAT 104 - Quantitative Reasoning 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "MAT 104",
+          "title": "Quantitative Reasoning",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-geo-100",
+      "title": "General elective · GEO 100",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "GEO 100 - World Geography 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "GEO 100",
+          "title": "World Geography",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-geo-101",
+      "title": "General elective · GEO 101",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "GEO 101 - Human Geography 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "GEO 101",
+          "title": "Human Geography",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-hty-116",
+      "title": "General elective · HTY 116",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "HTY 116 - World Civilization II 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "HTY 116",
+          "title": "World Civilization II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-hty-161",
+      "title": "General elective · HTY 161",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "HTY 161 - United States History I 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "HTY 161",
+          "title": "United States History I",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-hty-162",
+      "title": "General elective · HTY 162",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "HTY 162 - United States History II 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "HTY 162",
+          "title": "United States History II",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elective-ant-100",
+      "title": "General elective · ANT 100",
+      "credits": 3,
+      "category": "electives",
+      "group": "free-electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "freeElective": true,
+      "sourceIds": [
+        "umpi-catalog-spring-2027-gec"
+      ],
+      "quotes": [
+        {
+          "sourceId": "umpi-catalog-spring-2027-gec",
+          "text": "ANT 100 - Introduction to Anthropology 3 Credits"
+        }
+      ],
+      "notes": "Catalog: Select General Electives - As Needed. Named UMPI course used to reach 120 credits after the 40-credit GEC and 45-credit psychology major.",
+      "institutionOptions": [
+        {
+          "code": "ANT 100",
+          "title": "Introduction to Anthropology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "umpi-catalog-spring-2027-gec"
+          ]
+        }
+      ]
+    }
+  ]
+}

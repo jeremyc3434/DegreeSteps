@@ -7,7 +7,8 @@ import {verifyKit} from './scripts/pathway-factory/verify.mjs';
 
 const kit=await loadKit('content/pathway-kits/liberty');
 const course=kit.providers.get('CLEP').courses.find(course=>course.code==='CLEP-0039');
-const legacyRows=kit.equivalencies.equivalencies.filter(row=>row.provider==='CLEP'&&row.code===course.code);
+// December 18 Batch 5 adds one program-scoped copy (liberty-batch5-...) of the published online award; the four canonical rows stay unchanged.
+const legacyRows=kit.equivalencies.equivalencies.filter(row=>row.provider==='CLEP'&&row.code===course.code&&!row.id.startsWith('liberty-batch5-'));
 const priorMerge=(course,row)=>{const identity={...clone(course),...clone(row.identity||{})};for(const field of list(row.identityOmit))delete identity[field];return identity;};
 const existingRows=JSON.parse(await readFile(new URL('./test-support/fixtures/provider-identity-merge/nov26-existing-rows.json',import.meta.url),'utf8'));
 

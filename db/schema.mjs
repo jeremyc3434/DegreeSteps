@@ -32,7 +32,7 @@ export const reports = sqliteTable('community_reports', {
 
 export const rateLimits = sqliteTable('community_rate_limits', {
   userId:text('user_id').notNull().references(()=>users.id),action:text('action').notNull(),windowStart:integer('window_start').notNull(),count:integer('count').notNull()
-},t=>[primaryKey({columns:[t.userId,t.action]}),check('community_rate_action',sql`${t.action} IN ('publish','comment','reaction','report','profile','moderation')`),check('community_rate_positive',sql`${t.count}>0`)]);
+},t=>[primaryKey({columns:[t.userId,t.action]}),check('community_rate_action',sql`${t.action} IN ('publish','comment','reaction','report','profile','moderation','credit_post')`),check('community_rate_positive',sql`${t.count}>0`)]);
 
 export const evidence = sqliteTable('community_evidence', {
   id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>users.id),
@@ -61,6 +61,47 @@ export const evidenceFlags = sqliteTable('community_evidence_flags', {
   evidenceId:text('evidence_id').notNull().references(()=>evidence.id),userId:text('user_id').notNull().references(()=>users.id),
   reason:text('reason').notNull(),createdAt:integer('created_at').notNull(),resolvedAt:integer('resolved_at')
 },t=>[primaryKey({columns:[t.evidenceId,t.userId]}),index('community_evidence_flags_queue').on(t.resolvedAt,t.evidenceId),check('community_evidence_flag_reason_length',sql`length(${t.reason}) BETWEEN 3 AND 1000`)]);
+
+export const creditPostReports = sqliteTable('credit_post_reports', {
+  id:text('id').primaryKey(),
+  userId:text('user_id').notNull().references(()=>users.id),
+  schoolId:text('school_id').notNull(),
+  courseKey:text('course_key').notNull(),
+  outcome:text('outcome').notNull(),
+  termSeason:text('term_season').notNull(),
+  termYear:integer('term_year').notNull(),
+  termOther:text('term_other'),
+  note:text('note'),
+  reviewStatus:text('review_status').notNull().default('visible'),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull(),
+  deletedAt:integer('deleted_at')
+},t=>[
+  unique('credit_post_reports_user_scope').on(t.userId,t.schoolId,t.courseKey),
+  index('credit_post_reports_scope').on(t.schoolId,t.courseKey,t.deletedAt,t.reviewStatus),
+  index('credit_post_reports_course').on(t.courseKey,t.deletedAt,t.reviewStatus),
+  index('credit_post_reports_queue').on(t.reviewStatus,t.deletedAt,t.updatedAt,t.id),
+  check('credit_post_reports_school',sql`length(${t.schoolId}) BETWEEN 1 AND 80 AND ${t.schoolId} NOT GLOB '*[^a-z0-9-]*'`),
+  check('credit_post_reports_course',sql`length(${t.courseKey}) BETWEEN 3 AND 122`),
+  check('credit_post_reports_outcome',sql`${t.outcome} IN ('posted','not_posted','partial')`),
+  check('credit_post_reports_season',sql`${t.termSeason} IN ('fall','spring','summer','other')`),
+  check('credit_post_reports_year',sql`${t.termYear} BETWEEN 1990 AND 2100`),
+  check('credit_post_reports_other',sql`${t.termOther} IS NULL OR length(${t.termOther}) BETWEEN 1 AND 40`),
+  check('credit_post_reports_note',sql`${t.note} IS NULL OR length(${t.note}) BETWEEN 1 AND 280`),
+  check('credit_post_reports_review',sql`${t.reviewStatus} IN ('visible','hidden')`)
+]);
+
+export const creditPostReportFlags = sqliteTable('credit_post_report_flags', {
+  reportId:text('report_id').notNull().references(()=>creditPostReports.id),
+  userId:text('user_id').notNull().references(()=>users.id),
+  reason:text('reason').notNull(),
+  createdAt:integer('created_at').notNull(),
+  resolvedAt:integer('resolved_at')
+},t=>[
+  primaryKey({columns:[t.reportId,t.userId]}),
+  index('credit_post_report_flags_queue').on(t.resolvedAt,t.reportId),
+  check('credit_post_report_flag_reason_length',sql`length(${t.reason}) BETWEEN 3 AND 1000`)
+]);
 
 export const planStarters=sqliteTable('community_plan_starters',{
  id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>users.id),revision:integer('revision').notNull(),snapshotJson:text('snapshot_json').notNull(),
@@ -98,3 +139,4 @@ export * from './learning-billing-schema.mjs';
 export * from './learning-reminders-schema.mjs';
 export * from './learning-subscriptions-schema.mjs';
 export * from './welcome-schema.mjs';
+export * from './social-schema.mjs';

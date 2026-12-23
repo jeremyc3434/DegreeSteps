@@ -1,5 +1,6 @@
 /** Walden Tempo Learning® plans (BSBA, BS in Criminal Justice, BS in Early Childhood Studies, BS in Public Health and RN-BSN, quarter credits; MBA and MS in Human Resource Management, semester credits): competency-based, subscription-priced. No network. */
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -30,14 +31,37 @@ for(const p of PLANS)test(`${p.route}: real quarter credits, handbook transfer b
   const outside=m.requirements.flatMap(r=>(r.options||[]).filter(o=>o.provider!=='University'));
   assert.ok(outside.length>=19&&outside.every(o=>o.provider==='Sophia'));
   assert.ok(outside.every(o=>o.upper===false),'Sophia credit never counts toward the 60 upper-level credits');
-  assert.ok(outside.every(o=>o.evidence==='conditional'),'Tempo rows stay conditional on Walden and the Tempo coach');
+  const reviewed=['bs-criminal-justice-tempo','bs-early-childhood-studies-tempo','bs-public-health-tempo'].includes(p.route.replace('walden-university-',''));
+  const early=p.route==='walden-university-bs-early-childhood-studies-tempo';
+  const expected=early?['SOPH-0015','SOPH-0078']:reviewed?['SOPH-0015']:[];
+  assert.deepEqual(outside.filter(o=>o.evidence==='published').map(o=>o.code).sort(),expected);
+  assert(outside.filter(o=>!expected.includes(o.code)).every(o=>o.evidence==='conditional'));
+  if(early){
+    const life=outside.find(o=>o.code==='SOPH-0078');
+    assert.deepEqual([life.providerCourseCode,life.sourceCredits,life.sourceCreditSystem,life.sourceUpper],['HLTH1020',3,'semester',false]);
+    assert.deepEqual([life.receivingCode,life.credits,life.creditSystem,life.upper],['EDUC 1102TL',5,'quarter',false]);
+    assert.equal(life.preapprovalRequired,true);
+    assert.equal(life.eligibilityReview.individualApproval,false);
+    assert.equal(life.degreePlacementEvidence.modelId,p.id);
+  }
+  if(reviewed){
+    assert.doesNotMatch(m.rulesNotes.join(" "), /conditional like every other/);
+    const english=outside.find(o=>o.code==='SOPH-0015');
+    assert.deepEqual([english.providerCourseCode,english.sourceCredits,english.sourceCreditSystem,english.sourceUpper],['ENG1001',3,'semester',false]);
+    assert.deepEqual([english.receivingCode,english.credits,english.creditSystem,english.upper],['ENGL 1015S',5,'quarter',false]);
+    assert.equal(english.preapprovalRequired,true);
+    assert.equal(english.eligibilityReview.individualApproval,false);
+    assert.ok(english.conditions.some(c=>/Tempo academic coach/.test(c)));
+    assert.ok(english.conditions.some(c=>/Discover the Writer/.test(c)));
+    assert.equal(english.degreePlacementEvidence.modelId,p.id);
+  }
   assert.equal(m.pricing.model,'subscription');assert.equal(m.pricing.amount,p.rate);assert.equal(m.pricing.period,'3 months');
   assert.equal(m.pricing.fees[0].amount,185);
   assert.ok(m.pricing.notes.some(n=>n.includes(p.later)&&/March 1, 2027/.test(n)),'the March 2027 increase is disclosed');
   assert.ok(m.pricing.notes.some(n=>/student’s own scenario/.test(n)),'the number of subscription periods is a scenario, not a predicted pace');
 });
 
-test('Tempo accelerated plans publish an all-Walden schedule when their named courses fit once each',async()=>{
+test('Tempo schedules use only explicitly named five-credit matches and distinct Walden courses',async()=>{
   const plans=(await json('dist/data/plan-library-index.json')).plans;
   const quality=(await json('dist/data/pathway-quality-report.json')).programs;
   const reviewed=new Set(['bs-criminal-justice-tempo','bs-early-childhood-studies-tempo','bs-public-health-tempo']);
@@ -56,9 +80,12 @@ test('Tempo accelerated plans publish an all-Walden schedule when their named co
       assert.equal(report.acceleration.mechanism,'self-paced');
       assert.equal(report.baselineSelection.selected,'published-only-baseline');
       assert.ok(conditionalCandidate.transferCredits>0);
-      assert.equal(plan.start.outside,0);
-      assert.equal(publishedOnlyCandidate.universityCredits,p.credits);
-      assert.ok(publishedOnlyCandidate.rows.every(row=>row.code&&row.provider==='University'));
+      const early=p.route==='walden-university-bs-early-childhood-studies-tempo';
+      const amount=early?10:5;
+      assert.equal(plan.start.outside,amount);
+      assert.equal(publishedOnlyCandidate.universityCredits,p.credits-amount);
+      assert.ok(publishedOnlyCandidate.rows.every(row=>row.code));
+      assert.deepEqual(publishedOnlyCandidate.rows.filter(r=>r.provider!=='University').map(r=>[r.provider,r.code]).sort(),early?[['Sophia','SOPH-0015'],['Sophia','SOPH-0078']]:[['Sophia','SOPH-0015']]);
       assert.equal(new Set(publishedOnlyCandidate.rows.map(row=>row.code)).size,publishedOnlyCandidate.rows.length);
     }
   }
@@ -104,4 +131,27 @@ test('graduate Tempo plans publish estimates and appear in the plan library with
   }
   const rates=(await json('content/estimates/plan-estimate-rates.json')).entries;
   for(const [id,rate] of [['walden-mba-tempo-2026',3100],['walden-mshrm-tempo-2026',4000]]){const e=rates.find(x=>x.id===id);assert.ok(e&&e.creditSystem==='semester'&&e.degreeUnits===30&&e.tuition.termRate===rate&&e.feesPerTerm===185);}
+});
+
+test('Official Tempo designations and required courses remain bound to independent source records',async()=>{
+  const read=async id=>{
+    const src=doc.sources.find(s=>s.id===id);
+    const text=await readFile(resolve(root,src.capture),'utf8');
+    const receipt=await json(src.capture.replace(/\.txt$/,'.json'));
+    assert.equal(src.url,receipt.url);
+    assert.equal(receipt.status,200);
+    assert.equal(createHash('sha256').update(text).digest('hex'),receipt.sha256);
+    return text.replace(/\s+/g,' ');
+  };
+  const [list,ge,policy,ace,syllabus]=await Promise.all(['walden-oda-sophia-list','walden-catalog-web-tempo-general-education','walden-oda-alternative-credit-sign-up','umgc-ai-soph-0015-ace-v4','sophia-soph-0015-syllabus-2026-11-20'].map(read));
+  const [ecs,lifeAce,lifeSyllabus]=await Promise.all(['walden-catalog-2025-26-feb-2026-tempo-bsecs','umgc-ai-soph-0078-ace-v2','sophia-soph-0078-syllabus-2026-11-20'].map(read));
+  assert.match(ecs,/EDUC 1102TL - Early Childhood Development \[Tempo Learning®-Specific Course\] \(5 cr\.\)/);
+  assert.match(list,/Lifespan Development \(HLTH1020\).*EDUC 1102TL - Early Childhood Development 5/);
+  assert.match(lifeAce,/SOPH-0078.*Version: 2.*HLTH1020.*10\/1\/2026 - 9\/30\/2029.*Lower-Division Baccalaureate 3 Lifespan Development/);
+  assert.match(lifeSyllabus,/HLTH1020.*lower-division baccalaureate category, 3 semester.*SOPH-0078/);
+  assert.match(list,/English Composition I \(ENG1001\) Students who have previously taken Discover the Writer in You should not enroll in this course\. ENGL 1010: Writing with Confidence and Purpose or ENGL 1015S: Composition for College: Principles of Reading and Writing \(for Tempo programs only\) 5/);
+  assert.match(ge,/ENGL 1015S is required.*ENGL 1015S - English Composition \(5 credits\)/);
+  assert.match(policy,/If you are a Tempo student, please contact your Academic Coach/);
+  assert.match(ace,/SOPH-0015.*Version: 4.*ENG1001.*4\/1\/2024 - 3\/31\/2027.*Lower-Division Baccalaureate 3 English Composition I/);
+  assert.match(syllabus,/ENG1001.*lower-division baccalaureate category, 3 semester.*SOPH-0015/);
 });

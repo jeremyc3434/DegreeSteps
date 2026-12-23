@@ -10,6 +10,7 @@
   const paths=new Set(['/account.html','/portal.html','/plan.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/school.html','/community.html','/courses.html','/credits-worth.html','/programs.html','/compare-plans.html','/degree-audit.html','/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
   const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
   const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
+  const transferCoursePath=value=>/^\/transfer\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(value);
   const context=/^(school|program|course|template|post):[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/;
   const assignmentId=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
   const identifier=/^[A-Za-z0-9_-]{1,120}$/;
@@ -38,11 +39,16 @@
     if(typeof value!=='string'||!value||value.length>2048||value!==value.trim()||/[\\\u0000-\u001f\u007f]/.test(value)||value.startsWith('//'))return null;
     const rawPath=value.split(/[?#]/,1)[0];
     if(/%|(?:^|\/)\.{1,2}(?:\/|$)/.test(rawPath))return null;
-    if(!/^(?:https?:\/\/|\/?[A-Za-z-]+\.html(?:[?#]|$))/.test(value)&&!savedGuidePaths.has(rawPath))return null;
+    if(!/^(?:https?:\/\/|\/?[A-Za-z-]+\.html(?:[?#]|$))/.test(value)&&!savedGuidePaths.has(rawPath)&&!transferCoursePath(rawPath))return null;
     try{
       const base=new URL(origin),url=new URL(value,base.origin+'/');
       if(!['http:','https:'].includes(url.protocol)||url.origin!==base.origin||url.username||url.password)return null;
       if(savedGuidePaths.has(url.pathname))return savedGuideReturn(url);
+      if(transferCoursePath(url.pathname)){
+        if(url.search)return null;
+        if(url.hash&&!/^#credit-post-[a-z0-9-]{1,160}$/.test(url.hash))return null;
+        return url.pathname+url.hash;
+      }
       if(!paths.has(url.pathname))return null;
       const query=new URLSearchParams();
       if(url.pathname==='/assignment.html'){

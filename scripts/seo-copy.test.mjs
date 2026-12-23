@@ -60,3 +60,17 @@ test('search copy: a shortened description never ends on a dangling word or a ha
   assert.equal(clamped,'Example University online degree completion: $270 per course, 60 credits required to start, a 90-credit transfer cap, Sophia and StraighterLine credit.');
   for(const page of pages)if(/^schools\//.test(page.file))assert.doesNotMatch(page.description,/\b(and|or|the|a|of|to|with|for)\.$/,page.file);
 });
+
+test('business plan search titles keep the full degree name when the institution has a long name',()=>{
+  const pages=indexablePages();
+  for(const [slug,subject] of [
+    ['snhu-bs-business-administration','Business Administration'],
+    ['umgc-bachelor-of-science-in-human-resource-management','Human Resource Management'],
+    ['umgc-bachelor-of-science-in-marketing','Marketing']
+  ]){
+    const result=pages.find(page=>page.file===path.join('degree-plans',slug,'index.html'));
+    assert(result?.title.includes(subject),slug);
+    assert(!result.title.includes('…'));
+    assert(result.title.length<=MAX_TITLE);
+  }
+});

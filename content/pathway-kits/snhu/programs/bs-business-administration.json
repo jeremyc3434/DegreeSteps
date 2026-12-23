@@ -12,8 +12,8 @@
   "totalCredits": 120,
   "review": {
     "status": "reviewed",
-    "reviewer": "Grok Bot (research round 2)",
-    "reviewedOn": "2026-12-03"
+    "reviewer": "DegreeSteps BS.BAD curriculum and placement review",
+    "reviewedOn": "2026-12-13"
   },
   "policies": {
     "transferMaxCredits": {
@@ -292,8 +292,8 @@
       "snhu-catalog-fall-2026-degree-requirements-policy"
     ],
     "coverage": "complete",
-    "completeExecutablePathway": false,
-    "coverageLabel": "Complete 120-credit Bachelor of Science in Business Administration ledger from SNHU’s Fall 2026 catalog, with outside options only from SNHU’s own Credit for Prior Learning catalog.",
+    "completeExecutablePathway": true,
+    "coverageLabel": "Online Business Administration BS with named courses for all 120 credits. This route uses business electives in place of a concentration.",
     "curriculumSections": [
       {
         "id": "general-education",
@@ -370,13 +370,25 @@
     ],
     "rulesNotes": [
       "Credits are semester credits.",
-      "Outside options come only from SNHU’s Credit for Prior Learning (Experiences) catalog. When the awarded SNHU course is one this program names, the option is a school-published match; elective and rule-based placements need SNHU’s confirmation.",
+      "The plan uses SNHU’s published prior learning awards. The university evaluates each official transcript or score report. Other elective placements marked for review need individual confirmation.",
       "SNHU awards no duplicate transfer credit: two outside courses that equal the same SNHU course count once.",
       "At least 30 credits must be SNHU institutional credit, including 12 in the major; up to 90 transfer credits can apply.",
       "First Year Cornerstone: with 12 or more transferable credits, meet Cornerstone Sustainability or Cornerstone Social Justice with a direct equivalent or an SNHU course.",
-      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms."
+      "Cost and pace are estimates: $354 per credit (online undergraduate) and 8-week terms.",
+      "Choose four business electives totaling 12 credits. At least 6 must be upper level, with no more than 6 credits in one prefix. SNHU does not grant both QSO300 from Sophia Operations Management and the required QSO321."
     ],
-    "unresolved": [],
+    "unresolved": [
+      {
+        "id": "snhu-business-transfer-request",
+        "owner": "student",
+        "status": "personal-task",
+        "kind": "school-preapproval",
+        "sourceIds": [
+          "snhu-catalog-fall-2026-transfer-credit-policy"
+        ],
+        "message": "If you are already enrolled at SNHU, submit the Request to Take Courses at Another Institution before taking a course elsewhere and send the official transcript after completing it."
+      }
+    ],
     "policyReview": [
       {
         "field": "alternativeMaxCredits",
@@ -392,12 +404,100 @@
             "text": "Regardless of the total number of credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
           },
           {
+            "sourceId": "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+            "text": "Credit for Prior Learning may fulfill up to 25% of the total credit requirements for certificates or degrees of 30 credits or fewer."
+          },
+          {
             "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
             "text": "Minimum Institutional Credit Hours Required within the Major"
+          },
+          {
+            "sourceId": "snhu-catalog-fall-2026-institutional-credit-policy",
+            "text": "Bachelor's</td>"
           }
         ],
-        "checkedOn": "2026-12-03",
-        "message": "SNHU publishes no separate Credit for Prior Learning cap for bachelor’s degrees; the 30-credit institutional requirement limits outside credit to 90 of 120."
+        "checkedOn": "2026-12-07",
+        "message": "The separate 25% Credit for Prior Learning limit applies to programs of 30 credits or less. SNHU requires 30 institutional credits, including 12 in the major, for this bachelor’s degree."
+      }
+    ],
+    "reviewedBaselineChoices": {
+      "version": 1,
+      "reviewId": "snhu-bs-bad-online-2026-12-13",
+      "preferForPublication": true,
+      "modelId": "curriculum-snhu-bs-business-administration",
+      "format": "Online",
+      "creditSystem": "semester",
+      "totalCredits": 120,
+      "catalogYear": "2026-2027",
+      "checkedOn": "2026-12-13",
+      "sourceIds": [
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-catalog-fall-2026-credit-for-prior-learning-policy",
+        "snhu-catalog-fall-2026-institutional-credit-policy",
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+        "snhu-catalog-fall-2026-gen-ed-transfer-policy",
+        "snhu-catalog-fall-2026-degree-requirements-policy"
+      ],
+      "optionSelections": {
+        "gen-csoj": "university-ids105",
+        "gen-chum": "university-hum102",
+        "gen-ceng-1": "sophia-soph-0015-gen-ceng-1",
+        "gen-ceng-2": "sophia-soph-0030-gen-ceng-2",
+        "gen-cmat": "sophia-soph-0005-gen-cmat",
+        "gen-csst": "university-ids150",
+        "gen-eeth": "sophia-soph-0020-gen-eeth",
+        "gen-ecce": "study-com-sdcm-0055-gen-ecce",
+        "gen-ehps": "study-com-sdcm-0237-gen-ehps",
+        "gen-esmf": "sophia-soph-0069-gen-esmf",
+        "gen-espe": "sophia-soph-0011-gen-espe",
+        "gen-exploration-elective-1": "sophia-soph-0012-gen-exploration-elective-1",
+        "gen-exploration-elective-2": "sophia-soph-0048-gen-exploration-elective-2",
+        "gen-clme": "university-ids405",
+        "acc201": "sophia-soph-0010-acc201",
+        "acc202": "sophia-soph-0079-acc202",
+        "bus206": "sophia-soph-0032-bus206",
+        "bus210": "study-com-sdcm-0027-bus210",
+        "bus225": "university-bus225",
+        "bus400": "university-bus400",
+        "fin320": "sophia-soph-0033-fin320",
+        "int220": "study-com-sdcm-0115-int220",
+        "mkt205": "study-com-sdcm-0007-mkt205",
+        "qso321": "study-com-sdcm-0050-qso321",
+        "ol215": "sophia-soph-0054-ol215",
+        "major-elective-1": "sophia-soph-0013-major-elective-1",
+        "major-elective-2": "university-acc317",
+        "major-elective-3": "university-qso330",
+        "major-elective-4": "sophia-soph-0044-major-elective-4",
+        "free-elective-1": "sophia-soph-0029-free-elective-1",
+        "free-elective-2": "study-com-sdcm-0052-free-elective-2",
+        "free-elective-3": "university-soc112",
+        "free-elective-4": "sophia-soph-0006-free-elective-4",
+        "free-elective-5": "university-it202",
+        "free-elective-6": "sophia-soph-0009-free-elective-6",
+        "free-elective-7": "sophia-soph-0016-free-elective-7",
+        "free-elective-8": "sophia-soph-0065-free-elective-8",
+        "free-elective-9": "sophia-soph-0023-free-elective-9",
+        "free-elective-10": "sophia-soph-0078-free-elective-10",
+        "free-elective-11": "sophia-soph-0025-free-elective-11"
+      }
+    },
+    "courseCreditExclusions": [
+      {
+        "kind": "snhu-bs-bad-sophia-operations",
+        "codes": [
+          "QSO300",
+          "QSO321"
+        ],
+        "provider": "Sophia",
+        "providerCourseCode": "SOPH-0086",
+        "sourceIds": [
+          "snhu-cpl-experience-r1hzxp5o1l",
+          "snhu-catalog-fall-2026-business-core"
+        ]
       }
     ]
   },
@@ -413,7 +513,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
-        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-2026-12-06-course-ids105"
       ],
       "quotes": [
         {
@@ -443,6 +544,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
           "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ids105",
+          "text": "\"__catalogCourseId\":\"IDS105\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ids105",
+          "text": "Cultural Awareness and Online Learning"
         }
       ],
       "notes": "Any course the catalog lists for CSOJ. First Year Cornerstone policy: with 12 or more transferable credits, CSST or CSOJ must be a direct equivalent or taken at SNHU; the other Cornerstone Humanities, Social Justice and Sustainability credits may be General Education electives.",
@@ -479,26 +588,27 @@
       "optionRows": [
         {
           "inline": {
-            "id": "university-ids104",
+            "id": "university-ids105",
             "provider": "University",
-            "code": "IDS104",
-            "title": "Mindset and Growth for Lifelong Learning",
+            "code": "IDS105",
+            "title": "Cultural Awareness and Online Learning",
             "credits": 3,
             "upper": false,
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-ids105"
             ],
             "evidence": "published"
           }
         },
         {
           "inline": {
-            "id": "university-ids105",
+            "id": "university-ids104",
             "provider": "University",
-            "code": "IDS105",
-            "title": "Cultural Awareness and Online Learning",
+            "code": "IDS104",
+            "title": "Mindset and Growth for Lifelong Learning",
             "credits": 3,
             "upper": false,
             "creditSystem": "semester",
@@ -538,7 +648,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
-        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-2026-12-06-course-hum102"
       ],
       "quotes": [
         {
@@ -568,6 +679,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
           "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-hum102",
+          "text": "\"__catalogCourseId\":\"HUM102\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-hum102",
+          "text": "Self, Society, and the Humanities"
         }
       ],
       "notes": "Any course the catalog lists for CHUM. First Year Cornerstone policy: with 12 or more transferable credits, CSST or CSOJ must be a direct equivalent or taken at SNHU; the other Cornerstone Humanities, Social Justice and Sustainability credits may be General Education electives.",
@@ -640,7 +759,8 @@
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-hum102"
             ],
             "evidence": "published"
           }
@@ -738,7 +858,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
-        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-2026-12-06-course-eng130"
       ],
       "quotes": [
         {
@@ -760,6 +881,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
           "text": "one approved Mathematics course and two composition courses, either via transfer courses or through taking the courses at SNHU."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eng130",
+          "text": "\"__catalogCourseId\":\"ENG130\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eng130",
+          "text": "Foundations of Written Communication"
         }
       ],
       "notes": "Any course the catalog lists for CENG.",
@@ -791,26 +920,27 @@
         "snhu-cpl-study-com-sdcm-0057@snhu-exact-named-course",
         {
           "inline": {
-            "id": "university-eng120",
+            "id": "university-eng130",
             "provider": "University",
-            "code": "ENG120",
-            "title": "College Composition I",
+            "code": "ENG130",
+            "title": "Foundations of Written Communication",
             "credits": 3,
             "upper": false,
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-eng130"
             ],
             "evidence": "published"
           }
         },
         {
           "inline": {
-            "id": "university-eng130",
+            "id": "university-eng120",
             "provider": "University",
-            "code": "ENG130",
-            "title": "Foundations of Written Communication",
+            "code": "ENG120",
+            "title": "College Composition I",
             "credits": 3,
             "upper": false,
             "creditSystem": "semester",
@@ -834,7 +964,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
-        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-2026-12-06-course-eng190"
       ],
       "quotes": [
         {
@@ -856,6 +987,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
           "text": "one approved Mathematics course and two composition courses, either via transfer courses or through taking the courses at SNHU."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eng190",
+          "text": "\"__catalogCourseId\":\"ENG190\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eng190",
+          "text": "Research and Persuasion"
         }
       ],
       "notes": "Any course the catalog lists for CENG.",
@@ -917,7 +1056,14 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "gen-ceng-1"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-eng190"
+      ],
+      "prerequisiteNotes": "Complete ENG130 before taking the SNHU course."
     },
     {
       "id": "gen-cmat",
@@ -1008,7 +1154,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
-        "snhu-catalog-fall-2026-first-year-cornerstone-policy"
+        "snhu-catalog-fall-2026-first-year-cornerstone-policy",
+        "snhu-2026-12-06-course-ids150"
       ],
       "quotes": [
         {
@@ -1038,6 +1185,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-first-year-cornerstone-policy",
           "text": "The remaining 6 credits of Cornerstone Humanities, Social Justice, and Sustainability coursework may be fulfilled with General Education elective credits."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ids150",
+          "text": "\"__catalogCourseId\":\"IDS150\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ids150",
+          "text": "Global Perspectives in Sustainability"
         }
       ],
       "notes": "Any course the catalog lists for CSST. First Year Cornerstone policy: with 12 or more transferable credits, CSST or CSOJ must be a direct equivalent or taken at SNHU; the other Cornerstone Humanities, Social Justice and Sustainability credits may be General Education electives.",
@@ -1146,7 +1301,8 @@
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-ids150"
             ],
             "evidence": "published"
           }
@@ -1307,7 +1463,8 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-phl212"
       ],
       "quotes": [
         {
@@ -1329,6 +1486,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "EDU203</a> <!-- -->-<!-- --> <!-- -->Professional Responsibility and Ethics in Teaching"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-phl212",
+          "text": "\"__catalogCourseId\":\"PHL212\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-phl212",
+          "text": "Introduction to Ethics"
         }
       ],
       "notes": "Any course the catalog lists for EETH.",
@@ -1503,6 +1668,23 @@
         "snhu-cpl-straighterline-oosl-0123@snhu-exact-named-course",
         "snhu-cpl-study-com-sdcm-0142@snhu-exact-named-course",
         "snhu-cpl-study-com-sdcm-0161@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-phl212",
+            "provider": "University",
+            "code": "PHL212",
+            "title": "Introduction to Ethics",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-phl212"
+            ],
+            "evidence": "published"
+          }
+        },
         {
           "inline": {
             "id": "university-phl218",
@@ -1697,22 +1879,6 @@
         },
         {
           "inline": {
-            "id": "university-phl212",
-            "provider": "University",
-            "code": "PHL212",
-            "title": "Introduction to Ethics",
-            "credits": 3,
-            "upper": false,
-            "creditSystem": "semester",
-            "creditOrigin": "institutional",
-            "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
-            ],
-            "evidence": "published"
-          }
-        },
-        {
-          "inline": {
             "id": "university-phl220",
             "provider": "University",
             "code": "PHL220",
@@ -1803,7 +1969,10 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-bs-bad-fall-2026-course-hum215",
+        "snhu-bs-bad-award-sdcm-0055-2026-12-07",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
       ],
       "quotes": [
         {
@@ -1825,9 +1994,29 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "COM125</a> <!-- -->-<!-- --> <!-- -->Dissecting Pop Culture"
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-hum215",
+          "text": "\"__catalogCourseId\":\"HUM215\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-hum215",
+          "text": "Culture and Creativity"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "COM212</a>"
+        },
+        {
+          "sourceId": "snhu-bs-bad-award-sdcm-0055-2026-12-07",
+          "text": "COM212</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+          "text": "Programs will not dictate where General Education courses are completed"
         }
       ],
-      "notes": "Any course the catalog lists for ECCE.",
+      "notes": "SNHU lists COM212 for this Commons area. Its own sections are campus only. This online plan uses the published transfer award or HUM215 at SNHU.",
       "institutionOptions": [
         {
           "code": "HUM215",
@@ -2084,6 +2273,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0055-com212@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-hum215",
@@ -2095,7 +2285,8 @@
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-bs-bad-fall-2026-course-hum215"
             ],
             "evidence": "published"
           }
@@ -2544,7 +2735,10 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-bs-bad-fall-2026-course-his217",
+        "snhu-bs-bad-award-sdcm-0237-2026-12-07",
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
       ],
       "quotes": [
         {
@@ -2566,9 +2760,29 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "HIS220</a> <!-- -->-<!-- --> <!-- -->Modern European History: 1890-Present"
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-his217",
+          "text": "\"__catalogCourseId\":\"HIS217\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-his217",
+          "text": "Diverse Historical Narratives"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "LIT318</a>"
+        },
+        {
+          "sourceId": "snhu-bs-bad-award-sdcm-0237-2026-12-07",
+          "text": "LIT318</a>"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+          "text": "Programs will not dictate where General Education courses are completed"
         }
       ],
-      "notes": "Any course the catalog lists for EHPS.",
+      "notes": "SNHU lists LIT318 for this Commons area. Its own sections are campus only. This online plan uses the published transfer award or HIS217 at SNHU.",
       "institutionOptions": [
         {
           "code": "HIS217",
@@ -2771,6 +2985,7 @@
       ],
       "areaRequirement": true,
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0237-lit318@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-his217",
@@ -2782,7 +2997,8 @@
             "creditSystem": "semester",
             "creditOrigin": "institutional",
             "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-bs-bad-fall-2026-course-his217"
             ],
             "evidence": "published"
           }
@@ -3135,7 +3351,8 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-bs-bad-fall-2026-course-mat142"
       ],
       "quotes": [
         {
@@ -3157,6 +3374,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "BIO101</a> <!-- -->-<!-- --> <!-- -->Principles of Biology"
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-mat142",
+          "text": "\"__catalogCourseId\":\"MAT142\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-mat142",
+          "text": "Precalculus with Limits"
         }
       ],
       "notes": "Any course the catalog lists for ESMF.",
@@ -3555,6 +3780,23 @@
         "snhu-cpl-study-com-sdcm-0015@snhu-exact-named-course",
         "snhu-cpl-study-com-sdcm-0216@snhu-exact-named-course",
         "snhu-cpl-upi-study-upis-0007@snhu-exact-named-course",
+        {
+          "inline": {
+            "id": "university-mat142",
+            "provider": "University",
+            "code": "MAT142",
+            "title": "Precalculus with Limits",
+            "credits": 3,
+            "upper": false,
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "sourceIds": [
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-bs-bad-fall-2026-course-mat142"
+            ],
+            "evidence": "published"
+          }
+        },
         {
           "inline": {
             "id": "university-sci214",
@@ -3989,22 +4231,6 @@
         },
         {
           "inline": {
-            "id": "university-mat142",
-            "provider": "University",
-            "code": "MAT142",
-            "title": "Precalculus with Limits",
-            "credits": 3,
-            "upper": false,
-            "creditSystem": "semester",
-            "creditOrigin": "institutional",
-            "sourceIds": [
-              "snhu-catalog-fall-2026-general-education"
-            ],
-            "evidence": "published"
-          }
-        },
-        {
-          "inline": {
             "id": "university-mat160",
             "provider": "University",
             "code": "MAT160",
@@ -4329,7 +4555,8 @@
       "sourceIds": [
         "snhu-catalog-fall-2026-general-education",
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy"
+        "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
+        "snhu-2026-12-06-course-eco202"
       ],
       "quotes": [
         {
@@ -4347,6 +4574,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-gen-ed-anti-encroachment-policy",
           "text": "A student’s program may dictate the required Cornerstone Mathematics course and any two (2) additional courses in the Exploration section of the General Education program."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eco202",
+          "text": "\"__catalogCourseId\":\"ECO202\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-eco202",
+          "text": "Macroeconomics"
         }
       ],
       "notes": "The Business Administration (BS) program names ECO202 in General Education; the catalog lets a program dictate two Exploration courses, so this course fills one of the two Exploration elective spots.",
@@ -4383,7 +4618,14 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "gen-espe"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-eco202"
+      ],
+      "prerequisiteNotes": "Complete ECO201 before taking the SNHU course."
     },
     {
       "id": "gen-exploration-elective-2",
@@ -4395,7 +4637,13 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-2026-12-06-course-psy108",
+        "snhu-cpl-experience-hkoir_l58",
+        "snhu-cpl-experience-rjeomdfkk",
+        "snhu-cpl-experience-rytz5ag0u",
+        "snhu-cpl-experience-bjsetzwai",
+        "snhu-cpl-experience-hjgt3ighxl"
       ],
       "quotes": [
         {
@@ -4405,26 +4653,86 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "credit(s) from the following type of course(s): <div>EETH, ECCE, EHPS, ESMF, ESPE</div>"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-psy108",
+          "text": "\"__catalogCourseId\":\"PSY108\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-psy108",
+          "text": "Introduction to Psychology"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-general-education",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hkoir_l58",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-rjeomdfkk",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-rytz5ag0u",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-bjsetzwai",
+          "text": "PSY108</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hjgt3ighxl",
+          "text": "PSY108</a>"
         }
       ],
-      "notes": "Exploration electives: 6 credits from any of the five Exploration categories (EETH, ECCE, EHPS, ESMF, ESPE).",
+      "notes": "PSY108 is an ESPE option in the Commons. It fills the additional Exploration slot alongside the required ECO201 and ECO202.",
       "areaRequirement": true,
-      "selectionRequired": true,
       "optionRows": [
         "snhu-cpl-clep-clep-0007@snhu-rule-placement",
-        "snhu-cpl-clep-clep-0020@snhu-rule-placement",
-        "snhu-cpl-sophia-soph-0048@snhu-rule-placement",
+        "snhu-cpl-clep-clep-0020@snhu-business-reviewed-exploration",
+        "snhu-cpl-sophia-soph-0048@snhu-business-reviewed-exploration",
         "snhu-cpl-sophia-soph-0051@snhu-rule-placement",
         "snhu-cpl-sophia-soph-0071@snhu-rule-placement",
-        "snhu-cpl-straighterline-oosl-0027@snhu-rule-placement",
+        "snhu-cpl-straighterline-oosl-0027@snhu-business-reviewed-exploration",
         "snhu-cpl-straighterline-oosl-0035@snhu-rule-placement",
         "snhu-cpl-straighterline-oosl-0063@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0017@snhu-rule-placement",
+        "snhu-cpl-study-com-sdcm-0017@snhu-business-reviewed-exploration",
         "snhu-cpl-study-com-sdcm-0042@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0182@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0187@snhu-rule-placement",
         "snhu-cpl-upi-study-upis-0005@snhu-rule-placement",
-        "snhu-cpl-upi-study-upis-0006@snhu-rule-placement"
+        "snhu-cpl-upi-study-upis-0006@snhu-business-reviewed-exploration",
+        {
+          "inline": {
+            "id": "university-psy108",
+            "provider": "University",
+            "code": "PSY108",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-general-education",
+              "snhu-2026-12-06-course-psy108"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY108",
+          "title": "Introduction to Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-general-education",
+            "snhu-2026-12-06-course-psy108"
+          ]
+        }
       ]
     },
     {
@@ -4437,7 +4745,8 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-general-education"
+        "snhu-catalog-fall-2026-general-education",
+        "snhu-bs-bad-fall-2026-course-ids405"
       ],
       "quotes": [
         {
@@ -4459,6 +4768,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-general-education",
           "text": "BIO360</a> <!-- -->-<!-- --> <!-- -->Global Nutrition: Challenges and Opportunities"
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-ids405",
+          "text": "\"__catalogCourseId\":\"IDS405\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-ids405",
+          "text": "Civic Responsibility for Social Change"
         }
       ],
       "notes": "Any course the catalog lists for CLME.",
@@ -5416,7 +5733,15 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "gen-ceng-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-bs-bad-fall-2026-course-ids405"
+      ],
+      "prerequisiteNotes": "Complete ENG190 before taking the SNHU course. Complete at least 60 credits before taking the SNHU course.",
+      "minimumCompletedCredits": 60
     },
     {
       "id": "acc201",
@@ -5491,7 +5816,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-business-core"
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-2026-12-06-course-acc202"
       ],
       "quotes": [
         {
@@ -5505,6 +5831,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-business-core",
           "text": "ACC202</a> <!-- -->-<!-- --> <!-- -->Managerial Accounting"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-acc202",
+          "text": "\"__catalogCourseId\":\"ACC202\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-acc202",
+          "text": "Managerial Accounting"
         }
       ],
       "institutionOptions": [
@@ -5540,7 +5874,14 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "acc201"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-acc202"
+      ],
+      "prerequisiteNotes": "Complete ACC201 before taking the SNHU course."
     },
     {
       "id": "bus206",
@@ -5617,7 +5958,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-business-core"
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-bs-bad-award-sdcm-0027-2026-12-07"
       ],
       "quotes": [
         {
@@ -5631,6 +5973,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-business-core",
           "text": "BUS210</a> <!-- -->-<!-- --> <!-- -->Managing and Leading in Business"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-business-core",
+          "text": "BUS210</a>"
+        },
+        {
+          "sourceId": "snhu-bs-bad-award-sdcm-0027-2026-12-07",
+          "text": "BUS210</a>"
         }
       ],
       "institutionOptions": [
@@ -5647,6 +5997,7 @@
       "notes": "Required course.",
       "code": "BUS210",
       "optionRows": [
+        "snhu-bs-bad-study-com-sdcm-0027-bus210@snhu-exact-named-course",
         {
           "inline": {
             "id": "university-bus210",
@@ -5676,7 +6027,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-business-core"
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-2026-12-06-course-bus225"
       ],
       "quotes": [
         {
@@ -5690,6 +6042,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-business-core",
           "text": "BUS225</a> <!-- -->-<!-- --> <!-- -->Critical Business Skills for Success"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-bus225",
+          "text": "\"__catalogCourseId\":\"BUS225\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-bus225",
+          "text": "Critical Business Skills for Success"
         }
       ],
       "institutionOptions": [
@@ -5722,7 +6082,14 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-bus225"
+      ],
+      "prerequisiteNotes": "The catalog allows MAT240 concurrently. This plan sequences MAT240 before BUS225."
     },
     {
       "id": "bus400",
@@ -5735,7 +6102,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-business-core"
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-bs-bad-fall-2026-course-bus400"
       ],
       "quotes": [
         {
@@ -5749,6 +6117,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-business-core",
           "text": "BUS400</a> <!-- -->-<!-- --> <!-- -->Driving Business Opportunities"
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-bus400",
+          "text": "\"__catalogCourseId\":\"BUS400\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-bus400",
+          "text": "Driving Business Opportunities"
         }
       ],
       "institutionOptions": [
@@ -5781,7 +6157,22 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "acc201",
+        "acc202",
+        "bus206",
+        "bus210",
+        "bus225",
+        "fin320",
+        "int220",
+        "mkt205",
+        "qso321"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-bs-bad-fall-2026-course-bus400"
+      ],
+      "prerequisiteNotes": "Complete ACC201, ACC202, BUS206, BUS210, BUS225, FIN320, INT220, MKT205, QSO321 before taking the SNHU course."
     },
     {
       "id": "fin320",
@@ -5794,7 +6185,8 @@
       "institutionalOnly": false,
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-business-core"
+        "snhu-catalog-fall-2026-business-core",
+        "snhu-2026-12-06-course-fin320"
       ],
       "quotes": [
         {
@@ -5808,6 +6200,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-business-core",
           "text": "FIN320</a> <!-- -->-<!-- --> <!-- -->Principles of Finance"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-fin320",
+          "text": "\"__catalogCourseId\":\"FIN320\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-fin320",
+          "text": "Principles of Finance"
         }
       ],
       "institutionOptions": [
@@ -5842,7 +6242,16 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "acc201",
+        "gen-exploration-elective-1",
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-fin320"
+      ],
+      "prerequisiteNotes": "Complete ACC201, ECO202, MAT240 before taking the SNHU course."
     },
     {
       "id": "int220",
@@ -6036,7 +6445,8 @@
       "upper": false,
       "institutionalOnly": false,
       "sourceIds": [
-        "snhu-catalog-fall-2026-bs-business-administration"
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-2026-12-06-course-ol215"
       ],
       "quotes": [
         {
@@ -6046,6 +6456,14 @@
         {
           "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
           "text": "OL215</a> <!-- -->-<!-- --> <!-- -->Principles of Management"
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ol215",
+          "text": "\"__catalogCourseId\":\"OL215\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-ol215",
+          "text": "Principles of Management"
         }
       ],
       "institutionOptions": [
@@ -6081,21 +6499,30 @@
             "evidence": "published"
           }
         }
-      ]
+      ],
+      "prerequisites": [
+        "gen-ceng-1",
+        "bus210"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-ol215"
+      ],
+      "prerequisiteNotes": "Complete ENG130, BUS210 before taking the SNHU course."
     },
     {
       "id": "major-elective-1",
-      "title": "Business major elective (ACC, BUS, FIN, MGT, MKT, OL, QSO and other listed prefixes, 100–499), 300–499 · course 1 of 4",
+      "title": "Upper-level business elective · 1 of 4",
       "credits": 3,
       "category": "major",
       "group": "major-electives",
       "subgroup": "major-elective",
       "upper": true,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
-        "snhu-catalog-fall-2026-bs-business-administration"
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-bs-bad-fall-2026-course-qso340",
+        "snhu-cpl-experience-sjjtrrgru"
       ],
       "quotes": [
         {
@@ -6113,27 +6540,73 @@
         {
           "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
           "text": "Maximum of 6 credits in any one prefix."
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-qso340",
+          "text": "\"__catalogCourseId\":\"QSO340\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-qso340",
+          "text": "Project Management"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
+          "text": "<span>QSO,</span>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sjjtrrgru",
+          "text": "QSO340</a>"
         }
       ],
-      "notes": "12 credits from the listed business prefixes (100–499), at least 6 of them at the 300–499 level and at most 6 in any one prefix. This spot is one of the upper-level (300+) credits the rule requires.",
+      "notes": "This route uses QSO340 as a business elective. Choose 12 elective credits from the catalog list, including at least 6 at the 300–499 level and at most 6 in any one prefix.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0013@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0053@snhu-rule-placement"
+        "snhu-cpl-sophia-soph-0013@snhu-business-reviewed-major",
+        "snhu-cpl-study-com-sdcm-0053@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-qso340",
+            "provider": "University",
+            "code": "QSO340",
+            "title": "Project Management",
+            "credits": 3,
+            "upper": true,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-bs-bad-fall-2026-course-qso340"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "QSO340",
+          "title": "Project Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-bs-bad-fall-2026-course-qso340"
+          ]
+        }
       ]
     },
     {
       "id": "major-elective-2",
-      "title": "Business major elective (ACC, BUS, FIN, MGT, MKT, OL, QSO and other listed prefixes, 100–499), 300–499 · course 2 of 4",
+      "title": "Upper-level business elective · 2 of 4",
       "credits": 3,
       "category": "major",
       "group": "major-electives",
       "subgroup": "major-elective",
       "upper": true,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
-        "snhu-catalog-fall-2026-bs-business-administration"
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-2026-12-06-course-acc317",
+        "snhu-cpl-experience-r1hzxp5o1l"
       ],
       "quotes": [
         {
@@ -6151,27 +6624,80 @@
         {
           "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
           "text": "Maximum of 6 credits in any one prefix."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-acc317",
+          "text": "\"__catalogCourseId\":\"ACC317\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-acc317",
+          "text": "Intermediate Accounting I"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
+          "text": "<span>ACC,</span>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-r1hzxp5o1l",
+          "text": "If you already have credit for QSO-321, you cannot receive credit for this course."
         }
       ],
-      "notes": "12 credits from the listed business prefixes (100–499), at least 6 of them at the 300–499 level and at most 6 in any one prefix. This spot is one of the upper-level (300+) credits the rule requires.",
+      "notes": "This route uses ACC317 as a business elective. Choose 12 elective credits from the catalog list, including at least 6 at the 300–499 level and at most 6 in any one prefix.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0086@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0085@snhu-rule-placement"
-      ]
+        "snhu-cpl-sophia-soph-0086@snhu-business-qso-overlap",
+        "snhu-cpl-study-com-sdcm-0085@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-acc317",
+            "provider": "University",
+            "code": "ACC317",
+            "title": "Intermediate Accounting I",
+            "credits": 3,
+            "upper": true,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-acc317"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ACC317",
+          "title": "Intermediate Accounting I",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-acc317"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "acc201"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-acc317"
+      ],
+      "prerequisiteNotes": "Complete ACC201 before taking ACC317 at SNHU."
     },
     {
       "id": "major-elective-3",
-      "title": "Business major elective (ACC, BUS, FIN, MGT, MKT, OL, QSO and other listed prefixes, 100–499) · course 3 of 4",
+      "title": "Business elective · 3 of 4",
       "credits": 3,
       "category": "major",
       "group": "major-electives",
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
-        "snhu-catalog-fall-2026-bs-business-administration"
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-bs-bad-fall-2026-course-qso330",
+        "snhu-cpl-experience-sy1oxcc2j"
       ],
       "quotes": [
         {
@@ -6189,9 +6715,25 @@
         {
           "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
           "text": "Maximum of 6 credits in any one prefix."
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-qso330",
+          "text": "\"__catalogCourseId\":\"QSO330\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-qso330",
+          "text": "Supply Chain Management"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
+          "text": "<span>QSO,</span>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sy1oxcc2j",
+          "text": "QSO330</a>"
         }
       ],
-      "notes": "12 credits from the listed business prefixes (100–499), at least 6 of them at the 300–499 level and at most 6 in any one prefix.",
+      "notes": "This route uses QSO330 as a business elective. Choose 12 elective credits from the catalog list, including at least 6 at the 300–499 level and at most 6 in any one prefix.",
       "optionRows": [
         "snhu-cpl-sophia-soph-0014@snhu-rule-placement",
         "snhu-cpl-sophia-soph-0089@snhu-rule-placement",
@@ -6199,23 +6741,62 @@
         "snhu-cpl-straighterline-oosl-0042@snhu-rule-placement",
         "snhu-cpl-straighterline-oosl-0125@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0026@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0086@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0169@snhu-rule-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0086@snhu-business-reviewed-major",
+        "snhu-cpl-study-com-sdcm-0169@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-qso330",
+            "provider": "University",
+            "code": "QSO330",
+            "title": "Supply Chain Management",
+            "credits": 3,
+            "upper": true,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-bs-bad-fall-2026-course-qso330"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "QSO330",
+          "title": "Supply Chain Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-bs-bad-fall-2026-course-qso330"
+          ]
+        }
+      ],
+      "prerequisites": [
+        "gen-cmat"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-bs-bad-fall-2026-course-qso330"
+      ],
+      "prerequisiteNotes": "Complete MAT240 before taking QSO330 at SNHU."
     },
     {
       "id": "major-elective-4",
-      "title": "Business major elective (ACC, BUS, FIN, MGT, MKT, OL, QSO and other listed prefixes, 100–499) · course 4 of 4",
+      "title": "Business elective · 4 of 4",
       "credits": 3,
       "category": "major",
       "group": "major-electives",
       "subgroup": "major-elective",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "major-elective",
       "sourceIds": [
-        "snhu-catalog-fall-2026-bs-business-administration"
+        "snhu-catalog-fall-2026-bs-business-administration",
+        "snhu-2026-12-06-course-fin250",
+        "snhu-cpl-experience-hkoozvsns",
+        "snhu-cpl-experience-bjrqs0eri",
+        "snhu-cpl-experience-r1515w-au"
       ],
       "quotes": [
         {
@@ -6233,17 +6814,70 @@
         {
           "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
           "text": "Maximum of 6 credits in any one prefix."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-fin250",
+          "text": "\"__catalogCourseId\":\"FIN250\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-fin250",
+          "text": "Personal Financial Planning"
+        },
+        {
+          "sourceId": "snhu-catalog-fall-2026-bs-business-administration",
+          "text": "<span>FIN,</span>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hkoozvsns",
+          "text": "FIN250</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-bjrqs0eri",
+          "text": "FIN250</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-r1515w-au",
+          "text": "FIN250</a>"
         }
       ],
-      "notes": "12 credits from the listed business prefixes (100–499), at least 6 of them at the 300–499 level and at most 6 in any one prefix.",
+      "notes": "This route uses FIN250 as a business elective. Choose 12 elective credits from the catalog list, including at least 6 at the 300–499 level and at most 6 in any one prefix.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0044@snhu-rule-placement",
+        "snhu-cpl-sophia-soph-0044@snhu-business-reviewed-major",
         "snhu-cpl-sophia-soph-0091@snhu-rule-placement",
-        "snhu-cpl-straighterline-oosl-0036@snhu-rule-placement",
+        "snhu-cpl-straighterline-oosl-0036@snhu-business-reviewed-major",
         "snhu-cpl-study-com-sdcm-0009@snhu-rule-placement",
         "snhu-cpl-study-com-sdcm-0024@snhu-rule-placement",
-        "snhu-cpl-study-com-sdcm-0059@snhu-rule-placement",
-        "snhu-cpl-upi-study-upis-0015@snhu-rule-placement"
+        "snhu-cpl-study-com-sdcm-0059@snhu-business-reviewed-major",
+        "snhu-cpl-upi-study-upis-0015@snhu-rule-placement",
+        {
+          "inline": {
+            "id": "university-fin250",
+            "provider": "University",
+            "code": "FIN250",
+            "title": "Personal Financial Planning",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-fin250"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "FIN250",
+          "title": "Personal Financial Planning",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-fin250"
+          ]
+        }
       ]
     },
     {
@@ -6255,11 +6889,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-pol210",
+        "snhu-cpl-experience-sykhe0l0l"
       ],
       "quotes": [
         {
@@ -6269,16 +6904,59 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-pol210",
+          "text": "\"__catalogCourseId\":\"POL210\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-pol210",
+          "text": "American Politics"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sykhe0l0l",
+          "text": "FAS202</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. POL210 is one online option at SNHU.",
       "optionRows": [
         "snhu-cpl-clep-clep-0013@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0029@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0029@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0090@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0033@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0249@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0249@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-pol210",
+            "provider": "University",
+            "code": "POL210",
+            "title": "American Politics",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-pol210"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "POL210",
+          "title": "American Politics",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-pol210"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-2",
@@ -6289,11 +6967,13 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-bs-bad-fall-2026-course-eng220",
+        "snhu-cpl-experience-bkyivaeio",
+        "snhu-cpl-experience-rjwztnptd"
       ],
       "quotes": [
         {
@@ -6303,16 +6983,70 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-eng220",
+          "text": "\"__catalogCourseId\":\"ENG220\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-eng220",
+          "text": "Business Communication"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-bkyivaeio",
+          "text": "ENG220</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-rjwztnptd",
+          "text": "ENG220</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. ENG220 is one online option at SNHU.",
       "optionRows": [
         "snhu-cpl-clep-clep-0021@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0034@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0034@snhu-business-reviewed-free",
         "snhu-cpl-straighterline-oosl-0002@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0052@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0259@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0052@snhu-business-reviewed-free",
+        "snhu-cpl-study-com-sdcm-0259@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-eng220",
+            "provider": "University",
+            "code": "ENG220",
+            "title": "Business Communication",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-bs-bad-fall-2026-course-eng220"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "ENG220",
+          "title": "Business Communication",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-bs-bad-fall-2026-course-eng220"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "gen-ceng-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-bs-bad-fall-2026-course-eng220"
+      ],
+      "prerequisiteNotes": "Complete ENG190 before taking ENG220 at SNHU."
     },
     {
       "id": "free-elective-3",
@@ -6323,11 +7057,13 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-soc112",
+        "snhu-cpl-experience-hyebtwlvu",
+        "snhu-cpl-experience-s1hehw8bbx"
       ],
       "quotes": [
         {
@@ -6337,16 +7073,63 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-soc112",
+          "text": "\"__catalogCourseId\":\"SOC112\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-soc112",
+          "text": "Introduction to Sociology"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hyebtwlvu",
+          "text": "COM343</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-s1hehw8bbx",
+          "text": "IT100</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. SOC112 is one online option at SNHU.",
       "optionRows": [
         "snhu-cpl-sophia-soph-0001@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0043@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0028@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0058@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0012@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0058@snhu-business-reviewed-free",
+        "snhu-cpl-upi-study-upis-0012@snhu-business-reviewed-free",
+        {
+          "inline": {
+            "id": "university-soc112",
+            "provider": "University",
+            "code": "SOC112",
+            "title": "Introduction to Sociology",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-soc112"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "SOC112",
+          "title": "Introduction to Sociology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-soc112"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-4",
@@ -6357,11 +7140,13 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-cyb200",
+        "snhu-cpl-experience-b1h74cgrl",
+        "snhu-cpl-experience-sjcmcntxze"
       ],
       "quotes": [
         {
@@ -6371,16 +7156,63 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-cyb200",
+          "text": "\"__catalogCourseId\":\"CYB200\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-cyb200",
+          "text": "Cybersecurity Foundations"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-b1h74cgrl",
+          "text": "FAS201</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sjcmcntxze",
+          "text": "CYB200</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. CYB200 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0006@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0006@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0047@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0039@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0064@snhu-elective-placement",
-        "snhu-cpl-upi-study-upis-0024@snhu-elective-placement"
-      ]
+        "snhu-cpl-upi-study-upis-0024@snhu-business-reviewed-free",
+        {
+          "inline": {
+            "id": "university-cyb200",
+            "provider": "University",
+            "code": "CYB200",
+            "title": "Cybersecurity Foundations",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-cyb200"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "CYB200",
+          "title": "Cybersecurity Foundations",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-cyb200"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-5",
@@ -6391,11 +7223,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-it202",
+        "snhu-cpl-experience-sjdcjx5n_"
       ],
       "quotes": [
         {
@@ -6405,15 +7238,65 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it202",
+          "text": "\"__catalogCourseId\":\"IT202\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it202",
+          "text": "Computer Operating Systems"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sjdcjx5n_",
+          "text": "IT202</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. IT202 is one online option at SNHU.",
       "optionRows": [
         "snhu-cpl-sophia-soph-0008@snhu-elective-placement",
         "snhu-cpl-sophia-soph-0055@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0044@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0196@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0196@snhu-business-reviewed-free",
+        {
+          "inline": {
+            "id": "university-it202",
+            "provider": "University",
+            "code": "IT202",
+            "title": "Computer Operating Systems",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-it202"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "IT202",
+          "title": "Computer Operating Systems",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-it202"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "free-elective-9"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-it202"
+      ],
+      "prerequisiteNotes": "Complete IT200 before taking IT202 at SNHU."
     },
     {
       "id": "free-elective-6",
@@ -6424,11 +7307,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-mkt265",
+        "snhu-cpl-experience-ryhqualal"
       ],
       "quotes": [
         {
@@ -6438,15 +7322,58 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-mkt265",
+          "text": "\"__catalogCourseId\":\"MKT265\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-mkt265",
+          "text": "Social Media & Marketing Communications"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-ryhqualal",
+          "text": "GRA205</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. MKT265 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0009@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0009@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0059@snhu-elective-placement",
         "snhu-cpl-straighterline-oosl-0052@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0199@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0199@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-mkt265",
+            "provider": "University",
+            "code": "MKT265",
+            "title": "Social Media & Marketing Communications",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-mkt265"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MKT265",
+          "title": "Social Media & Marketing Communications",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-mkt265"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-7",
@@ -6457,11 +7384,13 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-it212",
+        "snhu-cpl-experience-hjssvrer8",
+        "snhu-cpl-experience-rjqgycea8"
       ],
       "quotes": [
         {
@@ -6471,15 +7400,69 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it212",
+          "text": "\"__catalogCourseId\":\"IT212\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it212",
+          "text": "Introduction to Computer Networks"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hjssvrer8",
+          "text": "ENV101</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-rjqgycea8",
+          "text": "ENV101</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. IT212 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0016@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0016@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0062@snhu-elective-placement",
-        "snhu-cpl-straighterline-oosl-0055@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0201@snhu-elective-placement"
-      ]
+        "snhu-cpl-straighterline-oosl-0055@snhu-business-reviewed-free",
+        "snhu-cpl-study-com-sdcm-0201@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-it212",
+            "provider": "University",
+            "code": "IT212",
+            "title": "Introduction to Computer Networks",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-it212"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "IT212",
+          "title": "Introduction to Computer Networks",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-it212"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "free-elective-9"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-2026-12-06-course-it212"
+      ],
+      "prerequisiteNotes": "Complete IT200 before taking IT212 at SNHU."
     },
     {
       "id": "free-elective-8",
@@ -6490,11 +7473,14 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-dad220",
+        "snhu-cpl-experience-r1sgi0xci",
+        "snhu-cpl-experience-skc3ldrdj",
+        "snhu-cpl-experience-sykwhk89o"
       ],
       "quotes": [
         {
@@ -6504,15 +7490,66 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-dad220",
+          "text": "\"__catalogCourseId\":\"DAD220\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-dad220",
+          "text": "Introduction to Structured Database Environments"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-r1sgi0xci",
+          "text": "HIS113</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-skc3ldrdj",
+          "text": "PHL111</a>"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-sykwhk89o",
+          "text": "DAD220</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. DAD220 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0022@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0065@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0022@snhu-business-reviewed-free",
+        "snhu-cpl-sophia-soph-0065@snhu-business-reviewed-free",
         "snhu-cpl-straighterline-oosl-0108@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0212@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0212@snhu-business-reviewed-free",
+        {
+          "inline": {
+            "id": "university-dad220",
+            "provider": "University",
+            "code": "DAD220",
+            "title": "Introduction to Structured Database Environments",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-dad220"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "DAD220",
+          "title": "Introduction to Structured Database Environments",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-dad220"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-9",
@@ -6523,11 +7560,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-it200",
+        "snhu-cpl-experience-hjdsb0e0l"
       ],
       "quotes": [
         {
@@ -6537,15 +7575,58 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it200",
+          "text": "\"__catalogCourseId\":\"IT200\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-it200",
+          "text": "Fundamentals of Information Technology"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hjdsb0e0l",
+          "text": "IT200</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. IT200 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0023@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0023@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0073@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0001@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0213@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0213@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-it200",
+            "provider": "University",
+            "code": "IT200",
+            "title": "Fundamentals of Information Technology",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-it200"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "IT200",
+          "title": "Fundamentals of Information Technology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-it200"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     },
     {
       "id": "free-elective-10",
@@ -6556,11 +7637,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-bs-bad-fall-2026-course-psy211",
+        "snhu-cpl-experience-byuwonmdp"
       ],
       "quotes": [
         {
@@ -6570,15 +7652,65 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-psy211",
+          "text": "\"__catalogCourseId\":\"PSY211\""
+        },
+        {
+          "sourceId": "snhu-bs-bad-fall-2026-course-psy211",
+          "text": "Lifespan Development"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-byuwonmdp",
+          "text": "PSY211</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. PSY211 is one online option at SNHU.",
       "optionRows": [
         "snhu-cpl-sophia-soph-0024@snhu-elective-placement",
-        "snhu-cpl-sophia-soph-0078@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0078@snhu-business-reviewed-free",
         "snhu-cpl-study-com-sdcm-0013@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0218@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0218@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-psy211",
+            "provider": "University",
+            "code": "PSY211",
+            "title": "Lifespan Development",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-bs-bad-fall-2026-course-psy211"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "PSY211",
+          "title": "Lifespan Development",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-bs-bad-fall-2026-course-psy211"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true,
+      "prerequisites": [
+        "gen-exploration-elective-2"
+      ],
+      "prerequisiteSourceIds": [
+        "snhu-bs-bad-fall-2026-course-psy211"
+      ],
+      "prerequisiteNotes": "Complete PSY108 before taking PSY211 at SNHU."
     },
     {
       "id": "free-elective-11",
@@ -6589,11 +7721,12 @@
       "subgroup": "free-electives",
       "upper": false,
       "institutionalOnly": false,
-      "selectionRequired": true,
       "allocationOf": "free-electives",
       "sourceIds": [
         "snhu-catalog-fall-2026-bs-business-administration",
-        "snhu-catalog-fall-2026-transfer-credit-policy"
+        "snhu-catalog-fall-2026-transfer-credit-policy",
+        "snhu-2026-12-06-course-mat126",
+        "snhu-cpl-experience-hklmi0gal"
       ],
       "quotes": [
         {
@@ -6603,15 +7736,58 @@
         {
           "sourceId": "snhu-catalog-fall-2026-transfer-credit-policy",
           "text": "Regardless of the total number of transfer credits awarded, students must meet minimum degree, program and institutional credit requirements, as appropriate."
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-mat126",
+          "text": "\"__catalogCourseId\":\"MAT126\""
+        },
+        {
+          "sourceId": "snhu-2026-12-06-course-mat126",
+          "text": "Mathematical Reasoning for Modern Problem-Solving"
+        },
+        {
+          "sourceId": "snhu-cpl-experience-hklmi0gal",
+          "text": "HIS114</a>"
         }
       ],
-      "notes": "Free electives (33 credits): any college-level credit SNHU accepts.",
+      "notes": "Choose a course that earns new credit. MAT126 is one online option at SNHU.",
       "optionRows": [
-        "snhu-cpl-sophia-soph-0025@snhu-elective-placement",
+        "snhu-cpl-sophia-soph-0025@snhu-business-reviewed-free",
         "snhu-cpl-sophia-soph-0084@snhu-elective-placement",
         "snhu-cpl-study-com-sdcm-0028@snhu-elective-placement",
-        "snhu-cpl-study-com-sdcm-0220@snhu-elective-placement"
-      ]
+        "snhu-cpl-study-com-sdcm-0220@snhu-elective-placement",
+        {
+          "inline": {
+            "id": "university-mat126",
+            "provider": "University",
+            "code": "MAT126",
+            "title": "Mathematical Reasoning for Modern Problem-Solving",
+            "credits": 3,
+            "upper": false,
+            "sourceIds": [
+              "snhu-catalog-fall-2026-bs-business-administration",
+              "snhu-2026-12-06-course-mat126"
+            ],
+            "creditSystem": "semester",
+            "creditOrigin": "institutional",
+            "evidence": "published"
+          }
+        }
+      ],
+      "institutionOptions": [
+        {
+          "code": "MAT126",
+          "title": "Mathematical Reasoning for Modern Problem-Solving",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "snhu-catalog-fall-2026-bs-business-administration",
+            "snhu-2026-12-06-course-mat126"
+          ]
+        }
+      ],
+      "freeElective": true,
+      "excludeAlreadyUsed": true
     }
   ]
 }

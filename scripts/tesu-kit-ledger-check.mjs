@@ -4,6 +4,7 @@
  * declared route, the same academic model fields, the same requirements (outside options are the kit's equivalency
  * table, and the registry's selectionRequired:false bookkeeping is ignored) and every named option the importer created. */
 import assert from 'node:assert/strict';
+import {assertHumanCultures,humanCulturesFields} from './tesu-human-cultures.mjs';
 import {applyTESUProviderReview} from './tesu-provider-review.mjs';
 import {applyTESUUPIProviderDefaults} from './tesu-upi-defaults.mjs';
 import {reviewedTESUCatalogIdentity,reviewedTESUTuitionComparison} from './tesu-source-parity.mjs';
@@ -21,6 +22,10 @@ export function assertKitLedger(published,built,label){
   // facts. Compare against its exact current source-bound metadata; do not
   // discard this field or refresh the academic snapshot to make parity pass.
   const kit=published.models[0],reviewed=applyTESUUPIProviderDefaults(applyTESUProviderReview(structuredClone(built.models[0])));
+  // Add only the separately reviewed category metadata to the archived facts.
+  // The original featured course, requirement identity and credit values must still match.
+  assertHumanCultures(kit);
+  for(const row of reviewed.requirements)Object.assign(row,humanCulturesFields(reviewed.id,row));
   reviewed.catalogIdentity=reviewedTESUCatalogIdentity(kit,reviewed.catalogIdentity);
   if(reviewed.catalogIdentity.sourceId)reviewed.sourceIds=[...new Set([...(reviewed.sourceIds||[]),reviewed.catalogIdentity.sourceId])];
   reviewed.tuitionComparison=reviewedTESUTuitionComparison(kit,reviewed.tuitionComparison,built.models[0].sources);

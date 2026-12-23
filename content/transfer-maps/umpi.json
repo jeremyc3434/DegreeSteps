@@ -1,0 +1,1802 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "umpi",
+  "schoolName": "University of Maine at Presque Isle",
+  "creditSystem": "semester",
+  "latestCheckedOn": "2026-12-19",
+  "pathwayKitDir": "content/pathway-kits/umpi",
+  "stats": {
+    "publishedPlanCount": 7,
+    "equivalencyCount": 37,
+    "genEdCourseCount": 17,
+    "providers": {
+      "CLEP": 13,
+      "Sophia": 15,
+      "Study.com": 9
+    }
+  },
+  "policiesByLevel": {
+    "bachelor": {
+      "planCount": 6,
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": null
+    },
+    "master": {
+      "planCount": 1,
+      "totalCredits": 36,
+      "externalMaxCredits": 6,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "subscription",
+      "amount": 1800,
+      "period": "8 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.umpi.edu/yourpace/tuition/",
+      "checkedOn": "2026-12-19",
+      "assumptions": null,
+      "levels": [
+        "bachelor"
+      ]
+    },
+    {
+      "model": "subscription",
+      "amount": 2450,
+      "period": "8 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+      "checkedOn": "2026-11-25",
+      "assumptions": null,
+      "levels": [
+        "master"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=654",
+      "title": "UMPI Spring 2027 catalog: Academic and University Policies, residency requirements",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "title": "UMPI Spring 2027 catalog: Transfer Credit, Sophia and Study.com equivalencies, alternative-credit placement",
+      "checked": null,
+      "roles": [
+        "transfer-equivalency",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=684",
+      "title": "UMPI Spring 2027 catalog: YourPace undergraduate program offerings",
+      "checked": null,
+      "roles": [
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2056",
+      "title": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2057",
+      "title": "UMPI Spring 2027 catalog: General Education Curriculum",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "general-education"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2065",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2066",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2067",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2096",
+      "title": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://catalog.umpi.edu/preview_program.php?catoid=13&poid=2157",
+      "title": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+      "title": "shared-sophia--gcu-soph-0015-provider-syllabus-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+      "title": "Sophia BUSI1020 current syllabus (course code, ACE ID and semester-hour recommendation)",
+      "checked": "2026-11-20",
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+      "title": "Sophia Public Speaking provider-linked current syllabus",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-exams/human-growth-development",
+      "title": "College Board CLEP: Human Growth and Development",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-exams/introductory-psychology",
+      "title": "College Board CLEP: Introductory Psychology",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://mainestreetcs.maine.edu/psc/CSPRDG/EMPLOYEE/SA/c/UM_SA.UM_TRNSFER_GUEST.GBL",
+      "title": "University of Maine System public transfer equivalency table: Credly/ACE to UMPI",
+      "checked": null,
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://mycampus.maine.edu/c/document_library/get_file?groupId=223854&uuid=5b90d446-d584-4906-86df-7d04f6799581",
+      "title": "UMPI CLEP tests, course equivalencies and passing scores",
+      "checked": null,
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://study.com/academy/course/algebra.html",
+      "title": "Math 101: College Algebra — current provider identity and original semester credits",
+      "checked": null,
+      "roles": [
+        "current-offering",
+        "provider-identity",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://study.com/academy/course/american-government-course.html",
+      "title": "Political Science 102: American Government — independent current identity and original semester credits",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://study.com/academy/course/college-composition-writing-course.html",
+      "title": "English 104: College Composition I — current provider identity and original semester credits",
+      "checked": null,
+      "roles": [
+        "current-offering",
+        "provider-identity",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://study.com/academy/course/english-105-college-composition-ii.html",
+      "title": "English 105: College Composition II — current provider identity and original semester credits",
+      "checked": null,
+      "roles": [
+        "current-offering",
+        "provider-identity",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://study.com/academy/course/psychology-101.html",
+      "title": "Psychology 101: Intro to Psychology — independent current identity and original semester credits",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://umpi.sophia.org/",
+      "title": "Sophia partner page: courses that transfer to University of Maine at Presque Isle",
+      "checked": null,
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=217562ba-ba8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0020 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2f374655-2e6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0029 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "shared-sophia--gcu-soph-0030-ace-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=4080180c-2a6f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0039 current version 2 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5bbeeb4c-bd8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0026 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=5f4a3709-bb8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0021 current version 5 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=61fa54d6-316f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0011 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7e05044c-bf8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0041 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+      "title": "shared-sophia--gcu-soph-0015-ace-2026-11-19",
+      "checked": null,
+      "roles": [
+        "provider-identity"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=9eaf95a3-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0009 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=af5ab92d-326f-ed11-9562-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0013 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=cf707f82-fb8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0007 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=d528b66d-bc8f-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0025 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fc6c7a29-fc8e-ee11-8179-00224805f697&oid=e9089b28-9016-e811-810f-5065f38bf0e1&org=College+Board%27s+College-Level+Examination+Program+%28CLEP%29",
+      "title": "ACE CLEP-0008 current version 4 original exam recommendation",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period",
+        "source-credit-recommendation"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE SOPH-0024 version 5 exact source identity and recommendation period",
+      "checked": null,
+      "roles": [
+        "provider-identity",
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=e9089b28-9016-e811-810f-5065f38bf0e1",
+      "title": "ACE current active College Board CLEP exam recommendations",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+      "title": "shared-sophia--sophia-ace-composition-i-period-2026-11-19",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+      "title": "shared-sophia--sophia-ace-current-organization-2026-11-19",
+      "checked": null,
+      "roles": [
+        "recommendation-period"
+      ]
+    },
+    {
+      "url": "https://www.liberty.edu/registrar/wp-content/uploads/sites/119/CLEP-Transfer-Equivalency-Guide-Finalized-8.25.25-1.pdf",
+      "title": "Liberty CLEP Transfer Equivalency Guide, updated August 25, 2025",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://www.maine.edu/board-of-trustees/wp-content/uploads/sites/12/2019/11/MtgMat-ASA-103019-rev102519.pdf#pages=129",
+      "title": "University of Maine System Board academic affairs materials: UMPI MAOL proposal, October 2019",
+      "checked": null,
+      "roles": [
+        "curriculum-credit-quantity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/academics/academic-maps/maol/",
+      "title": "UMPI current official Master of Arts in Organizational Leadership academic map",
+      "checked": null,
+      "roles": [
+        "curriculum",
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "title": "UMPI Credit for Prior Learning options and bachelor limits",
+      "checked": null,
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/academics/general-education-curriculum/",
+      "title": "UMPI General Education Curriculum transition for 2026–2027",
+      "checked": null,
+      "roles": [
+        "general-education"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/offices/student-records/clep/",
+      "title": "UMPI CLEP testing page and selected-exam policy",
+      "checked": null,
+      "roles": [
+        "transfer-equivalency",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/offices/student-records/transfer-credits/",
+      "title": "UMPI transfer credit policies",
+      "checked": null,
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/accounting/",
+      "title": "UMPI YourPace Accounting program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/criminal-justice/",
+      "title": "UMPI YourPace Criminal Justice program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/leadership/",
+      "title": "UMPI YourPace Leadership program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/marketing/",
+      "title": "UMPI YourPace Marketing program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/organizational-leadership/",
+      "title": "UMPI current YourPace Master of Arts in Organizational Leadership program, admissions, graduate transfer policy and pricing",
+      "checked": null,
+      "roles": [
+        "admissions",
+        "pace",
+        "pricing",
+        "program-identity",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/project-management/",
+      "title": "UMPI YourPace Project Management program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/psychology/",
+      "title": "UMPI YourPace Psychology program page",
+      "checked": null,
+      "roles": [
+        "pace",
+        "program-identity"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "UMPI current YourPace FAQ: graduate degree total, session length and assessment proficiency",
+      "checked": null,
+      "roles": [
+        "assessment-policy",
+        "curriculum-total",
+        "pace"
+      ]
+    },
+    {
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "title": "UMPI YourPace tuition 2026–2027",
+      "checked": null,
+      "roles": [
+        "pricing"
+      ]
+    }
+  ],
+  "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": "BIO 203",
+        "title": "Human Health, Immunity, and the Microbiome",
+        "credits": 4,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG 101",
+        "title": "College Composition",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0041",
+            "title": "College Composition Modular",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0015",
+            "title": "English Composition I",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0057",
+            "title": "English 104: College Composition I",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ENG 121",
+        "title": "College Composition II",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0030",
+            "title": "English Composition II",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0049",
+            "title": "Workplace Writing II",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0089",
+            "title": "English 105: College Composition II",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ENG 151",
+        "title": "Introduction to Literature",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0011",
+            "title": "Analyzing and Interpreting Literature",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0088",
+            "title": "Analyzing and Interpreting Literature",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "ENG 211",
+        "title": "Introduction to Creative Writing",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MCS 240",
+        "title": "Media and the Environment",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PHI 151",
+        "title": "Introduction to Philosophy",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "SOC 100",
+        "title": "Introduction to Sociology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0026",
+            "title": "Introductory Sociology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0051",
+            "title": "Introduction to Sociology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0048",
+            "title": "Intro to Sociology",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "UNV 101",
+        "title": "University Experience",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 6,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "BUS 210",
+        "title": "Organizational Communication",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MAT 201",
+        "title": "Probability and Statistics I",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0005",
+            "title": "Introduction to Statistics",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "PSY 100",
+        "title": "General Psychology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 5,
+        "coverageRatio": 0.83,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management",
+          "curriculum-umpi-ba-criminal-justice"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0020",
+            "title": "Introductory Psychology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0048",
+            "title": "Introduction to Psychology",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0017",
+            "title": "Psychology 101: Intro to Psychology",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "BUS 207",
+        "title": "Macro and Micro Economics",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 4,
+        "coverageRatio": 0.67,
+        "sourcePlans": [
+          "curriculum-umpi-ba-business-accounting",
+          "curriculum-umpi-ba-business-leadership",
+          "curriculum-umpi-ba-business-marketing",
+          "curriculum-umpi-ba-business-project-management"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "HTY 115",
+        "title": "World Civilization I",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 2,
+        "coverageRatio": 0.33,
+        "sourcePlans": [
+          "curriculum-umpi-ba-criminal-justice",
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ART 235",
+        "title": "Digital Media Production",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MAT 117",
+        "title": "College Algebra",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0013",
+            "title": "College Algebra",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0001",
+            "title": "College Algebra",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0013",
+            "title": "Math 101: College Algebra",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      },
+      {
+        "code": "POS 101",
+        "title": "American Government",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 0.17,
+        "sourcePlans": [
+          "curriculum-umpi-ba-psychology"
+        ],
+        "verifiedOptions": [
+          {
+            "provider": "CLEP",
+            "code": "CLEP-0007",
+            "title": "American Government",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Sophia",
+            "code": "SOPH-0071",
+            "title": "U.S. Government",
+            "credits": 3,
+            "evidence": "published"
+          },
+          {
+            "provider": "Study.com",
+            "code": "SDCM-0042",
+            "title": "Political Science 102: American Government",
+            "credits": 3,
+            "evidence": "published"
+          }
+        ]
+      }
+    ],
+    "master": []
+  },
+  "equivalencies": [
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0007",
+      "providerTitle": "American Government",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · POS 101",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0007",
+      "providerTitle": "American Government",
+      "credits": 3,
+      "receivingCode": "POS 101",
+      "receivingTitle": "American Government",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0007-pos-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0008",
+      "providerTitle": "History of the United States I: Early Colonization to 1877",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · HTY 161",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0009",
+      "providerTitle": "History of the United States II: 1865 to the Present",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · HTY 162",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0011",
+      "providerTitle": "Analyzing and Interpreting Literature",
+      "credits": 3,
+      "receivingCode": "ENG 151",
+      "receivingTitle": "Introduction to Literature",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0011-eng-151",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0013",
+      "providerTitle": "College Algebra",
+      "credits": 3,
+      "receivingCode": "MAT 117",
+      "receivingTitle": "College Algebra",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0013-mat-117",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0020",
+      "providerTitle": "Introductory Psychology",
+      "credits": 3,
+      "receivingCode": "PSY 100",
+      "receivingTitle": "General Psychology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0020-psy-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0021",
+      "providerTitle": "Human Growth and Development",
+      "credits": 3,
+      "receivingCode": "PSY 205",
+      "receivingTitle": "Lifespan Development",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0021-psy-205",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0025",
+      "providerTitle": "Introductory Business Law",
+      "credits": 3,
+      "receivingCode": "BUS 350",
+      "receivingTitle": "Business Law I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0025-bus-350",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0026",
+      "providerTitle": "Introductory Sociology",
+      "credits": 3,
+      "receivingCode": "SOC 100",
+      "receivingTitle": "Introduction to Sociology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0026-soc-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0029",
+      "providerTitle": "Principles of Marketing",
+      "credits": 3,
+      "receivingCode": "BUS 330",
+      "receivingTitle": "Marketing Management",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0029-bus-330",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0039",
+      "providerTitle": "Financial Accounting",
+      "credits": 3,
+      "receivingCode": "BUS 150",
+      "receivingTitle": "Introduction to Financial Accounting",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0039-bus-150",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management"
+      ]
+    },
+    {
+      "provider": "CLEP",
+      "providerCode": "CLEP-0041",
+      "providerTitle": "College Composition Modular",
+      "credits": 3,
+      "receivingCode": "ENG 101",
+      "receivingTitle": "College Composition",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-clep-0041-eng-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0001",
+      "providerTitle": "College Algebra",
+      "credits": 3,
+      "receivingCode": "MAT 117",
+      "receivingTitle": "College Algebra",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/college-algebra/",
+      "kitEquivalencyId": "umpi-sophia-soph-0001-mat-117",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0005",
+      "providerTitle": "Introduction to Statistics",
+      "credits": 3,
+      "receivingCode": "MAT 201",
+      "receivingTitle": "Probability and Statistics I",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/math/introduction-to-statistics/",
+      "kitEquivalencyId": "umpi-sophia-soph-0005-mat-201",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0015",
+      "providerTitle": "English Composition I",
+      "credits": 3,
+      "receivingCode": "ENG 101",
+      "receivingTitle": "College Composition",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-i/",
+      "kitEquivalencyId": "umpi-sophia-soph-0015-eng-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0020",
+      "providerTitle": "Introduction to Ethics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · PHI 152",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/humanities/introduction-to-ethics/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0022",
+      "providerTitle": "U.S. History I",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · HTY 161",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/us-history-i/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0024",
+      "providerTitle": "Public Speaking",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · GEO 100",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/public-speaking/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0025",
+      "providerTitle": "U.S. History II",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · HTY 162",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/us-history-ii/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0030",
+      "providerTitle": "English Composition II",
+      "credits": 3,
+      "receivingCode": "ENG 121",
+      "receivingTitle": "College Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/english-and-communication/english-composition-ii/",
+      "kitEquivalencyId": "umpi-sophia-soph-0030-eng-121",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0048",
+      "providerTitle": "Introduction to Psychology",
+      "credits": 3,
+      "receivingCode": "PSY 100",
+      "receivingTitle": "General Psychology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-psychology/",
+      "kitEquivalencyId": "umpi-sophia-soph-0048-psy-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0049",
+      "providerTitle": "Workplace Writing II",
+      "credits": 3,
+      "receivingCode": "ENG 121",
+      "receivingTitle": "College Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/career-success/workplace-writing-ii/",
+      "kitEquivalencyId": "umpi-sophia-soph-0049-eng-121",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0051",
+      "providerTitle": "Introduction to Sociology",
+      "credits": 3,
+      "receivingCode": "SOC 100",
+      "receivingTitle": "Introduction to Sociology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/social-science/introduction-to-sociology/",
+      "kitEquivalencyId": "umpi-sophia-soph-0051-soc-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0071",
+      "providerTitle": "U.S. Government",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · POS 101",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0071",
+      "providerTitle": "U.S. Government",
+      "credits": 3,
+      "receivingCode": "POS 101",
+      "receivingTitle": "American Government",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-sophia-soph-0071-pos-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0076",
+      "providerTitle": "Business Ethics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · GEO 101",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-ethics/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Sophia",
+      "providerCode": "SOPH-0076",
+      "providerTitle": "Business Ethics",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · HTY 115",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://www.sophia.org/online-courses/business/business-ethics/",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0013",
+      "providerTitle": "Math 101: College Algebra",
+      "credits": 3,
+      "receivingCode": "MAT 117",
+      "receivingTitle": "College Algebra",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/algebra.html",
+      "kitEquivalencyId": "umpi-study-sdcm-0013-mat-117",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0017",
+      "providerTitle": "Psychology 101: Intro to Psychology",
+      "credits": 3,
+      "receivingCode": "PSY 100",
+      "receivingTitle": "General Psychology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/psychology-101.html",
+      "kitEquivalencyId": "umpi-study-sdcm-0017-psy-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0042",
+      "providerTitle": "Political Science 102: American Government",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · POS 101",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/american-government-course.html",
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0042",
+      "providerTitle": "Political Science 102: American Government",
+      "credits": 3,
+      "receivingCode": "POS 101",
+      "receivingTitle": "American Government",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/american-government-course.html",
+      "kitEquivalencyId": "umpi-study-sdcm-0042-pos-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0048",
+      "providerTitle": "Intro to Sociology",
+      "credits": 3,
+      "receivingCode": "SOC 100",
+      "receivingTitle": "Introduction to Sociology",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-study-sdcm-0048-soc-100",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0057",
+      "providerTitle": "English 104: College Composition I",
+      "credits": 3,
+      "receivingCode": "ENG 101",
+      "receivingTitle": "College Composition",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/college-composition-writing-course.html",
+      "kitEquivalencyId": "umpi-study-sdcm-0057-eng-101",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0064",
+      "providerTitle": "Quantitative Literacy",
+      "credits": 3,
+      "receivingCode": null,
+      "receivingTitle": "General elective · MAT 104",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": null,
+      "sourcePlans": [
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0088",
+      "providerTitle": "Analyzing and Interpreting Literature",
+      "credits": 3,
+      "receivingCode": "ENG 151",
+      "receivingTitle": "Introduction to Literature",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": null,
+      "kitEquivalencyId": "umpi-study-sdcm-0088-eng-151",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    },
+    {
+      "provider": "Study.com",
+      "providerCode": "SDCM-0089",
+      "providerTitle": "English 105: College Composition II",
+      "credits": 3,
+      "receivingCode": "ENG 121",
+      "receivingTitle": "College Composition II",
+      "evidence": "published",
+      "creditOrigin": "alternative",
+      "url": "https://study.com/academy/course/english-105-college-composition-ii.html",
+      "kitEquivalencyId": "umpi-study-sdcm-0089-eng-121",
+      "sourcePlans": [
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-criminal-justice",
+        "curriculum-umpi-ba-psychology"
+      ]
+    }
+  ],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-umpi-ba-business-accounting",
+      "routeIds": [
+        "umpi-ba-business-accounting",
+        "umpi-catalog-c2765b1320787fe2"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Accounting Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-leadership",
+      "routeIds": [
+        "umpi-ba-business-leadership",
+        "umpi-catalog-a0b9644535a60c98"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Leadership Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-marketing",
+      "routeIds": [
+        "umpi-ba-business-marketing",
+        "umpi-catalog-3412db1a978fcbe9"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Marketing Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-business-project-management",
+      "routeIds": [
+        "umpi-ba-business-project-management",
+        "umpi-baba-project-management",
+        "umpi-catalog-81b5d80948802726"
+      ],
+      "title": "Bachelor of Arts in Business Administration — Project Management Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-criminal-justice",
+      "routeIds": [
+        "umpi-ba-criminal-justice",
+        "umpi-catalog-2b068b8651593c4e"
+      ],
+      "title": "Bachelor of Arts in Criminal Justice",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Criminal Justice, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-ba-psychology",
+      "routeIds": [
+        "umpi-ba-psychology",
+        "umpi-catalog-2046f1498dc61ddd"
+      ],
+      "title": "Bachelor of Arts in Psychology — General Concentration",
+      "level": "bachelor",
+      "totalCredits": 120,
+      "externalMaxCredits": 90,
+      "alternativeMaxCredits": 90,
+      "institutionMinCredits": 30,
+      "catalog": "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+      "checkedOn": "2026-12-19"
+    },
+    {
+      "modelId": "curriculum-umpi-maol-yourpace",
+      "routeIds": [
+        "umpi-catalog-22746d64f0509cd3",
+        "umpi-maol"
+      ],
+      "title": "Master of Arts in Organizational Leadership (MAOL) — YourPace",
+      "level": "master",
+      "totalCredits": 36,
+      "externalMaxCredits": 6,
+      "alternativeMaxCredits": null,
+      "institutionMinCredits": 30,
+      "catalog": "Current official MAOL academic map (reviewed 2026-11-25)",
+      "checkedOn": "2026-12-19"
+    }
+  ]
+}

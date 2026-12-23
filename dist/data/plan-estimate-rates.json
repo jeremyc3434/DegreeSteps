@@ -2616,6 +2616,14 @@
       "quotes": [
         "The test fee is $100 per exam. This fee does not include any administrative costs the testing site may require."
       ]
+    },
+    {
+      "id": "umpi-yourpace-undergrad-tuition-2026-12-19",
+      "title": "UMPI YourPace undergraduate tuition 2026–2027: $1,800 per eight-week session",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "checkedOn": "2026-12-19",
+      "capture": "content/source-captures/umpi-batch9-2026-12-19/036c8718b2baa84d.txt",
+      "sha256": "036c8718b2baa84ddc308cadb6ea1e3996b5a69f5f07e0a63a30c53c21450d5a"
     }
   ],
   "providers": [
@@ -3147,7 +3155,15 @@
         "curriculum-liberty-psychology-bs-online",
         "curriculum-liberty-history-bs-online",
         "curriculum-liberty-human-services-bs-online",
-        "curriculum-liberty-psychology-addictions-online"
+        "curriculum-liberty-psychology-addictions-online",
+        "curriculum-liberty-criminal-justice-homeland-security-bs-online",
+        "curriculum-liberty-information-systems-bs-online",
+        "curriculum-liberty-interdisciplinary-studies-bs-online",
+        "curriculum-liberty-paralegal-studies-bs-online",
+        "curriculum-liberty-political-science-bs-online",
+        "curriculum-liberty-business-marketing-analytics-bs-online",
+        "curriculum-liberty-business-finance-bs-online",
+        "curriculum-liberty-business-hrm-bs-online"
       ],
       "school": "Liberty University",
       "modality": "online",
@@ -3550,7 +3566,14 @@
         "curriculum-excelsior-bs-business-no-concentration",
         "curriculum-excelsior-bs-psychology",
         "curriculum-excelsior-bs-liberal-arts-no-concentration",
-        "curriculum-excelsior-bs-criminal-justice-no-concentration"
+        "curriculum-excelsior-bs-criminal-justice-no-concentration",
+        "curriculum-excelsior-bps-business-and-management",
+        "curriculum-excelsior-bs-national-security-no-concentration",
+        "curriculum-excelsior-bs-health-sciences-no-concentration",
+        "curriculum-excelsior-bs-business-accounting",
+        "curriculum-excelsior-bs-business-finance",
+        "curriculum-excelsior-bs-business-human-resources-management",
+        "curriculum-excelsior-bs-business-marketing"
       ],
       "school": "Excelsior University",
       "modality": "online",
@@ -5238,6 +5261,64 @@
       ]
     },
     {
+      "id": "umpi-yourpace-undergrad-current-2026-12-19",
+      "modelIds": [
+        "curriculum-umpi-ba-business-leadership",
+        "curriculum-umpi-ba-business-project-management",
+        "curriculum-umpi-ba-business-accounting",
+        "curriculum-umpi-ba-business-marketing",
+        "curriculum-umpi-ba-psychology",
+        "curriculum-umpi-ba-criminal-justice"
+      ],
+      "school": "University of Maine at Presque Isle",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027",
+        "UMPI Spring 2027 catalog: Business Administration, Leadership Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Project Management Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Accounting Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Business Administration, Marketing Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Psychology, General Concentration, B.A.",
+        "UMPI Spring 2027 catalog: Criminal Justice, B.A."
+      ],
+      "tuition": {
+        "type": "paid-term",
+        "termRate": 1800,
+        "defaultBeforeTerms": 6,
+        "defaultAfterTerms": 6
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 0,
+      "feeBreakdown": [
+        {
+          "label": "Application fee (published as no additional textbook costs)",
+          "amount": 0,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 3,
+        "max": 36,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "8-week YourPace session",
+      "termMonths": null,
+      "termWeeks": 8,
+      "sourceIds": [
+        "umpi-yourpace-undergrad-tuition-2026-12-19"
+      ],
+      "missing": [
+        "External transcript or international credential-evaluation charges, when applicable."
+      ],
+      "notes": [
+        "Academic year 2026–2027 undergraduate YourPace tuition is $1,800 per eight-week session. This is a session rate, not a guaranteed degree total.",
+        "The $10,200 promotional sentence is not used as a six-session completion promise."
+      ]
+    },
+    {
       "id": "wgu-mba-business-administration-current-2026-11-26",
       "modelIds": [
         "curriculum-wgu-catalog-b2a8a37d4fbedabd"
@@ -6426,7 +6507,21 @@
         "curriculum-snhu-bs-information-technologies",
         "curriculum-snhu-bs-healthcare-administration",
         "curriculum-snhu-bs-criminal-justice",
-        "curriculum-snhu-bs-sport-management"
+        "curriculum-snhu-bs-sport-management",
+        "curriculum-snhu-bs-accounting",
+        "curriculum-snhu-bs-finance",
+        "curriculum-snhu-bs-marketing",
+        "curriculum-snhu-bs-human-resource-management",
+        "curriculum-snhu-bs-operations-management",
+        "curriculum-snhu-bs-cybersecurity",
+        "curriculum-snhu-bs-computer-science",
+        "curriculum-snhu-bs-data-analytics",
+        "curriculum-snhu-ba-communication",
+        "curriculum-snhu-ba-english",
+        "curriculum-snhu-ba-human-services",
+        "curriculum-snhu-ba-sociology",
+        "curriculum-snhu-ba-history",
+        "curriculum-snhu-bs-health-sciences"
       ],
       "school": "Southern New Hampshire University",
       "modality": "online",
@@ -7143,7 +7238,13 @@
         "curriculum-purdue-global-bs-business-administration",
         "curriculum-purdue-global-bs-human-resource-management",
         "curriculum-purdue-global-bs-organizational-management",
-        "curriculum-purdue-global-bs-communication"
+        "curriculum-purdue-global-bs-communication",
+        "curriculum-purdue-global-bs-sustainability",
+        "curriculum-purdue-global-bs-professional-studies",
+        "curriculum-purdue-global-bs-health-care-administration",
+        "curriculum-purdue-global-bs-aviation-management",
+        "curriculum-purdue-global-bs-accounting-and-analytics",
+        "curriculum-purdue-global-bs-cybersecurity"
       ],
       "school": "Purdue University Global",
       "modality": "online",

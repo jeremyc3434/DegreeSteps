@@ -20,9 +20,21 @@ test('the five exact current family deltas author deterministically and preserve
   const expected=clone(p);delete expected.file;assert.deepEqual(actual,expected);
  }
  for(const p of kit.programs.filter(candidate=>!candidate.modelFields.psychologyCognateReview))assert.deepEqual(compileProgram(authored.kit,p),compileProgram(kit,p));
- const result=await verifyKit(authored.kit,{asOf:'2026-12-06'});
+ const result=await verifyKit(authored.kit,{asOf:'2026-12-18'});
  assert.deepEqual(result.errors,[]);
  assert.equal(await runGuards(authored.kit,compileKit(authored.kit).doc),10,'Every existing Liberty publication guard must pass for the complete cohort');
+});
+
+test('current waiver guidance reaches all five routes without changing the November review',()=>{
+ const routes=authored.kit.school.publish.documents.flatMap(document=>document.routes||[]);
+ for(const historical of packet.routes){
+  const route=routes.find(candidate=>candidate.id===historical.id);
+  assert.match(historical.constraints.at(-1),/retains UNIV 104 and its religion courses/);
+  assert.match(route.constraints.at(-1),/60 or more accepted incoming credits.*waives THEO 104.*120 credits/);
+  assert.deepEqual(route.constraints.slice(0,-1),historical.constraints.slice(0,-1));
+  assert.deepEqual({...route,constraints:historical.constraints},historical);
+ }
+ assert.deepEqual(authored.report.routes,packet.routes);
 });
 
 test('each reviewed baseline retains a complete 120-credit ledger, UNIV and exact cognate denominator',()=>{

@@ -123,11 +123,14 @@ test('MAOL current-map requirements bind captured graduate evidence and reject c
   assert.deepEqual(facts.map(fact=>fact.id),['umpi-maol-graduate-admission','umpi-maol-final-assessment-threshold']);
   assert(facts.every(fact=>fact.scope==='program'&&!fact.prominent));assert(!facts.some(fact=>['attendance','professional'].includes(fact.kind)));
   assert.match(facts[0].detail,/bachelor’s degree/);assert.match(facts[1].detail,/at least 80/);assert.match(facts[1].detail,/does not establish.*whether an assessment is monitored/);
+  const maolSources=reviewed.sources.filter(source=>reviewed.reviews[0].facts.some(fact=>fact.sourceIds.includes(source.id))||source.id===reviewed.reviews[0].catalogIdentity.sourceId);
+  assert.equal(maolSources.length,3);
   for(const source of reviewed.sources){
     const body=readFileSync(new URL(source.capture,import.meta.url),'utf8');
-    assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);assert.equal(source.checkedOn,'2026-11-25');assert.equal(source.kind,'university');
+    assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);assert.equal(source.kind,'university');
     assert(body.replace(/\s+/g,' ').includes(source.quote.replace(/\s+/g,' ')),source.id+' retains its actual primary quotation');
   }
+  for(const source of maolSources)assert.equal(source.checkedOn,'2026-11-25');
   for(const change of [
     packet=>packet.reviews[0].catalogIdentity.sourceSha256='0'.repeat(64),
     packet=>packet.reviews[0].catalogIdentity.sourceUrl='https://www.umpi.edu/unrelated-map/',

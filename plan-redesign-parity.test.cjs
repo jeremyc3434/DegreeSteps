@@ -4,7 +4,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const {loadData}=require('./scripts/audit-student-confirmations.cjs');
 const Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-state.js'),Catalog=require('./dist/program-catalog.js');
 const KEY='degreepath-guide-v3',copy=value=>JSON.parse(JSON.stringify(value));
-const ids=new Set(['liberty-business-residential','tesu-general-management']);
+const ids=new Set(['liberty-business-residential','tesu-general-management','curriculum-tesu-ba-english']);
 const data=(()=>{const full=loadData();return{catalog:{...full.catalog,pathways:full.catalog.pathways.filter(route=>ids.has(route.modelId))},models:full.models.filter(model=>ids.has(model.id)),courseCatalog:require('./dist/data/course-catalog.json')};})();
 const text=html=>String(html).replace(/<[^>]*>/g,' ').replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"').replace(/\s+/g,' ').trim();
 
@@ -256,6 +256,31 @@ test('course preferences say they apply to this plan, keep Apply in a sticky foo
 });
 
 function singleModelData(id){const full=loadData();return{catalog:{...full.catalog,pathways:full.catalog.pathways.filter(route=>route.modelId===id)},models:full.models.filter(model=>model.id===id),courseCatalog:data.courseCatalog};}
+test('the three reviewed business worksheets show full rows and allow a student to undo a completion',async()=>{
+ const full=loadData(),catalog=Catalog.attachPublicationIndex(full.catalog,require('./dist/data/publication-index.json'),require('./dist/data/curriculum-registry.json'));
+ for(const [modelId,outside] of [
+   ['curriculum-snhu-bs-business-administration',90],
+   ['curriculum-umgc-bachelor-of-science-in-marketing',79],
+   ['curriculum-umgc-bachelor-of-science-in-human-resource-management',79]
+ ]){
+   const fixtureData={catalog:{...catalog,pathways:catalog.pathways.filter(r=>r.modelId===modelId)},models:full.models.filter(m=>m.id===modelId),courseCatalog:data.courseCatalog};
+   const ui=mount({modelId,fixtureData});await ui.settle();
+   const {program,plan}=ui.draft(),grid=ui.node('sheet-grid').innerHTML;
+   const rows=[...grid.matchAll(/<tr class="course-plan-row" data-requirement="([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(new Set(rows).size,program.requirements.length,modelId);
+   assert.deepEqual([plan.totals.external,plan.totals.institutional,plan.totals.confirmed],[outside,120-outside,0]);
+   assert.doesNotMatch(grid,/data-kind="unmapped"/);
+   const course=plan.rows.find(r=>r.option.provider==='Study.com'&&r.credits===3);
+   assert(rows.includes(course.requirementId));
+   await ui.progress(course.requirementId,'completed');
+   assert.equal(ui.draft().plan.totals.reported,3);
+   assert.equal(ui.draft().plan.totals.confirmed,0);
+   await ui.progress(course.requirementId,'planned');
+   assert.equal(ui.draft().plan.totals.reported,0);
+   assert.equal(ui.draft().plan.totals.external,outside);
+ }
+});
+
 test('a WGU worksheet uses competency units in progress, sections, coverage and footer',async()=>{
  const id='curriculum-wgu-catalog-689e417cff765fc9',ui=mount({modelId:id,fixtureData:singleModelData(id)});await ui.settle();
  const grid=ui.node('sheet-grid').innerHTML,route=ui.node('sheet-route').innerHTML;
@@ -274,7 +299,7 @@ test('a published WGU course comparison keeps receiving competency units and una
  await ui.api.compareCourses(requirement.id,option.id);
  const html=ui.node('sheet-dialog-content').innerHTML,preview=ui.api.comparePreview(requirement.id,option.id,null);
  assert.equal(preview.allowed,true);assert.equal(preview.draft.plan.totals.accounted,112);
- assert.match(text(html),/69 outside competency units planned/);assert.match(text(html),/43 university competency units planned/);
+ assert.match(text(html),/72 outside competency units planned/);assert.match(text(html),/40 university competency units planned/);
  assert.match(html,/3 degree competency units/);
  const facts=[...html.matchAll(/class="sheet-course-pick-facts">([^<]+)/g)].map(match=>match[1]);
  assert(facts.length>1);assert(facts.every(value=>/^3 competency units · /.test(value)),'Every displayed option uses the receiving degree unit.');
@@ -511,4 +536,21 @@ test('the worksheet degree finder filters strictly by subject and an older saved
   const offline=url=>url==='data/plan-library-index.json'?Promise.resolve({ok:false,status:503}):null;
   assert.deepEqual((await recommended('business',offline)).ids,['liberty-business-residential'],'without the index the finder still works from catalog fields');
   assert.deepEqual((await recommended('technology',offline)).ids,[],'without the index a subject only matches its own or nearest older field');
+});
+
+test('TESU category search, row and dialog follow the selected award in both plan views',()=>{
+  for(const editor of [false,true]){
+    const ui=mount({modelId:'curriculum-tesu-ba-english',editor});
+    const grid=ui.node('sheet-grid'),before=copy(ui.draft().plan);
+    assert.equal(before.rows.find(row=>row.requirementId==='soc2100').option.receivingCode,'CRJ-1020');
+    ui.api.search('crj-1020');
+    assert.match(grid.innerHTML,/data-requirement="soc2100"/);
+    assert.match(text(grid.innerHTML),/CRJ-1020/);
+    assert.doesNotMatch(text(grid.innerHTML),/SOC-2100/);
+    ui.api.rowDialog('soc2100');
+    assert.match(text(ui.node('sheet-dialog-content').innerHTML),/CRJ-1020/);
+    ui.api.search('SOC-2100');
+    assert.doesNotMatch(grid.innerHTML,/data-requirement="soc2100"/);
+    assert.deepEqual(copy(ui.draft().plan),before);
+  }
 });

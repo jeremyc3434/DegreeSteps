@@ -3,6 +3,7 @@ import {handleOwnerWork,handleStudentSupport} from './owner-work.mjs';
 import {handleOwnerContent} from './owner-content.mjs';
 import {readOwnerEmail} from './owner-email.mjs';
 import {handleOwnerSearch} from './owner-search.mjs';
+import {handleOwnerSocial} from './social-growth.mjs';
 
 const PREFIX='/api/owner',SERVICE='supabase-admin',DIRECTORY='supabase-auth',UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const GUIDE_IDS=new Set(['ds-guide-planning','ds-guide-transfers','ds-guide-courses','ds-guide-campus','ds-guide-military','ds-guide-careers','ds-guide-money','ds-guide-momentum']);
@@ -162,7 +163,7 @@ export async function handleOwnerConsole(request,env={}){
   if(path==='/activity'&&request.method==='GET')return await activity(ctx);
   if(path==='/operations'&&request.method==='GET')return await operations(ctx);
   if(path==='/settings'&&request.method==='GET')return await settings(ctx);
-  for(const handler of[handleOwnerWork,handleOwnerContent,handleOwnerSearch]){const response=await handler(request,env,ctx);if(response)return response;}
+  for(const handler of[handleOwnerWork,handleOwnerContent,handleOwnerSearch,handleOwnerSocial]){const response=await handler(request,env,ctx);if(response)return response;}
   fail(404,'Business console action not found.');
  }catch(error){return denied(error);}
 }

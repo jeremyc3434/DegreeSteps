@@ -47,6 +47,19 @@ test('current captures, source quantities and exact receiving scope fail closed 
  await assert.rejects(build({...input,read:async path=>path==='content/source-captures/2d9765176d6e88ab.txt'?Buffer.concat([await read(path),Buffer.from('\n')]):read(path)}),/bytes changed/);
 });
 
+// The registry binds each notice to its exact option order and source list.
+// Remove reviewed choices only from the hypothetical earlier plan. The current
+// plan must use the unmodified saved ledger and every exact compiled choice.
+function withoutPlacements(current, placements) {
+ const prior=clone(current);
+ for(const {context,option} of placements) {
+  const row=prior.requirements.find(item=>item.id===context.requirementId);
+  assert.deepEqual(row.options.find(item=>item.id===option.id),option,context.slug+' retains the compiled choice');
+  row.options=row.options.filter(item=>item.id!==option.id);
+ }
+ return prior;
+}
+
 test('the real kit compiles reviewed choices without dropping original requirements or options',async()=>{
  const applied=apply(kit,result),report=await verifyKit(applied,{asOf:publicationIndex.asOf});assert.deepEqual(report.errors,[]);
  const before=compileKit(kit).doc.models,after=compileKit(applied).doc.models;
@@ -57,10 +70,8 @@ test('the real kit compiles reviewed choices without dropping original requireme
   // Registry output adds the existing named University fallback options. Use
   // that actual complete ledger, preserving it, for a whole-degree witness.
   const registry=JSON.parse(await read('dist/data/curriculum-registry.json')),entry=registry.models.find(row=>row.id===context.modelId),document=JSON.parse(await read('dist/'+entry.path)),current=clone((document.models||[document]).find(row=>row.id===context.modelId));
-  const sourceMap=new Map(current.sources.map(source=>[source.id,source]));for(const source of model.sources)if(!sourceMap.has(source.id))sourceMap.set(source.id,source);current.sources=[...sourceMap.values()];
-  current.requirements.find(item=>item.id===context.requirementId).options=current.requirements.find(item=>item.id===context.requirementId).options.filter(option=>option.id!==added.id);
-  const beforePlan=Planner.generate(current,{providers:[...new Set(current.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),allowConditional:false,priority:'transfer',completed:[],optimizationNodeBudget:12000});
-  current.requirements.find(item=>item.id===context.requirementId).options.push(clone(added));
+  const prior=withoutPlacements(current,[{context,option:added}]);
+  const beforePlan=Planner.generate(prior,{providers:[...new Set(prior.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),allowConditional:false,priority:'transfer',completed:[],optimizationNodeBudget:12000});
   const providers=[...new Set(current.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University');
   const plan=Planner.generate(current,{providers,allowConditional:false,priority:'transfer',completed:[],optimizationNodeBudget:12000,optionSelections:{[row.id]:added.id}});
   assert.equal(plan.validation.academicCountsValid,true,context.slug+': '+JSON.stringify(plan.validation.errors));assert.equal(plan.totals.accounted,current.totalCredits);assert.equal(plan.totals.reported,0);assert.equal(plan.totals.confirmed,0);assert.equal(plan.rows.find(item=>item.requirementId===row.id).option.id,added.id);
@@ -112,11 +123,11 @@ test('all fifteen affected degree ledgers retain their requirements, publication
  const allContexts=discoverRetainedSophiaReceivingContexts(kit),compiled=compileKit(kit).doc.models,registry=JSON.parse(await read('dist/data/curriculum-registry.json')),byProgram=Map.groupBy(allContexts,item=>item.slug),deltas=[];
  for(const [slug,placements]of byProgram){
   const model=compiled.find(item=>item.id===placements[0].modelId),entry=registry.models.find(item=>item.id===model.id);assert(entry,slug+' must retain its degree ledger.');
-  const document=JSON.parse(await read('dist/'+entry.path)),current=clone((document.models||[document]).find(item=>item.id===model.id)),sourceMap=new Map(current.sources.map(source=>[source.id,source]));for(const source of model.sources)sourceMap.set(source.id,source);current.sources=[...sourceMap.values()];
+  const document=JSON.parse(await read('dist/'+entry.path)),current=clone((document.models||[document]).find(item=>item.id===model.id));
   const options=placements.map(context=>{const requirement=model.requirements.find(item=>item.id===context.requirementId),option=requirement.options.find(item=>item.provider==='Sophia'&&item.code===context.sourceCode&&item.universityMapRecord?.mappingId===context.mappingId);assert(option);return {context,option};});
-  for(const {context,option}of options){const target=current.requirements.find(item=>item.id===context.requirementId);assert(target);target.options=target.options.filter(item=>item.id!==option.id);}
-  const providers=[...new Set(current.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),settings={providers,allowConditional:false,priority:'transfer',completed:[],optimizationNodeBudget:12000},before=Planner.generate(current,settings),selections={};
-  for(const {context,option}of options){current.requirements.find(item=>item.id===context.requirementId).options.push(clone(option));selections[context.requirementId]=option.id;}
+  const prior=withoutPlacements(current,options);
+  const providers=[...new Set(current.requirements.flatMap(row=>row.options.map(option=>option.provider)))].filter(provider=>provider!=='University'),settings={providers,allowConditional:false,priority:'transfer',completed:[],optimizationNodeBudget:12000},before=Planner.generate(prior,settings),selections={};
+  for(const {context,option}of options)selections[context.requirementId]=option.id;
   const after=Planner.generate(current,{...settings,optionSelections:selections});assert.equal(after.validation.academicCountsValid,true,slug+': '+JSON.stringify(after.validation.errors));assert.equal(after.totals.accounted,current.totalCredits);assert.equal(after.totals.reported,0);assert.equal(after.totals.confirmed,0);
   const delta=after.totals.external-before.totals.external;assert(delta>=0&&delta<=options.length*3,slug+' must retain every prior transfer opportunity.');deltas.push({slug,newReceivingOptions:options.length,priorMaximumOutsideCU:before.totals.external,currentMaximumOutsideCU:after.totals.external,additionalOutsideCU:delta});
   const quality=assessPathwayQuality({model:current,plan:after,asOf:'2026-11-29'});assert.equal(quality.publication.ready,true,slug+': '+JSON.stringify(quality.findings.filter(item=>item.blocking)));

@@ -17,8 +17,8 @@ const ARTIFACTS = process.env.DEGREEPATH_BASELINE_ARTIFACTS || '/tmp/degreesteps
 const cases = [
   // This journey keeps the existing default providers; CLI is not auto-enabled.
   {modelId:'curriculum-liberty-history-bs-online', outside:72, estimate:'$21,695–$23,163'},
-  {modelId:'curriculum-liberty-human-services-bs-online', outside:63, estimate:'$25,868–$27,472'},
-  {modelId:'curriculum-liberty-psychology-addictions-online', outside:69, estimate:'$23,061–$24,762'}
+  {modelId:'curriculum-liberty-human-services-bs-online', outside:66, estimate:'$24,289–$26,047', cli:true},
+  {modelId:'curriculum-liberty-psychology-addictions-online', outside:72, estimate:'$21,831–$23,532', cli:true}
 ].map(item => {
   const route = catalog.pathways.find(route => route.modelId === item.modelId);
   assert(route?.readyTemplate, item.modelId + ' must be discoverable as an actual ready plan');
@@ -29,6 +29,17 @@ let browser, currentPage, checks = 0;
 const saved = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), KEY);
 const row = (page, id) => page.locator('tr.course-plan-row[data-requirement="' + id + '"]');
 const creditSum = (page, selector) => page.locator(selector + ' .course-plan-credits').evaluateAll(nodes => nodes.reduce((sum, node) => sum + Number(node.textContent.trim()), 0));
+async function checkThreeCreditTransfer(page) {
+  const theology = row(page, 'theo-104');
+  assert.equal(await theology.getAttribute('data-kind'), 'transfer');
+  assert.match(await theology.innerText(), /Christian Leaders Institute/);
+  assert.equal((await theology.locator('.course-plan-credits').innerText()).trim(), '3');
+  const balance = page.locator('tr.course-plan-row[data-requirement$="-balance"]');
+  assert.equal(await balance.count(), 1, 'The three-credit transfer requires one named Liberty elective');
+  assert.match(await balance.innerText(), /INFT\s*151/);
+  assert.equal((await balance.locator('.course-plan-credits').innerText()).trim(), '1');
+  assert.match(await balance.getAttribute('data-kind'), /^university(?:Required|Reserved)$/);
+}
 async function open(width) {
   const initial = J.initialize(null, null, catalog);
   initial.learning = [{id:'private-course-interest', provider:'My previous college', code:'PRIVATE 101', title:'Keep my original course', credits:4, creditSystem:'quarter', status:'saved', evaluations:[]}];
@@ -86,6 +97,11 @@ async function test(name, fn) {
     assert.equal(await page.locator('.course-plan-unavailable,.course-plan-pending').count(), 0, 'The ready route cannot end at a research or requirements dead end');
     await page.waitForFunction(expected => document.querySelector('[data-summary-cost]')?.textContent === expected, config.estimate);
     assert(await page.locator('[data-summary-cost]').isVisible(), 'The published-price range is visible in the current plan header');
+    if (config.cli) {
+      await checkThreeCreditTransfer(page);
+      assert.equal(await page.locator('[data-summary-cost-label]').textContent(), 'Known charges');
+      assert.match(await page.locator('[data-summary-cost-basis]').innerText(), /some prices excluded/);
+    }
     const costDetails = page.locator('.plan-detail-section').filter({has:page.getByText('Cost estimates & savings', {exact:true})});
     assert(await costDetails.locator(':scope > summary').isVisible(), 'A visible cost disclosure opens the current plan design on phone and desktop');
     await costDetails.locator(':scope > summary').click();
@@ -179,6 +195,24 @@ async function test(name, fn) {
       await page.evaluate(() => scrollTo(0,0));
       await page.screenshot({path:path.join(ARTIFACTS, config.modelId + '-' + width + '-success.png'), fullPage:false});
     }
+  });
+  for (const width of [390,1440]) await test('Healthcare Administration keeps all three Virginia college matches at ' + width + 'px', async () => {
+    const route = catalog.pathways.find(item => item.modelId === 'curriculum-liberty-healthcare-administration-bs-online');
+    assert(route?.readyTemplate);
+    const {page, initial} = await open(width);
+    await build(page, route);
+    assert.equal(await creditSum(page, 'tr.course-plan-row'), 120);
+    assert.equal(await creditSum(page, 'tr.course-plan-row[data-kind=transfer]'), 81);
+    await checkThreeCreditTransfer(page);
+    await page.waitForFunction(() => document.querySelector('[data-summary-cost]')?.textContent === '$17,906–$19,390');
+    assert.equal(await page.locator('[data-summary-cost-label]').textContent(), 'Known charges');
+    for (const [id, provider] of [['busi-201', /Wytheville Community College/], ['acct-211', /Brightpoint Community College/], ['acct-212', /Brightpoint Community College/]]) {
+      assert.equal(await row(page, id).getAttribute('data-kind'), 'transfer');
+      assert.match(await row(page, id).innerText(), provider);
+    }
+    assert.deepEqual((await saved(page)).learning, initial.learning);
+    assert.deepEqual((await saved(page)).sheet.notes, initial.sheet.notes);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
   });
   const associateCases = [
     {modelId:'curriculum-liberty-accounting-aa-online-univ104', outside:39, requirementId:'busi-201', course:/Wytheville Community College/, title:'Accounting'},

@@ -49,6 +49,11 @@ export async function authorPsychologyCognates(input){
  const oldProgramSources=new Map(base.sources.map(source=>[source.id,source]));
  const rowById=new Map(kit.equivalencies.equivalencies.map(row=>[row.id,row]));
  const oldRoute=kit.school.publish.documents.flatMap(doc=>doc.routes||[]).find(route=>route.id===base.routeIds[0]);assert(oldRoute);
+ // Keep the November review reproducible. The December waiver guidance is
+ // student-facing copy shared with the current Addictions route.
+ const reviewedRoute=clone(oldRoute);
+ assert.equal(reviewedRoute.constraints.length,3);
+ reviewedRoute.constraints[2]='The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment.';
  const report={version:1,id:reviewId,checkedOn:date,school:kit.school.name,backbone:{modelId:base.modelId,reviewId:base.modelFields.addictionsBaselineReview.id,sourceRetrievalOn:'2026-11-24'},programs:[],scopeAdditions:[],placementModes:{},routes:[],personalAwardsCreated:0,numericAlternativeCapInvented:false,waiversAssumed:0};
  const seenScope=new Set();
  for(const cfg of config){
@@ -164,7 +169,7 @@ export async function authorPsychologyCognates(input){
   assert(sum(p.requirements.filter(row=>row.freeElective))===cfg.freeCredits);
   assert(Object.keys(selections).length===p.requirements.length);
   const ids=new Set(p.requirements.map(row=>row.id));for(const row of p.requirements)for(const dependency of row.prerequisites||[])assert(ids.has(dependency),'Missing prerequisite '+dependency+' in '+slug);
-  const route={...clone(oldRoute),id:p.routeIds[0],title:p.title,url:p.sources[0].url,summary:'Reviewed 120-credit online '+cfg.label+' psychology pathway with retained UNIV 104, named cognate courses and distinct source-backed transfer choices.'};
+  const route={...clone(reviewedRoute),id:p.routeIds[0],title:p.title,url:p.sources[0].url,summary:'Reviewed 120-credit online '+cfg.label+' psychology pathway with retained UNIV 104, named cognate courses and distinct source-backed transfer choices.'};
   report.routes.push(route);report.programs.push({slug,modelId,routeId:route.id,title:p.title,sourceIds:p.sources.map(source=>source.id),cognateCourseCodes:cfg.courses.map(row=>row[0]),cognateCredits:cfg.cognateCredits,freeElectiveCredits:cfg.freeCredits,majorResidencyBasisCredits:majorCredits,sourceCapture:p.sources[0].capture});
   kit.programs=kit.programs.filter(program=>program.slug!==slug);kit.programs.push(p);
  }
@@ -172,7 +177,11 @@ export async function authorPsychologyCognates(input){
  const documents=kit.school.publish.documents.filter(document=>!paths.has(document.path));
  const fallback=documents.find(document=>document.path==='content/curricula/liberty-pathway-kit.json');
  if(Array.isArray(fallback.routes)){fallback.routes=fallback.routes.filter(route=>!report.routes.some(candidate=>candidate.id===route.id));if(!fallback.routes.length)delete fallback.routes;}
- const additions=report.programs.map(program=>({path:'content/curricula/liberty-'+program.slug+'.json',programs:[program.slug],checkedOn:date,sources:false,routes:[clone(report.routes.find(route=>route.id===program.routeId))]}));
+ const additions=report.programs.map(program=>{
+  const route=clone(report.routes.find(route=>route.id===program.routeId));
+  route.constraints=clone(oldRoute.constraints);
+  return {path:'content/curricula/liberty-'+program.slug+'.json',programs:[program.slug],checkedOn:date,sources:false,routes:[route]};
+ });
  documents.splice(documents.indexOf(fallback),0,...additions);kit.school.publish.documents=documents;
  kit.school.programOrder=[...kit.school.programOrder.filter(slug=>!report.programs.some(program=>program.slug===slug)),...report.programs.map(program=>program.slug)];
  return {kit,report,programs:kit.programs.filter(program=>report.programs.some(item=>item.slug===program.slug))};

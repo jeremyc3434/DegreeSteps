@@ -56,6 +56,21 @@ test('all outside options in every currently published template have researched 
  assert.equal(identities.get('Study.com:SDCM-0068'),'unmonitored','The independently verified Statistics expansion is covered by its actual Study.com assessment review');
  assert.equal(identities.get('Sophia:SOPH-0015'),'unmonitored');assert.equal(identities.get('StraighterLine:OOSL-0002'),'restricted');
 });
+test('Sophia Web Development inherits the provider assessment policy only for the retained course identity',()=>{
+ const review=packet.reviews.find(item=>item.id==='sophia-web-development-assessments-20261213');
+ const [binding]=review.courseIdentityBindings,[source]=binding.primarySources;
+ const body=fs.readFileSync(source.capture,'utf8'),metadata=JSON.parse(fs.readFileSync(source.capture.replace(/\.txt$/,'.json'),'utf8'));
+ assert.equal(source.url,'https://snhu.sophia.org/');
+ assert.equal(source.url,metadata.url);assert.equal(source.checkedOn,metadata.fetchedAt.slice(0,10));
+ assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256);assert.equal(source.sha256,metadata.sha256);
+ assert.match(body,/Introduction to Web Development\s+IT270 - Web Site Design\s+SOPH-0043\s+3\b/);
+ assert.equal(binding.identityOnly,true);assert.equal(binding.sourceCredits,null);
+ assert.deepEqual(review.sourceIds,packet.reviews.find(item=>item.id==='sophia-current-no-proctor').sourceIds);
+ const fact=Assessment.describe(null,outside('Sophia','SOPH-0043'),review.checkedOn);
+ assert.equal(fact.reviewId,review.id);assert.equal(fact.scope,'provider-policy');assert.equal(fact.status,'unmonitored');
+ assert.equal(Assessment.describe(null,outside('Sophia','SOPH-0043'),'2027-02-23').status,'unknown');
+ assert.equal(Assessment.describe(null,outside('University','IT270'),review.checkedOn).status,'unknown');
+});
 test('new BSDA assessment reviews retain captured original-course identities and distinguish explicit facts from unknown requirements',()=>{
  const engine=Assessment.create(packet,{asOf:'2026-11-25'});assert(engine.valid);
  const bindings=[['Sophia','SOPH-0062','sophia-soph-0062-assessments-2026-11-25'],['Study.com','SDCM-0210','study-sdcm-0210-assessments-2026-11-25'],['Study.com','SDCM-0218','study-sdcm-0218-assessments-2026-11-25']];

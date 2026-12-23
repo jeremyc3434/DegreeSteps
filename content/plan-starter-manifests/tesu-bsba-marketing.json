@@ -1,0 +1,306 @@
+{
+  "kind": "reviewed-plan-starter-projection",
+  "version": 1,
+  "id": "seed-tesu-bsba-marketing",
+  "review": {
+    "status": "reviewed",
+    "checkedOn": "2026-12-13",
+    "by": "DegreeSteps requirements review"
+  },
+  "program": {
+    "path": "content/pathway-kits/tesu/programs/bsba-marketing.json",
+    "sha256": "0eff754ba413d1307a060323c6cf5a1d046fb102a24860565bd67ad5bb466a76"
+  },
+  "school": {
+    "path": "content/pathway-kits/tesu/school.json",
+    "sha256": "ba7881c2e68b7a31640342bb78c24d1acd21eadc49122ecd7c6d2f375cc54c90"
+  },
+  "modality": "online",
+  "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+  "sources": [
+    {
+      "id": "tesu-bsba-marketing-current-2026-11-26",
+      "url": "https://tesu.smartcatalogiq.com/current/undergraduate-catalog/degree-programs-and-certificates/bachelor-of-science-in-business-administration/bsba-in-marketing/",
+      "capture": "content/source-captures/60df9ea927fc193a.txt",
+      "sha256": "60df9ea927fc193a23a27b295b9aaaccfc0b20ce7c1b9aa3b3d49c45b4bd6e0c",
+      "checkedOn": "2026-11-26"
+    }
+  ],
+  "policyFields": [],
+  "details": "Start with your TESU credit evaluation. Match your courses to the 45 general education, 42 business, 18 marketing and 15 free elective credits below. Before choosing MKT-4410, ask TESU which prerequisite it accepts. The catalog lists MAR-3060 and the advisory names MKT-3060.\n\nOn the standard nonmilitary route, take at least 15 qualifying credits at TESU. That leaves room for up to 105 outside credits, including at most 90 combined credits from noncollegiate sources. Your accepted total depends on which requirements your credits fill. Military and Edison Accelerate rules differ.\n\nComplete at least 18 upper-level credits, including 12 in Marketing, the three-credit capstone and three more in Marketing or the business core. Earn a C or better in composition, the business core and Marketing, and keep at least a 2.0 overall GPA.",
+  "requirements": [
+    {
+      "id": "sos1100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "sos1100"
+      ],
+      "title": "Fact, Fiction, or Fake? Information Literacy Today",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Take this course at TESU. It counts toward the 15 credits in Intellectual and Practical Skills."
+    },
+    {
+      "id": "college-algebra",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mat1210"
+      ],
+      "title": "College algebra",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Marketing requires college algebra in Intellectual and Practical Skills. TESU lists MAT-1210. If you already took algebra, check how TESU applied it before you enroll."
+    },
+    {
+      "id": "intellectual-practical-choices",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "enc1010",
+        "enc1020",
+        "com2090"
+      ],
+      "title": "Writing and communication",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Finish the remaining nine credits in Intellectual and Practical Skills. TESU features ENC-1010, ENC-1020 and COM-2090. Composition courses need a C or better."
+    },
+    {
+      "id": "civic-global-choices",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "soc1010",
+        "eth2200",
+        "pos1100"
+      ],
+      "title": "Civic and global leadership",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "TESU lists SOC-1010, ETH-2200 and POS-1100 as examples. Other courses approved for this category may count."
+    },
+    {
+      "id": "human-cultures-choices",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "soc2100",
+        "his1130",
+        "fil1100",
+        "his1140",
+        "phi1300"
+      ],
+      "title": "Knowledge of human cultures",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Use eligible humanities and social science courses. TESU features SOC-2100, HIS-1130 and FIL-1100, plus two choices from SOC-2910, HIS-1140, HIS-1210, HUM-1030 and PHI-1300. Count each course once."
+    },
+    {
+      "id": "scientific-knowledge-choices",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "eas1010",
+        "bio2080"
+      ],
+      "title": "Scientific knowledge",
+      "section": "General education",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "TESU features EAS-1010 and BIO-2080. Other courses approved for Scientific Knowledge may count."
+    },
+    {
+      "id": "acc1010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acc1010"
+      ],
+      "title": "Principles of Financial Accounting",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "acc1020",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "acc1020"
+      ],
+      "title": "Principles of Managerial Accounting",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Plan for ACC-1010 before this course."
+    },
+    {
+      "id": "cis1070",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "cis1070"
+      ],
+      "title": "Computer Concepts and Applications",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "law2010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "law2010"
+      ],
+      "title": "Business Law",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "man2100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "man2100"
+      ],
+      "title": "Principles of Management",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "mkt2010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mkt2010"
+      ],
+      "title": "Introduction to Marketing",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "fin3010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "fin3010"
+      ],
+      "title": "Principles of Finance",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Plan for ACC-1010 before this course."
+    },
+    {
+      "id": "eco1110",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco1110"
+      ],
+      "title": "Macroeconomics",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "eco1120",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "eco1120"
+      ],
+      "title": "Microeconomics",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "bus2100",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus2100"
+      ],
+      "title": "Quantitative Skills for Business",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Check the math prerequisite before registration. MAT-1210 can also cover the college algebra requirement. Count its credits once."
+    },
+    {
+      "id": "sta2010",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "sta2010"
+      ],
+      "title": "Principles of Statistics",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Plan to complete college algebra before statistics."
+    },
+    {
+      "id": "man3730",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "man3730"
+      ],
+      "title": "Managerial Communications",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26"
+    },
+    {
+      "id": "man3720",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "man3720"
+      ],
+      "title": "International Management",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Plan for Principles of Management before this course."
+    },
+    {
+      "id": "bus4210",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "bus4210"
+      ],
+      "title": "Business Administration Capstone",
+      "section": "Professional business requirements",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Take the capstone at TESU after completing the required business prerequisites. Check the marketing prerequisite before registering. The capstone lists MAR-2010 while this degree lists MKT-2010. The capstone has a five-year age limit."
+    },
+    {
+      "id": "mkt4110",
+      "kind": "mandatory-course",
+      "sourceRequirementIds": [
+        "mkt4110"
+      ],
+      "title": "Marketing Research",
+      "section": "Marketing area of study",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Marketing Research counts for three of the 12 upper-level credits required in Marketing. Across this 18-credit area, at most nine credits can be more than ten years old at your most recent application date."
+    },
+    {
+      "id": "marketing-upper-electives",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mkt4790",
+        "mkt3060",
+        "mkt3350"
+      ],
+      "title": "Upper-level marketing electives",
+      "section": "Marketing area of study",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Choose at least nine elective credits at the 3000 level or above to reach 12 with Marketing Research. TESU lists MKT-4790, MKT-3060, MKT-3350, MKT-4410 and MAN-4320 across the 15 elective credits. Before choosing MKT-4410, ask TESU whether MKT-3060 satisfies its printed MAR-3060 prerequisite. The advisory also mentions MKT-2010, but neither substitution is confirmed.",
+      "upperLevel": true
+    },
+    {
+      "id": "marketing-other-electives",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "mkt4410",
+        "man4320"
+      ],
+      "title": "Remaining marketing electives",
+      "section": "Marketing area of study",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Choose six more credits approved for Marketing. Use upper-level credits here if you still need them to reach 18 across Marketing and the business core. If considering MKT-4410, resolve the MAR-3060 prerequisite with TESU first."
+    },
+    {
+      "id": "free-electives",
+      "kind": "choice-block",
+      "sourceRequirementIds": [
+        "free-art1000",
+        "free-ant1010",
+        "free-psy1010",
+        "free-his1210",
+        "free-bus1010"
+      ],
+      "title": "Free electives",
+      "section": "Electives",
+      "sourceId": "tesu-bsba-marketing-current-2026-11-26",
+      "details": "Use eligible credits left over after you fill the other sections. Count each course once."
+    }
+  ]
+}

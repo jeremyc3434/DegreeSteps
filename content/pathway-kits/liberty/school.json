@@ -29,6 +29,14 @@
     "criminal-justice-aa-online-univ104",
     "accounting-aa-online",
     "accounting-aa-online-univ104",
+    "business-finance-bs-online",
+    "business-hrm-bs-online",
+    "criminal-justice-homeland-security-bs-online",
+    "information-systems-bs-online",
+    "interdisciplinary-studies-bs-online",
+    "paralegal-studies-bs-online",
+    "political-science-bs-online",
+    "business-marketing-analytics-bs-online",
     "psychology-criminal-psychology-online",
     "psychology-developmental-psychology-online",
     "psychology-christian-counseling-online",
@@ -188,8 +196,7 @@
           "computer-science-general-residential",
           "business-aa-online",
           "human-services-bs-online",
-          "interdisciplinary-aa-online",
-          "business-bs-online"
+          "interdisciplinary-aa-online"
         ],
         "checkedOn": "2026-11-24",
         "sources": false,
@@ -252,7 +259,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -296,7 +303,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "Complete noncredit HSER 465 and obtain departmental approval before HSER 497; its community service and synchronous seminars remain required.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -314,7 +321,17 @@
               "online"
             ],
             "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-aa/interdisciplinary-studies-aa-online/"
-          },
+          }
+        ]
+      },
+      {
+        "path": "content/curricula/liberty-business-bs-online.json",
+        "programs": [
+          "business-bs-online"
+        ],
+        "checkedOn": "2026-11-24",
+        "sources": false,
+        "routes": [
           {
             "id": "liberty-catalog-0610d6f6373438cc-online",
             "parentId": "liberty-catalog-0610d6f6373438cc",
@@ -359,7 +376,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "HIST 491 requires accepted HIST 300 and HIEU 322 credit and at least 72 earned semester credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -422,6 +439,273 @@
         ]
       },
       {
+        "path": "content/curricula/liberty-online-batch5.json",
+        "programs": [
+          "business-finance-bs-online",
+          "business-hrm-bs-online",
+          "criminal-justice-homeland-security-bs-online",
+          "information-systems-bs-online",
+          "interdisciplinary-studies-bs-online",
+          "paralegal-studies-bs-online",
+          "political-science-bs-online",
+          "business-marketing-analytics-bs-online"
+        ],
+        "checkedOn": "2026-12-18",
+        "sources": false,
+        "routes": [
+          {
+            "id": "liberty-catalog-0610d6f6373438cc-hrm-online",
+            "parentId": "liberty-catalog-0610d6f6373438cc",
+            "school": "Liberty University",
+            "title": "Business Administration & Data Analysis (B.S.) — Human Resource Management — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/human-resource-management-online/",
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Business Administration — Human Resource Management plan combining high-transfer business core courses, 12-credit HRM cognate, and 27 credits of free electives.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for BUSI 400."
+            ]
+          },
+          {
+            "id": "liberty-catalog-0610d6f6373438cc-finance-online",
+            "parentId": "liberty-catalog-0610d6f6373438cc",
+            "school": "Liberty University",
+            "title": "Business Administration & Data Analysis (B.S.) — Finance — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/finance-online/",
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Business Administration — Finance plan with verified transfer options across business foundations, core BUSI/ECON/ACCT courses, and free electives.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for BUSI 400."
+            ]
+          },
+          {
+            "id": "liberty-catalog-7dcc00a2630d7ce4-homeland-security-online",
+            "parentId": "liberty-catalog-7dcc00a2630d7ce4",
+            "school": "Liberty University",
+            "title": "Criminal Justice (B.S.) — Homeland Security — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/criminal-justice-major-bs/homeland-security-online/",
+            "field": "social-science",
+            "fields": [
+              "social-science"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Criminal Justice — Homeland Security plan with verified Sophia, Study.com, StraighterLine, and CLEP transfer options across core CJUS courses and 27 credits of free electives.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for capstone courses."
+            ]
+          },
+          {
+            "id": "liberty-catalog-b7fe58969b38ab64-online",
+            "parentId": "liberty-catalog-b7fe58969b38ab64",
+            "school": "Liberty University",
+            "title": "Information Systems (B.S.) — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/information-systems-major-bs/information-systems-online/",
+            "field": "tech",
+            "fields": [
+              "tech",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Information Systems plan combining business foundations, core CSIS coursework, and verified outside transfer options.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for capstone courses."
+            ]
+          },
+          {
+            "id": "liberty-catalog-f151da9665dde3d3-online",
+            "parentId": "liberty-catalog-f151da9665dde3d3",
+            "school": "Liberty University",
+            "title": "Interdisciplinary Studies (B.S.) — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/interdisciplinary-studies-bs-online/",
+            "field": "liberal-arts",
+            "fields": [
+              "liberal-arts",
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Interdisciplinary Studies plan structured around two high-transfer Areas of Study (Business and Psychology) plus Liberty's INDS 491 capstone.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for capstone courses."
+            ]
+          },
+          {
+            "id": "liberty-catalog-2ead9212812dd68c-online",
+            "parentId": "liberty-catalog-2ead9212812dd68c",
+            "school": "Liberty University",
+            "title": "Paralegal Studies (B.S.) — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/paralegal-studies-major-bs/paralegal-studies-online/",
+            "field": "social-science",
+            "fields": [
+              "social-science"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Paralegal Studies plan with 48 major credits in law and legal practice, plus 18 upper-level free-elective credits to satisfy Liberty's 30-credit upper-level rule.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for capstone courses."
+            ]
+          },
+          {
+            "id": "liberty-catalog-9ca41ae11d5aebe8-online",
+            "parentId": "liberty-catalog-9ca41ae11d5aebe8",
+            "school": "Liberty University",
+            "title": "Political Science (B.S.) — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/helms-government/political-science-major-bs/political-science-bs/",
+            "field": "social-science",
+            "fields": [
+              "social-science"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Political Science plan pairing 45 credits of government and policy coursework with 39 credits of transfer-friendly free electives.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for capstone courses."
+            ]
+          },
+          {
+            "id": "liberty-catalog-0610d6f6373438cc-marketing-analytics-online",
+            "parentId": "liberty-catalog-0610d6f6373438cc",
+            "school": "Liberty University",
+            "title": "Business Administration & Data Analysis (B.S.) — Marketing Analytics — Online",
+            "level": "bachelor",
+            "modalities": [
+              "online"
+            ],
+            "url": "https://catalog.liberty.edu/undergraduate/colleges-schools/business/business-administration-data-analysis-major-bs/marketing-analytics-online/",
+            "field": "business",
+            "fields": [
+              "business"
+            ],
+            "goals": [
+              "any-degree",
+              "career-growth",
+              "change-career"
+            ],
+            "summary": "Reviewed 120-credit online Business Administration — Marketing Analytics plan combining high-transfer business core courses, 15-credit Marketing Analytics cognate, and 24 credits of free electives.",
+            "constraints": [
+              "Liberty evaluates official transcripts for transfer credit, catalog eligibility, and duplicate learning.",
+              "With 45+ accepted incoming credits Liberty waives RLGN 104, and with 60+ credits Liberty also waives THEO 104; 120 total credits are still required.",
+              "At least 30 total credits and 25% of the major must be completed through Liberty University."
+            ],
+            "proposedActions": [
+              "Add your prior credits and official transfer evaluations.",
+              "Complete verified outside transfer options before enrolling in upper-level Liberty coursework.",
+              "Confirm prerequisites and online section availability before registering for BUSI 400."
+            ]
+          }
+        ]
+      },
+      {
         "path": "content/curricula/liberty-psychology-criminal-psychology-online.json",
         "programs": [
           "psychology-criminal-psychology-online"
@@ -443,7 +727,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -475,7 +759,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -507,7 +791,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -539,7 +823,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -571,7 +855,7 @@
             "constraints": [
               "Liberty evaluates your official records for transfer credit, catalog eligibility and duplicate learning.",
               "PSYC 491 requires the listed minimum-C prerequisite grades, junior or senior standing and 18 completed PSYC credits.",
-              "The proposed plan retains UNIV 104 and its religion courses until Liberty approves an individual adjustment."
+              "Check your Liberty evaluation before taking theology. With 60 or more accepted incoming credits, Liberty waives THEO 104. You still need 120 credits to graduate."
             ],
             "proposedActions": [
               "Add your previous courses and official transfer evaluations.",
@@ -1042,7 +1326,6 @@
     {"id":"ace-study-current-psychology314-period-2026-11-24","kind":"ace","title":"ACE current Study.com index: exact Psychology 314 period and exhibit link","url":"https://www.acenet.edu/National-Guide/Pages/default.aspx?k=study.com+AND","roles":["provider-identity","recommendation-period"],"checkedOn":"2026-11-24","rawBodyCaptured":false,"observed":{"aceId":"SDCM-0183","sourceCredits":3,"sourceCreditSystem":"semester","recommendationStart":"2026-01-01","recommendationEnd":"2028-12-31"},"linkedExhibitUrl":"https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa05b99f-13f3-f011-8406-6045bd02b4cc&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC","retrieval":"Official current ACE index opened and read. The SDCM-0183 entry gives January 1, 2026 through December 31, 2028 and three credits. Its Read More link was followed to confirm the exact version-2 exhibit."},
     {"id":"provider-study-psychology306-current-web-2026-11-24","kind":"provider","title":"Study.com current Psychology 306 offering and course-specific syllabus","url":"https://study.com/academy/course/psychology-306-advanced-abnormal-psychology.html","roles":["provider-identity","current-offering","source-credit-quantity","assessment"],"checkedOn":"2026-11-24","rawBodyCaptured":false,"retrieval":"The active primary course page and course-specific syllabus were opened and read through the public web reader. College Saver Pro enrollment, exact ACE identity, original semester quantity/division and current assessment are explicit. No local origin-HTML capture or hash is claimed.","observed":{"aceId":"SDCM-0178","providerCourseCode":"Psychology 306","title":"Advanced Abnormal Psychology","offered":true,"sourceCredits":3,"sourceCreditSystem":"semester","sourceUpper":true,"minimumPassingScore":70,"requiredAssignments":2,"assignmentPoints":100,"chapterTestPoints":100,"finalExamPoints":100,"finalExamRequired":true,"chapterTestQuestions":15,"chapterTestMaximumAttempts":3,"chapterTestHighestAttemptCounts":true,"finalExamQuestions":50,"finalExamMaximumAttempts":3,"finalExamRetakeWaitDays":3,"chapterTestsOpenBook":true,"chapterTestsProctored":false,"finalExamOpenBook":true,"finalExamProctored":false,"individualComponentPassingFloorRequired":false}},
     {"id":"provider-study-psychology314-current-web-2026-11-24","kind":"provider","title":"Study.com current Psychology 314 offering and course-specific syllabus","url":"https://study.com/academy/course/psychology-314-psychology-of-learning.html","roles":["provider-identity","current-offering","source-credit-quantity","assessment"],"checkedOn":"2026-11-24","rawBodyCaptured":false,"retrieval":"The active primary course page and course-specific syllabus were opened and read through the public web reader. College Saver Pro enrollment, SDCM-0183, three upper-division semester hours and the current course-specific assessment are explicit. Its generic marketing final-exam sentence conflicts with the syllabus; the specific syllabus expressly says there is no final exam. No provider raw capture or hash is claimed.","observed":{"aceId":"SDCM-0183","providerCourseCode":"Psychology 314","title":"Psychology of Learning","offered":true,"sourceCredits":3,"sourceCreditSystem":"semester","sourceUpper":true,"requiredAssignments":3,"assignmentPoints":200,"chapterTestPoints":100,"finalExamRequired":false,"chapterTestMaximumAttempts":3,"chapterTestHighestAttemptCounts":true}},
-    {"id":"liberty-undergraduate-catalog-policies-2026-12-01","title":"Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies","url":"https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2","kind":"university","roles":["policy"],"checked":"2026-12-01","capture":"content/source-captures/bda2fa4ed237b6d8.txt","captureSha256":"bda2fa4ed237b6d8052e6e688acdcf4f35d969dc9d63d030673a64227bd3d26d","documentSha256":"b3859f81ae720d5ceee74e7b9e8b189c814a9de011f08e556ffd3b1e578f4aae","sourcePages":"29-56","scope":"Academic Information and Policies for the online program (pages 29–41) and the resident program (pages 42–56) in the current catalog build, re-checked 2026-12-01."},
     {"id":"liberty-shared-source-4967f15363c2a2238775ff89","kind":"ace","title":"ACE Study.com Biology101 SDCM0001 version5","url":"https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1646a087-bf1b-f111-8341-000d3a3063b4&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC","roles":["provider-identity"],"checkedOn":"2026-11-18","sourceHtmlSha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","capturedAt":"2026-11-18T23:29:18.262343+00:00","retrieval":"Actual official ACE exhibit body: exact ACE ID, organization course ID, version, selected recommendation period, semester quantity, level and minimum score reviewed.","provider":"Study.com","courseCodes":["SDCM-0001"],"sourceContentHash":"sha256:d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","sha256":"d58d4b507c58da80182624e74f3522d766bc4071761f36f204cc1bf397925a09","originalSourceId":"ace-study-biology101-v5-2026-11-18"},
     {"id":"liberty-ccc-calculator-rel101-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL101","title":"Liberty transfer calculator — Community Christian College REL 101","checkedOn":"2026-12-06","capture":"content/source-captures/4d641b3fd6a24b5f.txt","sha256":"4d641b3fd6a24b5f9e561ce0c287abbb4cb8fc9c19ea60a997eda808080a5d3d"},
     {"id":"liberty-ccc-calculator-rel205-2026-12-06","kind":"university","roles":["receiving-map"],"url":"https://webapi.liberty.edu/transfer-credits/?institution=005781&term=NULL&state=CA&subject=REL205","title":"Liberty transfer calculator — Community Christian College REL 205","checkedOn":"2026-12-06","capture":"content/source-captures/8ab7ed13219789a1.txt","sha256":"8ab7ed13219789a1e60c574ea016101803dc274695b54ad083fe35e325d6beea"},
@@ -1052,6 +1335,7 @@
     {"id":"liberty-accounting-aa-005917-ite-215-spring-award-20261206","title":"Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Spring 2027","kind":"university","url":"https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202720&state=VA&subject=ITE215","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/f5e2e1a7c3de32aa.txt","captureSha256":"f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceContentHash":"sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceHashBasis":"normalized-captured-text"},
     {"id":"liberty-accounting-aa-005917-ite-215-summer-award-20261206","title":"Liberty transfer calculator for Wytheville ITE 215 to BUSI 201, Summer 2027","kind":"university","url":"https://webapi.liberty.edu/transfer-credits/?institution=005917&term=202730&state=VA&subject=ITE215","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/summer/f5e2e1a7c3de32aa.txt","captureSha256":"f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceContentHash":"sha256:f5e2e1a7c3de32aa343079dee4e98333535429305066a6f1eb59126aad39cad7","sourceHashBasis":"normalized-captured-text"},
     {"id":"liberty-accounting-aa-005917-wytheville-selector-20261206","title":"Liberty transfer calculator Virginia institutions and Wytheville institution code","kind":"university","url":"https://webapi.liberty.edu/colleges/?state=VA","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/65ee73badc4d9aea.txt","captureSha256":"65ee73badc4d9aea3f518898dcc5f0fcfe94cd113ca4f82e6a228de26b82828f","sourceContentHash":"sha256:65ee73badc4d9aea3f518898dcc5f0fcfe94cd113ca4f82e6a228de26b82828f","sourceHashBasis":"normalized-captured-text"},
-    {"id":"liberty-accounting-aa-vccs-ite-215-guide-20261206","title":"Liberty VCCS transfer guide including ITE 215 to BUSI 201","kind":"university","url":"https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf#pages=11","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/2a58e7fe9fdee286.txt","captureSha256":"2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceContentHash":"sha256:2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceHashBasis":"normalized-captured-text"}
+    {"id":"liberty-accounting-aa-vccs-ite-215-guide-20261206","title":"Liberty VCCS transfer guide including ITE 215 to BUSI 201","kind":"university","url":"https://www.liberty.edu/registrar/wp-content/uploads/sites/119/VCCS-Guide.pdf#pages=11","roles":["receiving-school-transfer-map"],"checked":"2026-12-06","retrievedOn":"2026-12-06","capture":"content/source-captures/liberty-accounting-wytheville/2a58e7fe9fdee286.txt","captureSha256":"2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceContentHash":"sha256:2a58e7fe9fdee286bbf16a6684067e42c18f9d03bff684e8f5ff62c64d039329","sourceHashBasis":"normalized-captured-text"},
+    {"id":"liberty-undergraduate-catalog-policies-2026-12-01","title":"Liberty 2026–2027 Undergraduate Catalog (current revision): online and resident academic policies","url":"https://catalog.liberty.edu/pdf/LibertyUniversity2026-2027UndergraduateCatalog.pdf#pages=29-56&columns=2","kind":"university","roles":["policy"],"checked":"2026-12-01","capture":"content/source-captures/bda2fa4ed237b6d8.txt","captureSha256":"bda2fa4ed237b6d8052e6e688acdcf4f35d969dc9d63d030673a64227bd3d26d","documentSha256":"b3859f81ae720d5ceee74e7b9e8b189c814a9de011f08e556ffd3b1e578f4aae","sourcePages":"29-56","scope":"Academic Information and Policies for the online program (pages 29–41) and the resident program (pages 42–56) in the current catalog build, re-checked 2026-12-01."}
   ]
 }

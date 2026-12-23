@@ -552,6 +552,7 @@ const workspaceContracts={
       "account-return.js",
       "community-client.js",
       "verification.js",
+      "credit-post.js",
       "sheet-state.js",
       "journey-engine.js",
       "program-catalog.js",

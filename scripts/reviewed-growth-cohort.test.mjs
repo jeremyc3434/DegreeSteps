@@ -63,7 +63,11 @@ test('the reviewed cohort retains each exact route, credit allocation and academ
     const report=quality.programs.find(item=>item.modelId===modelId);
     assert.deepEqual(report?.publication.reasonCodes,[],modelId);
     assert.equal(report.execution.awardedCreditsInBaseline,0,modelId);
-    if(transferCredits===0) assert.equal(report.acceleration.mechanism,'self-paced',modelId);
+    if(transferCredits===0||program.transferCreditsAtRelease===0) assert.equal(report.acceleration.mechanism,'self-paced',modelId);
+    if(program.transferCreditsAtRelease!==undefined){
+      assert(transferCredits>program.transferCreditsAtRelease,modelId+' increases the outside credits in the released schedule');
+      assert.equal(report.metrics.conditionalOutsideCredits,0,modelId);
+    }
   }
 });
 

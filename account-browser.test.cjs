@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
+const {HUMAN_VISITOR_UA, emulateHumanVisitor} = require('./test-support/human-visitor.cjs');
 const ORIGIN = 'https://account.degreepath.test', KEY = 'degreepath-guide-v3', LINK = 'degreepath-account-link-v1';
 const draft = {version:3,profile:{school:'My College',degree:'My degree'},learning:[{id:'private-source',title:'Private completed course'}],sheet:{notes:{private:'My private note'}}};
 const savedState = {version:3,profile:{school:'Saved College',degree:'Saved degree'},learning:[],sheet:{notes:{}}};
@@ -10,7 +11,8 @@ const metadata = {id:'plan-1',title:'A saved plan',school:'Saved College',degree
 let browser, passed = 0; const contexts = [], errors = [];
 async function test(name, fn) {await fn(); passed++; console.log('PASS ' + name);}
 async function setup({providers=['email','google'],configured = true,signedIn = true,recovery = false,link = null,conflict = false,viewport = {width:1440,height:1000},title = metadata.title,reject = null,expired = false,local=draft,plans=[{...metadata,title}],hash=""} = {}) {
-  const context = await browser.newContext({viewport}); contexts.push(context);
+  const context = await browser.newContext({viewport, userAgent: HUMAN_VISITOR_UA}); contexts.push(context);
+  await emulateHumanVisitor(context);
   await context.addInitScript(({key,linkKey,state,link}) => {if (state && !localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(state)); if (link && !localStorage.getItem(linkKey)) localStorage.setItem(linkKey,JSON.stringify(link));}, {key:KEY,linkKey:LINK,state:local,link});
   const state = {providers,signedIn,plans,writes:[],profile:'Student',reject,expired};
   const page = await context.newPage(); page.on('pageerror',e => errors.push(e.message));

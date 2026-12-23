@@ -127,6 +127,41 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function rememberPending(previous,route) {const pending=pendingDiscoveries.get(route.id);return pending?DegreeProgramCatalog.rememberDiscovery(previous,pending):previous;}
   function reportYear() {const saved=Sheet.catalogYear(settings().reportCatalogYear),known=Sheet.programCatalog(program),year=new Date().getFullYear()-(new Date().getMonth()<7?1:0);return /^\d{6}$/.test(known)&&!/^\d{6}$/.test(saved)?known:saved||known||year+'-'+(year+1);}
   function evidenceTarget(row) {return {kind:'course',programId:program.id,requirementId:row.requirementId,courseId:row.option.id,catalogYear:reportYear()};}
+  function creditPostTarget(row) {
+    const option=row?.option;if(!window.DegreeCreditPost||!program||!option||option.provider==='University'||!option.code)return null;
+    const schoolId=pathway?.schoolId||creditPostSchoolId;if(!schoolId)return null;
+    const courseKey=DegreeCreditPost.courseKey(option.provider,option.code);if(!courseKey)return null;
+    return {schoolId,courseKey};
+  }
+  let creditPostSchoolId='';
+  async function loadCreditPostSchool(){
+    if(creditPostSchoolId||!pathway?.id)return creditPostSchoolId;
+    if(pathway.schoolId){creditPostSchoolId=pathway.schoolId;return creditPostSchoolId;}
+    try{
+      const [registry,rankings]=await Promise.all([
+        fetch('data/curriculum-registry.json').then(response=>response.ok?response.json():null),
+        fetch('data/college-rankings.json').then(response=>response.ok?response.json():null)
+      ]);
+      const route=(registry?.routes||[]).find(item=>item.id===pathway.id);
+      const named=(registry?.routes||[]).find(item=>item.school===pathway.school&&item.schoolId);
+      const ranked=(rankings?.schools||[]).find(item=>item.name===pathway.school||item.name===program?.school);
+      creditPostSchoolId=route?.schoolId||named?.schoolId||ranked?.id||String(pathway.school||program?.school||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+    }catch{creditPostSchoolId='';}
+    return creditPostSchoolId;
+  }
+  function creditPostPlaceholder(row) {
+    const target=creditPostTarget(row);if(!target)return '';
+    return DegreeCreditPost.placeholder(target).replace('data-credit-post ', 'data-credit-post data-requirement="'+esc(row.requirementId)+'" ');
+  }
+  async function mountCreditPosts() {
+    if(!window.DegreeCreditPost||!program)return;
+    await loadCreditPostSchool();
+    if(!creditPostSchoolId)return;
+    const rows=(plan?.rows||[]).filter(row=>creditPostTarget(row));
+    const targets=rows.map(row=>{const target=creditPostTarget(row);return target?{...target,requirementId:row.requirementId}:null;}).filter(Boolean);
+    if(!targets.length)return;
+    await DegreeCreditPost.mountPlanner(document,targets);
+  }
   function courseOutcomeButton(row,label) {
     if(!window.DegreeEvidence||!program||row.option?.provider==='University'||!reqFor(row).options.some(o=>o.id===row.option?.id))return '';
     const target=evidenceTarget(row),summary=DegreeEvidence.getSummary(target);
@@ -505,6 +540,10 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   function review(row) {return row.status!=='confirmed'&&(row.status==='reported'||row.option?.evidence==='conditional'||row.selectionRequired||!row.option||row.placementReason==='excluded-source');}
   function gap(row) {return !row.option||needsCourseChoice(row)||row.placementReason==='excluded-source'||(row.option.provider!=='University'&&row.placementReason==='conditional-gap');}
   function reqFor(row) {return program.requirements.find(r=>r.id===row.requirementId);}
+  function worksheetCode(row,req=reqFor(row)) {
+    if(req?.featuredCourseCode)return window.DegreeCoursePlanView.displayRequirementCode(program,req,row)||'Requirement category';
+    return req?.categoryLabel?'Requirement category':row.code;
+  }
   function progressRecord(row) {
     const option=row?.option;if(!option)return null;
     const matched=match?.completed?.find(item=>item.requirementId===row.requirementId&&item.learningId),placed=matched&&state.learning.find(record=>record.id===matched.learningId);
@@ -605,7 +644,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     updateSavings();
     renderGlance();
     renderAlerts();
-    if(simplePlan()){renderCoursePlan();mountTransferCapacity();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task)loadOutcomes();worksheetRendered();return;}
+    if(simplePlan()){renderCoursePlan();mountTransferCapacity();renderChecklist();restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();if(!task){loadOutcomes();void mountCreditPosts();}worksheetRendered();return;}
     if($('sheet-route'))$('sheet-route').innerHTML='';
     if($('sheet-next'))$('sheet-next').innerHTML='';
     renderChecklist();
@@ -622,7 +661,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     $('sheet-context').innerHTML='<details><summary>School policies, sources & community</summary><div class="sheet-detail"><p>'+esc(pathway.summary||'Keep the exact school, program and catalog together.')+'</p><p>'+((pathway.sources||program?.sources||[]).slice(0,4).map(s=>link(s.url,s.title)).join(' · '))+'</p>'+button('discussion','Open degree discussion','ghost')+' <a href="library.html">Browse policies</a></div></details>';
     restoreWorksheetFocus(focusId,focusKind,focusRow);focusHeadingOnce();
     mountTransferCapacity();
-    if(!task)loadOutcomes();
+    if(!task){loadOutcomes();void mountCreditPosts();}
     worksheetRendered();
   }
   function starterContext(entry){return {state,entry,catalog,saved:saveOK,openDialog,closeDialog:()=>closeDialog(true),onNotice:announce,beforeNavigate:()=>{assertCurrentDraft();if(!saveOK)throw Error('Your plan could not be saved. Keep this page open and try again before adding courses.');},onChange:next=>{
@@ -898,7 +937,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const progressState=needsChoice?'needs-course':entry.progressState||(done?'completed':missing?'needs-course':entry.status==='in-progress'?'in-progress':'not-started');
     const progress=missing||needsChoice?'<span class="course-plan-needs-course">'+(slotPick?'Choice saved · confirm with school':'Choose a course')+'</span>':courseProgressControl(first,entry.title);
     const updated=replacedRows.has(entry.requirementId)||(entry.requirements||[]).some(req=>replacedRows.has(req?.id||req));
-    return '<tr class="course-plan-row'+(updated?' is-replaced':'')+'" data-requirement="'+esc(entry.requirementId)+'" data-kind="'+kind+'" data-course-progress="'+progressState+'" data-next-course="'+String(entry.requirementId===planNextCourseId)+'"><td class="course-plan-course">'+courseLink+(updated?'<small class="course-plan-replaced">Updated after your course preferences changed</small>':'')+(entry.code?'<small>'+esc(entry.code)+'</small>':'')+(entry.bundle?'<small class="course-plan-bundle">'+(entry.crossSectionBundle?'Shared '+(entry.provider==='CLEP'?'exam':'course')+' · '+entry.credits+' credits in this section':entry.requirements.length>1?'One '+(entry.provider==='CLEP'?'exam':'course')+' fills '+entry.requirements.length+' requirements':entry.sourceCredits?entry.sourceCredits+' source credits · '+entry.credits+' applied in this plan':'Bundled source')+'</small>':'')+providerAnchor+'</td><td class="course-plan-provider">'+esc(entry.provider||'Not matched')+'</td><td class="course-plan-credits" data-degree-unit="'+esc(unitWord(entry.credits))+'">'+entry.credits+'</td><td class="course-plan-placement">'+assignments+'<button class="course-plan-evidence'+(/^(Confirm with school|Counts if|You choose this course)/.test(entry.evidenceLabel||'')?' is-unsettled':'')+'" type="button" data-row="'+esc(entry.requirementId)+'">'+esc(entry.evidenceLabel)+'</button></td><td class="course-plan-progress"><div class="course-progress-control"><span class="course-progress-dot" aria-hidden="true"></span>'+progress+'</div></td><td class="course-plan-action">'+(needsChoice?'<button type="button" data-row="'+esc(entry.requirementId)+'">Choose course</button>':done||missing||entry.creditBalanceDerived?'<button type="button" data-row="'+esc(entry.requirementId)+'">View details</button>':'<button type="button" data-compare-row="'+esc(entry.requirementId)+'">Change course</button>')+'</td></tr>';
+    return '<tr class="course-plan-row'+(updated?' is-replaced':'')+'" data-requirement="'+esc(entry.requirementId)+'" data-kind="'+kind+'" data-course-progress="'+progressState+'" data-next-course="'+String(entry.requirementId===planNextCourseId)+'"><td class="course-plan-course">'+courseLink+(updated?'<small class="course-plan-replaced">Updated after your course preferences changed</small>':'')+(entry.code?'<small>'+esc(entry.code)+'</small>':'')+(entry.bundle?'<small class="course-plan-bundle">'+(entry.crossSectionBundle?'Shared '+(entry.provider==='CLEP'?'exam':'course')+' · '+entry.credits+' credits in this section':entry.requirements.length>1?'One '+(entry.provider==='CLEP'?'exam':'course')+' fills '+entry.requirements.length+' requirements':entry.sourceCredits?entry.sourceCredits+' source credits · '+entry.credits+' applied in this plan':'Bundled source')+'</small>':'')+providerAnchor+creditPostPlaceholder(first)+'</td><td class="course-plan-provider">'+esc(entry.provider||'Not matched')+'</td><td class="course-plan-credits" data-degree-unit="'+esc(unitWord(entry.credits))+'">'+entry.credits+'</td><td class="course-plan-placement">'+assignments+'<button class="course-plan-evidence'+(/^(Confirm with school|Counts if|You choose this course)/.test(entry.evidenceLabel||'')?' is-unsettled':'')+'" type="button" data-row="'+esc(entry.requirementId)+'">'+esc(entry.evidenceLabel)+'</button></td><td class="course-plan-progress"><div class="course-progress-control"><span class="course-progress-dot" aria-hidden="true"></span>'+progress+'</div></td><td class="course-plan-action">'+(needsChoice?'<button type="button" data-row="'+esc(entry.requirementId)+'">Choose course</button>':done||missing||entry.creditBalanceDerived?'<button type="button" data-row="'+esc(entry.requirementId)+'">View details</button>':'<button type="button" data-compare-row="'+esc(entry.requirementId)+'">Change course</button>')+'</td></tr>';
   }
   function coursePlanTable(entries,kind) {return '<table class="course-plan-table"><caption class="screen-reader-only">'+esc(kind==='transfer'?'Transfer courses':kind==='unmapped'?'Requirements without matched courses':'Degree coursework')+'</caption><thead><tr><th>Course</th><th>Provider</th><th>'+(program?.creditSystem==='competency-unit'?'<abbr title="Competency units">CUs</abbr>':program?.creditSystem==='quarter'?'Quarter credits':'Credits')+'</th><th>Counts toward</th><th>Progress</th><th><span class="screen-reader-only">Actions</span></th></tr></thead><tbody>'+entries.map(entry=>coursePlanRow(entry,entry.kind||kind)).join('')+'</tbody></table>';}
   function curriculumSectionHTML(section,q,depth=0){
@@ -990,6 +1029,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(done&&record&&row.status!=='confirmed')html+='<form id="confirm-placement"><label class="sheet-checklist"><span><input type="checkbox" name="confirm" required> My school’s evaluation confirms this exact placement.</span></label><button type="submit" class="button secondary">Record school confirmation</button></form>';
     html+='<details class="sheet-detail"><summary>Private note</summary><label class="sheet-field"><span>Only in your private plan</span><textarea id="sheet-row-note" maxlength="6000">'+esc(state.sheet.notes?.[program.id]?.[id]||'')+'</textarea></label>'+button('save-note','Save note')+'</details>';
     const outcome=courseOutcomeButton(row,'Student transfer reports');if(outcome)html+='<p>'+outcome+'</p>';
+    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail"><strong>Did this credit post?</strong>'+posting+'</div>';
     openDialog(html,'Course details for '+entry.title);
     if(openSlot(row))void slotCommunityLink();
   }
@@ -1002,7 +1042,13 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     courseView=projection();const progressEntries=Object.values(courseView.groups).flat(),activeRows=visiblePlanRows();
     const filtered=activeRows.filter(row=>{
       if(!printView&&!matchesProgress(progressEntries.find(entry=>entry.requirementIds.includes(row.requirementId))||{}))return false;
-      if(printView)return true;const term=(state.sheet.search||'').toLowerCase();if(term&&!([row.title,row.code,reqFor(row)?.categoryLabel,row.option?.provider,row.option?.title].join(' ').toLowerCase().includes(term)))return false;
+      if(printView)return true;
+      const term=(state.sheet.search||'').trim().toLowerCase();
+      if(term){
+        const req=reqFor(row);
+        const fields=req?.featuredCourseCode?[req.categoryLabel||row.title,worksheetCode(row,req)]:[row.title,row.code,req?.categoryLabel];
+        if(![...fields,row.option?.provider,row.option?.title].join(' ').toLowerCase().includes(term))return false;
+      }
       return state.sheet.filter==='completed'?['reported','confirmed'].includes(row.status):state.sheet.filter==='remaining'?!['reported','confirmed'].includes(row.status):state.sheet.filter==='outside'?row.option&&row.option.provider!=='University':state.sheet.filter==='review'?review(row):true;
     });
     const groups=new Map();for(const row of filtered){const key=row.category||'Requirements';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
@@ -1022,7 +1068,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     const course=existing||derived?esc(o?.title||'Recorded learning'):openGap?'<button class="sheet-control" type="button" data-row="'+esc(req.id)+'">Find an outside option…</button>':'<select data-course="'+esc(req.id)+'" aria-label="Course for '+esc(name)+'"'+(!courseOptions.length?' disabled':'')+'>'+opts(courseOptions.map(x=>[x.id,x.title]),o?.id)+'</select>';
     const progress=!o||openGap?'<select aria-label="Progress for '+esc(name)+'" disabled><option>Choose a course first</option></select>':courseProgressControl(row,name);
     const note=existing?(row.status==='confirmed'?'School confirmed':'School review pending'):openGap?'Outside mapping not yet verified':row.placementReason==='required-university'?'Required at this university':row.placementReason==='reserved-university'?'Reserves university credit':o?.evidence==='conditional'?'Eligibility condition applies':'';
-    return '<tr class="sheet-row'+(hasReview?' review':'')+(existing?' existing':'')+(pending?' in-progress':'')+'" data-requirement="'+esc(req.id)+'" data-course-progress="'+progressState+'"><td class="sheet-number">'+index+'</td><th class="sheet-requirement" scope="row"><strong>'+esc(name)+'</strong><small>'+esc(req.categoryLabel?'Requirement category':row.code)+(req.upper?' · upper level':'')+'</small>'+compareLink+'</th><td class="sheet-credits">'+row.credits+'</td><td class="sheet-provider sheet-cell">'+provider+(existing?'':'<span class="print-only">'+esc(providerText)+'</span>')+'</td><td class="sheet-course sheet-cell">'+course+(existing?'':'<span class="print-only">'+esc(openGap?'Course selection needs research':o?.title||'Unresolved')+'</span>')+(note?'<small class="sheet-note">'+(hasReview?'<span class="sheet-review-dot" aria-hidden="true"></span>':'')+esc(note)+'</small>':'')+courseOutcomeButton(row)+'</td><td class="sheet-progress sheet-cell"><div class="course-progress-control"><span class="course-progress-dot" aria-hidden="true"></span>'+progress+'</div><span class="print-only">'+esc(progressLabel(row))+'</span></td><td class="sheet-more"><button type="button" data-row="'+esc(req.id)+'" aria-label="Details for '+esc(name)+'" title="Course choices, sources and notes">···</button></td></tr>';
+    return '<tr class="sheet-row'+(hasReview?' review':'')+(existing?' existing':'')+(pending?' in-progress':'')+'" data-requirement="'+esc(req.id)+'" data-course-progress="'+progressState+'"><td class="sheet-number">'+index+'</td><th class="sheet-requirement" scope="row"><strong>'+esc(name)+'</strong><small>'+esc(worksheetCode(row,req))+(req.upper?' · upper level':'')+'</small>'+compareLink+'</th><td class="sheet-credits">'+row.credits+'</td><td class="sheet-provider sheet-cell">'+provider+(existing?'':'<span class="print-only">'+esc(providerText)+'</span>')+'</td><td class="sheet-course sheet-cell">'+course+(existing?'':'<span class="print-only">'+esc(openGap?'Course selection needs research':o?.title||'Unresolved')+'</span>')+(note?'<small class="sheet-note">'+(hasReview?'<span class="sheet-review-dot" aria-hidden="true"></span>':'')+esc(note)+'</small>':'')+courseOutcomeButton(row)+creditPostPlaceholder(row)+'</td><td class="sheet-progress sheet-cell"><div class="course-progress-control"><span class="course-progress-dot" aria-hidden="true"></span>'+progress+'</div><span class="print-only">'+esc(progressLabel(row))+'</span></td><td class="sheet-more"><button type="button" data-row="'+esc(req.id)+'" aria-label="Details for '+esc(name)+'" title="Course choices, sources and notes">···</button></td></tr>';
   }
   function openDialog(html,label='Degree plan details') {costSummaryEpoch++;const dialog=$('sheet-dialog');if(!dialog.open){restoreFocus=document.activeElement;restoreFocusContext={requirementId:restoreFocus?.dataset?.compareRow||restoreFocus?.dataset?.row||restoreFocus?.closest?.('[data-requirement]')?.dataset?.requirement||null,action:restoreFocus?.dataset?.action||null,id:restoreFocus?.id||null};}dialog.classList.toggle('is-course-comparison',label.startsWith('Compare courses for '));$('sheet-dialog-content').innerHTML=html;dialog.setAttribute('aria-label',label);if(!dialog.open)dialog.showModal();else if(!dialog.contains?.(document.activeElement))$('close-sheet-dialog')?.focus({preventScroll:true});updateSavings();}
   function returnHome() {location.assign(returnPage?returnPage[0]:query.get('from')==='compare'&&task==='cost-time'?'compare-plans.html':'plan.html');}
@@ -1032,7 +1078,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(simplePlan()){simpleCourseDialog(id);return;}
     const row=visiblePlanRows().find(r=>r.requirementId===id);if(!row)return;dialogRow=id;const req=reqFor(row),o=row.option,record=progressRecord(row),available=Planner.availableOptions(program,id,input);
     const sourceIds=new Set([...(o?.sourceIds||[]),...(o?.identitySourceIds||[])]),evidence=(program.sources||[]).filter(s=>sourceIds.has(s.id));
-    let html='<h2>'+esc(req.categoryLabel||row.title)+'</h2><p>'+esc(row.code)+' · '+row.credits+' degree credits · '+esc(row.status==='confirmed'?'School-confirmed placement':row.status==='reported'?'Completed; evaluation pending':'Proposed placement')+'</p>'+creditBalanceNote(row);
+    let html='<h2>'+esc(req.categoryLabel||row.title)+'</h2><p>'+esc(worksheetCode(row,req))+' · '+row.credits+' degree credits · '+esc(row.status==='confirmed'?'School-confirmed placement':row.status==='reported'?'Completed; evaluation pending':'Proposed placement')+'</p>'+creditBalanceNote(row);
     if(needsCourseChoice(row))html+=courseChoiceActions(row);
     if(openSlot(row)&&!['reported','confirmed'].includes(row.status))html+=slotChoiceHTML(row);
     if(gap(row))html+='<div class="sheet-notice warning"><p><strong>Outside option needs research.</strong> The featured university course is a fallback, not a finding that you must take this requirement at the university. Request an exact equivalent before adding an outside course.</p></div>'+button('sources','Explore credit sources','ghost');
@@ -1040,6 +1086,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(o&&!['reported','confirmed'].includes(row.status))html+=optionAssessmentHTML(o);
     if(o?.evidence==='conditional'&&o.provider!=='University'&&!['reported','confirmed'].includes(row.status))html+='<div class="sheet-detail"><a class="button secondary" href="portal.html?view=school&amp;requirement='+encodeURIComponent(id)+'">Review eligibility condition</a></div>';
     const outcome=courseOutcomeButton(row,'View / report a school outcome');if(outcome)html+='<div class="sheet-detail"><strong>Student outcomes</strong><p>For this placement and catalog '+esc(reportYear())+'. School approval remains separate.</p>'+outcome+'</div>';
+    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail"><strong>Did this credit post?</strong><p>Student reports. The school decides transfer credit.</p>'+posting+'</div>';
     const issues=[...new Set([...(row.conditions||[]),row.notes,row.prerequisiteNotes].filter(Boolean))];
     html+='<details class="sheet-detail"><summary>Transfer conditions'+(issues.length?' · '+issues.length:'')+'</summary>'+(issues.length?'<ul>'+issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<p>No additional course-specific conditions are recorded.</p>')+'</details>';
     html+='<details><summary>Evidence & checked dates</summary><div class="sheet-detail">'+(evidence.map(s=>'<p>'+link(s.url,s.title)+'<br>Checked '+esc(s.checked||s.checkedOn||'date not recorded')+'</p>').join('')||'<p>No course-specific evidence is recorded.</p>')+'</div></details>';
@@ -1125,7 +1172,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
       const preview=comparePreview(id,option.id,null),view=window.DegreeCoursePlanView.build(preview.draft,courseCatalog),entry=Object.values(view.groups).flat().find(entry=>entry.requirementIds.includes(id)),current=option.id===row.option?.id;
       return '<li class="course-choice"><div><strong>'+esc(option.title)+'</strong><span>'+esc(option.provider==='University'?program.school:option.provider)+'</span><small>'+esc(optionAssessment(option))+'</small>'+(entry?'<small>'+esc(entry.evidenceLabel)+(entry.bundle?' · '+entry.credits+' degree '+esc(unitWord(entry.credits)):'')+'</small>':'')+(!preview.allowed?'<small class="course-choice-blocked">'+esc(preview.reason)+'</small>':'')+(entry?.courseUrl?'<a href="'+esc(entry.courseUrl)+'" target="_blank" rel="noopener">Course & pricing ↗</a>':'')+'</div><button type="button" class="button '+(current?'ghost':'secondary')+'" data-simple-use="'+esc(id)+'" data-option="'+esc(option.id)+'"'+(current||!preview.allowed?' disabled':'')+'>'+(current?'Selected':'Use course')+'</button></li>';
     }).join('');
-    openDialog('<h2>Choose a course</h2><p class="course-info-meta">'+esc(row.code+' · '+row.title)+'</p><ul class="course-choices">'+options+'</ul>'+[...new Set(available.map(option=>option.provider))].map(provider=>window.DegreeProviderOfferView?.html(provider,{compact:true})||'').join(''),'Choose a course for '+row.title);
+    openDialog('<h2>Choose a course</h2><p class="course-info-meta">'+esc(reqFor(row)?.categoryLabel||row.code+' · '+row.title)+'</p><ul class="course-choices">'+options+'</ul>'+[...new Set(available.map(option=>option.provider))].map(provider=>window.DegreeProviderOfferView?.html(provider,{compact:true})||'').join(''),'Choose a course for '+(reqFor(row)?.categoryLabel||row.title));
   }
 
   async function compareCourses(id,optionId) {
@@ -1455,7 +1502,11 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
         if(seeded&&state===previous&&savedRaw()===storageBaseline)state=seeded;
         if(savedRaw()!==storageBaseline&&!await refreshSavedPlan())return;
       }
-      const hasTarget=Boolean(state.selectedPathwayId||state.profile.pathwayId||state.profile.school&&state.profile.degree);if(!hasTarget&&task!=='credits'){save();location.replace('portal.html');return;}render();const changedCourses=query.get('coursesUpdated');if(changedCourses&&/^(?:[1-9]\d?|1\d{2}|200)$/.test(changedCourses)){const count=Number(changedCourses);announce('Preferences applied. '+count+' future course choice'+(count===1?' was':'s were')+' updated. Your completed courses and current enrollments are kept.');}void loadPlanIndex();void loadOptionReview();if(task){const back=returnPage?returnPage[1]:query.get('from')==='compare'&&task==='cost-time'?'Back to comparisons':'Back to my plan';$('close-sheet-dialog').textContent='← '+back;$('close-sheet-dialog').setAttribute('aria-label',back);handleAction(task);}else if(query.get('share')==='1')share();else if(query.has('compare'))compareCourses(query.get('compare'));else if(query.has('course'))rowDialog(query.get('course'));
+      const hasTarget=Boolean(state.selectedPathwayId||state.profile.pathwayId||state.profile.school&&state.profile.degree);if(!hasTarget&&task!=='credits'){save();location.replace('portal.html');return;}
+      pathway=catalog.pathways.find(route=>route.id===(state.selectedPathwayId||state.profile?.pathwayId))||pathway;
+      program=models.find(model=>model.id===pathway?.modelId)||program;
+      await loadCreditPostSchool();
+      render();const changedCourses=query.get('coursesUpdated');if(changedCourses&&/^(?:[1-9]\d?|1\d{2}|200)$/.test(changedCourses)){const count=Number(changedCourses);announce('Preferences applied. '+count+' future course choice'+(count===1?' was':'s were')+' updated. Your completed courses and current enrollments are kept.');}void loadPlanIndex();void loadOptionReview();if(task){const back=returnPage?returnPage[1]:query.get('from')==='compare'&&task==='cost-time'?'Back to comparisons':'Back to my plan';$('close-sheet-dialog').textContent='← '+back;$('close-sheet-dialog').setAttribute('aria-label',back);handleAction(task);}else if(query.get('share')==='1')share();else if(query.has('compare'))compareCourses(query.get('compare'));else if(query.has('course'))rowDialog(query.get('course'));
       reviewEstimateSave();
     }catch(e){$('sheet-loading').hidden=true;$('sheet-error').hidden=false;$('sheet-error').textContent=e.message+' Reload to try again. Your saved records have not been deleted.';console.error(e);}
   }

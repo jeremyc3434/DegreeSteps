@@ -7,7 +7,7 @@ const Journey=require('./dist/journey-engine.js'),Sheet=require('./dist/sheet-st
 const Catalog=require('./dist/program-catalog.js');
 const copy=value=>JSON.parse(JSON.stringify(value));
 const catalog=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
-const models=[...require('./dist/data/curricula/liberty.json').models,...require('./dist/data/curricula/liberty-history-online.json').models];
+const models=[...require('./dist/data/curricula/liberty.json').models,...require('./dist/data/curricula/liberty-business-bs-online.json').models,...require('./dist/data/curricula/liberty-history-online.json').models];
 
 // Reuse the existing full production worksheet mount without registering its
 // separate parity suite. The shared mount instruments only sheet.js's boot;

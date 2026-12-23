@@ -6,10 +6,11 @@ import {applyExperience} from './apply-brand-system.mjs';
 test('a local feedback worksheet retains shared styling without acquiring analytics or account transport',async()=>{
  const source=await readFile(new URL('../dist/student-test.html',import.meta.url),'utf8'),result=applyExperience(source,'student-test.html');
  assert(result.html.includes('noindex,nofollow,noarchive'));assert(result.html.includes('student-test.js'));
- for(const script of ['growth-metrics.js','site-header.js','app-shell.js','plan-save.js','coach.js','leads.js'])assert(!result.html.includes('src="/'+script+'"'));
+ for(const script of ['growth-metrics.js','social-utm.js','site-header.js','app-shell.js','plan-save.js','coach.js','leads.js'])assert(!result.html.includes('src="/'+script+'"'));
  assert(result.styles.includes('ds-core.css'));assert.equal(result.styles.at(-1),'ds-overlays.css');
  assert.equal(applyExperience(result.html,'student-test.html').html,result.html);
  assert(applyExperience('<html><head></head><body></body></html>','index.html').html.includes('growth-metrics.js'),'Other public pages retain their existing behavior.');
+ assert(applyExperience('<html><head></head><body></body></html>','index.html').html.includes('social-utm.js'),'Public pages capture first-party social UTM attribution.');
 });
 
 test('homepage walkthrough styling follows shared styles once and stays scoped to the homepage',()=>{

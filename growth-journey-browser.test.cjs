@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {mountOfflineSite}=require('./test-support/offline-site.cjs');
+const {HUMAN_VISITOR_UA,emulateHumanVisitor}=require('./test-support/human-visitor.cjs');
 const origin='http://127.0.0.1:8133';
 
 async function run(browser,width) {
@@ -18,7 +19,8 @@ async function run(browser,width) {
       run:async()=>({meta:{changes:Number(statement.run(...values).changes)}})
     };}};
   }};
-  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+  const context=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block',userAgent:HUMAN_VISITOR_UA});
+  await emulateHumanVisitor(context);
   let authorized=true;
   const errors=[];
   try {
