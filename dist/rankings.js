@@ -193,9 +193,133 @@
     var mixed = new Set(items.map(function (item) { return item.cohortLabel; })).size > 1;
     return '<p class="rankings-dialog-context">Your college shortlist</p><h2 id="rankings-comparison-title">Compare your options</h2><p>Use evidence coverage alongside each provisional rating. Published prices can have different years and billing bases; they are not personal finish-price estimates.</p>' + (mixed ? '<p class="rankings-comparison-scope-note" role="note">These colleges are shown in different degree cohorts. Their scores and prices are scoped separately; they do not form a shared ranking.</p>' : '') + '<div class="rankings-table-scroll" tabindex="0" role="region" aria-label="College comparison table"><table class="rankings-comparison-table"><thead><tr><th scope="col">What matters</th>' + items.map(function (item) { return '<th scope="col"><a href="' + schoolURL(item) + '"' + ipedsTitle(item) + '>' + esc(publicName(item)) + '</a></th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (row) { return '<tr><th scope="row">' + esc(row[0]) + '</th>' + items.map(function (item) { return '<td>' + row[1](item) + '</td>'; }).join('') + '</tr>'; }).join('') + '<tr><th scope="row">Your next step</th>' + items.map(function (item) { return '<td>' + shortlistNext(item) + '</td>'; }).join('') + '</tr></tbody></table></div><p class="rankings-small">A complete or starting plan is a DegreeSteps research status. Plan counts never affect a college’s rating.</p>';
   }
+  var WGU_TRANSFER_CAVEAT = 'WGU’s transfer ceiling is 75%, but some competencies in each degree cannot be transferred, and transfer work must be evaluated before the first term. The Project Management pathway lists 32 nontransferable competency units, so that degree’s limit is lower.';
+  function planCount(item) { return Number((item.actions || {}).readyTemplates || 0); }
+  function publishedLimit(item) {
+    var limits = (transferEvidence(item).limits || []), level = ((item.rating || {}).scope || {}).level;
+    return limits.find(function (limit) { return !level || level === 'any' || (limit.levels || []).indexOf(level) !== -1; }) || limits[0] || null;
+  }
+  function transferCreditNumber(item) {
+    var group = ((item.transferPolicy || {}).comparisonGroup) || '';
+    if (/theoretical-bound|residency/.test(group)) return null;
+    var limit = publishedLimit(item), policy = reviewedTransferPolicy(item);
+    var text = [(limit && limit.label) || '', (limit && limit.quote) || '', (policy && policy.originalLabel) || '', item.transferSummary || ''].join(' ');
+    if (!text.trim() || /credits required/i.test(text) && !/up to \d+/i.test(text)) return null;
+    var upTo = text.match(/up to\s+(\d{2,3})\b/i);
+    if (upTo && !new RegExp('up to\\s+' + upTo[1] + '\\s*%', 'i').test(text)) return Number(upTo[1]);
+    var ofTotal = text.match(/\b(\d{2,3})\s+of\s+\d{2,3}\b/i);
+    if (ofTotal) return Number(ofTotal[1]);
+    var creditMatch = text.match(/\b(\d{2,3})\s+(?:[A-Za-z\/-]+\s+){0,3}(?:semester |quarter )?(?:transfer )?credits?\b/i);
+    return creditMatch ? Number(creditMatch[1]) : null;
+  }
+  function shortTransfer(item) {
+    var credits = transferCreditNumber(item), policy = reviewedTransferPolicy(item), limit = publishedLimit(item);
+    var label = (limit && limit.label) || (policy && policy.label) || item.transferSummary || fact(item, 'transfer');
+    if (policy && /theoretical-bound/.test((item.transferPolicy || {}).comparisonGroup || '')) return 'Program-specific';
+    if (credits != null) return credits + ' credits';
+    if (/75%/.test(label)) return 'Up to 75%';
+    if (/50%/.test(label)) return 'Up to 50%';
+    if (/no overall transfer cap|no separate transfer cap|no overall cap/i.test(label)) return 'No overall cap';
+    if (String(label).length > 28) return transferEvidence(item).state === 'published-limit' ? 'Limit published' : fact(item, 'transfer');
+    return label;
+  }
+  function pacingLabel(item) {
+    var modes = item.modalities || [], reasons = ((item.relevance || {}).reasons || []);
+    var format = modes.indexOf('online') !== -1 && modes.indexOf('campus') !== -1 ? 'Online and campus' : modes.indexOf('online') !== -1 ? 'Online' : modes.indexOf('campus') !== -1 ? 'Campus' : 'Format not confirmed';
+    var accel = reasons.some(function (reason) { return reason.kind === 'accelerated-format'; });
+    return accel ? format + ' · Self-paced' : format;
+  }
+  function compareAction(item) {
+    return {href: schoolURL(item), label: planCount(item) > 0 ? 'View plans' : 'See school'};
+  }
+  function voteHTML(item) {
+    return '<div class="school-vote" data-school-vote data-vote-school="' + esc(item.id) + '"><p class="school-vote-summary" data-school-vote-summary>Be the first student to rate this school</p><div class="school-vote-actions"><button type="button" class="school-vote-btn" data-vote="up" aria-pressed="false">Recommend</button><button type="button" class="school-vote-btn" data-vote="down" aria-pressed="false">Flag concern</button></div><details class="school-vote-about"><summary>How student votes work</summary><p>One vote per browser. You can change or clear it. Votes never change a college rating, and no account is required.</p></details><p class="school-vote-status" role="status"></p></div>';
+  }
+  function compareDetails(item, options) {
+    options = options || {};
+    var price = tuition(item), limit = publishedLimit(item), quotes = renderLimitQuotes(item, 'general');
+    var extra = (item.id === 'wgu' ? '<p>' + esc(WGU_TRANSFER_CAVEAT) + '</p>' : '') + (limit && limit.label ? '<p>' + esc(limit.label) + '</p>' : '') + (price.detail ? '<p>' + esc(price.value + ' · ' + price.detail) + '</p>' : '<p>' + esc(price.value) + '</p>');
+    return '<details class="rankings-row-details"><summary>Notes</summary>' + extra + quotes + (options.reputation && Rep() ? Rep().legalHTML(reputationEntry(item, options), options.reputation, {compact:true}) + Rep().sentimentHTML(reputationEntry(item, options), options.reputation, {compact:true}) : '') + voteHTML(item) + '</details>';
+  }
+  function renderCompareRow(item, options) {
+    options = options || {};
+    var price = tuition(item), plans = planCount(item), action = compareAction(item), transfer = shortTransfer(item);
+    var cost = price.amount == null ? 'Not confirmed' : price.value.replace(' / year', '/yr');
+    return '<tr class="rankings-compare-row" data-school-id="' + esc(item.id) + '"><th scope="row" data-label="School"><a href="' + schoolURL(item) + '"' + ipedsTitle(item) + '>' + esc(publicName(item)) + '</a></th><td data-label="Transfer credits" data-transfer-credits="' + (transferCreditNumber(item) == null ? '' : transferCreditNumber(item)) + '">' + esc(transfer) + '</td><td data-label="Cost and pacing" data-tuition="' + (price.amount == null ? '' : price.amount) + '"><span class="rankings-compare-cost">' + esc(cost) + '</span><span class="rankings-compare-pace">' + esc(pacingLabel(item)) + '</span></td><td data-label="Free plans" data-plan-count="' + plans + '">' + plans + '</td><td data-label="Next step"><a class="rankings-button" href="' + esc(action.href) + '">' + esc(action.label) + '</a>' + compareDetails(item, options) + '</td></tr>';
+  }
+  function renderCompareTable(items, options) {
+    options = options || {};
+    if (!items.length) return '<div class="rankings-empty"><h2>No colleges match these filters.</h2><p>Try a broader search or clear the filters.</p><button type="button" class="rankings-button" data-rankings-reset>Clear filters</button></div>';
+    return '<div class="rankings-table-wrap"><table class="rankings-compare-table"><caption class="rankings-sr-only">College comparison</caption><thead><tr><th scope="col">School</th><th scope="col">Transfer credits</th><th scope="col">Cost and pacing</th><th scope="col">Free plans</th><th scope="col">Next step</th></tr></thead><tbody>' + items.map(function (item) { return renderCompareRow(item, options); }).join('') + '</tbody></table></div>';
+  }
+  function compareCountText(shown, total) { return 'Showing ' + Number(shown).toLocaleString() + ' of ' + Number(total).toLocaleString() + ' colleges'; }
+  function startCompare(host) {
+    var form = host.querySelector('[data-rankings-filters]'), list = host.querySelector('#rankings-results'), count = host.querySelector('[data-rankings-count]'), error = host.querySelector('[data-rankings-error]');
+    var data, repData = null, inputTimer, shown = 40, matched = [];
+    function field(key) { return form.elements.namedItem(key); }
+    function readURL() {
+      var params = new URLSearchParams(location.search);
+      ['q','modality','transfer','plans','sort'].forEach(function (key) { var control = field(key); if (!control) return; var value = params.get(key); if (value != null) { control.value = value; if (control.tagName === 'SELECT' && control.selectedIndex === -1) control.selectedIndex = 0; } else control.value = control.getAttribute('data-default') || (key === 'q' ? '' : control.value); });
+    }
+    function updateURL() {
+      var params = new URLSearchParams();
+      if (field('q').value) params.set('q', field('q').value);
+      if (field('modality').value && field('modality').value !== 'any') params.set('modality', field('modality').value);
+      if (field('transfer').value && field('transfer').value !== 'any') params.set('transfer', field('transfer').value);
+      if (field('plans').value && field('plans').value !== 'any') params.set('plans', field('plans').value);
+      if (field('sort').value && field('sort').value !== 'transfer') params.set('sort', field('sort').value);
+      var query = params.toString();
+      history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    }
+    function rankedItems() {
+      var modality = field('modality').value || 'any', pace = modality === 'self-paced' ? 'any' : modality;
+      var result = window.DegreeCollegeRankings.rank(data, {query: field('q').value, level: 'bachelor', modality: pace, view: 'general'});
+      var items = result.items || [];
+      if (modality === 'self-paced') items = items.filter(function (item) { return ((item.relevance || {}).reasons || []).some(function (reason) { return reason.kind === 'accelerated-format'; }); });
+      if (field('transfer').value === 'published') items = items.filter(function (item) { return transferEvidence(item).state === 'published-limit'; });
+      if (field('plans').value === 'ready') items = items.filter(function (item) { return planCount(item) > 0; });
+      var sort = field('sort').value || 'transfer';
+      items = items.slice();
+      if (sort === 'name') items.sort(function (a, b) { return publicName(a).localeCompare(publicName(b)); });
+      else if (sort === 'tuition') items.sort(function (a, b) { var av = tuition(a).amount, bv = tuition(b).amount; return (av == null ? Infinity : av) - (bv == null ? Infinity : bv) || publicName(a).localeCompare(publicName(b)); });
+      else if (sort === 'plans') items.sort(function (a, b) { return planCount(b) - planCount(a) || publicName(a).localeCompare(publicName(b)); });
+      else items.sort(function (a, b) { var av = transferCreditNumber(a), bv = transferCreditNumber(b); return (bv == null ? -1 : bv) - (av == null ? -1 : av) || publicName(a).localeCompare(publicName(b)); });
+      return items;
+    }
+    function render() {
+      if (!data) return;
+      matched = rankedItems();
+      var items = matched.slice(0, shown);
+      list.innerHTML = renderCompareTable(items, {reputation: repData});
+      if (count) count.textContent = compareCountText(items.length, matched.length);
+      var more = host.querySelector('[data-rankings-more]');
+      if (more) more.hidden = items.length >= matched.length;
+      var total = host.querySelector('[data-rankings-total]'); if (total) total.textContent = Number((data.schools || []).length).toLocaleString();
+      updateURL();
+      host.setAttribute('data-rankings-ready', 'true');
+      if (window.DegreeCommunitySignals && typeof window.DegreeCommunitySignals.mountVotes === 'function') window.DegreeCommunitySignals.mountVotes(document);
+    }
+    function reset() { form.reset(); field('sort').value = 'transfer'; shown = 40; render(); }
+    host.addEventListener('click', function (event) {
+      if (event.target.closest('[data-rankings-reset]')) reset();
+      if (event.target.closest('[data-rankings-more]')) { shown += 40; render(); }
+    });
+    form.addEventListener('submit', function (event) { event.preventDefault(); shown = 40; render(); });
+    form.addEventListener('change', function (event) { if (event.target && event.target.name === 'q') return; shown = 40; render(); });
+    field('q').addEventListener('input', function () { clearTimeout(inputTimer); inputTimer = setTimeout(function () { shown = 40; render(); }, 180); });
+    window.addEventListener('popstate', function () { readURL(); render(); });
+    function load() {
+      error.hidden = true; host.setAttribute('aria-busy', 'true');
+      var reputationRequest = fetch('/data/school-reputation.json', {credentials: 'same-origin'}).then(function (response) { return response.ok ? response.json() : null; }).catch(function () { return null; });
+      fetch('/data/college-rankings.json', {credentials: 'same-origin'}).then(function (response) { return reputationRequest.then(function (reputation) { repData = reputation && Array.isArray(reputation.schools) ? reputation : null; return response; }); }).then(function (response) { if (!response.ok) throw new Error('Data request failed'); return response.json(); }).then(function (payload) { if (!window.DegreeCollegeRankings || !Array.isArray(payload.schools)) throw new Error('Ranking data unavailable'); data = payload; render(); }).catch(function () { error.hidden = false; host.setAttribute('data-rankings-ready', 'error'); }).finally(function () { host.setAttribute('aria-busy', 'false'); });
+    }
+    host.querySelector('[data-rankings-retry]').addEventListener('click', load);
+    readURL(); load();
+  }
   function start() {
     var host = document.querySelector('[data-rankings-root]');
     if (!host) return;
+    if ((host.getAttribute('data-rankings-view') || 'general') === 'general') { startCompare(host); return; }
     var form = host.querySelector('[data-rankings-filters]'), list = host.querySelector('#rankings-results'), more = host.querySelector('[data-rankings-more]'), count = host.querySelector('[data-rankings-count]'), error = host.querySelector('[data-rankings-error]');
     var data, repData = null, ranked = [], selected = [], shown = PAGE_SIZE, activeDialogTrigger, inputTimer;
     var view = host.getAttribute('data-rankings-view') || 'general';
@@ -295,5 +419,5 @@
     host.querySelector('[data-rankings-retry]').addEventListener('click',load);
     readURL(); load();
   }
-  return {countText:countText,tierRankNote:TIER_RANK_NOTE,transferUnknownLabel:transferUnknownLabel,start:start,esc:esc,safeURL:safeURL,yes:yes,schoolURL:schoolURL,setSchoolPages:setSchoolPages,schoolPages:schoolPages,states:STATES,renderCard:renderCard,renderCards:renderCards,renderEvidence:renderEvidence,renderProgramAvailability:renderProgramAvailability,renderTransferPolicy:renderTransferPolicy,reviewedTransferPolicy:reviewedTransferPolicy,renderRelevance:renderRelevance,renderAccreditation:renderAccreditation,accreditationInfo:accreditationInfo,comparisonTable:comparisonTable,availability:availability,tuition:tuition,sourcesHTML:sourcesHTML,ratingLabel:ratingLabel};
+  return {countText:countText,tierRankNote:TIER_RANK_NOTE,transferUnknownLabel:transferUnknownLabel,start:start,esc:esc,safeURL:safeURL,yes:yes,schoolURL:schoolURL,setSchoolPages:setSchoolPages,schoolPages:schoolPages,states:STATES,renderCard:renderCard,renderCards:renderCards,renderCompareRow:renderCompareRow,renderCompareTable:renderCompareTable,compareCountText:compareCountText,planCount:planCount,transferCreditNumber:transferCreditNumber,shortTransfer:shortTransfer,pacingLabel:pacingLabel,renderEvidence:renderEvidence,renderProgramAvailability:renderProgramAvailability,renderTransferPolicy:renderTransferPolicy,reviewedTransferPolicy:reviewedTransferPolicy,renderRelevance:renderRelevance,renderAccreditation:renderAccreditation,accreditationInfo:accreditationInfo,comparisonTable:comparisonTable,availability:availability,tuition:tuition,sourcesHTML:sourcesHTML,ratingLabel:ratingLabel};
 });

@@ -90,7 +90,8 @@ test('count text explains 93 bachelor’s-degree colleges inside a research set 
   assert.equal(UI.countText(12,bachelor,total,'bachelor'),`Showing 12 of ${bachelor} bachelor’s-degree colleges · ${total} in the research set`);
   assert.equal(UI.countText(5,total,total,'any'),`Showing 5 of ${total} colleges`);
   const page=fs.readFileSync('dist/rankings/index.html','utf8');
-  assert(page.includes(`Showing 12 of ${bachelor} bachelor’s-degree colleges · ${total} in the research set`));
+  assert(page.includes(UI.compareCountText(Math.min(40,bachelor),bachelor)));
+  assert(page.includes('rankings-compare-table'));
   assert(page.includes('Transfer evidence groups')===false,'methodology wording lives on the methodology page');
   assert(fs.readFileSync('dist/rankings/methodology/index.html','utf8').includes('Transfer evidence groups order the list.'));
 });

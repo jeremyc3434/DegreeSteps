@@ -74,11 +74,15 @@ async function open(browser, viewport, {votes, posted} = {}) {
         await axeClean(page, `${device} ${pathname} load`);
         const details = page.locator('details').first();
         if (await details.count()) {
-          await details.locator('summary').click();
+          await details.locator(':scope > summary').click();
           await fits(page, `${device} ${pathname} details`);
           await axeClean(page, `${device} ${pathname} details`);
         }
         if (name !== 'plan') {
+          if (name === 'rankings') {
+            const notes = page.locator('#rankings-results details.rankings-row-details').first();
+            if (!(await notes.evaluate(node => node.open))) await notes.locator(':scope > summary').click();
+          }
           assert.match(await page.locator('[data-school-vote]').first().innerText(), /Be the first student to rate this school/);
           assert.doesNotMatch(await page.locator('body').innerText(), /\b0 recommend\b|\b0 votes\b/);
         }

@@ -43,10 +43,11 @@ test('every public plan page has a unique title of 60 characters or fewer, a des
 });
 test('the rankings page leads with the student’s search phrase and a short why',()=>{
   const html=fs.readFileSync(path.join(dist,'rankings/index.html'),'utf8'),title=attr(html,/<title>([^<]*)<\/title>/);
-  assert.equal(title,'Compare colleges that accept transfer credit | DegreeSteps');assert(title.length<=60);
-  assert.match(html,/<h1>Compare colleges that accept transfer credit<\/h1>/);
+  assert.equal(title,'Compare transfer-friendly online colleges | DegreeSteps');assert(title.length<=60);
+  assert.match(html,/<h1>Compare transfer-friendly online colleges<\/h1>/);
   assert(attr(html,/<meta name="description" content="([^"]*)"/).length<=155);
-  assert.match(html,/Ratings are provisional\. Each one shows what is documented and what is still unknown\./);
+  assert.match(html,/Compare transfer limits, published tuition, study format, and free DegreeSteps plans/);
+  assert.doesNotMatch(html,/Opportunity, with the evidence in view/);
 });
 test('the voice guide keeps the audit rules and the journey steps',()=>{
   const guide=fs.readFileSync(path.join(__dirname,'docs/voice-guide.md'),'utf8');
