@@ -53,7 +53,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - name: Install isolated browser test dependency
-        run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+        run: npm install --prefix "$RUNNER_TEMP/degreesteps-browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1 axe-core@4.10.3
       - name: Check desktop and phone journeys
         id: journeys
         env:
