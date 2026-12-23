@@ -21,6 +21,7 @@ import { handlePlanAlerts, runPlanAlerts, removePlanAlerts } from '../server/pla
 import { handleCoach, pruneCoach } from '../server/coach.mjs';
 import { handleLeads, pruneLeads, isLeadsPath } from '../server/leads.mjs';
 import { handlePlanEmail, prunePlanEmail, isPlanEmailPath } from '../server/plan-email.mjs';
+import { handlePlanEmailFollowups, runPlanEmailFollowups, prunePlanEmailFollowups, isPlanEmailFollowupPath } from '../server/plan-email-followups.mjs';
 import { assets } from './assets.generated.mjs';
 import { loadOwnerModule } from './owner.generated.mjs';
 import { loadLearningModule } from './learning.generated.mjs';
@@ -407,12 +408,47 @@ async function estimateForEmail(plans,id){
   return plan;
 }
 // Public build data supplies all titles, plan details and estimates.
+function schoolSlugFromName(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);}
+function publishedCutoff(school,model,outside){
+  if(!outside)return '';
+  if(model?.pacePolicy?.transferBeforeInitialTerm===true){
+    const deadline=model.pacePolicy.transcriptDeadline;
+    const when=Number.isInteger(deadline?.dayOfMonth)&&deadline.monthsBeforeStart===1?' Official transcripts are due by day '+deadline.dayOfMonth+' of the month before start.':'';
+    return 'Finish remaining outside courses and send transcripts before '+(({'Western Governors University':'WGU'})[school]||school)+' evaluates transfer credit for term 1.'+when;
+  }
+  if(school==='University of Maine at Presque Isle')return 'Send remaining alternative-credit transcripts before the UMPI session cutoff.';
+  return '';
+}
 async function planEmailData(){
   const plans=await alertPlanData();
-  return{planTitle:id=>plans.titleFor(id),estimateFor:id=>estimateForEmail(plans.plans,id),pageTitle:async path=>{const asset=assets[path+'index.html'];if(!asset)return '';const html=await decodeStaticAsset(asset),match=html.match(/<h1[^>]*>([^<]{1,200})<\/h1>/);return match?match[1].replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'):'';}};
+  return{planTitle:id=>plans.titleFor(id),estimateFor:id=>estimateForEmail(plans.plans,id),pageFor:id=>plans.pageFor(id)?'/degree-plans/'+id+'/':'',pageTitle:async path=>{const asset=assets[path+'index.html'];if(!asset)return '';const html=await decodeStaticAsset(asset),match=html.match(/<h1[^>]*>([^<]{1,200})<\/h1>/);return match?match[1].replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>'):'';},
+    followUpFor:async(planId,sourcePath)=>{
+      const id=typeof planId==='string'&&planId?planId:(typeof sourcePath==='string'?(sourcePath.match(/^\/degree-plans\/([a-z0-9][a-z0-9-]{0,127})\/$/)||[])[1]||'':'');
+      const entry=id&&Object.hasOwn(plans.plans,id)?plans.plans[id]:null;if(!entry?.published||!plans.pageFor(id))return null;
+      if(!curriculumRegistrySnapshot)curriculumRegistrySnapshot=JSON.parse(await decodeStaticAsset(assets['/data/curriculum-registry.json']));
+      const registry=(curriculumRegistrySnapshot.models||[]).find(item=>item.id===entry.modelId);if(!registry)return null;
+      const model=await registryModel(registry),school=registry.school||model?.school||'';
+      const outside=Number(entry.start?.outside)>0;
+      let firstCourse='';
+      try{if(model?.requirements){const first=(model.requirements||[]).find(row=>row&&row.title);firstCourse=first?.title||'';}}catch{firstCourse='';}
+      return{planSlug:id,schoolSlug:schoolSlugFromName(school)||'unknown',page:'/degree-plans/'+id+'/',cutoff:publishedCutoff(school,model,outside),firstCourse,title:plans.titleFor(id)};
+    }};
 }
 async function planEmailResponse(request,env,path){
   const emailEnv={...env,PLAN_EMAIL_DATA:planEmailData,PLAN_EMAIL_GROWTH:value=>recordGrowthEvent(env,value)};
+  if(isPlanEmailFollowupPath(path)){
+    if(path.startsWith('/api/admin/')){
+      const identity=await resolvePortalIdentity(request,env);
+      if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','Retry-After':'15'}});
+      const privateEnv={...emailEnv,PORTAL_USER:identity.user};
+      const business=await loadOwnerModule(),denied=await business.authorizeConsoleOwner(request,privateEnv);
+      const response=denied||await handlePlanEmailFollowups(request,privateEnv);
+      if(!identity.setCookies?.length)return response;
+      const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
+      return new Response(response.body,{status:response.status,headers});
+    }
+    return handlePlanEmailFollowups(request,emailEnv);
+  }
   if(!path.startsWith('/api/admin/'))return handlePlanEmail(request,emailEnv);
   const identity=await resolvePortalIdentity(request,env);
   if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store','Vary':'Cookie','X-Content-Type-Options':'nosniff','Retry-After':'15'}});
@@ -534,7 +570,7 @@ export default {
   async scheduled(controller,env,ctx){if(migrationReadOnly(env))return;ctx?.waitUntil?.(pruneGrowthMetrics(env).catch(()=>{}));const minute=new Date(controller?.scheduledTime||Date.now()).getUTCMinutes();
     if(minute===0)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.pruneWelcome(env)).catch(()=>{}));
     if(env?.WELCOME_EMAILS_ENABLED==='1'&&minute%10===4)ctx?.waitUntil?.(loadOwnerModule().then(m=>m.runWelcome(env)).catch(()=>{}));
-    if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}ctx?.waitUntil?.(loadOwnerModule().then(module=>module.runDueSocialPosts(env)).catch(()=>{}));return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
+    if(minute<2){ctx?.waitUntil?.(pruneCoach(env).catch(()=>{}));ctx?.waitUntil?.(pruneLeads(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmail(env).catch(()=>{}));ctx?.waitUntil?.(prunePlanEmailFollowups(env).catch(()=>{}));}if(controller?.cron==='*/30 * * * *'||minute===0||minute===30){initializePublicAssets(env);ctx?.waitUntil?.(runPlanEmailFollowups({...env,PLAN_EMAIL_DATA:planEmailData}).catch(()=>{}));}if(env?.EMAIL_ALERTS_ENABLED==='1'&&minute>=30&&minute<32){initializePublicAssets(env);ctx?.waitUntil?.(runPlanAlerts(alertEnvironment(env)).catch(()=>{}));}ctx?.waitUntil?.(loadOwnerModule().then(module=>module.runDueSocialPosts(env)).catch(()=>{}));return dispatchResearchOutbox(await researchEnvironment(env),{limit:10});},
   async fetch(request, env, ctx) {
     const target = new URL(request.url);
     // Previously sent links carried a bearer token in the query. Move it to a
@@ -569,7 +605,7 @@ export default {
       initializePublicAssets(env);
       return leadsResponse(request,env,target.pathname);
     }
-    if(isPlanEmailPath(target.pathname)){
+    if(isPlanEmailPath(target.pathname)||isPlanEmailFollowupPath(target.pathname)){
       if(migrationReadOnly(env))return migrationReadOnlyResponse(request);
       initializePublicAssets(env);
       return planEmailResponse(request,env,target.pathname);

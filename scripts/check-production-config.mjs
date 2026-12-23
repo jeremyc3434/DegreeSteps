@@ -21,7 +21,7 @@ export function inspectProduction(config,{migrationVerified=false}={}){
   if(producers.filter(item=>item.binding==='RESEARCH_DEAD_LETTER_QUEUE').length!==1||!queueName(deadLetter?.queue)||deadLetter?.queue===producer?.queue||consumer?.dead_letter_queue!==deadLetter?.queue)issues.push('Match the RESEARCH_DEAD_LETTER_QUEUE producer to the separate consumer dead-letter queue.');
   // These are the reviewed operator bounds, not provider capacity guarantees.
   if(!Number.isInteger(consumer?.max_retries)||consumer.max_retries<1||consumer.max_retries>3||!Number.isInteger(consumer?.retry_delay)||consumer.retry_delay<30||consumer.retry_delay>3600)issues.push('Keep research retries bounded to 1–3 queue retries with a 30–3600 second delay.');
-  if(!Array.isArray(config.triggers?.crons)||config.triggers.crons.length!==1||config.triggers.crons[0]!=='*/2 * * * *')issues.push('Keep the reviewed two-minute outbox replay cron configured.');
+  if(!Array.isArray(config.triggers?.crons)||!config.triggers.crons.includes('*/2 * * * *')||!config.triggers.crons.includes('*/30 * * * *')||config.triggers.crons.length!==2)issues.push('Keep the reviewed two-minute outbox replay cron and the 30-minute plan-email follow-up cron configured.');
   if(config.vars?.PORTAL_STORAGE_BACKEND!=='supabase')issues.push('Choose the reviewed Postgres private-storage backend explicitly.');
   if(!migrationVerified)issues.push('Verify the existing D1 data and encrypted-connection migration before setting DEGREESTEPS_DATA_MIGRATION_VERIFIED=1.');
   return issues;

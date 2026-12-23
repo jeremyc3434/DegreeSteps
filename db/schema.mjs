@@ -154,6 +154,7 @@ export * from './growth-schema.mjs';
 export * from './coach-schema.mjs';
 export * from './leads-schema.mjs';
 export * from './plan-email-schema.mjs';
+export * from './plan-email-followup-schema.mjs';
 export * from './alerts-schema.mjs';
 export * from './owner-console-schema.mjs';
 export {ownerContentRecords,ownerContentVersions} from './owner-content-schema.mjs';

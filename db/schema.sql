@@ -211,3 +211,23 @@ CREATE TABLE IF NOT EXISTS school_vote_rate_limits (
   window_start INTEGER NOT NULL,
   count INTEGER NOT NULL CHECK(count > 0)
 );
+CREATE TABLE IF NOT EXISTS plan_email_followups (
+  id TEXT PRIMARY KEY,
+  request_id TEXT NOT NULL CHECK(length(request_id) BETWEEN 8 AND 80),
+  email TEXT NOT NULL CHECK(length(email) BETWEEN 3 AND 254),
+  plan_slug TEXT NOT NULL CHECK(length(plan_slug) BETWEEN 1 AND 128 AND plan_slug NOT GLOB '*[^a-z0-9-]*'),
+  school_slug TEXT NOT NULL CHECK(length(school_slug) BETWEEN 1 AND 80 AND school_slug NOT GLOB '*[^a-z0-9-]*'),
+  step TEXT NOT NULL CHECK(step IN ('day3','day7')),
+  scheduled_at INTEGER NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('pending','sent','skipped','failed','unsubscribed')),
+  resend_message_id TEXT NOT NULL DEFAULT '' CHECK(length(resend_message_id)<=200),
+  sent_at INTEGER,
+  error_message TEXT NOT NULL DEFAULT '' CHECK(length(error_message)<=80),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  CHECK(scheduled_at>=created_at AND updated_at>=created_at AND (sent_at IS NULL OR sent_at>=created_at)),
+  UNIQUE(email, plan_slug, step)
+);
+CREATE INDEX IF NOT EXISTS plan_email_followups_due ON plan_email_followups(status, scheduled_at);
+CREATE INDEX IF NOT EXISTS plan_email_followups_email ON plan_email_followups(email);
+CREATE INDEX IF NOT EXISTS plan_email_followups_request ON plan_email_followups(request_id);

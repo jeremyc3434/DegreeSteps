@@ -72,6 +72,8 @@ test('sends one email with the reopen link, one-click unsubscribe headers and th
  assert.deepEqual(mail.to,['student@example.com']);assert.match(mail.subject,/Synthetic BS Business/);
  assert(mail.text.includes(data.reopenUrl));assert(mail.html.includes(data.reopenUrl));assert.match(mail.text,/1 Synthetic Way/);assert.doesNotMatch(mail.text+mail.html,/account\.html|returnTo=|mode=signup/);
  assert.match(mail.text,/Save to my account/);assert.match(mail.html,/Save to my account/);
+ assert(mail.text.includes('https://plans.synthetic.invalid/degree-plans/synthetic-bs-business/'));assert(mail.html.includes('/degree-plans/synthetic-bs-business/'));
+ assert(mail.text.includes('https://plans.synthetic.invalid/credit-matcher/'));assert(mail.html.includes('/credit-matcher/'));
  assert.match(mail.headers['List-Unsubscribe'],/^<https:\/\/plans\.synthetic\.invalid\/api\/plan-email\/unsubscribe\?token=[A-Za-z0-9_-]{43}>$/);assert.equal(mail.headers['List-Unsubscribe-Post'],'List-Unsubscribe=One-Click');
  assert.equal(f.sent[0].init.headers['Idempotency-Key'].startsWith('plan-email/'),true);
  const [row]=f.rows();assert.equal(row.send_status,'sent');assert.equal(row.updates_opt_in,1);assert.equal(row.plan_id,'synthetic-bs-business');assert.equal(row.expires_at-row.created_at,365*DAY);

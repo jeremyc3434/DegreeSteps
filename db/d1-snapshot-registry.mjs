@@ -2563,6 +2563,63 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "plan_email_followups",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "request_id",
+        "type": "text"
+      },
+      {
+        "name": "email",
+        "type": "text"
+      },
+      {
+        "name": "plan_slug",
+        "type": "text"
+      },
+      {
+        "name": "school_slug",
+        "type": "text"
+      },
+      {
+        "name": "step",
+        "type": "text"
+      },
+      {
+        "name": "scheduled_at",
+        "type": "integer"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "resend_message_id",
+        "type": "text"
+      },
+      {
+        "name": "sent_at",
+        "type": "integer"
+      },
+      {
+        "name": "error_message",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "plan_email_rate_limits",
     "columns": [
       {
@@ -4009,6 +4066,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "plan_email_followups_due",
+    "tbl_name": "plan_email_followups",
+    "sql": "CREATE INDEX `plan_email_followups_due` ON `plan_email_followups` (`status`,`scheduled_at`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_followups_email",
+    "tbl_name": "plan_email_followups",
+    "sql": "CREATE INDEX `plan_email_followups_email` ON `plan_email_followups` (`email`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_followups_once",
+    "tbl_name": "plan_email_followups",
+    "sql": "CREATE UNIQUE INDEX `plan_email_followups_once` ON `plan_email_followups` (`email`,`plan_slug`,`step`)"
+  },
+  {
+    "type": "index",
+    "name": "plan_email_followups_request",
+    "tbl_name": "plan_email_followups",
+    "sql": "CREATE INDEX `plan_email_followups_request` ON `plan_email_followups` (`request_id`)"
+  },
+  {
+    "type": "index",
     "name": "plan_email_requests_created",
     "tbl_name": "plan_email_requests",
     "sql": "CREATE INDEX `plan_email_requests_created` ON `plan_email_requests` (`created_at`)"
@@ -4461,6 +4542,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "index",
     "name": "sqlite_autoindex_plan_alert_tokens_1",
     "tbl_name": "plan_alert_tokens",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_plan_email_followups_1",
+    "tbl_name": "plan_email_followups",
     "sql": null
   },
   {
@@ -5068,6 +5155,12 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "plan_alert_tokens",
     "tbl_name": "plan_alert_tokens",
     "sql": "CREATE TABLE `plan_alert_tokens` (\n\t`token_hash` text PRIMARY KEY NOT NULL,\n\t`subscription_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`subscription_id`) REFERENCES `plan_alert_subscriptions`(`id`) ON UPDATE no action ON DELETE cascade,\n\tCONSTRAINT \"plan_alert_token_hash_format\" CHECK(length(\"plan_alert_tokens\".\"token_hash\")=64 AND \"plan_alert_tokens\".\"token_hash\" NOT GLOB '*[^0-9a-f]*')\n)"
+  },
+  {
+    "type": "table",
+    "name": "plan_email_followups",
+    "tbl_name": "plan_email_followups",
+    "sql": "CREATE TABLE `plan_email_followups` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`request_id` text NOT NULL,\n\t`email` text NOT NULL,\n\t`plan_slug` text NOT NULL,\n\t`school_slug` text NOT NULL,\n\t`step` text NOT NULL,\n\t`scheduled_at` integer NOT NULL,\n\t`status` text NOT NULL,\n\t`resend_message_id` text DEFAULT '' NOT NULL,\n\t`sent_at` integer,\n\t`error_message` text DEFAULT '' NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"plan_email_followup_email\" CHECK(length(\"plan_email_followups\".\"email\") BETWEEN 3 AND 254),\n\tCONSTRAINT \"plan_email_followup_request\" CHECK(length(\"plan_email_followups\".\"request_id\") BETWEEN 8 AND 80),\n\tCONSTRAINT \"plan_email_followup_plan\" CHECK(length(\"plan_email_followups\".\"plan_slug\") BETWEEN 1 AND 128 AND \"plan_email_followups\".\"plan_slug\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"plan_email_followup_school\" CHECK(length(\"plan_email_followups\".\"school_slug\") BETWEEN 1 AND 80 AND \"plan_email_followups\".\"school_slug\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"plan_email_followup_step\" CHECK(\"plan_email_followups\".\"step\" IN ('day3','day7')),\n\tCONSTRAINT \"plan_email_followup_status\" CHECK(\"plan_email_followups\".\"status\" IN ('pending','sent','skipped','failed','unsubscribed')),\n\tCONSTRAINT \"plan_email_followup_ids\" CHECK(length(\"plan_email_followups\".\"resend_message_id\")<=200 AND length(\"plan_email_followups\".\"error_message\")<=80),\n\tCONSTRAINT \"plan_email_followup_times\" CHECK(\"plan_email_followups\".\"scheduled_at\">=\"plan_email_followups\".\"created_at\" AND \"plan_email_followups\".\"updated_at\">=\"plan_email_followups\".\"created_at\" AND (\"plan_email_followups\".\"sent_at\" IS NULL OR \"plan_email_followups\".\"sent_at\">=\"plan_email_followups\".\"created_at\"))\n)"
   },
   {
     "type": "table",
