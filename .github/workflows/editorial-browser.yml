@@ -28,7 +28,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: node .github/public-pages-scope.mjs
 
-  # The 20 public-pages browser suites run unchanged, split across 4 parallel shards that are
+  # The 21 public-pages browser suites run unchanged, split across 4 parallel shards that are
   # balanced by measured suite runtime (scripts/public-pages-shard.mjs). Every suite runs in
   # exactly one shard, so coverage is identical to the former single public-pages job.
   public-pages-shard:
@@ -129,6 +129,9 @@ jobs:
           fi
           if shard_runs transfer-guide-browser.test.cjs; then
           node transfer-guide-browser.test.cjs
+          fi
+          if shard_runs plan-progress-browser.test.cjs; then
+          node plan-progress-browser.test.cjs
           fi
       - name: Report browser QA execution
         if: always()

@@ -36,6 +36,7 @@ export const SUITES=[
   {file:'campus-strategy-browser.test.cjs',weight:17},
   {file:'this-week-browser.test.cjs',weight:6},
   {file:'transfer-guide-browser.test.cjs',weight:12},
+  {file:'plan-progress-browser.test.cjs',weight:18},
 ];
 
 function positiveInteger(value,label){
