@@ -9,17 +9,16 @@ const text=html=>html.replace(/<script[\s\S]*?<\/script>/g,' ').replace(/<[^>]+>
 const index=JSON.parse(read('data/plan-library-index.json')),courseIndex=JSON.parse(read('data/plan-course-index.json'));
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 
-test('home and the plan page show the Liberty example’s own planning estimate and semesters',()=>{
- const entry=index.plans['liberty-business-residential'],range=money(entry.estimate.min)+'–'+money(entry.estimate.max),terms=entry.timing.universityTerms.min+'–'+entry.timing.universityTerms.max;
- const home=text(read('index.html')),plan=text(read('degree-plans/liberty-business-residential/index.html'));
+test('home and the plan page show the WGU Accounting example’s own planning estimate and terms',()=>{
+ const entry=index.plans['wgu-catalog-358f1e10651bf3d8'],range=money(entry.estimate.min)+'–'+money(entry.estimate.max),terms=entry.timing.universityTerms.min+'–'+entry.timing.universityTerms.max;
+ const home=text(read('index.html')),plan=text(read('degree-plans/wgu-accounting/index.html'));
  assert(home.includes(range),'home shows '+range);assert(plan.includes(range),'plan page shows '+range);
- assert(home.includes('At Liberty '+terms+' semesters'),'the Liberty row shows the correct estimate and unit');assert(plan.includes(terms+' semesters'));
+ assert(home.includes(terms+' six-month terms'),'the WGU row shows the correct estimate and unit');
  assert.doesNotMatch(read('index.html'),/data-home-tuition|University tuition alone/,'the example route has no second, tuition-only figure');
 });
 test('generic tuition calculators are labelled as illustrations, not plans',()=>{
- const compare=text(read('compare/index.html')),home=text(read('index.html'));
+ const compare=text(read('compare/index.html'));
  assert.match(compare,/generic tuition illustrations, not DegreeSteps plans/);assert.match(compare,/A generic tuition illustration at each college’s published rate/);
- assert.match(home,/A tuition calculator with generic examples/);assert.doesNotMatch(home,/Compare costs at six colleges/);
 });
 test('the plan library scope is described once, from the finder’s index',()=>{
  const registry=JSON.parse(read('data/curriculum-registry.json'));

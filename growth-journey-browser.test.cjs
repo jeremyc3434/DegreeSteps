@@ -43,7 +43,9 @@ async function run(browser,width) {
       r.request().postDataJSON().event===key && r.status()===204);
     await Promise.all([sent('entry_day'),page.goto(origin+'/')]);
     const panel=page.locator('#ds-savings');
-    await page.getByRole('link',{name:'Estimate my savings',exact:true}).click();
+    await page.locator('footer a[href="/compare/"]').click();
+    await page.waitForURL(origin+'/compare/');
+    await page.locator('[data-savings-open]').click();
     await panel.locator('#sa-subject').selectOption('faith');
     await panel.locator('#sa-credits').fill('37');
     await panel.getByRole('radio',{name:'On campus'}).check();

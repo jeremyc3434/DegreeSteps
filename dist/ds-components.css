@@ -10,6 +10,7 @@
 .ds-header .ds-header-link:hover { color:var(--tok-ink); background:var(--tok-canvas); }
 .ds-header .ds-header-link[aria-current="page"] { color:var(--tok-ink); box-shadow:inset 0 -2px 0 var(--tok-cobalt); border-radius:0; }
 .ds-header .ds-header-link--account { color:var(--tok-ink); }
+.ds-header-actions .ds-header-link--account { min-height:var(--tok-target); padding:0 var(--tok-space-3); }
 .ds-header-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--tok-space-3); }
 .ds-header-toggle { display:inline-flex; align-items:center; gap:var(--tok-space-2); min-height:var(--tok-target); padding:0 var(--tok-space-3); border:1px solid var(--tok-control-border); border-radius:var(--tok-radius-sm); background:var(--tok-surface); color:var(--tok-ink); font:inherit; font-size:15px; font-weight:var(--tok-weight-semibold); cursor:pointer; }
 .ds-header-toggle[hidden] { display:none; }

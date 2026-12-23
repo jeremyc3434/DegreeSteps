@@ -1,8 +1,18 @@
 /** Route and course examples use the actual planner, with no personal credit awards. */
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 import {schoolMarkHTML} from './public-visuals.mjs';
-import {renderSchoolCards,renderScholarshipsTeaser,illustrations} from './home-rise.mjs';
-const inlineJSON=value=>JSON.stringify(value).replace(/</g,'\\u003c');
+import {WGU_TRANSFER_CAVEAT} from './transfer-credit-benchmark.mjs';
+const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
+
+export const HOME_FEATURED_PLAN_ID='wgu-catalog-358f1e10651bf3d8';
+export const HOME_POPULAR_PLANS=Object.freeze([
+  Object.freeze({slug:'wgu-accounting',label:'WGU Accounting'}),
+  Object.freeze({slug:'wgu-computer-science',label:'WGU Computer Science'}),
+  Object.freeze({slug:'wgu-information-technology',label:'WGU Information Technology'}),
+  Object.freeze({slug:'umpi-ba-business-leadership',label:'UMPI Business Leadership'}),
+  Object.freeze({slug:'snhu-ba-psychology',label:'SNHU Psychology'}),
+  Object.freeze({slug:'liberty-business-finance-bs-online',label:'Liberty Business Finance'})
+]);
 
 export function buildHomeExample({program,baseline,Planner}) {
   if(program?.id!=='liberty-business-residential'||baseline?.modelId!==program.id||baseline.summary?.totalCredits!==program.totalCredits)throw Error('The homepage needs its exact saved Liberty residential degree.');
@@ -46,80 +56,112 @@ export function buildHomeEstimate({example,program,baseline,Planner,Estimate,rat
   return {scope:'plan-estimate',planUrl:example.previewUrl,checkedOn:rates.checkedOn,choices};
 }
 
-export function renderHome({cta,articleCard,guides,costSection='',example,estimate=null,schoolCards=[]}) {
-  if(!example)throw Error('A source-backed route example is required.');
-  const selected=example.choices.sophia;
-  if(!Array.isArray(example.displayRows)||example.displayRows.length!==3)throw Error('The homepage needs its actual three-course worksheet.');
-  const courseRows=(interactive=false)=>example.displayRows.map((row,index)=>'<tr><th scope="row"><strong>'+esc(row.code)+'</strong><span>'+esc(row.title)+'</span></th><td'+(interactive&&index===0?' data-home-course-provider':'')+'>'+esc(row.provider)+'</td><td>'+row.credits+'</td></tr>').join('');
-  const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
-  const range=value=>value.min===value.max?String(value.min):value.min+'–'+value.max;
-  const shownEstimate=estimate?.choices?.sophia;
-  if(estimate&&(estimate.scope!=='plan-estimate'||!shownEstimate||Object.entries(example.choices).some(([id,choice])=>{const value=estimate.choices?.[id];return !value||value.outside!==choice.outside||value.university!==choice.university||![value.min,value.max,value.outsideMonths?.min,value.outsideMonths?.max,value.universityTerms?.min,value.universityTerms?.max].every(Number.isFinite)||value.min>value.max||value.min<=0;})))throw Error('The homepage estimate must match every course-choice scenario.');
-  const questions=[
-    ['Can I start without college credits?','Yes. Pick a degree, then add courses as you finish them.'],
-    ['I already have credits. Where do I start?','<a href="/credit-matcher/">Match the credits you already have</a> to published degree plans, <a href="/import-courses.html">upload a transcript or spreadsheet</a>, or <a href="/credits-worth.html">estimate what your credits could save</a>.'],
-    ['Can I earn credits in high school?','Explore <a href="/high-school/dual-enrollment/">college credit options</a> or <a href="/homeschool/">homeschool resources</a>.'],
-    ['Can I finish on campus?','Yes. Look for on-campus plans in the degree finder.'],
-    ['Who decides what transfers?','Your college makes the final decision. Each researched plan links to the school’s published requirements.'],
-    ['What does DegreeSteps cost?','Building and saving a plan is free. You pay for courses, tuition and provider fees separately.']
-  ];
+/** Featured homepage example comes only from a published plan-library row. */
+export function buildHomeFeaturedPlan({indexEntry,plan}) {
+  if(indexEntry?.published!==true||indexEntry.page!=='/degree-plans/wgu-accounting/')throw Error('The homepage featured example must be the published WGU Accounting plan.');
+  if(!plan||plan.path!==indexEntry.page)throw Error('The homepage featured example must match the published WGU Accounting page.');
+  const start=indexEntry.start,estimate=indexEntry.estimate,timing=indexEntry.timing;
+  if(!start||start.outside+start.university!==start.total)throw Error('The featured plan credit mix must add up.');
+  if(!estimate||![estimate.min,estimate.max].every(Number.isFinite)||estimate.min<=0||estimate.max<estimate.min)throw Error('The featured plan needs its published planning estimate.');
+  if(!timing?.universityTerms||!Number.isFinite(timing.universityTerms.min)||!Number.isFinite(timing.universityTerms.max))throw Error('The featured plan needs its published term range.');
+  return {
+    id:HOME_FEATURED_PLAN_ID,
+    school:plan.school||'Western Governors University',
+    shortSchool:'WGU',
+    degree:plan.shortTitle||plan.degree||'Accounting – B.S.',
+    format:plan.format||'Online',
+    path:indexEntry.page,
+    outside:start.outside,
+    university:start.university,
+    total:start.total,
+    unit:plan.unit||'competency units',
+    estimateMin:estimate.min,
+    estimateMax:estimate.max,
+    termsMin:timing.universityTerms.min,
+    termsMax:timing.universityTerms.max,
+    termLabel:timing.termLabel||'6-month term',
+    outsideMonthsMin:timing.outsideMonths?.min,
+    outsideMonthsMax:timing.outsideMonths?.max,
+    checkedOn:plan.checkedOn||indexEntry.checkedOn||''
+  };
+}
+
+export function resolveHomePopularPlans(publicPlans=[]) {
+  const bySlug=new Map(publicPlans.map(plan=>[plan.slug,plan]));
+  return HOME_POPULAR_PLANS.map(item=>{
+    const plan=bySlug.get(item.slug);
+    if(!plan?.path)throw Error('Popular homepage plan is not published: '+item.slug);
+    return {slug:item.slug,label:item.label,path:plan.path,school:plan.school,outside:plan.outside,total:plan.total,unit:plan.unit};
+  });
+}
+
+export const HOME_FAQS=Object.freeze([
+  ['Can I start if I have no college credits yet?','Yes. Pick a degree plan, then take approved Sophia, Study.com, or CLEP classes before you enroll. You do not need a transcript to look at a plan.'],
+  ['I already have credits. Where do I start?','Use Match my credits to see which published degree plans accept the Sophia, Study.com, CLEP, or other listed courses you already finished.'],
+  ['Who decides what transfers?','Your university decides. Each published plan links to the school’s requirements, and the school makes the final award. DegreeSteps does not award credit.'],
+  ['What does DegreeSteps cost?','Looking up plans and matching credits is free. CLEP prep membership is $9.99 a month. Course fees, exam fees, and tuition are separate.']
+]);
+
+export function renderHome({featured,popularPlans=[]}={}) {
+  if(!featured)throw Error('A published featured degree plan is required.');
+  if(!Array.isArray(popularPlans)||popularPlans.length<4)throw Error('The homepage needs published popular degree plans.');
+  const termWord=featured.termsMin===featured.termsMax?(featured.termsMin===1?'term':'terms'):'terms';
+  const questions=HOME_FAQS;
   return `
 <div class="home-route-hero home-steps-hero home-journey" data-home-steps data-home-route-example>
   <section class="home-step-card home-goal-chapter" id="home-step-1" data-home-step data-step-title="Find your degree" aria-labelledby="home-title"><div class="site-container home-journey-inner home-goal-layout">
     <div class="home-step-copy home-goal-copy">
-      <h1 id="home-title" class="home-goal-title">Finish your degree faster for less</h1>
-      <p class="home-journey-lede">Find affordable courses that could count toward your degree. Compare costs before you enroll.</p>
+      <h1 id="home-title" class="home-goal-title">Finish your college degree faster and for less</h1>
+      <p class="home-journey-lede">DegreeSteps helps you transfer Sophia, Study.com, and CLEP credits into accredited online degrees at schools such as WGU, UMPI, SNHU, and Liberty. Open a published plan, see which classes you can take before you enroll, and check the remaining cost and time.</p>
       <div id="home-resume" hidden></div>
       <div class="home-journey-start">
+        <div class="home-primary-actions">
+          <a class="site-button" href="/degree-plans/">Find my degree plan</a>
+          <a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a>
+        </div>
+        <p class="home-quiet-help"><a data-home-match href="/start.html?step=quiz">Help me choose a degree</a></p>
         <form class="home-search-form" action="/start.html" method="get" role="search" aria-label="Find a degree">
-          <label for="home-search-q">What do you want to study?</label>
+          <label for="home-search-q">Or search for a school or subject</label>
           <div class="home-search-field">
             <input id="home-search-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="School or subject" aria-describedby="home-search-tip">
-            <button type="submit" class="site-button home-search-submit">Show my options</button>
+            <button type="submit" class="site-button home-search-submit">Search</button>
           </div>
-          <span id="home-search-tip">Free to explore. No transcript needed.</span>
+          <span id="home-search-tip">Free to use. No transcript needed to look around.</span>
         </form>
-        <div class="home-journey-actions">
-          <a data-home-match href="/start.html?step=quiz">Help me choose</a>
-          <a data-savings-open href="/compare/#estimate-savings">Estimate my savings</a>
-          <a href="/import-courses.html">Use my courses</a>
-        </div>
       </div>
     </div>
-    <div class="home-step-visual home-route-example">
-      <header class="home-route-example-heading">${schoolMarkHTML(example.school,'ds-school-mark home-route-school-mark')}<div><h2 id="home-steps-title">${esc(example.school)}</h2><p>${esc(example.degree)}</p><span>${esc(example.format)} · Example degree plan</span></div></header>
-      <figure class="home-credit-allocation"><div class="home-outside-focus"><strong data-home-outside>${selected.outside}</strong><span class="home-outside-total">/ ${example.total}</span><span class="home-outside-label">credits through lower-cost courses</span></div><div class="home-allocation-track" data-home-mix-track role="img" aria-label="Proposed course mix: ${selected.outside} credits through outside courses plus ${selected.university} credits at Liberty equals ${example.total} degree credits. This is planned coursework, not completed credit." style="--n:${example.total}">${Array.from({length:example.total},(_,i)=>`<i class="${i<selected.outside?'o':'u'}" data-rise-mark></i>`).join('')}</div><figcaption><span>Sophia, Study.com, CLEP and others</span></figcaption></figure>
-      <div class="home-route-finish"><span>Finish at Liberty</span><strong><span data-home-university>${selected.university}</span> credits</strong></div>
-      ${shownEstimate?`<div class="home-route-costs" data-home-estimate><div class="home-route-cost-impact"><span>Estimated cost</span><strong data-home-estimate-range>${money(shownEstimate.min)}–${money(shownEstimate.max)}</strong><small>Before aid, books and living costs</small></div><a class="home-example-plan-link" href="${esc(example.previewUrl)}">See the plan</a></div>`:`<a class="home-example-plan-link" href="${esc(example.previewUrl)}">See the plan</a>`}
-      <p class="home-example-note">Liberty decides which credits transfer.</p>
-      <details class="home-step-research home-course-choice"><summary>Compare course options and timing</summary><label class="home-step-source-choice"><span>Course for ${esc(example.requirementCode)}</span><select data-home-course-choice disabled><option value="sophia">Sophia · ${esc(example.choices.sophia.title)}</option><option value="university">Liberty · ${esc(example.choices.university.title)}</option></select></label><div class="home-choice-description"><img data-home-provider-logo src="/images/brands/sophia.svg" width="106" height="30" loading="lazy" decoding="async" alt=""><strong data-home-choice-source>${esc(selected.provider)}</strong><span data-home-choice-title>${esc(selected.title)}</span><span data-home-self-paced-note>Self-paced course option</span></div><p class="home-build-feedback" data-home-route-feedback role="status" aria-live="polite">${example.total} credits accounted for. This writing choice keeps ${example.requirementCredits} credits outside Liberty.</p>
-      ${shownEstimate?(()=>{const M=24,om=shownEstimate.outsideMonths,ut=shownEstimate.universityTerms,tl=shownEstimate.termLabel==='semester'?'semesters':'terms';
-        const outside=Array.from({length:M},(_,i)=>i<om.min?'full':i<om.max?'maybe':'');
-        const school=Array.from({length:M},(_,i)=>{const q=i%4;return i<ut.min*4?(q===3?'full end':'full'):i<ut.max*4?(q===3?'maybe end':'maybe'):(q===3?'end':'');});
-        const ticks=a=>a.map(c=>`<i class="${c}"></i>`).join('');
-        return `<div class="rise-ruler" data-rise-ruler><p class="rise-ruler-title">Time to finish <span class="rise-est">Estimate</span></p><div class="rise-ruler-lane"><p class="rise-ruler-label"><span><i class="o" aria-hidden="true"></i>Outside courses</span><span class="rise-ruler-value"><b data-home-estimate-outside>${range(om)}</b> months</span></p><div class="rise-ruler-track" aria-hidden="true">${ticks(outside)}</div></div><div class="rise-ruler-lane"><p class="rise-ruler-label"><span><i class="u" aria-hidden="true"></i>At Liberty</span><span class="rise-ruler-value"><b data-home-estimate-terms>${range(ut)}</b> ${tl}</span></p><div class="rise-ruler-track rise-ruler-school" aria-hidden="true">${ticks(school)}</div></div><div class="rise-ruler-axis" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 mo</span></div><p class="rise-ruler-note">Each tick is one month${shownEstimate.termLabel==='semester'?', counting one semester as 4 months':''}. Hatching shows the slower pace.</p></div>`;})():''}
-      ${shownEstimate?`<p class="home-route-cost-note">The <a href="${esc(estimate.planUrl)}">starting plan</a> uses rates checked ${esc(estimate.checkedOn)}. Costs depend on your pace.</p>`:''}<p><a href="${esc(example.sourceUrl)}" target="_blank" rel="noopener">Official degree requirements</a> · Checked ${esc(example.checkedOn)}</p></details>
-    </div>
+    <aside class="home-step-visual home-featured-plan" aria-labelledby="home-featured-title">
+      <header class="home-route-example-heading">${schoolMarkHTML(featured.school,'ds-school-mark home-route-school-mark')}<div><p class="home-featured-kicker">Published plan example</p><h2 id="home-featured-title">${esc(featured.shortSchool)} ${esc(featured.degree)}</h2><p>${esc(featured.school)} · ${esc(featured.format)}</p></div></header>
+      <dl class="home-featured-stats">
+        <div><dt>Outside courses</dt><dd>${featured.outside} of ${featured.total} ${esc(featured.unit)}</dd></div>
+        <div><dt>Finish at ${esc(featured.shortSchool)}</dt><dd>${featured.university} ${esc(featured.unit)}</dd></div>
+        <div><dt>Planning estimate</dt><dd>${money(featured.estimateMin)}–${money(featured.estimateMax)}</dd></div>
+        <div><dt>Time at ${esc(featured.shortSchool)}</dt><dd>${featured.termsMin}–${featured.termsMax} six-month terms</dd></div>
+      </dl>
+      <p class="home-example-note">These numbers come from the published ${esc(featured.shortSchool)} Accounting plan. ${esc(featured.shortSchool)} decides which credits transfer. Estimate is before aid, books, and living costs.</p>
+      <p><a class="home-example-plan-link" href="${esc(featured.path)}">See the ${esc(featured.shortSchool)} Accounting plan</a></p>
+      <details class="home-featured-notes"><summary>Plan notes</summary>
+        <p>${esc(WGU_TRANSFER_CAVEAT)}</p>
+        <p>Lone Star College and the University of New Hampshire College of Professional Studies are excluded from this published-plan set.</p>
+        ${Number.isFinite(featured.outsideMonthsMin)?`<p>Outside courses in this plan are estimated at ${featured.outsideMonthsMin}–${featured.outsideMonthsMax} months, then ${featured.termsMin}–${featured.termsMax} ${esc(featured.termLabel)}s at WGU.</p>`:''}
+      </details>
+    </aside>
   </div></section>
-  <section class="home-step-card home-courses-chapter rise-how" id="home-step-2" data-home-step data-step-title="Choose your courses" aria-labelledby="home-step-title-2"><div class="site-container">
-    <header class="rise-section-head"><div><h2 id="home-step-title-2">How it works</h2><p>Start with affordable courses. Finish with a degree from your university.</p></div></header>
-    <ol class="rise-how-steps">
-      <li class="rise-how-step"><div class="rise-how-art">${illustrations.plan}</div><p class="rise-how-num"><span>1</span></p><h3>Pick a degree</h3><p>Compare online and campus plans.</p></li>
-      <li class="rise-how-step"><div class="rise-how-art">${illustrations.sources}</div><p class="rise-how-num"><span>2</span></p><h3>Match your credits</h3><p>Add past courses and see which requirements you still need.</p></li>
-      <li class="rise-how-step"><div class="rise-how-art">${illustrations.degree}</div><p class="rise-how-num"><span>3</span></p><h3>Choose your courses</h3><p>See what you can take elsewhere and what stays at your school.</p></li>
+  <section class="home-step-card home-courses-chapter" id="home-step-2" data-home-step data-step-title="How it works" aria-labelledby="home-step-title-2"><div class="site-container">
+    <header class="rise-section-head"><div><h2 id="home-step-title-2">How it works</h2><p>Three steps most students follow.</p></div></header>
+    <ol class="home-plain-steps">
+      <li><span>1</span><div><h3>Pick your degree</h3><p>Choose a published degree plan, or check off credits you already have.</p></div></li>
+      <li><span>2</span><div><h3>Take approved classes first</h3><p>Finish approved Sophia, Study.com, or CLEP classes before you enroll.</p></div></li>
+      <li><span>3</span><div><h3>Transfer them in</h3><p>Send those credits to your university and finish the remaining classes there.</p></div></li>
     </ol>
-    <div class="home-search-chips" role="group" aria-label="Popular subjects">${[['business','Business'],['psychology','Psychology'],['technology','IT'],['health','Healthcare'],['criminal-justice','Criminal justice']].map(([id,label])=>`<a class="home-search-chip" href="/start.html?subject=${id}">${label}</a>`).join('')}</div>
-    <details class="rise-worksheet"><summary>See courses inside the Liberty example</summary><div class="home-step-visual home-course-match"><header><strong>Inside your course plan</strong><span>Real rows from this Liberty example</span></header><div class="home-plan-scroll" tabindex="0" role="region" aria-label="Actual courses from the proposed Liberty degree plan"><table class="home-plan-table"><thead><tr><th scope="col">Degree requirement</th><th scope="col">Take it with</th><th scope="col">Credits</th></tr></thead><tbody>${courseRows(true)}</tbody></table></div><a class="home-step-quiet-link" href="${esc(example.previewUrl)}">See the full starting plan</a></div></details>
   </div></section>
-${renderSchoolCards(schoolCards)}
-${renderScholarshipsTeaser(schoolCards)}
-  <script type="application/json" id="home-route-example-data">${inlineJSON({...example,estimate})}</script>
 </div>
-<section class="home-credit-strip"><div class="site-container"><p>Courses and exams from</p><div><a class="provider-name" href="/credit-sources/sophia/">Sophia</a><a class="provider-name" href="/credit-sources/study-com/">Study.com</a><a class="provider-name" href="/credit-sources/straighterline/">StraighterLine</a><a class="provider-name" href="/credit-sources/clep/">CLEP</a><a class="home-text-link" href="/credit-sources/">More sources</a></div></div></section>
-<section class="site-container home-proof-story"><div class="home-story-numbers" aria-label="The founder’s son transferred three years of coursework and finished one year on campus"><div><strong>3</strong><span>years transferred</span></div><div><strong>1</strong><span>year on campus</span></div></div><div class="home-story-copy"><h2>One year on campus</h2><p class="home-story-lede">Our founder’s son transferred three years of coursework to Liberty. He spent his final year on campus.</p><a class="home-text-link" href="/about/">Read our story</a><p class="home-story-source">Your timeline depends on your school and credits.</p></div></section>
-<section class="site-container home-plan-tools" aria-label="Explore cost examples">${costSection?'<details class="home-tool-drawer home-cost-drawer"><summary><span><strong>What could transfer courses save you?</strong><small>A tuition calculator with generic examples</small></span></summary><p class="home-cost-example-note">Generic tuition examples at six colleges’ published rates, with editable assumptions. They are separate from the Liberty plan above.</p>'+costSection+'</details>':''}</section>
-<section class="site-container home-reading"><header class="home-section-heading"><h2>Before you pay for a course</h2><a class="home-text-link" href="/guides/">Student guides</a></header><details class="home-guide-drawer"><summary>How transfer credit and accreditation work</summary><div class="home-reading-grid">${guides.slice(0,2).map(articleCard).join('')}</div></details><p>Choosing a major? <a class="home-text-link" href="/careers/">Explore careers by degree</a>.</p></section>
-<section class="site-container home-questions"><header class="home-section-heading"><h2>Common questions</h2></header><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><a class="home-text-link" href="/faq/">All questions</a></section>
-<section class="home-final"><div class="site-container"><div class="home-final-copy"><p class="home-goal-subtitle">Your degree. Within reach.</p>${cta('Find my fastest path','/start.html')}<small>Free to explore. Sign in to save your plan.</small></div></div></section>
+<section class="site-container home-popular" aria-labelledby="home-popular-title">
+  <header class="home-section-heading"><h2 id="home-popular-title">Popular degree plans</h2><a class="home-text-link" href="/degree-plans/">See all degree plans</a></header>
+  <p>These published plans show how many credits can be proposed through outside courses. Open a plan to see every class.</p>
+  <ul class="home-popular-list">${popularPlans.map(plan=>`<li><a href="${esc(plan.path)}"><strong>${esc(plan.label)}</strong><span>${plan.outside} of ${plan.total} ${esc(plan.unit||'credits')} proposed outside</span></a></li>`).join('')}</ul>
+</section>
+<section class="site-container home-questions"><header class="home-section-heading"><h2>Common questions</h2></header><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+<section class="home-final"><div class="site-container"><div class="home-final-copy"><h2>Ready to map your degree?</h2><p>Open a published plan or match the credits you already have.</p><div class="home-primary-actions"><a class="site-button" href="/degree-plans/">Find my degree plan</a><a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a></div></div></div></section>
 `;
 }

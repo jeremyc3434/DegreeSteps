@@ -757,7 +757,7 @@ const searchContracts={
   "guides/organize-transcripts-and-credits/index.html": "13b315282fa75d940328ee014835b5268629b3db3806409f92980ee8bc96ef0f",
   "guides/transfer-credit-for-campus-degrees/index.html": "eee3f4a629418f4a7ef79df41afdb55fc573d136e691988081446a7fced4c909",
   "how-it-works/index.html": "edd7a9f2f104e5fb46c2eec11bb29455b9ee60f5fac3b037f69f012cd05f5a15",
-  "index.html": "a28017185601fec9b602bfef513e6efe04697271099301ff18aff4650ae180d5",
+  "index.html": "37002fc34a1f2658a8c2bc71e4255c3c410465a57f8a432eb8729f68f63ba51f",
   "privacy/index.html": "71613ce8b934cf7cf999d2287d08675c59a3a3cde0866216ce8b4b3d7e5620c9",
   "programs.html": "6fba890a79854643b49e71b6c97c930a0602a9f8d7de5979342e3b54212328fc",
   "resources/index.html": "c95e1249b012561d5f5d3d29b088482ff635057576023e775ff65408553446ba",
@@ -977,8 +977,8 @@ test('imports retain batch file support and templates while secret entry remains
  for(const name of ['credits','creditSystem','completedOn'])assert(!Object.hasOwn(courseFields.find(tag=>tag.attributes.name===name).attributes,'required'),name+' may remain unknown in a provisional original record');
 });
 
-test('both public cost calculators retain their controls, output hooks and complete school choices',()=>{
- for(const file of ['index.html','compare/index.html']){
+test('the public cost calculator retains its controls, output hooks and complete school choices',()=>{
+ for(const file of ['compare/index.html']){
   const doc=documents.get(file);
   for(const hook of costHooks[file])assert(doc.tags.some(tag=>Object.hasOwn(tag.attributes,hook)),file+' lost calculator hook '+hook);
   const schoolSelect=doc.html.match(/<select\b[^>]*data-cost-school[^>]*>([^]*?)<\/select>/i)?.[1];assert(schoolSelect,file+' has a school selector');
@@ -986,6 +986,7 @@ test('both public cost calculators retain their controls, output hooks and compl
   for(const value of costSchools)assert(values.includes(value),file+' lost existing college scenario '+value);
   for(const source of ['cost-engine.js','cost-comparison.js'])assert(scripts(file,doc).includes('/'+source),file+' retains the real calculator rather than a decorative replacement');
  }
+ assert(!documents.get('index.html').html.includes('data-cost-comparison'),'the homepage stays short and leaves the generic calculator on Compare');
 });
 
 test('every guide and article keeps its complete source content, navigable sections and citations',()=>{

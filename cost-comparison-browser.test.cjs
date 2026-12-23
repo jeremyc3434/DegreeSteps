@@ -13,7 +13,7 @@ const amount = text => {
 };
 const formatted = value => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 async function journey(name,fn){await fn();passed++;console.log('PASS '+name);}
-async function pageFor(path='/',options={}){
+async function pageFor(path='/compare/',options={}){
   const context=await browser.newContext({viewport:{width:1440,height:1000},...options});contexts.push(context);
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
   const response=await page.goto(url(path),{waitUntil:'networkidle'});assert.equal(response.status(),200,path);
@@ -42,7 +42,7 @@ async function openDetails(page){
 async function noOverflow(page){const size=await page.evaluate(()=>({screen:innerWidth,body:document.body.scrollWidth,root:document.documentElement.scrollWidth}));assert(size.body<=size.screen+1&&size.root<=size.screen+1,JSON.stringify(size));}
 (async()=>{try{
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
-  await journey('the homepage explains a real Liberty tuition example and offers six distinct colleges',async()=>{
+  await journey('the compare page explains a real Liberty tuition example and offers six distinct colleges',async()=>{
     const page=await pageFor();
     assert.equal(await page.locator('[data-cost-school]').inputValue(),'liberty-residential');
     await shown(page,'before',101560);await shown(page,'after',27390);await shown(page,'savings',74170);

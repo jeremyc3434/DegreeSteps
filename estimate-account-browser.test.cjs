@@ -41,7 +41,9 @@ async function check(browser,width){
     const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1 && [...document.querySelectorAll('dialog[open]')].every(el=>el.scrollWidth<=el.clientWidth+1)));
     const capture=async(name)=>{if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/'+name+'-'+width+'.png'});};
     await page.goto(origin+'/');
-    await page.getByRole('link',{name:'Estimate my savings',exact:true}).click();
+    await page.locator('footer a[href="/compare/"]').click();
+    await page.waitForURL(origin+'/compare/');
+    await page.locator('[data-savings-open]').click();
     await panel.locator('#sa-subject').selectOption('business');
     await panel.locator('#sa-credits').fill('45');
     await panel.getByRole('radio',{name:'Online'}).check();

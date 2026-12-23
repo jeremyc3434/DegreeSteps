@@ -6,16 +6,17 @@ import path from 'node:path';
 const dist=path.join(path.dirname(new URL(import.meta.url).pathname),'dist');
 const read=file=>fs.readFileSync(path.join(dist,file),'utf8');
 
-test('doctorate pages use Compare doctorates as the header action and keep Build my plan elsewhere',()=>{
+test('doctorate pages keep a Compare doctorates action and the shared student header',()=>{
   const dirs=fs.readdirSync(path.join(dist,'doctorates'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'doctorates/'+d.name+'/index.html');
   assert(dirs.length>0,'doctorate pages were built');
   for(const file of ['doctorates/index.html',...dirs]){
     const html=read(file);
-    assert.match(html,/class="ds-btn ds-btn-primary nav-cta" href="\/rankings\/\?level=doctorate">Compare doctorates</,file);
+    assert.match(html,/href="\/rankings\/\?level=doctorate">Compare doctorates</,file);
+    assert.match(html,/data-header-destination="degrees">Degree plans</,file);
     assert.doesNotMatch(html,/nav-cta" href="\/start.html"/,file);
   }
   for(const file of dirs)assert.match(read(file),/Official program page <span aria-hidden="true">↗/,file);
-  assert.match(read('rankings/index.html'),/nav-cta" href="\/start.html">Build my plan</);
+  assert.match(read('rankings/index.html'),/data-header-destination="plan"/);
 });
 
 test('Course help greets new visitors with the coach line and keeps the legacy note hidden by default',()=>{

@@ -519,7 +519,7 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
     ['small-phone', {width: 320, height: 844}, true],
     ['no-js-phone', {width: 390, height: 844}, false]
   ];
-  const deviceResults = devices.map(([device, viewport, javaScriptEnabled]) => ({device, viewport, javaScriptEnabled, expectedJourneys: reports.length + 1 + (['desktop', 'phone'].includes(device) ? 3 : 0), journeys: 0, contextClosed: false}));
+    const deviceResults = devices.map(([device, viewport, javaScriptEnabled]) => ({device, viewport, javaScriptEnabled, expectedJourneys: reports.length + 1 + (['desktop', 'phone'].includes(device) ? 2 : 0), journeys: 0, contextClosed: false}));
   const startedAt = performance.now();
   try {
     browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', args: ['--no-sandbox']});
@@ -537,22 +537,10 @@ async function reportContent(page, report, {downloads = false, device = 'no-js'}
         page.on('response', response => {if (response.status() >= 400) failures.push({device, status: response.status(), url: response.url()});});
         if (['desktop', 'phone'].includes(device)) {
           for (const [pathname, selector, location] of [
-            ['/', 'header[data-ds-header] a[href="/research/"]', 'the public header'],
-            ['/', 'footer a[href="/research/"]', 'the homepage footer'],
+            ['/', 'footer a[href="/research/"]', 'the public footer'],
             ['/resources/', 'main a[href="/research/"]', 'Resources']
           ]) {
             await navigate(page, pathname);
-            if (location === 'the public header') {
-              const menu = page.locator('header[data-ds-header] button.ds-header-toggle');
-              if (await menu.isVisible()) {
-                await activate(page, menu);
-                assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'The phone menu opens before choosing Research.');
-                await responsive(page, pathname + ' with the navigation open');
-              }
-              // On wide screens Research sits under the header's More menu.
-              const more = page.locator('header[data-ds-header] .ds-header-more-toggle');
-              if (await more.isVisible()) await activate(page, more);
-            }
             const discovery = page.locator(selector).first();
             assert(await discovery.isVisible(), 'Research is discoverable from ' + location);
             await activate(page, discovery);

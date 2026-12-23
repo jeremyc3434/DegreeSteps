@@ -34,14 +34,15 @@ test('the public homepage explains the product and offers a clear separate build
   assert(links.some(h=>new URL(h,home.url).pathname==='/account.html'),'A real account entry is available');
   assert(strip(home.html).split(/\s+/).length>=200,'The explanation is crawlable without client rendering');
   const headline=strip(home.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'');
-  assert.match(headline,/^Finish your degree faster for less$/i,'The first message states the student search intent');
-  assert.match(home.html,/<title>Finish your degree faster for less \| DegreeSteps<\/title>/,'The search title matches the headline');
-  assert.match(home.html,/<meta property="og:title" content="Finish your degree faster for less">/,'The social title matches the headline');
-  assert.match(home.html,/<meta name="twitter:title" content="Finish your degree faster for less">/,'The social card title matches the headline');
+  assert.match(headline,/^Finish your college degree faster and for less$/i,'The first message states the student search intent');
+  assert.match(home.html,/<title>Finish your college degree faster and for less \| DegreeSteps<\/title>/,'The search title matches the headline');
+  assert.match(home.html,/<meta property="og:title" content="Finish your college degree faster and for less">/,'The social title matches the headline');
+  assert.match(home.html,/<meta name="twitter:title" content="Finish your college degree faster and for less">/,'The social card title matches the headline');
   assert.match(home.html,/<h1 id="home-title" class="home-goal-title">/i,'The page title keeps its accessible id');
-  assert.match(strip(home.html.match(/<p class="home-goal-subtitle">([\s\S]*?)<\/p>/i)?.[1]||''),/^Your degree\. Within reach\.$/i,'The brand line stays as a subtitle under the title');
-  assert.match(strip(home.html.match(/<h2 id="home-steps-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^Liberty University$/i,'The visual example identifies the actual receiving university');
-  assert.match(strip(home.html),/Start with affordable courses\. Finish with a degree from your university\./,'The supporting sentence states the student outcome and course flexibility');
+  assert.match(strip(home.html.match(/<h2 id="home-featured-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^WGU Accounting/i,'The visual example identifies the published WGU Accounting plan');
+  assert.match(strip(home.html),/Sophia, Study.com, and CLEP/,'The supporting sentence names the transfer sources students actually use');
+  assert.match(home.html,/href="\/degree-plans\/">Find my degree plan/);
+  assert.match(home.html,/href="\/credit-matcher\/">Match credits I already have/);
   const chapters=[...home.html.matchAll(/<section\b(?=[^>]*\bdata-home-step(?:\s|>))[^>]*>/gi)];
   assert.deepEqual(chapters.map(chapter=>attr(chapter[0],'id')),['home-step-1','home-step-2'],'The journey has two ordered semantic chapters: the hero and how it works');
   for(const [chapter] of chapters){
@@ -52,9 +53,8 @@ test('the public homepage explains the product and offers a clear separate build
   assert.doesNotMatch(home.html,/data-home-step-(?:viewport|track|back|next|controls)\b/,'The student can follow the page in normal document order');
   assert.match(home.html,/<script src="\/home-steps\.js" defer><\/script>/);
   assert(home.html.indexOf('href="/home-steps.css"')>home.html.indexOf('href="/public-design.css"'),'The homepage component is styled after the shared public design');
-  assert.match(home.html,/Example degree plan/,'The proposed product preview is clearly labeled as an example');
-  assert.match(home.html,/<table\b[^>]*class="home-plan-table"/,'The course-choice example retains its degree worksheet');
-  const brandNames=new Map([['liberty',/Liberty University/i],['sophia',/Sophia/i]]);
+  assert.match(home.html,/Published plan example/,'The proposed product preview is clearly labeled as an example');
+  const brandNames=new Map([['wgu',/Western Governors University|WGU/i],['liberty',/Liberty University/i],['sophia',/Sophia/i]]);
   for(const match of home.html.matchAll(/<img\b[^>]*>/gi)){
     const image=match[0],source=new URL(attr(image,'src'),home.url);
     assert.equal(source.origin,siteOrigin,'Homepage images are self-hosted');
@@ -86,38 +86,17 @@ test('all sitemap pages have unique search metadata and a matching absolute cano
   }
 });
 
-test('the public route example matches its real preloaded degree and never represents personal awards',async()=>{
+test('the public homepage example matches the published WGU Accounting plan and never represents personal awards',async()=>{
   const home=pages.find(page=>page.url.pathname==='/').html;
-  const data=JSON.parse(home.match(/<script type="application\/json" id="home-route-example-data">([\s\S]*?)<\/script>/)[1]);
-  const baseline=JSON.parse(await readFile(resolve(dist,'data/baseline-index.json'),'utf8'));
-  const actual=Object.values(baseline.baselines).find(row=>row.modelId===data.modelId);
-  assert.equal(data.modelId,'liberty-business-residential');assert.equal(data.personalCreditsAwarded,0);assert.equal(data.total,120);
-  assert.equal(data.choices.sophia.outside,actual.summary.transferCredits);assert.equal(data.choices.sophia.university,actual.summary.universityCredits);
-  assert.deepEqual([data.choices.sophia.outside,data.choices.sophia.university],[83,37]);
-  assert.deepEqual([data.choices.university.outside,data.choices.university.university],[80,40]);
-  const target=new URL(data.planUrl,siteOrigin);assert.equal(target.pathname,'/portal.html');assert.equal(target.searchParams.get('school'),'Liberty University');assert.equal(target.searchParams.get('program'),data.modelId);assert.equal(target.searchParams.get('format'),'campus');
-  for(const choice of Object.values(data.choices))assert.equal(choice.outside+choice.university,data.total);
-});
-
-test('switching the public course example updates only its proposed mix and rejects malformed examples',async()=>{
-  const home=pages.find(page=>page.url.pathname==='/').html;
-  const data=JSON.parse(home.match(/<script type="application\/json" id="home-route-example-data">([\s\S]*?)<\/script>/)[1]);
-  const script=await readFile(resolve(dist,'site.js'),'utf8');
-  function mount(example){
-    const listeners={},select={value:'sophia',disabled:true,addEventListener(name,handler){listeners[name]=handler;}},nodes=new Map();
-    for(const selector of ['[data-home-course-provider]','[data-home-outside]','[data-home-university]','[data-home-route-feedback]'])nodes.set(selector,{textContent:''});
-    nodes.set('[data-home-course-choice]',select);
-    const route={querySelector:selector=>nodes.get(selector)||null},original=JSON.stringify(example),payload={textContent:original};
-    const document={querySelector:selector=>selector==='[data-home-route-example]'?route:null,getElementById:id=>id==='home-route-example-data'?payload:null,addEventListener(){}};
-    const context={document,matchMedia:()=>({matches:true,addEventListener(){}}),localStorage:{getItem(){throw Error('The example must not read private records');},setItem(){throw Error('The example must not change private records');}},fetch(){throw Error('The example must not make network requests');}};context.window=context;
-    vm.runInNewContext(script,context);
-    return {select,nodes,change(value){select.value=value;listeners.change?.();},payload,original};
-  }
-  const ui=mount(data);assert.equal(ui.select.disabled,false);assert.equal(ui.nodes.get('[data-home-outside]').textContent,'83');
-  ui.change('university');assert.equal(ui.nodes.get('[data-home-outside]').textContent,'80');assert.equal(ui.nodes.get('[data-home-university]').textContent,'40');assert.match(ui.nodes.get('[data-home-course-provider]').textContent,/Liberty/);
-  ui.change('sophia');assert.equal(ui.nodes.get('[data-home-outside]').textContent,'83');assert.equal(ui.nodes.get('[data-home-university]').textContent,'37');assert.equal(ui.payload.textContent,ui.original);
-  const invalid=structuredClone(data);invalid.choices.university.university=-1;assert.equal(mount(invalid).select.disabled,true);
-  const awarded=structuredClone(data);awarded.personalCreditsAwarded=3;assert.equal(mount(awarded).select.disabled,true);
+  const index=JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
+  const plan=index.plans['wgu-catalog-358f1e10651bf3d8'];
+  assert.equal(plan.published,true);assert.equal(plan.page,'/degree-plans/wgu-accounting/');
+  assert.match(home,/href="\/degree-plans\/wgu-accounting\/"/);
+  assert(strip(home).includes(plan.start.outside+' of '+plan.start.total+' competency units'));
+  assert(strip(home).includes(plan.start.university+' competency units'));
+  const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
+  assert(strip(home).includes(money(plan.estimate.min)+'–'+money(plan.estimate.max)));
+  assert.doesNotMatch(home,/personalCreditsAwarded|home-route-example-data/);
 });
 
 test('structured data is valid JSON and editorial pages use factual article metadata',()=>{
