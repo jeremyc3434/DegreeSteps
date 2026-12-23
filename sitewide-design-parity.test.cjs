@@ -1005,7 +1005,7 @@ test('every guide and article keeps its complete source content, navigable secti
 
 test('existing public search identities and private search boundaries survive the redesign',()=>{
  const sitemap=read('sitemap.xml'),sitemapURLs=[...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match=>decode(match[1]).trim()),robots=read('robots.txt');
- for(const [file,fingerprint]of Object.entries(searchContracts)){const doc=documents.get(file);assert.equal(searchFingerprint(doc),fingerprint,file+' changed its canonical, page title or search description');assert(sitemapURLs.includes(canonical(doc)),file+' keeps its discoverable public route');}
+ for(const [file,fingerprint]of Object.entries(searchContracts)){const doc=documents.get(file);assert.equal(searchFingerprint(doc),fingerprint,file+' changed its canonical, page title or search description');const robots=metadata(doc,'robots')||'';if(/noindex/i.test(robots))assert(!sitemapURLs.includes(canonical(doc)),file+' is noindex and stays out of the sitemap');else assert(sitemapURLs.includes(canonical(doc)),file+' keeps its discoverable public route');}
  for(const file of privatePages){const doc=documents.get(file);assert(/noindex/i.test(metadata(doc,'robots')),file+' stays out of search');assert(!sitemapURLs.some(value=>new URL(value).pathname==='/'+file),file+' cannot enter the public sitemap');if(robotsProtectedPages.includes(file))assert(robots.includes('Disallow: /'+file),file+' keeps its existing robots boundary');}
  for(const [file,doc]of documents)for(const script of doc.html.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/gi)){
   if(!/\btype=["']application\/ld\+json["']/i.test(script[1]))continue;

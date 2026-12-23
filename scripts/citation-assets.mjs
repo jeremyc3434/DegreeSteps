@@ -30,6 +30,23 @@ export function robotsTxt(origin){
   return groups.join('\n\n')+'\n\nSitemap: '+origin+'/sitemap.xml\n';
 }
 
+export const FOUNDER_PATH='/authors/jeremy-collins/';
+export const FOUNDER_BIO='Jeremy Collins founded DegreeSteps. He earned his Doctor of Business Administration (DBA) from South College in 12 months. He built DegreeSteps to map verified transfer-credit paths from CLEP, Sophia, Study.com, StraighterLine, and accredited competency-based and online programs into clear, step-by-step degree plans.';
+
+export function founderPersonSchema(origin){
+  return {
+    '@context':'https://schema.org',
+    '@type':'Person',
+    '@id':origin+FOUNDER_PATH+'#person',
+    name:'Jeremy Collins',
+    jobTitle:'Founder',
+    url:origin+FOUNDER_PATH,
+    description:FOUNDER_BIO,
+    alumniOf:{'@type':'CollegeOrUniversity',name:'South College'},
+    worksFor:{'@id':origin+'/#organization'}
+  };
+}
+
 export function organizationSchema(origin){
   return {
     '@context':'https://schema.org',
@@ -39,6 +56,7 @@ export function organizationSchema(origin){
     url:origin+'/',
     logo:origin+'/apple-touch-icon.png',
     email:'hello@degreesteps.com',
+    founder:{'@type':'Person','@id':origin+FOUNDER_PATH+'#person',name:'Jeremy Collins',url:origin+FOUNDER_PATH},
     description:'DegreeSteps helps students compare affordable courses, potential transfer credit, and flexible college plans. A receiving school decides each credit award.'
   };
 }

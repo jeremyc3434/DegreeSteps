@@ -37,8 +37,8 @@ export const transferPath=(provider,code,title)=>{
  return '/transfer/'+providerSlug+'/'+(publishedTransferSlugs[identity]||slug(code+'-'+title))+'/';
 };
 const unitLabel=(n,system)=>system==='competency-unit'?n+' CU'+(n===1?'':'s'):n+' '+(system==='quarter'?'quarter credit':'credit')+(n===1?'':'s');
-// Audit buckets (content/transfer-audit-buckets.json) are the source of truth for which
-// /transfer/ URLs stay indexable, stay live but noindex, or fold into a provider hub.
+// Audit buckets (content/transfer-audit-buckets.json) still decide which live course
+// pages stay reachable. Every remaining /transfer/<provider>/<course>/ page is noindex,follow.
 const transferBuckets=Object.freeze(JSON.parse(readFileSync(new URL('../content/transfer-audit-buckets.json',import.meta.url),'utf8')));
 export const TRANSFER_HUBS=Object.freeze([
  {provider:'Study.com',slug:'study-com'},

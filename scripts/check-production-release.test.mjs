@@ -117,6 +117,15 @@ test('public production routes reject staging headers and robot-blocking HTML',a
   f.bodies.set('/',html);await writeFile(join(f.root,'index.html'),html);await assert.rejects(checkProductionRelease(f.options),{code:'production-public-indexing',route:'/'});
  }
 });
+test('thin transfer course pages and plan-less school pages may use noindex,follow',async t=>{
+ const f=await fixture(t);
+ for(const route of ['/transfer/sophia/soph-0015-english-composition-i/','/schools/south-college/','/schools/east-texas-aandm-university/']){
+  const html='<meta name="robots" content="noindex,follow"><h1>Reachable</h1>';
+  f.bodies.set(route,html);await writeFile(join(f.root,route.slice(1)+'index.html'),html);
+ }
+ const results=await checkProductionRelease(f.options);
+ for(const route of ['/transfer/sophia/soph-0015-english-composition-i/','/schools/south-college/'])assert(results.some(item=>item.route===route&&item.status===200),route);
+});
 test('workspace pages including account and degree search require private headers on production',async t=>{
  const f=await fixture(t),fetchImpl=f.options.fetchImpl;
  for(const route of privateRoutes)for(const header of ['X-Robots-Tag','Cache-Control'])await assert.rejects(checkProductionRelease({...f.options,fetchImpl:async(url,options)=>{const response=await fetchImpl(url,options);if(new URL(url).pathname===route)response.headers.delete(header);return response;}}),{code:'production-private-page-headers',route});

@@ -49,9 +49,15 @@ function publicIndexing(route,headers,body){
   return;
  }
  if(/\b(?:noindex|nofollow|none)\b/.test(directives))throw fail('production-public-indexing');
+ // Thin course pages and school pages without a published plan stay reachable
+ // with noindex,follow. Every other public HTML route must remain indexable.
+ const allowsNoindexFollow=/^\/transfer\/[^/]+\/[^/]+\/$/.test(route)||/^\/schools\/[^/]+\/$/.test(route);
  if(route==='/'||route.endsWith('/'))for(const meta of body.toString('utf8').match(/<meta\b[^>]*>/gi)||[]){
   const attrs=Object.fromEntries([...meta.matchAll(/([a-z-]+)\s*=\s*["']([^"']*)["']/gi)].map(row=>[row[1].toLowerCase(),row[2].toLowerCase()]));
-  if(['robots','googlebot','bingbot'].includes(attrs.name)&&/\b(?:noindex|nofollow|none)\b/.test(attrs.content||''))throw fail('production-public-indexing');
+  if(!['robots','googlebot','bingbot'].includes(attrs.name))continue;
+  const content=attrs.content||'';
+  if(allowsNoindexFollow&&/\bnoindex\b/.test(content)&&/\bfollow\b/.test(content)&&!/\bnofollow\b/.test(content)&&!/\bnone\b/.test(content))continue;
+  if(/\b(?:noindex|nofollow|none)\b/.test(content))throw fail('production-public-indexing');
  }
  if(route==='/robots.txt'&&/^\s*Disallow:\s*\/\s*(?:#.*)?$/im.test(body.toString('utf8')))throw fail('production-robots-block-all');
 }
