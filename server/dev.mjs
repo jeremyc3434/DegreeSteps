@@ -133,6 +133,11 @@ const server=http.createServer(async(req,res)=>{
       const responseHeaders=Object.fromEntries(response.headers);const setCookies=response.headers.getSetCookie();if(setCookies.length)responseHeaders['Set-Cookie']=setCookies;res.writeHead(response.status,responseHeaders);res.end(Buffer.from(await response.arrayBuffer()));return;
     }
     if(['/','/index.html'].includes(target.pathname)&&['template','shared','share'].some(name=>target.searchParams.has(name))){res.writeHead(302,{Location:'/portal.html'+target.search});res.end();return;}
+    if(['/school.html','/school.html/'].includes(target.pathname)){
+      const {legacySchoolRedirect}=await import('../scripts/school-page-links.mjs');
+      let index={keys:{}};try{index=JSON.parse(await readFile(resolve(staticRoot,'data/school-pages.json'),'utf8'));}catch{}
+      res.writeHead(301,{Location:legacySchoolRedirect(index,target.searchParams),'Cache-Control':'no-store'});res.end();return;
+    }
     let requested=target.pathname==='/'?'/index.html':decodeURIComponent(target.pathname);
     if(requested.endsWith('/'))requested+='index.html';
     let path=resolve(staticRoot,'.'+requested);

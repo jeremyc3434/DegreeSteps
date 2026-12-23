@@ -59,8 +59,7 @@ test('pages, paths and generated files agree, and allocation slots are not repea
   if(c.bucket==='consolidate')await assert.rejects(readFile(file,'utf8'));
   else{
    const html=await readFile(file,'utf8');
-   if(c.bucket==='prune')assert.match(html,/<meta name="robots" content="noindex,follow">/);
-   else assert.doesNotMatch(html,/<meta name="robots" content="noindex,follow">/);
+   assert.match(html,/<meta name="robots" content="noindex,follow">/);
   }
  }
  assert.deepEqual(counts,{keep:116,prune:43,consolidate:135});
@@ -71,14 +70,11 @@ test('pages, paths and generated files agree, and allocation slots are not repea
  }
  const sitemap=await readFile(resolve(dist,'sitemap.xml'),'utf8');
  const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname));
- assert.equal(locs.size,537,'indexable URLs after pruning and consolidating transfer pages');
+ assert.equal(locs.size,[...sitemap.matchAll(/<loc>/g)].length,'sitemap locations are unique');
  assert.ok(locs.has('/transfer-credit-benchmark/'),'Transfer Credit Benchmark is indexable');
  assert.ok(locs.has('/credit-matcher/'),'Credits You Already Have matcher is indexable');
- assert.equal(locs.size,[...sitemap.matchAll(/<loc>/g)].length,'sitemap locations are unique');
- for(const course of courses){
-  if(course.bucket==='keep')assert.ok(locs.has(course.path),course.path);
-  else assert.equal(locs.has(course.path),false,course.path);
- }
+ for(const course of courses)assert.equal(locs.has(course.path),false,course.path);
+ assert.equal([...locs].filter(path=>/^\/transfer\/[^/]+\/[^/]+\/$/.test(path)).length,0,'individual transfer course URLs stay out of the sitemap');
  for(const hub of TRANSFER_HUBS)assert.ok(locs.has('/transfer/'+hub.slug+'/'));
  assert.ok(locs.has('/transfer/'));
 });

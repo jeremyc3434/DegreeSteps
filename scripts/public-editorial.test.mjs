@@ -26,6 +26,10 @@ test('rich editorial blocks are accessible escaped HTML with validated table sha
 
 test('authorship uses the actual editorial identity without creating a human reviewer or credential',()=>{
  for(const article of content.articles){const author=articleAuthor(article,content);assert(author);assert.equal(author.type,'Organization');assert.equal(authorPath(author),'/authors/degreesteps-editorial/');assert(author.bio.length>100);}
+ const founder=content.authors.find(author=>author.id==='jeremy-collins');
+ assert(founder);assert.equal(founder.type,'Person');assert.equal(authorPath(founder),'/authors/jeremy-collins/');
+ assert.match(founder.bio,/Doctor of Business Administration \(DBA\) from South College in 12 months/);
+ assert.doesNotMatch(founder.bio,/BSBA|MBA|student debt|testimonial/i);
  assert.equal(authorPath({id:'../bad'}),'');
 });
 

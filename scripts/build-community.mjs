@@ -167,11 +167,11 @@ const managedStarterLoader=starterService+'\nasync function loadStarterModule(){
 const nativeStarterLoader='async function loadStarterModule(){return import("./plan-starters.mjs");}\n';
 const handler=(await readFile(resolve(root,'worker/index.mjs'),'utf8')).replace(/^import .*;\n/gm,'');
 const iconMetadata=(await readFile(resolve(root,'server/site-icons.mjs'),'utf8')).replace(/^export\s+(?=const)/gm,'');
-// School page map for the legacy /school.html canonical header (built by build-public-site from the same rules as rankings).
+// School page map for legacy /school.html 301s (built by build-public-site from the same rules as rankings).
 const schoolPageLinksApi=(await readFile(resolve(root,'scripts/school-page-links.mjs'),'utf8')).replace(/^export\s+(?=(?:const|function))/gm,'');
 assert(!/^(?:import|export)\s/m.test(schoolPageLinksApi),'Bundle school page link imports explicitly before building');
 const schoolPageData=JSON.parse(await readFile(resolve(root,'dist/data/school-pages.json'),'utf8'));
-const schoolPagesBundle='const {schoolPageFor}=(()=>{'+schoolPageLinksApi+'\nreturn {schoolPageFor};})();\nconst schoolPageIndex='+JSON.stringify({keys:schoolPageData.keys})+';\n';
+const schoolPagesBundle='const {legacySchoolRedirect}=(()=>{'+schoolPageLinksApi+'\nreturn {legacySchoolRedirect};})();\nconst schoolPageIndex='+JSON.stringify({keys:schoolPageData.keys})+';\n';
 const transferRedirectApi=(await readFile(resolve(root,'scripts/transfer-redirects.mjs'),'utf8')).replace(/^export\s+(?=(?:const|function))/gm,'');
 assert(!/^(?:import|export)\s/m.test(transferRedirectApi),'Bundle transfer redirect imports explicitly before building');
 const transferRedirectData=JSON.parse(await readFile(resolve(root,'dist/data/transfer-redirects.json'),'utf8'));
@@ -221,7 +221,7 @@ await writeFile(resolve(cloudflareOutput,'runtime/staging.mjs'),(await readFile(
 await cp(resolve(root,'dist'),resolve(cloudflareOutput,'public'),{recursive:true});
 const module=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 assert.equal(typeof module.default?.fetch,'function');
-for (const path of ['/','/portal.html','/account.html','/saved.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/llms.txt','/transfer-credit-benchmark/','/credit-matcher/','/community.html','/school.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
+for (const path of ['/','/portal.html','/account.html','/saved.html','/degree-audit.html','/template-import.html','/resources/','/blog/','/sitemap.xml','/robots.txt','/llms.txt','/transfer-credit-benchmark/','/credit-matcher/','/community.html','/request-plan.html','/admin.html','/coverage.html','/data/school-insights.json','/data/community-templates.json','/data/curriculum-registry.json']) {
   const response=await module.default.fetch(new Request('https://degreepath.test'+path),{},{});assert.equal(response.status,200,path);
 }
 const authStatus=await module.default.fetch(new Request('https://degreepath.test/api/auth/status'),{},{});assert.equal(authStatus.status,200);assert.equal((await authStatus.json()).configured,false);
@@ -230,7 +230,7 @@ for(const path of ['/api/coach/status','/api/coach/ask','/api/coach/feedback']){
 for(const path of ['/plan-review/','/plan-review']){const reviewOff=await module.default.fetch(new Request('https://degreepath.test'+path),{},{});assert.equal(reviewOff.status,404,'The Plan review page must not exist unless PLAN_REVIEW_ENABLED is 1: '+path);}
 for(const [path,method]of [['/api/alerts/subscriptions','GET'],['/api/alerts/subscriptions','POST'],['/api/alerts/unsubscribe?token=x','GET'],['/api/alerts/unsubscribe?token=x','POST']]){const alertsOff=await module.default.fetch(new Request('https://degreepath.test'+path,{method}),{},{});assert.equal(alertsOff.status,404,'Email alerts must not exist unless EMAIL_ALERTS_ENABLED is 1: '+method+' '+path);}
 const missingDb=await module.default.fetch(new Request('https://degreepath.test/api/community/session'),{},{});assert.equal(missingDb.status,503);
-for(const [query,page] of [['gcu','/schools/grand-canyon-university/'],['Liberty%20University','/schools/liberty-university/'],['wgu','/schools/western-governors-university/'],['not-a-college',null]]){const legacy=await module.default.fetch(new Request('https://degreepath.test/school.html?school='+query),{},{});assert.equal(legacy.status,200,'Legacy school views stay available: '+query);assert.equal(legacy.headers.get('Link'),page?'<https://degreesteps.com'+page+'>; rel="canonical"':null,'Legacy school view canonical: '+query);}
+for(const [path,location] of [['/school.html','/schools/'],['/school.html?school=gcu','/schools/grand-canyon-university/'],['/school.html?school=Liberty%20University','/schools/liberty-university/'],['/school.html?school=wgu','/schools/western-governors-university/'],['/school.html?slug=liberty-university','/schools/liberty-university/'],['/school.html?id=wgu','/schools/western-governors-university/'],['/school.html?school=not-a-college','/schools/']]){const legacy=await module.default.fetch(new Request('https://degreepath.test'+path,{redirect:'manual'}),{},{});assert.equal(legacy.status,301,'Legacy school views 301: '+path);assert.equal(legacy.headers.get('Location'),'https://degreepath.test'+location,'Legacy school view redirect: '+path);}
 for(const path of ['/high-school','/high-school/']){const highSchool=await module.default.fetch(new Request('https://degreepath.test'+path),{},{});assert.equal(highSchool.status,301,path);assert.equal(highSchool.headers.get('Location'),'https://degreepath.test/high-school/dual-enrollment/',path);}
 const unknownCurriculum=await module.default.fetch(new Request('https://degreepath.test/api/curriculum?program=unknown'),{},{});assert.equal(unknownCurriculum.status,404);
 console.log(JSON.stringify({output,assets:Object.keys(assets).length,workerBytes:Buffer.byteLength(source),nativeWorkerBytes:Buffer.byteLength(nativeSource),ownerModuleBytes:Buffer.byteLength(businessESM),checks:'ESM, asset routes, API binding boundary passed'}));

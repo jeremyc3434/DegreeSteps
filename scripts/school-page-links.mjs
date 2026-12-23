@@ -1,6 +1,6 @@
 // Maps college ids and names to their /schools/<slug>/ page. Used by the rankings pages (links) and the Worker
-// (canonical header for legacy /school.html?school=<id or name> views). Exact normalized name matches only, plus
-// reviewed IPEDS unit names whose school page uses the public brand name; anything ambiguous keeps the legacy view.
+// (301 target for legacy /school.html?school=<id or name> views). Exact normalized name matches only, plus
+// reviewed IPEDS unit names whose school page uses the public brand name; anything ambiguous falls back to /schools/.
 export const schoolKey = value => String(value || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 // Reviewed 2026-12-09: IPEDS unit name differs from the school page name.
@@ -40,4 +40,23 @@ export function buildSchoolPageIndex({pages = [], colleges = []}) {
 export function schoolPageFor(index, value) {
   const path = index && index.keys && Object.prototype.hasOwnProperty.call(index.keys, schoolKey(value)) ? index.keys[schoolKey(value)] : null;
   return typeof path === 'string' && SCHOOL_PATH.test(path) ? path : null;
+}
+
+const schoolSlug = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Canonical destination for a legacy /school.html URL. Unmatched queries go to the schools hub. */
+export function legacySchoolRedirect(index, searchParams) {
+  const values = ['school', 'slug', 'id'].map(key => searchParams && typeof searchParams.get === 'function' ? searchParams.get(key) : null).filter(value => typeof value === 'string' && value.trim());
+  const known = new Set(index && index.keys ? Object.values(index.keys) : []);
+  for (const value of values) {
+    const direct = schoolPageFor(index, value);
+    if (direct) return direct;
+    const slug = schoolSlug(value);
+    if (!slug) continue;
+    const path = '/schools/' + slug + '/';
+    if (known.has(path) && SCHOOL_PATH.test(path)) return path;
+    const bySlug = schoolPageFor(index, slug);
+    if (bySlug) return bySlug;
+  }
+  return '/schools/';
 }

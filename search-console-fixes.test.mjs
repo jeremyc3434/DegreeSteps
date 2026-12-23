@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createRequire} from 'node:module';
-import {buildSchoolPageIndex,schoolPageFor,schoolKey} from './scripts/school-page-links.mjs';
+import {buildSchoolPageIndex,schoolPageFor,schoolKey,legacySchoolRedirect} from './scripts/school-page-links.mjs';
 const require=createRequire(import.meta.url);
 const root=import.meta.dirname,read=path=>readFileSync(resolve(root,path),'utf8'),json=path=>JSON.parse(read(path));
 
@@ -22,6 +22,11 @@ test('school page index uses exact names and reviewed aliases, and drops ambiguo
  assert.equal(schoolPageFor(index,'nope'),null);
  assert.equal(schoolPageFor(index,'Bad'),null);
  assert.equal(schoolKey('Texas A&M–Commerce'),'texasamcommerce');
+ assert.equal(legacySchoolRedirect(index,new URLSearchParams('school=liberty')),'/schools/liberty-university/');
+ assert.equal(legacySchoolRedirect(index,new URLSearchParams('slug=liberty-university')),'/schools/liberty-university/');
+ assert.equal(legacySchoolRedirect(index,new URLSearchParams('id=liberty')),'/schools/liberty-university/');
+ assert.equal(legacySchoolRedirect(index,new URLSearchParams('school=nope')),'/schools/');
+ assert.equal(legacySchoolRedirect(index,new URLSearchParams()),'/schools/');
 });
 
 test('rankings link colleges with a school page to /schools/, others keep the school view',()=>{
@@ -42,9 +47,10 @@ test('rankings link colleges with a school page to /schools/, others keep the sc
  assert.equal(UI.schoolURL({id:'umgc'}),'/school.html?school=umgc');
 });
 
-test('the Worker canonicalizes legacy school views and sends /high-school/ to the high school guide',()=>{
+test('the Worker 301s legacy school views and sends /high-school/ to the high school guide',()=>{
  const worker=read('worker/index.mjs');
- assert.match(worker,/schoolPageFor\(schoolPageIndex,target\.searchParams\.get\('school'\)\)/);
+ assert.match(worker,/legacySchoolRedirect\(schoolPageIndex,target\.searchParams\)/);
+ assert.match(worker,/\['\/school\.html','\/school\.html\/'\]\.includes\(target\.pathname\)\)return Response\.redirect\(target\.origin\+legacySchoolRedirect\(schoolPageIndex,target\.searchParams\),301\)/);
  assert.match(worker,/'\/high-school\/'\]\.includes\(target\.pathname\)\)return Response\.redirect\(target\.origin\+'\/high-school\/dual-enrollment\/',301\)/);
  assert(read('dist/high-school/dual-enrollment/index.html').includes('<h1'));
 });
