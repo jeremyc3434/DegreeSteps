@@ -17,61 +17,26 @@ async function check(browser,width,scripts=true){
     page.setDefaultTimeout(15000);
     await page.goto(origin+'/');
     const hero=page.locator('#home-step-1');
-    const search=hero.getByRole('searchbox',{name:'What do you want to study?'});
-    const submit=hero.getByRole('button',{name:'Show my options'});
-    const example=hero.locator('.home-route-example');
-    const field=example.locator('[data-home-course-choice]');
+    const search=hero.getByRole('searchbox',{name:'Or search for a school or subject'});
+    const submit=hero.getByRole('button',{name:'Search'});
+    const example=hero.locator('.home-featured-plan');
     const checkWidth=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal scrolling at '+width+'px');
-    const clickSummary=async selector=>page.locator(selector+' > summary').click();
     assert.equal(await page.locator('main h1').count(),1);
-    assert.equal(await hero.locator('h1').innerText(),'Finish your degree faster for less');
-    assert.equal(await example.locator('h2').innerText(),'Liberty University');
-    assert.equal(await hero.locator('.home-goal-copy .site-button').count(),1);
-    assert.equal(await hero.getByRole('link',{name:'Estimate my savings'}).getAttribute('href'),'/compare/#estimate-savings');
-    assert.equal(await hero.getByRole('link',{name:'Help me choose'}).getAttribute('href'),'/start.html?step=quiz');
-    assert.equal(await hero.getByRole('link',{name:'Use my courses'}).getAttribute('href'),'/import-courses.html');
-    for(const control of [search,submit]){
+    assert.equal(await hero.locator('h1').innerText(),'Finish your college degree faster and for less');
+    assert.match(await example.locator('h2').innerText(),/WGU Accounting/);
+    assert.equal(await hero.getByRole('link',{name:'Find my degree plan'}).getAttribute('href'),'/degree-plans/');
+    assert.equal(await hero.getByRole('link',{name:'Match credits I already have'}).getAttribute('href'),'/credit-matcher/');
+    for(const control of [hero.getByRole('link',{name:'Find my degree plan'}),hero.getByRole('link',{name:'Match credits I already have'})]){
       const box=await control.boundingBox();
-      assert(box && box.height>=44 && box.y+box.height<=844,'Search is usable on the first screen');
+      assert(box && box.height>=44,'Primary actions stay tappable at '+width+'px');
     }
-    assert(await example.locator('[data-home-estimate-range]').isVisible());
-    assert.equal(await example.locator('[data-rise-ruler]').isVisible(),false);
-    assert.equal(await page.locator('.rise-school-card:visible').count(),3);
-    assert.equal(await page.locator('.rise-sch-row:visible').count(),0);
+    assert(await example.locator('.home-featured-stats').isVisible());
     await checkWidth();
     if(scripts && process.env.DS_ASSESSMENT_CAPTURES){
       await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/home-'+width+'.png'});
     }
-    await clickSummary('.home-course-choice');
-    assert(await field.isVisible());
-    assert(await example.locator('[data-rise-ruler]').isVisible());
-    if(scripts){
-      assert(await field.isEnabled());
-      const price=await example.locator('[data-home-estimate-range]').innerText();
-      const mark=example.locator('[data-rise-mark].o');
-      assert.equal(await mark.count(),83);
-      assert((await mark.first().boundingBox()).width>0,'The chart remains visible at phone width');
-      await field.selectOption('university');
-      assert.equal(await mark.count(),80);
-      assert.equal(await example.locator('[data-home-university]').innerText(),'40');
-      assert.notEqual(await example.locator('[data-home-estimate-range]').innerText(),price);
-      await field.focus();await page.keyboard.press('ArrowUp');
-      await page.waitForFunction(()=>document.querySelector('[data-home-course-choice]').value==='sophia');
-      assert.equal(await mark.count(),83);
-      assert.equal(await example.locator('[data-home-estimate-range]').innerText(),price);
-      assert.equal(await page.evaluate(()=>localStorage.getItem('degreepath-guide-v3')),null);
-    }else{
-      assert(await field.isDisabled());
-      assert(await example.getByRole('link',{name:'Official degree requirements'}).isVisible());
-    }
-    await clickSummary('.rise-worksheet');
-    assert.equal(await page.locator('.home-plan-table tbody tr').count(),3);
-    await clickSummary('.rise-more-schools');
-    assert(await page.locator('.rise-school-card:visible').count()>3);
-    await clickSummary('.rise-sch-details');
-    assert(await page.locator('.rise-sch-row:visible').count()>0);
-    await clickSummary('.home-guide-drawer');
-    assert.equal(await page.locator('.home-reading .resource-card:visible').count(),2);
+    await page.locator('.home-featured-notes > summary').click();
+    assert(await page.locator('.home-featured-notes p').first().isVisible());
     const question=page.locator('.home-questions details').first();
     await question.locator('summary').click();
     assert(await question.locator('p').isVisible());
@@ -115,7 +80,7 @@ async function returning(browser,width,hasPlan){
     await page.goto(origin+'/');
     const resume=page.locator('#home-resume'),link=resume.locator('[data-home-continue]');
     const toggle=resume.getByRole('button',{name:'Explore other degrees'});
-    const hero=page.locator('#home-step-1'),search=hero.getByRole('searchbox',{name:'What do you want to study?'});
+    const hero=page.locator('#home-step-1'),search=hero.getByRole('searchbox',{name:'Or search for a school or subject'});
     const checkLayout=async()=>{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       assert.doesNotMatch(await page.content(),/PRIVATE-/);
@@ -133,8 +98,6 @@ async function returning(browser,width,hasPlan){
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-expanded'),'true');
     assert(await search.evaluate(el=>el===document.activeElement));
-    const quiz=hero.getByRole('link',{name:'Help me choose'});
-    assert(await quiz.isVisible());assert.equal(await quiz.getAttribute('href'),'/start.html?step=quiz');
     await search.fill('psychology');await checkLayout();
     await toggle.click();assert(await search.isHidden());
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),draft);
@@ -143,7 +106,7 @@ async function returning(browser,width,hasPlan){
       window.dispatchEvent(hasPlan?new PageTransitionEvent('pageshow',{persisted:true}):new StorageEvent('storage',{key,newValue:null}));
     },{key,hasPlan});
     assert(await resume.isHidden());assert.equal(await link.count(),0);
-    assert.equal(await hero.locator('h1').innerText(),'Finish your degree faster for less');
+    assert.equal(await hero.locator('h1').innerText(),'Finish your college degree faster and for less');
     assert(await search.isVisible());assert.equal(await search.inputValue(),'psychology');
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),null);
     await checkLayout();assert.deepEqual(errors,[]);assert.deepEqual(leaks,[]);assert.deepEqual(writes,[]);

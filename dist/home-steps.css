@@ -15,8 +15,8 @@ body.home-public .home-route-hero.home-journey {
  .home-goal-layout { align-items:start; }
  .home-goal-copy { padding-top:min(4vw,56px); }
 }
-body.home-public .home-goal-copy .home-goal-title { margin:0; max-width:11.5em; font-size:clamp(2rem,4.2vw,3rem); line-height:1.08; letter-spacing:-.04em; font-weight:700; color:var(--journey-ink); text-wrap:balance; }
-.home-goal-copy .home-journey-lede { margin:16px 0 0; color:var(--journey-muted); font-size:1.125rem; line-height:1.55; max-width:40ch; }
+body.home-public .home-goal-copy .home-goal-title { margin:0; max-width:16em; font-size:clamp(2rem,4.2vw,3rem); line-height:1.08; letter-spacing:-.04em; font-weight:700; color:var(--journey-ink); text-wrap:balance; }
+.home-goal-copy .home-journey-lede { margin:16px 0 0; color:var(--journey-muted); font-size:1.125rem; line-height:1.55; max-width:46ch; }
 .home-journey-start { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:28px; }
 .home-search-form { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:0; }
 .home-search-form>label { font-size:1rem; font-weight:600; }
@@ -314,3 +314,5 @@ body.home-public .home-route-example .home-route-finish { color:var(--tok-slate,
 .rise-school-card-compact { gap:10px; padding:16px 18px; }
 .rise-school-card-compact .rise-school-sch { margin:0; }
 .rise-school-card-compact .rise-school-head { align-items:center; }
+body.home-public .home-featured-plan .home-route-example-heading h2 { color:var(--journey-ink); }
+body.home-public .home-featured-plan .home-route-example-heading p { color:var(--journey-muted); }

@@ -2,7 +2,7 @@
 import {readFile, writeFile, mkdir, rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
-import {renderHome,buildHomeExample,buildHomeEstimate} from './home-content.mjs';
+import {renderHome,buildHomeExample,buildHomeEstimate,buildHomeFeaturedPlan,resolveHomePopularPlans,HOME_FEATURED_PLAN_ID,HOME_FAQS} from './home-content.mjs';
 import {buildHomeSchoolCards} from './home-rise.mjs';
 import {planEmailMarkup} from './plan-email-markup.mjs';
 import {renderStudentJourney,renderCreditMix,renderSchoolPlanCards,renderProviderFacts,providerIntroduction,renderArticleStart} from './student-public-experience.mjs';
@@ -98,6 +98,9 @@ const homeEstimate=buildHomeEstimate({example,program:exampleProgram,baseline:Ob
 await writeMergedPlanFreshness();
 const publicPlans=await loadPublicPlans(dist);
 for(const plan of publicPlans)if(!plan.schoolId)plan.schoolId=schoolIdForName(collegeRankings,plan.school);
+const planLibraryIndex=JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
+const featuredPlan=buildHomeFeaturedPlan({indexEntry:planLibraryIndex.plans[HOME_FEATURED_PLAN_ID],plan:publicPlans.find(item=>item.path==='/degree-plans/wgu-accounting/')});
+const popularPlans=resolveHomePopularPlans(publicPlans);
 await removeObsoletePreviews(dist,publicPlans);
 const pages = [];
 const brand = '<a class="site-brand ds-wordmark" href="/" aria-label="DegreeSteps home"><span>Degree</span><span class="ds-wordmark-steps">Steps</span></a>';
@@ -111,13 +114,11 @@ const eyebrow = value => '<p class="page-context">'+esc(value)+'</p>';
 // The shared header (dist/site-header.js) is the same markup the workspace shell renders.
 const SiteHeader=createRequire(import.meta.url)('../dist/site-header.js');
 function header(current,path='') {
-  const id=path.startsWith('/rankings/')?'rankings':path.startsWith('/schools/')?'schools':path.startsWith('/careers/')?'careers':path.startsWith('/high-school/')?'highschool':path.startsWith('/homeschool/')?'homeschool':path.startsWith('/research/')?'research':current==='plans'||path.startsWith('/degree-plans/')?'degrees':path.startsWith('/transfer/')?'transfer':'';
-  // Doctoral programs are not in the plan builder, so their pages point the header action at the doctorate comparison.
-  const action=path.startsWith('/doctorates/')?'<a class="ds-btn ds-btn-primary nav-cta" href="/rankings/?level=doctorate">Compare doctorates</a>':path==='/'?'<a class="ds-btn ds-btn-primary nav-cta" href="/start.html">Find my fastest path</a>':'<a class="ds-btn ds-btn-primary nav-cta" href="/start.html">Build my plan</a>';
-  return SiteHeader.html({surface:'public',publicResearch:true,publicRankings:true,publicExplore:true,current:id,className:'public-header',actions:action});
+  const id=path.startsWith('/credit-matcher/')?'matcher':path.startsWith('/membership/')||path.startsWith('/clep-prep/')?'clep':path.startsWith('/schools/')?'schools':current==='plans'||path.startsWith('/degree-plans/')?'degrees':'';
+  return SiteHeader.html({surface:'public',current:id,className:'public-header'});
 }
 function footer() {
-  return '<footer class="public-footer"><div class="footer-top"><div>'+brand+'<p>A clearer path to your degree. Built around your life.</p></div><div><h2>Start your path</h2><a href="/portal.html">Build a degree plan</a><a href="/degree-plans/">Preview researched plans</a><a href="/rankings/">College rankings</a><a href="/campuses.html">Find a campus</a><a href="/how-it-works/">How it works</a><a href="/resources/">Resources</a><a href="/compare/">Compare college costs</a><a href="/account.html">My account</a><a href="/about/">Our story</a></div><div><h2>Learn & compare</h2><a href="/courses.html">Browse courses</a><a href="/membership/">CLEP prep membership</a><a href="/guides/">Student guides</a><a href="/high-school/dual-enrollment/">Dual enrollment in high school</a><a href="/research/">Research and data</a><a href="'+BENCHMARK_PATH+'">Transfer Credit Benchmark</a><a href="'+MATCHER_PATH+'">Credits you already have</a><a href="/schools/">School resources</a><a href="/credit-sources/">Credit sources</a><a href="/transfer/">Transfer courses</a><a href="/blog/">The DegreeSteps journal</a></div><div><h2>Get oriented</h2><a href="/faq/">Common questions</a><a href="/community.html">Community</a><a href="/help.html">Help with your account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/why-its-free/">Why DegreeSteps is free</a></div></div><div class="footer-bottom"><p>DegreeSteps is a planning resource. Your school makes the final decisions about credit and degree requirements.</p><p class="footer-independence">DegreeSteps is independent and not affiliated with any school or course provider. School and provider names and logos belong to their owners and appear only to identify them.</p><p>© '+new Date().getUTCFullYear()+' DegreeSteps</p></div></footer>';
+  return '<footer class="public-footer"><div class="footer-top"><div>'+brand+'<p>Map transfer credits before you enroll.</p></div><div><h2>Tools</h2><a href="/degree-plans/">Degree plans</a><a href="'+MATCHER_PATH+'">Match my credits</a><a href="/membership/">CLEP prep</a><a href="/clep-prep/">CLEP fit lookup</a><a href="/plan.html">My plan</a><a href="/portal.html">Build a degree plan</a><a href="/how-it-works/">How it works</a><a href="/courses.html">Browse courses</a><a href="/transfer/">Transfer courses</a><a href="/credit-sources/">Credit sources</a><a href="/compare/">Compare college costs</a><a href="/account.html">My account</a></div><div><h2>Compare</h2><a href="/schools/">Schools</a><a href="/rankings/">Rankings</a><a href="/careers/">Careers</a><a href="/campuses.html">Find a campus</a><a href="'+BENCHMARK_PATH+'">Transfer Credit Benchmark</a><a href="/resources/">Resources</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a></div><div><h2>Company</h2><a href="/about/">About</a><a href="/high-school/dual-enrollment/">High school</a><a href="/homeschool/">Homeschool</a><a href="/research/">Research</a><a href="/community.html">Community</a><a href="/faq/">Common questions</a><a href="/help.html">Help with your account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/why-its-free/">Why DegreeSteps is free</a></div></div><div class="footer-bottom"><p>DegreeSteps is a planning resource. Your school makes the final decisions about credit and degree requirements.</p><p class="footer-independence">DegreeSteps is independent and not affiliated with any school or course provider. School and provider names and logos belong to their owners and appear only to identify them.</p><p>© '+new Date().getUTCFullYear()+' DegreeSteps</p></div></footer>';
 }
 function breadcrumb(items) {
   return '<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>'+items.map((item,i) => '<li>'+(i === items.length - 1 ? '<span aria-current="page">'+esc(item.name)+'</span>' : '<a href="'+esc(item.path)+'">'+esc(item.name)+'</a>')+'</li>').join('')+'</ol></nav>';
@@ -135,7 +136,7 @@ function layout({path,title,seoTitle,description,body,section='',crumbs=[],schem
   if(description!==String(fullDescription||'').replace(/\s+/g,' ').trim())console.warn('SEO description shortened automatically: '+path);
   const rankingAssets=path.startsWith('/rankings/')?rankingsAssets:'';
   const canonical = origin + path;
-  const costAssets=['/','/compare/'].includes(path)?'<link rel="stylesheet" href="/cost-comparison.css"><script src="/cost-engine.js" defer></script><script src="/cost-comparison.js" defer></script>':'';
+  const costAssets=path==='/compare/'?'<link rel="stylesheet" href="/cost-comparison.css"><script src="/cost-engine.js" defer></script><script src="/cost-comparison.js" defer></script>':'';
   const socialImage = '<meta property="og:image" content="'+origin+'/images/degreesteps-social.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="DegreeSteps: your degree, your pace; a faster, more affordable path to graduation."><meta name="twitter:image" content="'+origin+'/images/degreesteps-social.png"><meta name="twitter:image:alt" content="DegreeSteps: your degree, your pace; a faster, more affordable path to graduation.">';
   const estimateAssets=path.startsWith('/degree-plans/')?'<link rel="stylesheet" href="/plan-estimate.css"><link rel="stylesheet" href="/program-requirements.css"><link rel="stylesheet" href="/course-assessment.css">':'';
   const landingAssets=schoolLandings&&[...schoolLandings.values()].some(l=>path==='/schools/'+l.slug+'/')?'<link rel="stylesheet" href="/school-landing.css">':'';
@@ -240,15 +241,8 @@ const faq = [
 ];
 const faqMarkup = items => '<div class="faq-list">'+items.map(([q,a,link])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+(link?' <a href="'+esc(link[1])+'">'+esc(link[0])+'</a>':'')+'</p></details>').join('')+'</div>';
 
-const homeFaqs=[
-  ['Can I start without college credits?','Yes. Pick a degree, then add courses as you finish them.'],
-  ['I already have credits. Where do I start?','Match the credits you already have to published degree plans, upload a transcript or spreadsheet, or estimate what your credits could save.'],
-  ['Can I earn credits in high school?','Explore college credit options or homeschool resources.'],
-  ['Can I finish on campus?','Yes. Look for on-campus plans in the degree finder.'],
-  ['Who decides what transfers?','Your college makes the final decision. Each researched plan links to the school’s published requirements.'],
-  ['What does DegreeSteps cost?','Building and saving a plan is free. You pay for courses, tuition and provider fees separately.']
-];
-await page({path:'/',title:'Finish your degree faster for less',description:'Compare schools, lower-cost credit sources and scholarships, then build a degree plan around your goals, time and budget with DegreeSteps.',body:renderHome({cta,articleCard,guides,costSection:renderCostWidget(costData),example,estimate:homeEstimate,schoolCards:buildHomeSchoolCards({landings:schoolLandings,publicPlans})}),schema:[organizationSchema(origin),websiteSchema(origin),faqSchema(homeFaqs)]});
+const homeFaqs=HOME_FAQS;
+await page({path:'/',title:'Finish your college degree faster and for less',description:'Transfer Sophia, Study.com, and CLEP credits into accredited online degrees at WGU, UMPI, SNHU, and Liberty. Map a degree plan or match credits you already have.',body:renderHome({featured:featuredPlan,popularPlans}),schema:[organizationSchema(origin),websiteSchema(origin),faqSchema(homeFaqs)]});
 
 // Transfer course directory: one page per outside course with a published receiving-school match in an openable plan.
 const transferCourses=await loadTransferCourses(dist,{publicPlans});

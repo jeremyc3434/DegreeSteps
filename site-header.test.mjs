@@ -12,19 +12,19 @@ const walk=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()
 const destinations=html=>[...html.matchAll(/data-header-destination="([a-z]+)"/g)].map(m=>m[1]);
 const hrefs=html=>new Set([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&amp;/g,'&')));
 const FIVE=['degrees','transfer','community','plan','account'];
-const PUBLIC_WITH_RESEARCH=['degrees','transfer','research','community','plan','account'];
-const PUBLIC_WITH_RANKINGS=['degrees','rankings','transfer','research','community','plan','account'];
-const PUBLIC_EXPLORE=['degrees','schools','careers','rankings','transfer','highschool','homeschool','research','community','plan','account'];
+const PUBLIC=['degrees','matcher','clep','schools','plan','account'];
 
-test('the shared header names the five destinations on both surfaces',()=>{
+test('the shared header names the five public student links and keeps workspace destinations',()=>{
  const pub=Header.html({surface:'public',current:'degrees'}),app=Header.html({surface:'app',current:'plan'});
- assert.deepEqual(destinations(pub),FIVE);assert.deepEqual(destinations(app),FIVE);
- for(const [label,href] of [['Degrees','/degree-plans/'],['Transfer courses','/transfer/'],['Community','/community.html?tab=feed'],['My plan','/plan.html'],['Sign in','/account.html']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
+ assert.deepEqual(destinations(pub),PUBLIC);assert.deepEqual(destinations(app),FIVE);
+ for(const [label,href] of [['Degree plans','/degree-plans/'],['Match my credits','/credit-matcher/'],['CLEP prep','/membership/'],['Schools','/schools/'],['My plan','/plan.html'],['Sign in','/account.html']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
  assert(app.includes('href="/programs.html"'),'Degrees opens the degree finder inside the workspace');
  assert.match(pub,/href="\/degree-plans\/"[^>]*aria-current="page"/);assert.match(app,/data-shell-nav="plan"[^>]*aria-current="page"/);
- assert.match(app,/data-fallback-href="\/start.html"/,'My plan falls back to Build my plan when no plan exists');
+ assert.match(pub,/data-fallback-href="\/start.html"/,'My plan falls back to Build my plan when no plan exists');
+ assert.match(pub,/<div class="ds-header-actions">[\s\S]*data-header-account/,'Sign in is the compact secondary action');
  assert.match(pub,/<button type="button" class="ds-header-toggle" aria-expanded="false" aria-controls="ds-header-menu-public" hidden>/,'The menu button stays hidden until the script can run it');
  assert.match(pub,/<nav class="ds-header-nav" id="ds-header-menu-public" aria-label="Main navigation">/);
+ assert.doesNotMatch(pub,/Transfer courses|Rankings|Community|High school|Homeschool|Research/);
 });
 
 test('My plan points to the plan only when this device holds a chosen degree, and never writes storage',()=>{
@@ -35,38 +35,18 @@ test('My plan points to the plan only when this device holds a chosen degree, an
  assert.equal(Header.hasPlan(store(JSON.stringify({profile:{pathwayId:'wgu-psychology'}}))),true);
 });
 
-test('public college rankings navigation is explicit, current and keeps workspace destinations intact',()=>{
- const pub=Header.html({surface:'public',publicResearch:true,publicRankings:true,current:'rankings'});
- assert.deepEqual(destinations(pub),PUBLIC_WITH_RANKINGS);
- assert.match(pub,/href="\/rankings\/"[^>]*aria-current="page"/);
- assert.equal((pub.match(/data-header-destination="rankings"/g)||[]).length,1);
- assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true,publicRankings:true})),FIVE);
-});
-
 test('every public page renders the shared header, and every earlier header or footer destination is still linked',()=>{
  const pages=walk(dist).filter(p=>p.endsWith('.html')).map(p=>({path:p.slice(dist.length),html:readFileSync(p,'utf8')})).filter(p=>/<body\b[^>]*class="[^"]*\bpublic-page\b/.test(p.html));
  assert(pages.length>=250,'all generated public pages are checked');
- const earlier=['/careers/','/high-school/dual-enrollment/','/homeschool/','/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/'];
+ const earlier=['/careers/','/high-school/dual-enrollment/','/homeschool/','/how-it-works/','/degree-plans/','/resources/','/account.html','/portal.html','/campuses.html','/compare/','/about/','/courses.html','/guides/','/schools/','/credit-sources/','/transfer/','/research/','/blog/','/faq/','/community.html','/privacy/','/terms/','/why-its-free/','/credit-matcher/','/membership/','/rankings/'];
  for(const page of pages){
   assert.equal((page.html.match(/data-ds-header/g)||[]).length,1,page.path+' has one shared header');
-  assert.deepEqual(destinations(page.html),PUBLIC_EXPLORE,page.path);
+  assert.deepEqual(destinations(page.html),PUBLIC,page.path);
   const links=hrefs(page.html);for(const target of earlier)assert(links.has(target),page.path+' still links '+target);
   assert(page.html.includes('<script src="/site-header.js" defer></script>'),page.path+' loads the header script');
+  assert.match(page.html,/<h2>Tools<\/h2>/);assert.match(page.html,/<h2>Compare<\/h2>/);assert.match(page.html,/<h2>Company<\/h2>/);
+  assert.doesNotMatch(page.html,/Start your path|Learn &amp; compare|Get oriented/);
  }
-});
-
-test('public explore navigation adds Schools and Careers and groups secondary guides under More',()=>{
- const pub=Header.html({surface:'public',publicResearch:true,publicRankings:true,publicExplore:true,current:'homeschool'});
- assert.deepEqual(destinations(pub),PUBLIC_EXPLORE);
- for(const [label,href] of [['Schools','/schools/'],['Careers','/careers/'],['High school','/high-school/dual-enrollment/'],['Homeschool','/homeschool/'],['Research','/research/'],['Community','/community.html?tab=feed']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
- assert.match(pub,/<button type="button" class="ds-header-link ds-header-more-toggle" aria-expanded="false" aria-controls="ds-header-more-public" hidden>More/,'More stays hidden until the script can run it; the links show inline without it');
- assert.match(pub,/<div class="ds-header-more-menu" id="ds-header-more-public">[^]*data-header-destination="homeschool"[^>]*aria-current="page"[^]*<\/div><\/div>/);
- assert.match(pub,/class="ds-header-more ds-header-more--current"/,'More shows the current marker when a grouped page is open');
- assert.doesNotMatch(pub,/href="\/high-school\/"/,'the bare /high-school/ path has no page');
- assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true,publicRankings:true,publicExplore:true})),FIVE,'the workspace keeps its five destinations');
- const css=read('dist/ds-components.css');
- assert.match(css,/\.ds-header-more, \.ds-header-more-menu \{ display:contents; \}/);
- assert.match(css,/@media \(max-width:1100px\) \{[^}]*\}[^@]*\.ds-header--enhanced \.ds-header-more-toggle \{ display:none; \}/);
 });
 
 function shellMarkup({withHeader,search='',page='/plan.html'}){
@@ -94,7 +74,6 @@ test('the workspace has three persistent destinations (This week, My plan, Explo
  assert.equal((markup.match(/data-shell-account-label/g)||[]).length,1,'account identity has one source of presentation');
  assert.equal(shellMarkup({withHeader:false}),markup,'the app navigation works without a public header dependency');
  const css=read('dist/app-shell.css');assert.match(css,/--dp-bottom-nav-height:calc\(72px \+ env\(safe-area-inset-bottom/);
- // One tab column per destination, so the three tabs share the phone width instead of crowding the left.
  assert.match(css,/\.dp-shell-bottom \{[^}]*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
  assert.match(css,/html:has\(> body\.dp-app-shell\) \{ scroll-padding-bottom:calc\(72px/,'focused controls scroll clear of the phone tab bar');
  assert.doesNotMatch(css,/is-onboarding[^}]*display:none/,'onboarding keeps a way back to the student workspace');
@@ -174,27 +153,14 @@ test('the component check page is never indexed or linked',()=>{
  for(const file of walk(dist).filter(p=>p.endsWith('.html')&&!p.endsWith('ui-demo.html')))assert.doesNotMatch(readFileSync(file,'utf8'),/href="\/?ui-demo\.html"/,file);
 });
 
-
-test('public research navigation is explicit while workspace and default navigation stay intact',()=>{
- const publicHeader=Header.html({surface:'public',publicResearch:true,current:'research'});
- assert.deepEqual(destinations(publicHeader),PUBLIC_WITH_RESEARCH);
- assert.match(publicHeader,/href="\/research\/"[^>]*aria-current="page"/);
- assert.deepEqual(destinations(Header.html({surface:'app',publicResearch:true})),FIVE);
- assert.deepEqual(destinations(Header.html({surface:'public'})),FIVE);
-});
-
 test('the header is in its final layout before site-header.js runs (no desktop layout shift)',()=>{
  const css=read('dist/ds-components.css'), core=read('dist/ds-core.css');
  for(const text of [css,core]){
   const block=text.slice(text.indexOf('@media (scripting:enabled)'));
   assert(block.length>200,'a scripting:enabled block exists');
   assert.match(block,/@media \(min-width:1101px\)\s*\{[^]*\.ds-header \.ds-header-toggle\s*\{\s*display:none/);
-  assert.match(block,/\.ds-header \.ds-header-more-toggle\[hidden\]\s*\{\s*display:inline-flex/);
-  assert.match(block,/\.ds-header \.ds-header-more-menu\s*\{\s*display:none;\s*position:absolute/);
   assert.match(block,/@media \(max-width:1100px\)\s*\{[^]*\.ds-header \.ds-header-toggle\[hidden\]\s*\{\s*display:inline-flex/);
   assert.match(block,/\.ds-header\.ds-header--open \.ds-header-nav\s*\{\s*display:flex/);
-  // [hidden] is display:none!important in site.css and public-design.css, so the pre-script toggle rules must win over it.
-  assert.match(block,/\.ds-header \.ds-header-more-toggle\[hidden\]\s*\{\s*display:inline-flex!important/);
   assert.match(block,/\.ds-header \.ds-header-toggle\[hidden\]\s*\{\s*display:inline-flex!important/);
  }
  assert.doesNotMatch(read('dist/index.html'),/<script>[^<]*ds-header--enhanced/,'no inline script is needed');

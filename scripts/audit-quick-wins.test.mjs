@@ -18,8 +18,8 @@ test('the FAQ answers plainly that DegreeSteps is free and links to why',()=>{
  const faq=read('faq/index.html');
  assert.match(faq,/<summary>Is DegreeSteps free\?<\/summary><p>Yes\. DegreeSteps is free to use[^<]*<a href="\/why-its-free\/">/);assert.doesNotMatch(faq,/free to try/);
 });
-test('every cost-calculator control on home and /compare/ is labelled',()=>{
- for(const page of ['index.html','compare/index.html']){
+test('every cost-calculator control on /compare/ is labelled',()=>{
+ for(const page of ['compare/index.html']){
   const html=read(page),controls=html.match(/<(?:input|select)\b[^>]*data-cost-[a-z-]+[^>]*>/g)||[];assert(controls.length>=5,page);
   for(const control of controls){const id=control.match(/aria-labelledby="([^"]+)"/)?.[1];assert(id,page+' '+control.slice(0,60));assert(html.includes('id="'+id+'"'),page+' label '+id);}
  }

@@ -9,8 +9,8 @@ const BASE = (process.env.DEGREEPATH_TEST_URL || 'http://127.0.0.1:8141/').repla
 const KEY = 'degreepath-guide-v3';
 const route = catalog.pathways.find(item => item.modelId === 'liberty-business-residential');
 const seeded = Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,catalog),route),null,catalog);
-const PAGES = [['home',''],['plan page','degree-plans/liberty-psychology-bs-online/'],['degree finder','programs.html'],['my plan','plan.html'],['community','community.html?tab=feed'],['account','account.html']];
-const FIVE = ['Degrees','Transfer courses','Community','My plan',/^(Sign in|My account)$/];
+const PAGES = [['home',''],['plan page','degree-plans/liberty-psychology-bs-online/'],['degree plans','degree-plans/'],['about','about/']];
+const FIVE = ['Degree plans','Match my credits','CLEP prep','Schools','My plan',/^(Sign in|My account)$/];
 // Optional services that are off in the preview answer 404; the page handles that by rendering nothing.
 const optionalService = text => /Failed to load resource: the server responded with a status of 404/.test(text);
 let browser, count = 0;

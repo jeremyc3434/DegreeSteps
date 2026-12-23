@@ -15,11 +15,11 @@ async function noOverflow(page){const sizes=await page.evaluate(()=>({screen:inn
   await journey('the public homepage explains DegreePath before a clear CTA opens the separate app',async()=>{
     const{page}=await context({viewport:{width:1440,height:1000}});await navigate(page,'/');
     assert.equal(await page.locator('#portal-question-title').count(),0);
-    assert.equal((await page.locator('main h1').innerText()).replace(/\s+/g,' ').trim(),'A degree that fits your life.');
-    assert.match((await page.locator('#home-steps-title').innerText()).replace(/\s+/g,' '),/The degree you want\.\s*A smarter way there\./i);
-    const cta=page.locator('main a[href="/start.html"]').first();assert(await cta.isVisible());
-    await cta.click();await page.waitForURL('**/start.html');await page.locator('#start-step-degree:not([hidden])').waitFor();
-    assert.equal((await page.locator('#start-degree-title').innerText()).trim(),'Pick a degree');
+    assert.equal((await page.locator('main h1').innerText()).replace(/\s+/g,' ').trim(),'Finish your college degree faster and for less');
+    assert.match((await page.locator('#home-featured-title').innerText()).replace(/\s+/g,' '),/WGU Accounting/i);
+    const cta=page.locator('main a[href="/degree-plans/"]').first();assert(await cta.isVisible());
+    await cta.click();await page.waitForURL('**/degree-plans/');await page.locator('main h1').waitFor();
+    assert.match((await page.locator('main h1').innerText()).trim(),/degree plan/i);
     await page.getByRole('link',{name:'DegreeSteps home',exact:true}).first().click();
     await page.waitForURL(u=>u.pathname==='/'||u.pathname==='/index.html');
     assert.equal(await page.locator('#portal-question-title').count(),0);assert(await page.locator('main h1').isVisible());
@@ -44,7 +44,7 @@ async function noOverflow(page){const sizes=await page.evaluate(()=>({screen:inn
         const menu=page.locator('header button.ds-header-toggle').first();
         if(await menu.count()&&await menu.isVisible()){await menu.click();assert.equal(await menu.getAttribute('aria-expanded'),'true');}
       }
-      for(const name of ['Degrees','Transfer courses','Community','My plan','Sign in'])assert(await page.locator('header').getByRole('link',{name,exact:true}).first().isVisible(),name+' is reachable from the phone menu');
+      for(const name of ['Degree plans','Match my credits','CLEP prep','Schools','My plan','Sign in'])assert(await page.locator('header').getByRole('link',{name,exact:true}).first().isVisible(),name+' is reachable from the phone menu');
       const resources=page.locator('footer').getByRole('link',{name:/^Resources$/i}).first();
       assert(await resources.isVisible(),'Public resources are reachable on a phone');await resources.click();await page.waitForURL('**/resources/');await noOverflow(page);
       await navigate(page,paths.guide);await noOverflow(page);
