@@ -1980,6 +1980,97 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "membership_pla",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "school_slug",
+        "type": "text"
+      },
+      {
+        "name": "payload",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "membership_progress",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "exam_code",
+        "type": "text"
+      },
+      {
+        "name": "payload",
+        "type": "text"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
+    "name": "membership_subscriptions",
+    "columns": [
+      {
+        "name": "user_id",
+        "type": "text"
+      },
+      {
+        "name": "customer_id",
+        "type": "text"
+      },
+      {
+        "name": "subscription_id",
+        "type": "text"
+      },
+      {
+        "name": "price_id",
+        "type": "text"
+      },
+      {
+        "name": "status",
+        "type": "text"
+      },
+      {
+        "name": "livemode",
+        "type": "integer"
+      },
+      {
+        "name": "current_period_end",
+        "type": "integer"
+      },
+      {
+        "name": "access_until",
+        "type": "integer"
+      },
+      {
+        "name": "cancel_at_period_end",
+        "type": "integer"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "owner_content_records",
     "columns": [
       {
@@ -3880,6 +3971,30 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "membership_progress_owner_exam",
+    "tbl_name": "membership_progress",
+    "sql": "CREATE UNIQUE INDEX `membership_progress_owner_exam` ON `membership_progress` (`user_id`,`exam_code`)"
+  },
+  {
+    "type": "index",
+    "name": "membership_subscriptions_access",
+    "tbl_name": "membership_subscriptions",
+    "sql": "CREATE INDEX `membership_subscriptions_access` ON `membership_subscriptions` (`livemode`,`status`,`access_until`)"
+  },
+  {
+    "type": "index",
+    "name": "membership_subscriptions_customer",
+    "tbl_name": "membership_subscriptions",
+    "sql": "CREATE UNIQUE INDEX `membership_subscriptions_customer` ON `membership_subscriptions` (`customer_id`)"
+  },
+  {
+    "type": "index",
+    "name": "membership_subscriptions_subscription",
+    "tbl_name": "membership_subscriptions",
+    "sql": "CREATE UNIQUE INDEX `membership_subscriptions_subscription` ON `membership_subscriptions` (`subscription_id`)"
+  },
+  {
+    "type": "index",
     "name": "owner_content_list",
     "tbl_name": "owner_content_records",
     "sql": "CREATE INDEX `owner_content_list` ON `owner_content_records` (`type`,`status`,`updated_at`,`id`)"
@@ -4480,6 +4595,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "sqlite_autoindex_membership_pla_1",
+    "tbl_name": "membership_pla",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_membership_subscriptions_1",
+    "tbl_name": "membership_subscriptions",
+    "sql": null
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_owner_content_records_1",
     "tbl_name": "owner_content_records",
     "sql": null
@@ -5034,7 +5161,7 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "type": "table",
     "name": "growth_daily_counts",
     "tbl_name": "growth_daily_counts",
-    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed','entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action','return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_assessment_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened') OR (\"growth_daily_counts\".\"context\" NOT IN ('email','homeschool') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_save_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed','entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action','return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b') OR (\"growth_daily_counts\".\"context\"='workspace' AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click','sent','saved')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
+    "sql": "CREATE TABLE \"growth_daily_counts\" (\n\t`day` text NOT NULL,\n\t`event` text NOT NULL,\n\t`context` text NOT NULL,\n\t`plan_id` text DEFAULT '' NOT NULL,\n\t`detail` text DEFAULT '' NOT NULL,\n\t`count` integer DEFAULT 1 NOT NULL,\n\tPRIMARY KEY(`day`, `event`, `context`, `plan_id`, `detail`),\n\tCONSTRAINT \"growth_day_format\" CHECK(length(\"growth_daily_counts\".\"day\")=10 AND \"growth_daily_counts\".\"day\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),\n\tCONSTRAINT \"growth_event_enum\" CHECK(\"growth_daily_counts\".\"event\" IN ('landing_view','plan_previewed','course_saved','plan_started','account_plan_saved','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request','alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed','entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action','return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b','membership_checkout_started','membership_paid','clep_diagnostic_completed','clep_practice_attempted','clep_qualifying_ready','pla_packet_exported')),\n\tCONSTRAINT \"growth_context_enum\" CHECK(\"growth_daily_counts\".\"context\" IN ('home','article','provider','school','degree-plan','workspace','transfer','email','homeschool','membership')),\n\tCONSTRAINT \"growth_homeschool_scope\" CHECK(\"growth_daily_counts\".\"context\"<>'homeschool' OR (\"growth_daily_counts\".\"event\" IN ('landing_view','finder_used','plan_started','plan_built','course_saved') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_assessment_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened') OR (\"growth_daily_counts\".\"context\" NOT IN ('email','homeschool') AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_save_scope\" CHECK(\"growth_daily_counts\".\"event\" NOT IN ('email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed','entry_day','entry_to_search','search_day','search_to_plan','plan_day','plan_to_signup','signup_day','signup_to_save','saved_day','save_next_clicked','save_to_course','save_to_action','return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b') OR (\"growth_daily_counts\".\"context\"='workspace' AND \"growth_daily_counts\".\"plan_id\"='' AND \"growth_daily_counts\".\"detail\"='')),\n\tCONSTRAINT \"growth_plan_scope\" CHECK(\"growth_daily_counts\".\"plan_id\"='' OR (length(\"growth_daily_counts\".\"plan_id\") BETWEEN 1 AND 128 AND \"growth_daily_counts\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*')),\n\tCONSTRAINT \"growth_detail_enum\" CHECK(\"growth_daily_counts\".\"detail\" IN ('','Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other','open','copy','submitted','settings','link','one-click','sent','saved')),\n\tCONSTRAINT \"growth_count_bounds\" CHECK(\"growth_daily_counts\".\"count\" BETWEEN 1 AND 1000000)\n)"
   },
   {
     "type": "table",
@@ -5089,6 +5216,24 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
     "name": "learning_subscriptions",
     "tbl_name": "learning_subscriptions",
     "sql": "CREATE TABLE `learning_subscriptions` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`customer_id` text NOT NULL,\n\t`subscription_id` text NOT NULL,\n\t`price_id` text NOT NULL,\n\t`status` text NOT NULL,\n\t`livemode` integer NOT NULL,\n\t`current_period_end` integer NOT NULL,\n\t`access_until` integer NOT NULL,\n\t`cancel_at_period_end` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"learning_subscriptions_status\" CHECK(\"learning_subscriptions\".\"status\" IN ('incomplete','incomplete_expired','trialing','active','past_due','unpaid','canceled','paused')),\n\tCONSTRAINT \"learning_subscriptions_ids\" CHECK(\"learning_subscriptions\".\"customer_id\" GLOB 'cus_*' AND length(\"learning_subscriptions\".\"customer_id\") BETWEEN 8 AND 255 AND \"learning_subscriptions\".\"subscription_id\" GLOB 'sub_*' AND length(\"learning_subscriptions\".\"subscription_id\") BETWEEN 8 AND 255 AND \"learning_subscriptions\".\"price_id\" GLOB 'price_*' AND length(\"learning_subscriptions\".\"price_id\") BETWEEN 10 AND 255),\n\tCONSTRAINT \"learning_subscriptions_flags\" CHECK(\"learning_subscriptions\".\"livemode\" IN (0,1) AND \"learning_subscriptions\".\"cancel_at_period_end\" IN (0,1)),\n\tCONSTRAINT \"learning_subscriptions_dates\" CHECK(\"learning_subscriptions\".\"current_period_end\">=0 AND \"learning_subscriptions\".\"access_until\">=0 AND \"learning_subscriptions\".\"access_until\"<=\"learning_subscriptions\".\"current_period_end\")\n)"
+  },
+  {
+    "type": "table",
+    "name": "membership_pla",
+    "tbl_name": "membership_pla",
+    "sql": "CREATE TABLE `membership_pla` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`school_slug` text NOT NULL,\n\t`payload` text NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"membership_pla_school\" CHECK(length(\"membership_pla\".\"school_slug\") BETWEEN 1 AND 80),\n\tCONSTRAINT \"membership_pla_payload\" CHECK(length(\"membership_pla\".\"payload\") BETWEEN 2 AND 20000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "membership_progress",
+    "tbl_name": "membership_progress",
+    "sql": "CREATE TABLE `membership_progress` (\n\t`user_id` text NOT NULL,\n\t`exam_code` text NOT NULL,\n\t`payload` text NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"membership_progress_exam\" CHECK(length(\"membership_progress\".\"exam_code\") BETWEEN 4 AND 32),\n\tCONSTRAINT \"membership_progress_payload\" CHECK(length(\"membership_progress\".\"payload\") BETWEEN 2 AND 20000)\n)"
+  },
+  {
+    "type": "table",
+    "name": "membership_subscriptions",
+    "tbl_name": "membership_subscriptions",
+    "sql": "CREATE TABLE `membership_subscriptions` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`customer_id` text NOT NULL,\n\t`subscription_id` text NOT NULL,\n\t`price_id` text NOT NULL,\n\t`status` text NOT NULL,\n\t`livemode` integer NOT NULL,\n\t`current_period_end` integer NOT NULL,\n\t`access_until` integer NOT NULL,\n\t`cancel_at_period_end` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"membership_subscriptions_status\" CHECK(\"membership_subscriptions\".\"status\" IN ('incomplete','incomplete_expired','trialing','active','past_due','unpaid','canceled','paused')),\n\tCONSTRAINT \"membership_subscriptions_ids\" CHECK(\"membership_subscriptions\".\"customer_id\" GLOB 'cus_*' AND length(\"membership_subscriptions\".\"customer_id\") BETWEEN 8 AND 255 AND \"membership_subscriptions\".\"subscription_id\" GLOB 'sub_*' AND length(\"membership_subscriptions\".\"subscription_id\") BETWEEN 8 AND 255 AND \"membership_subscriptions\".\"price_id\" GLOB 'price_*' AND length(\"membership_subscriptions\".\"price_id\") BETWEEN 10 AND 255),\n\tCONSTRAINT \"membership_subscriptions_flags\" CHECK(\"membership_subscriptions\".\"livemode\" IN (0,1) AND \"membership_subscriptions\".\"cancel_at_period_end\" IN (0,1)),\n\tCONSTRAINT \"membership_subscriptions_dates\" CHECK(\"membership_subscriptions\".\"current_period_end\">=0 AND \"membership_subscriptions\".\"access_until\">=0 AND \"membership_subscriptions\".\"access_until\"<=\"membership_subscriptions\".\"current_period_end\")\n)"
   },
   {
     "type": "table",

@@ -17,6 +17,7 @@ import { handleCurriculumDiscovery } from '../server/curriculum-discovery.mjs';
 import { publicCommunityCache } from '../server/public-community-cache.mjs';
 import { handleAcademicCoverage } from '../server/academic-coverage.mjs';
 import { handleGrowthMetrics, pruneGrowthMetrics, recordGrowthEvent } from '../server/growth-metrics.mjs';
+import { handleMembership } from '../server/membership.mjs';
 import { handlePlanAlerts, runPlanAlerts, removePlanAlerts } from '../server/plan-alerts.mjs';
 import { handleCoach, pruneCoach } from '../server/coach.mjs';
 import { handleLeads, pruneLeads, isLeadsPath } from '../server/leads.mjs';
@@ -592,6 +593,15 @@ export default {
     // GET handlers can also upsert profiles/rate records. During a final source
     // snapshot, pause the entire application API before identity or data access.
     if(target.pathname==='/api/learning'||target.pathname.startsWith('/api/learning/'))return learningResponse(request,env);
+    if(target.pathname==='/api/membership'||target.pathname.startsWith('/api/membership/')){
+      if(target.pathname==='/api/membership/webhook')return handleMembership(request,{...env,PORTAL_USER:null});
+      const identity=await resolvePortalIdentity(request,env);
+      if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store'}});
+      const response=await handleMembership(request,{...env,PORTAL_USER:identity.user});
+      if(!identity.setCookies?.length)return response;
+      const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
+      return new Response(response.body,{status:response.status,headers});
+    }
     if(target.pathname==='/api/coach'||target.pathname.startsWith('/api/coach/')){
       if(env?.COACH_ENABLED!=='1')return handleCoach(request,{});
       if(migrationReadOnly(env))return migrationReadOnlyResponse(request);

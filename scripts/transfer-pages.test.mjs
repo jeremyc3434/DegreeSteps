@@ -71,7 +71,7 @@ test('pages, paths and generated files agree, and allocation slots are not repea
  }
  const sitemap=await readFile(resolve(dist,'sitemap.xml'),'utf8');
  const locs=new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]).pathname));
- assert.equal(locs.size,532,'indexable URLs after pruning and consolidating transfer pages');
+ assert.equal(locs.size,537,'indexable URLs after pruning and consolidating transfer pages');
  assert.ok(locs.has('/transfer-credit-benchmark/'),'Transfer Credit Benchmark is indexable');
  assert.ok(locs.has('/credit-matcher/'),'Credits You Already Have matcher is indexable');
  assert.equal(locs.size,[...sitemap.matchAll(/<loc>/g)].length,'sitemap locations are unique');

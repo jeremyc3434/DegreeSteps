@@ -12,13 +12,14 @@ const DegreeGrowthMetrics=(()=>{
     'return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b'
   ];
   const WORKSPACE_EVENTS=[...SAVE_EVENTS,...ACTIVATION_EVENTS];
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...WORKSPACE_EVENTS];
+  const MEMBERSHIP_EVENTS=['membership_checkout_started','clep_diagnostic_completed','clep_practice_attempted','clep_qualifying_ready','pla_packet_exported'];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...WORKSPACE_EVENTS,...MEMBERSHIP_EVENTS];
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
-  const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
+  const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','membership_paid'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
   // "Email me this plan": sent, or saved with a copyable link when email could not be sent; unsubscribes by link or one-click.
   const PLAN_EMAIL_RESULTS=['sent','saved'],PLAN_EMAIL_UNSUBSCRIBE_METHODS=['link','one-click'];
-  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool'];
+  const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool','membership'];
   const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
   // Fixed detail values. A provider name is recorded only for provider_click and an action only for school_email and school_inquiry.
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
@@ -134,7 +135,7 @@ const DegreeGrowthMetrics=(()=>{
   async function record(env,value,context={}){
     if(!env?.DB||env.GROWTH_METRICS_DISABLED==='1')return false;
     const event=value?.event,where=value?.context,planId=value?.planId||'',detail=value?.detail||'';
-    const contexts=event==='plan_email_requested'?['workspace','degree-plan','article']:event==='plan_email_unsubscribed'?['email']:['workspace','email'];
+    const contexts=event==='plan_email_requested'?['workspace','degree-plan','article']:event==='plan_email_unsubscribed'?['email']:event==='membership_paid'?['membership']:['workspace','email'];
     const details=event==='alert_unsubscribed'?ALERT_UNSUBSCRIBE_METHODS:event==='plan_email_requested'?PLAN_EMAIL_RESULTS:event==='plan_email_unsubscribed'?PLAN_EMAIL_UNSUBSCRIBE_METHODS:[''];
     if(!SERVER_EVENTS.includes(event)||!contexts.includes(where)||planId&&!PLAN_FORMAT.test(planId)||!details.includes(detail))return false;
     await stmt(env.DB,'INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES(?,?,?,?,?,1) ON CONFLICT(day,event,context,plan_id,detail) DO UPDATE SET count=count+1 WHERE count<?',day(clock(context)),event,where,planId,detail,MAX_BUCKET).run();

@@ -7,7 +7,7 @@
 }(typeof globalThis!=='undefined'?globalThis:this,function(){
   'use strict';
   const KEY='degreepath-auth-return-v1',TTL=24*60*60*1000;
-  const paths=new Set(['/account.html','/portal.html','/plan.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/school.html','/community.html','/courses.html','/credits-worth.html','/programs.html','/compare-plans.html','/degree-audit.html','/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html']);
+  const paths=new Set(['/account.html','/portal.html','/plan.html','/request-plan.html','/admin.html','/coverage.html','/growth.html','/campuses.html','/school.html','/community.html','/courses.html','/credits-worth.html','/programs.html','/compare-plans.html','/degree-audit.html','/template-import.html', '/owner.html', '/help.html', '/learn.html', '/week.html', '/assignment.html', '/saved.html','/membership/','/clep-prep/','/clep-prep/college-composition-modular/','/pla/','/pla/workspace/']);
   const checklistPath='/high-school/homeschool-dual-enrollment/application-checklist/';
   const savedGuidePaths=new Set(['/high-school/dual-enrollment/',checklistPath,'/high-school/homeschool-dual-enrollment/course-examples/']);
   const transferCoursePath=value=>/^\/transfer\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(value);
