@@ -1,0 +1,32 @@
+/* Sticky degree-plan progress. Reserved height keeps the first paint stable. */
+.public-page .plan-progress{position:sticky;top:56px;z-index:36;margin:0 0 20px;padding:12px 0 14px;background:#fff;box-shadow:0 1px 0 #d9e2ee}
+.public-page .plan-progress-inner{display:grid;gap:10px}
+.public-page .plan-progress-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.public-page .plan-progress h2{margin:0;font-size:1.125rem;line-height:1.3;letter-spacing:0}
+.public-page .plan-progress-lead{margin:4px 0 0;color:#4e5e74;font-size:.9375rem;line-height:1.45}
+.public-page .plan-progress-reset{flex:none;min-height:44px;padding:8px 12px;border:1px solid #9eacbf;border-radius:6px;background:#fff;color:#192c43;font:inherit;font-size:.875rem}
+.public-page .plan-progress-reset[hidden]{display:none}
+.public-page .plan-progress-track{height:10px;border-radius:999px;background:#e6ebf2;overflow:hidden}
+.public-page .plan-progress-track>span{display:block;height:100%;width:var(--plan-progress,0%);background:#0f7a4a;border-radius:inherit}
+.public-page .plan-progress-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.public-page .plan-progress-stats div{min-width:0}
+.public-page .plan-progress-stats dt{color:#4e5e74;font-size:.8125rem;line-height:1.4}
+.public-page .plan-progress-stats dd{margin:2px 0 0;font-size:.9375rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.public-page .plan-progress-next{margin:0;font-size:.9375rem;line-height:1.45}
+.public-page .plan-progress-next a{font-weight:650}
+.public-page .plan-progress-next small,.public-page .plan-progress-status{display:block;color:#4e5e74;font-size:.8125rem;font-weight:400}
+.public-page .plan-progress-cutoff{margin:0;padding:8px 10px;border-left:3px solid #c9d3e2;background:#f6f8fb;color:#3d4d63;font-size:.875rem;line-height:1.45}
+.public-page .plan-progress-cutoff[hidden]{display:none}
+.public-page .plan-progress-check{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.public-page .plan-progress-check input{width:20px;height:20px;margin:0;accent-color:#0f7a4a}
+.public-page .public-plan-table tr.is-complete th,.public-page .public-plan-table tr.is-complete td{background:#f4faf6}
+.public-page .public-plan-tools{top:calc(56px + var(--plan-progress-offset,132px))}
+.public-page .plan-progress,.public-page #course-plan,.public-page [id^="course-"]{scroll-margin-top:calc(64px + var(--plan-progress-offset,132px))}
+@media (max-width:760px){
+ .public-page .plan-progress{top:46px;padding:10px 0 12px}
+ .public-page .public-plan-tools{top:calc(46px + var(--plan-progress-offset,120px))}
+ .public-page .plan-progress-stats{grid-template-columns:1fr 1fr}
+ .public-page .plan-progress-head{align-items:center}
+ .public-page .plan-progress-lead,.public-page .plan-progress-status,.public-page .plan-progress details{display:none}
+ .public-page .plan-progress-next small{display:none}
+}
