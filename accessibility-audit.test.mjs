@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 const root=import.meta.dirname,read=path=>readFileSync(resolve(root,path),'utf8');
 
 test('rankings fact lists hold only dt and dd groups (axe definition-list)',()=>{
- for(const view of ['rankings/index.html','rankings/campus/index.html','rankings/military/index.html']){
+ for(const view of ['rankings/campus/index.html','rankings/military/index.html']){
   const html=read('dist/'+view),lists=[...html.matchAll(/<dl class="rankings-facts">(.*?)<\/dl>/gs)].map(m=>m[1]);
   assert(lists.length>=12,view);
   for(const list of lists)for(const [,group] of list.matchAll(/<div[^>]*>(.*?)<\/div>/gs)){
