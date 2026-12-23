@@ -122,7 +122,7 @@ const OperatorSnapshotApi=(()=>{
   function schemaDiagnostic(schema){
     // Only authenticated schema-mismatch responses can include this bounded DDL projection.
     // Do not truncate: an incomplete definition would make drift review misleading.
-    if(!Array.isArray(schema)||schema.length>288||schema.some(row=>typeof row.type!=='string'||row.type.length>32||typeof row.name!=='string'||row.name.length>256||typeof row.tbl_name!=='string'||row.tbl_name.length>256||(row.sql!==null&&typeof row.sql!=='string')))return undefined;
+    if(!Array.isArray(schema)||schema.length>296||schema.some(row=>typeof row.type!=='string'||row.type.length>32||typeof row.name!=='string'||row.name.length>256||typeof row.tbl_name!=='string'||row.tbl_name.length>256||(row.sql!==null&&typeof row.sql!=='string')))return undefined;
     const projected=schema.map(({type,name,tbl_name,sql})=>({type,name,tbl_name,sql}));
     if(encoder.encode(JSON.stringify(projected)).byteLength>128*1024)return undefined;
     return projected;

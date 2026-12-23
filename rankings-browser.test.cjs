@@ -74,6 +74,7 @@ async function mount(context, device, {sourceFailure = false} = {}) {
       '/api/community/context': {summary: {posts: 0, comments: 0, likes: 0, upvotes: 0, starterDiscussions: 0}},
       '/api/community/comments': {items: [], nextCursor: null},
       '/api/community/feed': {items: [], nextCursor: null},
+      '/api/community/school-votes': {items: [], disclaimer: 'Student votes. They do not change a college rating.'},
       '/api/templates/requests': {configured: false, items: []}
     };
     if (Object.hasOwn(readFixtures, url.pathname)) {

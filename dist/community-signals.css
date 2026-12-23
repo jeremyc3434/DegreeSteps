@@ -1,0 +1,11 @@
+.school-vote{margin:12px 0 0;max-width:36rem}
+.school-vote-summary{margin:0;font-size:.875rem;line-height:1.45;color:#192c43}
+.school-vote-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.school-vote-btn{min-height:44px;padding:8px 12px;border:1px solid #d5dbe3;border-radius:8px;background:#fff;color:#0b1220;font:inherit;cursor:pointer}
+.school-vote-btn.is-selected,.school-vote-btn[aria-pressed="true"]{border-color:#0b1220;font-weight:650}
+.school-vote-about{margin-top:8px}
+.school-vote-about summary{cursor:pointer;font-size:.875rem;color:#526174}
+.school-vote-about p,.school-vote-status{margin:6px 0 0;font-size:.875rem;line-height:1.45;color:#526174}
+.rankings-card .school-vote{margin-top:14px;padding-top:12px;border-top:1px solid #edf0f6}
+.credit-post-signal{margin:10px 0 0;font-size:.875rem;line-height:1.45;color:#192c43}
+.credit-post-signal[hidden]{display:none}

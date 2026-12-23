@@ -2822,6 +2822,35 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
     ]
   },
   {
+    "name": "school_community_votes",
+    "columns": [
+      {
+        "name": "id",
+        "type": "text"
+      },
+      {
+        "name": "school_id",
+        "type": "text"
+      },
+      {
+        "name": "voter_hash",
+        "type": "text"
+      },
+      {
+        "name": "vote",
+        "type": "text"
+      },
+      {
+        "name": "created_at",
+        "type": "integer"
+      },
+      {
+        "name": "updated_at",
+        "type": "integer"
+      }
+    ]
+  },
+  {
     "name": "school_inquiries",
     "columns": [
       {
@@ -2875,6 +2904,23 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
       {
         "name": "consent_text",
         "type": "text"
+      }
+    ]
+  },
+  {
+    "name": "school_vote_rate_limits",
+    "columns": [
+      {
+        "name": "voter_hash",
+        "type": "text"
+      },
+      {
+        "name": "window_start",
+        "type": "integer"
+      },
+      {
+        "name": "count",
+        "type": "integer"
       }
     ]
   },
@@ -3407,8 +3453,7 @@ export const D1_SNAPSHOT_TABLES = Object.freeze([
       }
     ]
   }
-].map(table=>Object.freeze({...table,columns:Object.freeze(table.columns.map(column=>Object.freeze(column)))})));
-
+].map(row=>Object.freeze({...row,columns:Object.freeze(row.columns.map(column=>Object.freeze({...column})))})));
 export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   {
     "type": "index",
@@ -4012,6 +4057,18 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "school_community_votes_school",
+    "tbl_name": "school_community_votes",
+    "sql": "CREATE INDEX `school_community_votes_school` ON `school_community_votes` (`school_id`,`vote`)"
+  },
+  {
+    "type": "index",
+    "name": "school_community_votes_voter_school",
+    "tbl_name": "school_community_votes",
+    "sql": "CREATE UNIQUE INDEX `school_community_votes_voter_school` ON `school_community_votes` (`voter_hash`,`school_id`)"
+  },
+  {
+    "type": "index",
     "name": "school_inquiries_created",
     "tbl_name": "school_inquiries",
     "sql": "CREATE INDEX `school_inquiries_created` ON `school_inquiries` (`created_at`)"
@@ -4450,8 +4507,20 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "index",
+    "name": "sqlite_autoindex_school_community_votes_1",
+    "tbl_name": "school_community_votes",
+    "sql": null
+  },
+  {
+    "type": "index",
     "name": "sqlite_autoindex_school_inquiries_1",
     "tbl_name": "school_inquiries",
+    "sql": null
+  },
+  {
+    "type": "index",
+    "name": "sqlite_autoindex_school_vote_rate_limits_1",
+    "tbl_name": "school_vote_rate_limits",
     "sql": null
   },
   {
@@ -5044,9 +5113,21 @@ export const D1_SNAPSHOT_SCHEMA = Object.freeze([
   },
   {
     "type": "table",
+    "name": "school_community_votes",
+    "tbl_name": "school_community_votes",
+    "sql": "CREATE TABLE `school_community_votes` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`school_id` text NOT NULL,\n\t`voter_hash` text NOT NULL,\n\t`vote` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tCONSTRAINT \"school_community_votes_school\" CHECK(length(\"school_community_votes\".\"school_id\") BETWEEN 1 AND 80 AND \"school_community_votes\".\"school_id\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"school_community_votes_hash\" CHECK(length(\"school_community_votes\".\"voter_hash\")=64 AND \"school_community_votes\".\"voter_hash\" NOT GLOB '*[^0-9a-f]*'),\n\tCONSTRAINT \"school_community_votes_vote\" CHECK(\"school_community_votes\".\"vote\" IN ('up','down'))\n)"
+  },
+  {
+    "type": "table",
     "name": "school_inquiries",
     "tbl_name": "school_inquiries",
     "sql": "CREATE TABLE `school_inquiries` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`plan_id` text NOT NULL,\n\t`plan_title` text NOT NULL,\n\t`school` text NOT NULL,\n\t`first_name` text NOT NULL,\n\t`email` text NOT NULL,\n\t`phone` text DEFAULT '' NOT NULL,\n\t`location` text NOT NULL,\n\t`start_timing` text NOT NULL,\n\t`prior_credit` text NOT NULL,\n\t`consent_version` text NOT NULL,\n\t`consent_text` text NOT NULL,\n\tCONSTRAINT \"school_inquiry_plan_format\" CHECK(length(\"school_inquiries\".\"plan_id\") BETWEEN 1 AND 128 AND \"school_inquiries\".\"plan_id\" NOT GLOB '*[^a-z0-9-]*'),\n\tCONSTRAINT \"school_inquiry_text_lengths\" CHECK(length(\"school_inquiries\".\"plan_title\") BETWEEN 1 AND 200 AND length(\"school_inquiries\".\"school\") BETWEEN 1 AND 160 AND length(\"school_inquiries\".\"first_name\") BETWEEN 1 AND 60 AND length(\"school_inquiries\".\"email\") BETWEEN 3 AND 254 AND length(\"school_inquiries\".\"phone\")<=40 AND length(\"school_inquiries\".\"location\") BETWEEN 2 AND 80),\n\tCONSTRAINT \"school_inquiry_start_timing\" CHECK(\"school_inquiries\".\"start_timing\" IN ('this-term','next-6-months','later')),\n\tCONSTRAINT \"school_inquiry_prior_credit\" CHECK(\"school_inquiries\".\"prior_credit\" IN ('yes','no')),\n\tCONSTRAINT \"school_inquiry_consent\" CHECK(length(\"school_inquiries\".\"consent_version\") BETWEEN 1 AND 40 AND length(\"school_inquiries\".\"consent_text\") BETWEEN 20 AND 600)\n)"
+  },
+  {
+    "type": "table",
+    "name": "school_vote_rate_limits",
+    "tbl_name": "school_vote_rate_limits",
+    "sql": "CREATE TABLE `school_vote_rate_limits` (\n\t`voter_hash` text PRIMARY KEY NOT NULL,\n\t`window_start` integer NOT NULL,\n\t`count` integer NOT NULL,\n\tCONSTRAINT \"school_vote_rate_hash\" CHECK(length(\"school_vote_rate_limits\".\"voter_hash\")=64 AND \"school_vote_rate_limits\".\"voter_hash\" NOT GLOB '*[^0-9a-f]*'),\n\tCONSTRAINT \"school_vote_rate_positive\" CHECK(\"school_vote_rate_limits\".\"count\">0)\n)"
   },
   {
     "type": "table",

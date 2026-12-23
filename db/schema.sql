@@ -196,3 +196,18 @@ CREATE TABLE IF NOT EXISTS social_utm_events (
 );
 CREATE INDEX IF NOT EXISTS social_utm_events_funnel ON social_utm_events(utm_content, event_type, created_at);
 CREATE INDEX IF NOT EXISTS social_utm_events_campaign ON social_utm_events(utm_source, utm_campaign, event_type, created_at);
+CREATE TABLE IF NOT EXISTS school_community_votes (
+  id TEXT PRIMARY KEY,
+  school_id TEXT NOT NULL CHECK(length(school_id) BETWEEN 1 AND 80 AND school_id NOT GLOB '*[^a-z0-9-]*'),
+  voter_hash TEXT NOT NULL CHECK(length(voter_hash)=64 AND voter_hash NOT GLOB '*[^0-9a-f]*'),
+  vote TEXT NOT NULL CHECK(vote IN ('up','down')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  UNIQUE(voter_hash, school_id)
+);
+CREATE INDEX IF NOT EXISTS school_community_votes_school ON school_community_votes(school_id, vote);
+CREATE TABLE IF NOT EXISTS school_vote_rate_limits (
+  voter_hash TEXT PRIMARY KEY CHECK(length(voter_hash)=64 AND voter_hash NOT GLOB '*[^0-9a-f]*'),
+  window_start INTEGER NOT NULL,
+  count INTEGER NOT NULL CHECK(count > 0)
+);

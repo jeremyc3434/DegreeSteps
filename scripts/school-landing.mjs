@@ -154,13 +154,14 @@ function sources(data,asOf,researchNotes){
   return '<section class="site-container sl-sources" id="sl-sources"><details class="sl-details"><summary>'+esc(summary)+'</summary><p class="sl-note">We recheck school sources every '+SOURCE_FRESHNESS_DAYS+' days. Amounts and rules can change; confirm with the school before you enroll.</p>'+(list.length?'<h3 class="sl-source-heading">Official &amp; supporting sources</h3>':'')+'<ol class="sl-source-list">'+items+'</ol>'+(researchNotes?'<div class="sl-research-notes">'+researchNotes+'</div>':'')+'</details>'+confirm+'</section>';
 }
 
-export function renderSchoolLanding(data,{origin,asOf,programs:programList=[],pathPlans=[],researchNotes=''}={}){
+export function renderSchoolLanding(data,{origin,asOf,programs:programList=[],pathPlans=[],researchNotes='',schoolId='',voteHTML='',creditSignalHTML=''}={}){
   data={...data,sources:(data.sources||[]).map((s,i)=>({...s,n:i+1}))};
   const refs=sourceIndex(data);
   const f=faq(data);
   const dates=data.deadlines;
   const deadlines=dates?.rows?.length?section('sl-deadlines',dates.title,table(dates,refs),dates.intro):'';
-  const body='<div class="school-landing">'+hero(data,refs)+facts(data,refs)+deadlines+paths(data,refs,pathPlans)+scholarships(data,refs)+prosCons(data,refs)+fit(data)+programs(data,programList)+f.html+sources(data,asOf,researchNotes)+'</div>';
+  const signals=(voteHTML||creditSignalHTML)?'<section class="site-container sl-community" aria-label="Student votes and credit reports">'+(creditSignalHTML||'')+(voteHTML||'')+'</section>':'';
+  const body='<div class="school-landing"'+(schoolId?' data-school-id="'+esc(schoolId)+'"':'')+'>'+hero(data,refs)+signals+facts(data,refs)+deadlines+paths(data,refs,pathPlans)+scholarships(data,refs)+prosCons(data,refs)+fit(data)+programs(data,programList)+f.html+sources(data,asOf,researchNotes)+'</div>';
   const college={'@context':'https://schema.org','@type':'CollegeOrUniversity',name:data.school,url:data.officialUrl,description:data.verdict,sameAs:data.officialUrl};
   return {body,schema:[college,...(f.schema?[f.schema]:[])]};
 }

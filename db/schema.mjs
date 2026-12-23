@@ -103,6 +103,30 @@ export const creditPostReportFlags = sqliteTable('credit_post_report_flags', {
   check('credit_post_report_flag_reason_length',sql`length(${t.reason}) BETWEEN 3 AND 1000`)
 ]);
 
+export const schoolCommunityVotes = sqliteTable('school_community_votes', {
+  id:text('id').primaryKey(),
+  schoolId:text('school_id').notNull(),
+  voterHash:text('voter_hash').notNull(),
+  vote:text('vote').notNull(),
+  createdAt:integer('created_at').notNull(),
+  updatedAt:integer('updated_at').notNull()
+},t=>[
+  unique('school_community_votes_voter_school').on(t.voterHash,t.schoolId),
+  index('school_community_votes_school').on(t.schoolId,t.vote),
+  check('school_community_votes_school',sql`length(${t.schoolId}) BETWEEN 1 AND 80 AND ${t.schoolId} NOT GLOB '*[^a-z0-9-]*'`),
+  check('school_community_votes_hash',sql`length(${t.voterHash})=64 AND ${t.voterHash} NOT GLOB '*[^0-9a-f]*'`),
+  check('school_community_votes_vote',sql`${t.vote} IN ('up','down')`)
+]);
+
+export const schoolVoteRateLimits = sqliteTable('school_vote_rate_limits', {
+  voterHash:text('voter_hash').primaryKey(),
+  windowStart:integer('window_start').notNull(),
+  count:integer('count').notNull()
+},t=>[
+  check('school_vote_rate_hash',sql`length(${t.voterHash})=64 AND ${t.voterHash} NOT GLOB '*[^0-9a-f]*'`),
+  check('school_vote_rate_positive',sql`${t.count}>0`)
+]);
+
 export const planStarters=sqliteTable('community_plan_starters',{
  id:text('id').primaryKey(),userId:text('user_id').notNull().references(()=>users.id),revision:integer('revision').notNull(),snapshotJson:text('snapshot_json').notNull(),
  schoolId:text('school_id').notNull(),schoolName:text('school_name').notNull(),programName:text('program_name').notNull(),level:text('level').notNull(),modality:text('modality').notNull(),catalogYear:text('catalog_year').notNull(),creditSystem:text('credit_system').notNull(),
