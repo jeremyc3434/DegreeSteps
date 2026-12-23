@@ -498,6 +498,73 @@ async function creditPostCourseSummaries(db,courseKey,user) {
   const bySchool=new Map(rows.map(row=>[row.school_id,creditPostSummary(row)]));
   return {courseKey,items:[...schools].sort().map(schoolId=>({schoolId,summary:bySchool.get(schoolId)||creditPostSummary(null),own:ownBySchool.get(schoolId)||null})),disclaimer:CREDIT_POST_DISCLAIMER};
 }
+async function creditPostSchoolSummary(db,schoolId) {
+  const row=await first(db,`SELECT COUNT(*) AS report_count,
+    SUM(CASE WHEN outcome='posted' THEN 1 ELSE 0 END) AS posted,
+    SUM(CASE WHEN outcome='partial' THEN 1 ELSE 0 END) AS partial,
+    SUM(CASE WHEN outcome='not_posted' THEN 1 ELSE 0 END) AS not_posted,
+    MAX(updated_at) AS latest_at
+    FROM credit_post_reports r WHERE r.school_id=? AND ${CREDIT_POST_PUBLIC}`,schoolId);
+  return {schoolId,summary:creditPostSummary(row),disclaimer:CREDIT_POST_DISCLAIMER};
+}
+const SCHOOL_VOTE_WINDOW = 60 * 60 * 1000, SCHOOL_VOTE_LIMIT = 30;
+const SCHOOL_VOTE_SESSION = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// Same crawler and automation signatures as growth counters (PR #272).
+const SCHOOL_VOTE_NAMED_AUTOMATION=['meta-webindexer','meta-externalagent','meta-externalfetcher','oai-searchbot','chatgpt-user','gptbot','claudebot','claude-web','anthropic-ai','perplexitybot','perplexity-user','bytespider','amazonbot','keenablebot','googlebot','google-inspectiontool','storebot-google','bingbot','adidxbot','applebot','duckduckbot','duckassistbot','yandexbot','yandeximages','ahrefsbot','semrushbot','facebookexternalhit','facebot','linkedinbot','twitterbot','slackbot','telegrambot','baiduspider','petalbot','dotbot','mj12bot','sogou web spider','sogou inst spider','ia_archiver'];
+const SCHOOL_VOTE_AUTOMATION_TOKEN=/(?:crawler|spider|slurp|scraper|headlesschrome|headless|playwright|puppeteer|lighthouse|phantomjs|selenium|webdriver|python-requests|python-urllib|go-http-client|node-fetch|undici)/i;
+const SCHOOL_VOTE_SCRIPT_AGENT=/(?:^|[\s;])(?:curl|wget)(?:\/|\s|$)/i;
+function automatedSchoolVoteAgent(ua) {
+  const value=typeof ua==='string'?ua.trim():'';
+  if (!value) return true;
+  const lower=value.toLowerCase();
+  if (lower.startsWith('degreesteps-')) return true;
+  if (SCHOOL_VOTE_NAMED_AUTOMATION.some(name=>lower.includes(name))) return true;
+  if (SCHOOL_VOTE_AUTOMATION_TOKEN.test(value) || SCHOOL_VOTE_SCRIPT_AGENT.test(value)) return true;
+  for (const token of lower.split(/[^a-z0-9]+/)) {
+    if (token && token!=='cubot' && (token==='bot' || token.endsWith('bot'))) return true;
+  }
+  return false;
+}
+function automatedSchoolVoteRequest(request) {
+  if (request?.cf?.botManagement?.verifiedBot===true) return true;
+  return automatedSchoolVoteAgent(request?.headers?.get?.('User-Agent'));
+}
+function schoolVoteIp(request) {
+  const raw=(request.headers.get('CF-Connecting-IP') || request.headers.get('True-Client-IP') || (request.headers.get('X-Forwarded-For') || '').split(',')[0] || '').trim();
+  return raw || 'unknown';
+}
+async function schoolVoteHash(session, ip) {
+  const bytes=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(session.toLowerCase()+'\n'+ip));
+  return [...new Uint8Array(bytes)].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+function schoolVoteSession(request) {
+  const value=(request.headers.get('X-School-Vote-Session') || '').trim();
+  return SCHOOL_VOTE_SESSION.test(value) ? value : '';
+}
+async function schoolVoteTallies(db, schoolIds, voterHash) {
+  const rows=await all(db,`SELECT school_id,
+    SUM(CASE WHEN vote='up' THEN 1 ELSE 0 END) AS up_count,
+    SUM(CASE WHEN vote='down' THEN 1 ELSE 0 END) AS down_count
+    FROM school_community_votes WHERE school_id IN (SELECT value FROM json_each(?))
+    GROUP BY school_id`, JSON.stringify(schoolIds));
+  const ownRows=voterHash?await all(db,`SELECT school_id, vote FROM school_community_votes WHERE voter_hash=? AND school_id IN (SELECT value FROM json_each(?))`, voterHash, JSON.stringify(schoolIds)):[];
+  const bySchool=new Map(rows.map(row=>[row.school_id,row]));
+  const ownBySchool=new Map(ownRows.map(row=>[row.school_id,row.vote]));
+  return schoolIds.map(schoolId=>{
+    const row=bySchool.get(schoolId);
+    const up=Number(row?.up_count||0), down=Number(row?.down_count||0);
+    return {schoolId, up, down, total:up+down, own:ownBySchool.get(schoolId)||null};
+  });
+}
+async function rateSchoolVote(db, voterHash) {
+  const stamp=now(), bucket=Math.floor(stamp / SCHOOL_VOTE_WINDOW) * SCHOOL_VOTE_WINDOW;
+  const result=await run(db, `INSERT INTO school_vote_rate_limits (voter_hash, window_start, count) VALUES (?, ?, 1)
+    ON CONFLICT(voter_hash) DO UPDATE SET
+    count = CASE WHEN window_start = excluded.window_start THEN count + 1 ELSE 1 END,
+    window_start = excluded.window_start
+    WHERE school_vote_rate_limits.window_start != excluded.window_start OR school_vote_rate_limits.count < ?`, voterHash, bucket, SCHOOL_VOTE_LIMIT);
+  if (!changes(result)) fail(429,'Too many votes. Try again after the hourly limit resets.');
+}
 async function creditPostBatchSummaries(db,schoolId,courseKeys,user) {
   const rows=await all(db,`SELECT r.course_key, COUNT(*) AS report_count,
     SUM(CASE WHEN r.outcome='posted' THEN 1 ELSE 0 END) AS posted,
@@ -741,6 +808,39 @@ async function api(request,env) {
     const statements=[stmt(db,'UPDATE community_reports SET status=?,reviewed_at=?,reviewed_by=? WHERE id=?',body.status,stamp,user.id,report.id)];
     if (body.removeTarget) { const table=report.target_type==='post'?'community_posts':'community_comments'; statements.push(stmt(db,`UPDATE ${table} SET deleted_at=?,updated_at=? WHERE id=? AND deleted_at IS NULL`,stamp,stamp,report.target_id)); }
     await db.batch(statements); return json({reviewed:true});
+  }
+  if (path === `${PREFIX}/credit-posts/school` && method === 'GET') {
+    creditPostQuery(url,['schoolId']);
+    return json(await creditPostSchoolSummary(db,creditPostSchoolId(url.searchParams.get('schoolId'))));
+  }
+  if (path === `${PREFIX}/school-votes` && method === 'GET') {
+    creditPostQuery(url,['schoolIds']);
+    const ids=[...new Set(String(url.searchParams.get('schoolIds')||'').split(',').filter(Boolean).map(creditPostSchoolId))];
+    if (!ids.length || ids.length>40) fail(400,'Choose 1–40 schools.');
+    const session=schoolVoteSession(request);
+    const voterHash=session?await schoolVoteHash(session, schoolVoteIp(request)):'';
+    return json({items:await schoolVoteTallies(db, ids, voterHash), disclaimer:'Student votes. They do not change a college rating.'});
+  }
+  if (path === `${PREFIX}/school-votes` && method === 'POST') {
+    const body=await payload(request); only(body,['schoolId','vote']);
+    const schoolId=creditPostSchoolId(body.schoolId);
+    if (!['up','down'].includes(body.vote)) fail(400,'Choose Recommend or Flag concern.');
+    const session=schoolVoteSession(request);
+    if (!session) fail(400,'Vote from this browser.');
+    const voterHash=await schoolVoteHash(session, schoolVoteIp(request));
+    const current=async()=>(await schoolVoteTallies(db,[schoolId],voterHash))[0];
+    if (automatedSchoolVoteRequest(request)) return json({item:await current(), ignored:true, disclaimer:'Student votes. They do not change a college rating.'});
+    await rateSchoolVote(db, voterHash);
+    const existing=await first(db,'SELECT id, vote FROM school_community_votes WHERE voter_hash=? AND school_id=?', voterHash, schoolId);
+    const stamp=now();
+    if (existing && existing.vote===body.vote) {
+      await run(db,'DELETE FROM school_community_votes WHERE id=?', existing.id);
+    } else if (existing) {
+      await run(db,'UPDATE school_community_votes SET vote=?, updated_at=? WHERE id=?', body.vote, stamp, existing.id);
+    } else {
+      await run(db,'INSERT INTO school_community_votes (id, school_id, voter_hash, vote, created_at, updated_at) VALUES (?,?,?,?,?,?)', uuid(), schoolId, voterHash, body.vote, stamp, stamp);
+    }
+    return json({item:await current(), ignored:false, disclaimer:'Student votes. They do not change a college rating.'});
   }
   if (path === `${PREFIX}/credit-posts/course` && method === 'GET') {
     creditPostQuery(url,['courseKey']);

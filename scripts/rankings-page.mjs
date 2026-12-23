@@ -7,7 +7,7 @@ const Reputation = require('../dist/reputation.js');
 const reputationData = (()=>{ try { return JSON.parse(fs.readFileSync(new URL('../dist/data/school-reputation.json', import.meta.url),'utf8')); } catch { return null; } })();
 const e = UI.esc;
 
-export const rankingsAssets = '<link rel="stylesheet" href="/rankings.css"><script src="/rankings-engine.js" defer></script><script src="/reputation.js" defer></script><script src="/rankings.js" defer></script>';
+export const rankingsAssets = '<link rel="stylesheet" href="/rankings.css"><link rel="stylesheet" href="/community-signals.css"><script src="/rankings-engine.js" defer></script><script src="/reputation.js" defer></script><script src="/rankings.js" defer></script><script src="/community-signals.js" defer></script>';
 const viewPath = view => view === 'military' ? '/rankings/military/' : view === 'campus' ? '/rankings/campus/' : '/rankings/';
 const options = (items,selected='') => items.map(([value,label])=>'<option value="'+e(value)+'"'+(value===selected?' selected':'')+'>'+e(label)+'</option>').join('');
 const select = (key,label,items,selected='any')=>'<label class="rankings-field"><span>'+e(label)+'</span><select id="rankings-'+e(key)+'" name="'+e(key)+'" data-default="'+e(selected)+'">'+options(items,selected)+'</select></label>';

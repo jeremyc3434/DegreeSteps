@@ -73,6 +73,9 @@ jobs:
           if shard_runs rankings-browser.test.cjs; then
           node rankings-browser.test.cjs
           fi
+          if shard_runs community-signals-browser.test.cjs; then
+          node community-signals-browser.test.cjs
+          fi
           if shard_runs rankings-reputation-browser.test.cjs; then
           node rankings-reputation-browser.test.cjs
           fi

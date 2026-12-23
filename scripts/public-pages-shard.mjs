@@ -17,6 +17,7 @@ export const DEFAULT_SHARD_TOTAL=4;
 // weight = approximate CI seconds measured from the PR #256 public-pages log.
 export const SUITES=[
   {file:'rankings-browser.test.cjs',weight:38},
+  {file:'community-signals-browser.test.cjs',weight:16},
   {file:'rankings-reputation-browser.test.cjs',weight:10},
   {file:'finder-loading-browser.test.cjs',weight:21},
   {file:'wgu-source-reuse-browser.test.cjs',weight:9},

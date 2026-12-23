@@ -8,7 +8,7 @@ Apply `drizzle/0035_social_growth.sql` on **staging before production**. Runtime
 
 Tables: `social_accounts`, `social_posts`, `social_post_metrics`, `social_utm_events`.
 
-The operator snapshot registry now describes **79 application tables**.
+The operator snapshot registry now describes **81 application tables**.
 
 ## Owner access
 
