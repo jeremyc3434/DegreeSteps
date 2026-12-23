@@ -70,6 +70,8 @@ async function run(browser, width) {
     page.setDefaultTimeout(12000);
     await page.goto(origin + degree);
     await page.evaluate(({key,local}) => localStorage.setItem(key, JSON.stringify(local)), {key,local});
+    const emailFold = page.locator('#email-this-plan details');
+    if (await emailFold.count()) await emailFold.evaluate(node => { node.open = true; });
     const form = page.locator('[data-plan-email]:visible').first();
     const planId = await form.getAttribute('data-plan-id');
     assert(planId);

@@ -1,5 +1,5 @@
 /* Degree plan library: search, facet filters, sorting and paging over the public plan cards.
- * Progressive enhancement: without JS every plan is listed, grouped by school. Shareable state lives in the URL. */
+ * Progressive enhancement: without JS every plan link stays in the HTML, grouped by school. Shareable state lives in the URL. */
 (function (root) {
   'use strict';
   const MULTI = ['subject', 'format', 'level', 'pace', 'cbe', 'billing', 'school'];
@@ -53,6 +53,7 @@
   const $ = selector => library.querySelector(selector), $$ = selector => [...library.querySelectorAll(selector)];
   const form = $('[data-plan-filters]'), toolbar = $('[data-plan-toolbar]'), results = $('[data-plan-results]');
   const search = $('[data-plan-search]'), sort = $('[data-plan-sort]'), toggle = $('[data-plan-filter-toggle]');
+  const schoolSelect = $('[data-plan-school-filter]'), subjectSelect = $('[data-plan-subject-filter]');
   const count = $('[data-plan-count]'), active = $('[data-plan-active]'), empty = $('[data-plan-empty]'), more = $('[data-plan-more]'), badge = $('[data-plan-filter-count]');
   const copy = $('[data-plan-copy]');
   // Anonymous aggregate counters (growth-metrics.js). Neither the link nor the filter values are sent.
@@ -77,12 +78,14 @@
   function readURL() {
     const params = new URLSearchParams(location.search), state = {};
     for (const key of ['q', 'sort', 'share', 'budget', ...MULTI]) if (params.has(key)) state[key] = params.get(key);
-    return normalize(state);
+    const next = normalize(state);
+    if (!params.has('sort')) next.sort = 'school';
+    return next;
   }
   function writeURL(state) {
     const params = new URLSearchParams();
     if (state.q) params.set('q', state.q);
-    if (state.sort !== 'outside') params.set('sort', state.sort);
+    if (state.sort !== 'school') params.set('sort', state.sort);
     if (state.share) params.set('share', String(state.share));
     if (state.budget) params.set('budget', String(state.budget));
     for (const key of MULTI) if (state[key].length) params.set(key, state[key].join(','));
@@ -97,6 +100,11 @@
   function fillForm(state) {
     search.value = state.q; sort.value = state.sort;
     for (const input of $$('[data-plan-filters] input')) input.checked = ['share','budget'].includes(input.name) ? Number(input.value) === state[input.name] : (state[input.name] || []).includes(input.value);
+    if (schoolSelect) schoolSelect.value = state.school.length === 1 ? state.school[0] : '';
+    if (subjectSelect) subjectSelect.value = state.subject.length === 1 ? state.subject[0] : '';
+  }
+  function setSingle(name, value) {
+    for (const input of $$('input[name="' + name + '"]')) input.checked = Boolean(value) && input.value === value;
   }
   const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
 
@@ -104,13 +112,18 @@
     if (resetPage) limit = PAGE;
     const { results: list, counts } = query(items, state);
     const grouped = state.sort === 'school';
-    const shown = new Set(list.slice(0, limit).map(item => item.card));
+    const shown = new Set((grouped ? list : list.slice(0, limit)).map(item => item.card));
     // Grouped view keeps school sections; other sorts use one flat, ordered grid.
     flat.hidden = grouped; flatHeading.hidden = grouped || list.length === 0;
     for (const item of items) item.card.hidden = !shown.has(item.card);
+    const filtering = Boolean(state.q || MULTI.reduce((n, key) => n + state[key].length, 0) || state.share || state.budget);
     if (grouped) {
       for (const item of [...items].sort((a, b) => a.title.localeCompare(b.title))) groups.get(item.school)?.querySelector('.public-plan-cards')?.appendChild(item.card);
-      for (const [school, group] of groups) group.hidden = !list.slice(0, limit).some(item => item.school === school);
+      for (const [school, group] of groups) {
+        const match = list.some(item => item.school === school);
+        group.hidden = !match;
+        if (group.tagName === 'DETAILS') group.open = filtering && match;
+      }
     } else {
       for (const item of list) flat.appendChild(item.card);
       for (const item of items) if (!shown.has(item.card) && item.card.parentElement !== flat) flat.appendChild(item.card);
@@ -126,9 +139,9 @@
     }
     const filters = MULTI.reduce((n, key) => n + state[key].length, 0) + (state.share ? 1 : 0) + (state.budget?1:0);
     badge.hidden = !filters; badge.textContent = filters ? String(filters) : '';
-    count.textContent = list.length === items.length && !state.q && !filters ? plural(items.length, 'researched plan') : list.length + ' of ' + plural(items.length, 'plan') + ' match' + (list.length === 1 ? 'es' : '');
+    count.textContent = list.length + ' matching plan' + (list.length === 1 ? '' : 's');
     empty.hidden = list.length > 0;
-    more.hidden = list.length <= limit;
+    more.hidden = grouped || list.length <= limit;
     more.textContent = 'Show ' + Math.min(PAGE, list.length - limit) + ' more plans';
 
     const pills = [];
@@ -163,6 +176,8 @@
   let typing = null;
   search.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => { render(readForm(), { resetPage: true }); growth('finder_used'); }, 120); });
   sort.addEventListener('change', () => { render(readForm(), { resetPage: true }); growth('finder_used'); });
+  schoolSelect?.addEventListener('change', () => { setSingle('school', schoolSelect.value); render(readForm(), { resetPage: true }); growth('finder_used'); });
+  subjectSelect?.addEventListener('change', () => { setSingle('subject', subjectSelect.value); render(readForm(), { resetPage: true }); growth('finder_used'); });
   form.addEventListener('change', () => { render(readForm(), { resetPage: true }); growth('finder_used'); });
   form.addEventListener('submit', event => event.preventDefault());
   for (const button of $$('[data-plan-clear]')) button.addEventListener('click', () => apply(normalize({ sort: sort.value })));

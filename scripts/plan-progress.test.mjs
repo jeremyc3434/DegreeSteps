@@ -59,7 +59,8 @@ test('public plan pages render the tracker, checkboxes and compact saved-progres
  const html=renderPublicPlan(plan,plans);
  assert.match(html,/data-plan-progress/);
  assert.match(html,/Track this degree/);
- assert.match(html,/Check off a course when you finish it/);
+ assert.match(html,/Check off classes you already have to see what's left/);
+ assert.match(html,/href="#email-this-plan"/);
  assert.match(html,/data-progress-course="/);
  assert.match(html,/id="plan-progress-data"/);
  assert.match(html,/before WGU evaluates transfer credit for term 1/);

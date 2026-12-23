@@ -100,8 +100,8 @@ export function planProgressMarkup(model,estimate=null){
  const time=estimate?.available?(estimate.timing.totalMonths?'About '+range(estimate.timing.totalMonths,number)+' months left':'About '+range(estimate.timing.outsideMonths,number)+' months outside + '+range(estimate.timing.universityTerms,number)+' '+(estimate.timing.termLabel||'terms')+' left'):'Remaining time estimate unavailable';
  return '<section class="site-container plan-progress" data-plan-progress aria-labelledby="plan-progress-title">'+
   '<div class="plan-progress-inner">'+
-  '<div class="plan-progress-head"><div><h2 id="plan-progress-title">Track this degree</h2><p class="plan-progress-lead">Check off a course when you finish it.</p></div>'+
-  '<button type="button" class="plan-progress-reset" data-progress-reset hidden>Reset progress</button></div>'+
+  '<div class="plan-progress-head"><div><h2 id="plan-progress-title">Track this degree</h2><p class="plan-progress-lead">Check off classes you already have to see what\'s left.</p></div>'+
+  '<div class="plan-progress-head-actions"><a class="plan-progress-email" href="#email-this-plan">Email me this plan</a><button type="button" class="plan-progress-reset" data-progress-reset hidden>Reset progress</button></div></div>'+
   '<div class="plan-progress-track" data-progress-bar role="progressbar" aria-label="Degree completion" aria-valuemin="0" aria-valuemax="'+esc(model.total)+'" aria-valuenow="0"><span></span></div>'+
   '<dl class="plan-progress-stats">'+
   '<div><dt>Credits completed</dt><dd data-progress-credits>0 of '+esc(model.total)+' '+unit+' completed</dd></div>'+

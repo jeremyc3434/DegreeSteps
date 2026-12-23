@@ -27,7 +27,9 @@ test('crawlable course tables contain every requirement once and keep shared ref
   const ids=[...html.matchAll(/data-requirement-ids="([^"]+)"/g)].flatMap(match=>match[1].split(' '));
   assert.equal(ids.length,plan.model.requirements.length);assert.equal(new Set(ids).size,ids.length);
   for(const requirement of plan.model.requirements)assert(ids.includes(requirement.id),requirement.id);
-  assert(html.includes('data-growth-plan="'+plan.id+'"'));assert(html.includes(plan.useHref));assert.match(html,/Free, no account needed/);
+  assert(html.includes('data-growth-plan="'+plan.id+'"'));assert(html.includes(plan.useHref));assert.match(html,/Check off classes you already have to see what's left/);
+  assert.match(html,/href="#email-this-plan"/);assert.match(html,/id="email-this-plan"/);
+  assert.doesNotMatch(html,/plan-email-hero/);
   assert(!html.includes('data-growth-plan="'+plan.modelId+'"')||plan.modelId===plan.id);
   assert(!/\$334\b|guaranteed graduation|School confirmed/i.test(html));
  }
@@ -60,7 +62,7 @@ test('hub cards lead to full public routes while only full previews declare a me
  const html=renderPublicPlanHub(plans);assert(!html.includes('data-growth-plan='));
  for(const plan of plans)assert(html.includes(plan.path));
  assert.match(html,/Browse available plans/);assert.match(html,/import-courses.html/);
- const scoped=renderPublicPlanHub(plans,{total:plans.length,schools:new Set(plans.map(plan=>plan.school)).size,reviewed:plans.length});assert.match(scoped,/full degree requirements, university coursework and any documented outside-course options/);assert.doesNotMatch(scoped,/Each includes the full degree requirements, documented outside courses/,'A complete CBE route can legitimately select no outside coursework');
+ const scoped=renderPublicPlanHub(plans,{total:plans.length,schools:new Set(plans.map(plan=>plan.school)).size,reviewed:plans.length});assert.match(scoped,/Free transfer degree plans/);assert.match(scoped,/degree requirements, university classes, and documented outside-course options/);assert.doesNotMatch(scoped,/A real course plan/);assert.doesNotMatch(scoped,/Each includes the full degree requirements, documented outside courses/,'A complete CBE route can legitimately select no outside coursework');
 });
 
 test('public plan prices use their actual selected courses with visible assumptions and no private record awards',async()=>{
@@ -77,7 +79,7 @@ test('public plan prices use their actual selected courses with visible assumpti
    assert.doesNotMatch(card,/Planning estimate/);
   }else assert.match(card,/Planning estimate/);
   assert.match(html,/Estimated cost and time/);assert.match(html,/Before aid/);assert.match(html,/Rates, pace assumptions &amp; exclusions|Rates, pace assumptions & exclusions/);
-  assert.match(html,/not a complete cost of attendance/);assert.match(html,/Free, no account needed/);
+  assert.match(html,/not a complete cost of attendance/);assert.match(html,/Check off classes you already have to see what's left/);
  }
 });
 

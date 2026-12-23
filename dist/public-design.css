@@ -229,7 +229,7 @@ body.public-page .ds-school-mark-sm.is-long { font-size:.8125rem; }
 
 
 /* ── Degree-plan hub ── */
-body.public-page .plan-hub-intro h1 { max-width:18ch; }
+body.public-page .plan-hub-intro h1 { max-width:22ch; }
 body.public-page .plan-hub-stats { display:flex; flex-wrap:wrap; gap:10px 28px; margin:22px 0 26px; padding:0; list-style:none; color:var(--public-muted); font-size:.9375rem; }
 body.public-page .plan-hub-stats li { margin:0; }
 body.public-page .plan-hub-stats strong { display:block; color:var(--public-ink); font-size:1.5rem; font-weight:650; letter-spacing:-.03em; line-height:1.2; }
@@ -241,7 +241,16 @@ body.public-page .plan-hub-key-note { margin:20px 0 0; color:var(--public-muted)
 body.public-page .plan-hub-key-example { margin:12px 0 0; padding-top:12px; border-top:1px solid var(--public-route-line); color:var(--public-muted); font-size:.8125rem; }
 body.public-page .plan-hub-groups { padding-bottom:20px; }
 body.public-page .plan-school-group { margin:0 0 52px; }
+body.public-page details.plan-school-group { margin:0 0 12px; border:1px solid var(--public-line); border-radius:10px; background:#fff; }
+body.public-page details.plan-school-group > summary { cursor:pointer; list-style:none; }
+body.public-page details.plan-school-group > summary::-webkit-details-marker { display:none; }
+body.public-page details.plan-school-group > summary::after { content:"Show plans"; margin-left:auto; color:var(--tok-acc-text,#B84F00); font-size:.875rem; font-weight:600; white-space:nowrap; }
+body.public-page details.plan-school-group[open] > summary::after { content:"Hide plans"; }
+body.public-page details.plan-school-group[open] { margin-bottom:28px; }
+body.public-page details.plan-school-group > .public-plan-cards { padding:0 16px 16px; }
 body.public-page .plan-school-head { display:flex; align-items:center; gap:16px; margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid var(--public-line); }
+body.public-page details.plan-school-group > .plan-school-head { margin:0; padding:16px 18px; border-bottom:0; }
+body.public-page details.plan-school-group[open] > .plan-school-head { border-bottom:1px solid var(--public-line); margin-bottom:16px; }
 body.public-page .plan-school-head h2 { margin:0; font-size:1.65rem; line-height:1.2; font-weight:650; letter-spacing:-.03em; }
 body.public-page .plan-school-head p { margin:2px 0 0; color:var(--public-muted); font-size:.9375rem; }
 body.public-page .public-plan-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
@@ -462,8 +471,9 @@ body.public-page .plan-library-search { position:relative; flex:1; min-width:0; 
 body.public-page .plan-library-search-icon { position:absolute; left:14px; top:50%; width:18px; height:18px; color:#7b899b; transform:translateY(-50%); pointer-events:none; }
 body.public-page .plan-library-search input { width:100%; min-height:48px; padding:10px 14px 10px 42px; border:1px solid #c3cddb; border-radius:8px; background:#fff; color:var(--public-ink); font-size:1rem; }
 body.public-page .plan-library-search input:focus { outline:2px solid var(--public-cobalt); outline-offset:1px; border-color:var(--public-cobalt); }
-body.public-page .plan-library-sort { display:flex; align-items:center; gap:8px; margin:0; color:var(--public-muted); font-size:.875rem; white-space:nowrap; }
-body.public-page .plan-library-sort select { min-height:48px; padding:0 34px 0 12px; border:1px solid #c3cddb; border-radius:8px; background-color:#fff; color:var(--public-ink); font-size:.9375rem; }
+body.public-page .plan-library-sort, body.public-page .plan-library-quick { display:flex; align-items:center; gap:8px; margin:0; color:var(--public-muted); font-size:.875rem; white-space:nowrap; }
+body.public-page .plan-library-sort select, body.public-page .plan-library-quick select { min-height:48px; max-width:220px; padding:0 34px 0 12px; border:1px solid #c3cddb; border-radius:8px; background-color:#fff; color:var(--public-ink); font-size:.9375rem; }
+body.public-page .plan-library-match { margin:10px 0 0; color:var(--public-ink); font-size:.9375rem; font-weight:600; }
 body.public-page .plan-library-toggle { display:none; align-items:center; gap:8px; min-height:48px; padding:0 16px; border:1px solid #c3cddb; border-radius:8px; background:#fff; color:var(--public-ink); font-size:.9375rem; font-weight:600; }
 body.public-page .plan-library-toggle span { display:inline-grid; place-items:center; min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:var(--tok-acc-btn,#C84A00); color:#fff; font-size:.75rem; }
 body.public-page .plan-library.is-enhanced .plan-library-body { display:grid; grid-template-columns:256px minmax(0,1fr); gap:40px; align-items:start; }
@@ -520,9 +530,9 @@ body.public-page .plan-library-more:hover { background:var(--ds-soft-blue,#FFF0E
   body.public-page .plan-library-toggle { display:inline-flex; }
   body.public-page .plan-library-bar-inner { flex-wrap:wrap; gap:10px; }
   body.public-page .plan-library-search { flex:1 1 100%; }
-  body.public-page .plan-library-sort { flex:1; }
-  body.public-page .plan-library-sort select { width:100%; max-width:none; }
-  body.public-page .plan-library-sort > span { display:none; }
+  body.public-page .plan-library-sort, body.public-page .plan-library-quick { flex:1 1 calc(50% - 10px); min-width:0; }
+  body.public-page .plan-library-sort select, body.public-page .plan-library-quick select { width:100%; max-width:none; }
+  body.public-page .plan-library-sort > span, body.public-page .plan-library-quick > span { display:none; }
   body.public-page .plan-library-filters { position:fixed; z-index:80; inset:auto 0 0 0; top:auto; max-height:88vh; padding:0 20px 20px; border-radius:16px 16px 0 0; background:#fff; box-shadow:0 -12px 40px rgba(20,44,81,.25); transform:translateY(105%); visibility:hidden; transition:transform 240ms cubic-bezier(.2,.7,.2,1),visibility 0s 240ms; }
   body.public-page .plan-library.filters-open .plan-library-filters { transform:none; visibility:visible; transition:transform 240ms cubic-bezier(.2,.7,.2,1); }
   body.public-page .plan-library.filters-open::before { content:""; position:fixed; z-index:79; inset:0; background:rgba(20,44,81,.4); }

@@ -82,6 +82,10 @@ test('one selected course fills at most one requirement and does not invent a ma
 test('the matcher page keeps methodology in details and links plans to the progress tracker',()=>{
  const html=renderCreditMatcher(index).body;
  assert.match(html,/See which degrees accept the credits you already have/);
+ assert.match(html,/Check off Sophia, Study.com, CLEP, or StraighterLine classes you already finished/);
+ assert.match(html,/Your university makes the final transfer call/);
+ assert.doesNotMatch(html,/Plans rank by verified matches from published equivalencies/);
+ assert.doesNotMatch(html,/Your school decides each award/);
  assert.match(html,/data-matcher-search/);
  assert.match(html,/data-matcher-provider="Sophia"/);
  assert.match(html,/data-matcher-subject/);
