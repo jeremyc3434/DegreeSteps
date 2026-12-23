@@ -4,6 +4,7 @@
  *  random 256-bit tokens; only their SHA-256 hashes are stored. Rate limits use salted one-way hashes, never raw IPs. */
 import {sendEmail,emailSettings,validEmailAddress} from './email.mjs';
 import {faviconLinks} from './site-icons.mjs';
+import {enqueuePlanEmailFollowups,cancelPlanEmailFollowups,prunePlanEmailFollowups} from './plan-email-followups.mjs';
 
 const PlanEmail=(()=>{
   'use strict';
@@ -98,7 +99,9 @@ const PlanEmail=(()=>{
     return{
       estimateFor:typeof value?.estimateFor==='function'?value.estimateFor:()=>null,
       planTitle:typeof value?.planTitle==='function'?value.planTitle:()=>'',
-      pageTitle:typeof value?.pageTitle==='function'?value.pageTitle:()=>''
+      pageTitle:typeof value?.pageTitle==='function'?value.pageTitle:()=>'',
+      pageFor:typeof value?.pageFor==='function'?value.pageFor:()=>'',
+      followUpFor:typeof value?.followUpFor==='function'?value.followUpFor:null
     };
   }
   async function growth(env,value){try{if(typeof env.PLAN_EMAIL_GROWTH==='function')await env.PLAN_EMAIL_GROWTH(value);}catch{}}
@@ -131,7 +134,13 @@ const PlanEmail=(()=>{
     if(plan.outside)lines.push('Your school decides which courses transfer. The estimate assumes it accepts the proposed courses.');
     return lines;
   }
-  function message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal,guide=false,estimate=null}){
+  function planPageUrl(origin,sourcePath,planId,store){
+    if(typeof sourcePath==='string'&&/^\/degree-plans\/[a-z0-9][a-z0-9-]{0,127}\/$/.test(sourcePath))return origin+sourcePath;
+    const page=typeof store?.pageFor==='function'?store.pageFor(planId):'';
+    if(page===true&&PLAN.test(planId||''))return origin+'/degree-plans/'+planId+'/';
+    return typeof page==='string'&&/^\/degree-plans\/[a-z0-9][a-z0-9-]{0,127}\/$/.test(page)?origin+page:'';
+  }
+  function message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,postal,guide=false,estimate=null,planUrl='',matcherUrl=''}){
     const item=estimate?'estimate':guide?'guide':'plan';
     // One safe destination on any device. A generic signup URL cannot recover
     // the plan, and an account callback must never carry a private link.
@@ -140,9 +149,13 @@ const PlanEmail=(()=>{
     const lines=estimate?estimateLines(estimate):courses?[courses+' course'+(courses===1?'':'s')+' in your plan.']:[];
     const notes=estimate?.caveats||[];
     const why='You asked DegreeSteps to email you this '+item+'.'+(updates?' You also asked for occasional updates when transfer rules or prices change.':'');
-    const text=['Your '+item+': '+title,...lines,'','Reopen your '+item+': '+reopenUrl,'',saveHint,'',...notes,'—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
+    const planLine=planUrl?'Open your degree plan and progress tracker: '+planUrl:'';
+    const matcherLine=matcherUrl?'Match existing Sophia, Study.com, or CLEP credit: '+matcherUrl:'';
+    const text=['Your '+item+': '+title,...lines,'','Reopen your '+item+': '+reopenUrl,planLine,matcherLine,'',saveHint,'',...notes,'—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
     const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">'+esc(title)+'</h1>'+lines.map(line=>'<p style="margin:0 0 12px">'+esc(line)+'</p>').join('')+
       '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my '+item+'</a></p>'+
+      (planUrl?'<p style="margin:0 0 12px"><a href="'+esc(planUrl)+'" style="color:#C84A00">Open your degree plan and progress tracker</a></p>':'')+
+      (matcherUrl?'<p style="margin:0 0 20px"><a href="'+esc(matcherUrl)+'" style="color:#C84A00">Match existing credit</a></p>':'')+
       (guide?'':'<p style="margin:0 0 24px">'+esc(saveHint)+'</p>')+
       notes.map(note=>'<p style="margin:0 0 12px;font-size:15px">'+esc(note)+'</p>').join('')+
       '<p style="margin:0;font-size:13px;color:#5a6275">'+esc(why)+' <a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a>.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
@@ -199,7 +212,8 @@ const PlanEmail=(()=>{
     if(configured){
       try{
         if(await reserveSend(env,now,settings.dailyCap)){
-          const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,guide,estimate,postal:settings.postalAddress});
+          const planUrl=guide?'':planPageUrl(origin,sourcePath,planId,store);
+          const mail=message({origin,title,courses,reopenUrl,unsubscribeUrl,updates,guide,estimate,postal:settings.postalAddress,planUrl,matcherUrl:planUrl?origin+'/credit-matcher/':''});
           const result=await sendEmail(env,{to:address,...mail,headers:{'List-Unsubscribe':'<'+unsubscribeUrl+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},idempotencyKey:'plan-email/'+id,tags:[{name:'kind',value:'plan_email'}]});
           if(result.ok){status='sent';error='';}
           else{
@@ -219,6 +233,7 @@ const PlanEmail=(()=>{
       }
     }
     await growth(env,{event:'plan_email_requested',context:contextFor(sourcePath),planId,detail:status==='sent'?'sent':'saved'});
+    try{await enqueuePlanEmailFollowups(env,{id,email:address,planId,sourcePath,title},now);}catch(error){console.warn('Plan email follow-ups could not be queued.');}
     return json({ok:true,sent:status==='sent',reopenUrl,fallback:status!=='sent'});
   }
   async function byToken(env,column,token,now){
@@ -270,6 +285,7 @@ const PlanEmail=(()=>{
     if(!row)return oneClick?new Response('Not found',{status:404,headers:{...baseHeaders,'Content-Type':'text/plain; charset=utf-8'}}):page('Check this unsubscribe link',INCOMPLETE,404);
     if(row.unsubscribed_at===null||row.unsubscribed_at===undefined){
       await stmt(env.DB,'UPDATE plan_email_requests SET updates_opt_in=0,unsubscribed_at=? WHERE email=? COLLATE NOCASE AND unsubscribed_at IS NULL',now,row.email).run();
+      try{await cancelPlanEmailFollowups(env,row.email,now);}catch{console.warn('Plan email follow-ups could not be cancelled.');}
       await growth(env,{event:'plan_email_unsubscribed',context:'email',planId:'',detail:oneClick?'one-click':'link'});
     }
     return oneClick?new Response('Unsubscribed',{status:200,headers:{...baseHeaders,'Content-Type':'text/plain; charset=utf-8'}}):page('You’re unsubscribed','<p>You’ve turned off optional updates from emailed plans. Your links still work. Manage saved-plan alerts separately in your account.</p>');
@@ -319,6 +335,7 @@ const PlanEmail=(()=>{
   /** Retention: requests are deleted when they expire (365 days); rate-limit rows after two days. */
   async function prune(env,now=Date.now()){
     if(!env?.DB)return false;
+    try{await prunePlanEmailFollowups(env,now);}catch{/* Follow-up table may be absent until migration 0037 is applied. */}
     await stmt(env.DB,'DELETE FROM plan_email_requests WHERE expires_at<=?',now).run();
     await stmt(env.DB,'DELETE FROM plan_email_rate_limits WHERE day<?',dayOf(now-2*DAY)).run();
     return true;

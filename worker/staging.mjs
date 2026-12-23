@@ -19,8 +19,8 @@ export default {
         headers:{'Content-Type':'text/plain; charset=utf-8',...(read?{}:{Allow:'GET, HEAD'})}
       }));
     }
-    return stagingResponse(await worker.fetch(request,{...env,WELCOME_EMAILS_STAGING:true},ctx));
+    return stagingResponse(await worker.fetch(request,{...env,WELCOME_EMAILS_STAGING:true,PLAN_EMAIL_FOLLOWUPS_STAGING:true},ctx));
   },
   queue(batch,env,ctx){return worker.queue(batch,env,ctx);},
-  scheduled(controller,env,ctx){return worker.scheduled(controller,{...env,WELCOME_EMAILS_STAGING:true},ctx);}
+  scheduled(controller,env,ctx){return worker.scheduled(controller,{...env,WELCOME_EMAILS_STAGING:true,PLAN_EMAIL_FOLLOWUPS_STAGING:true},ctx);}
 };

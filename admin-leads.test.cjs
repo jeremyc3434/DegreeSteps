@@ -7,7 +7,10 @@ const data={items:[{created_at:'2026-11-22T12:00:00.000Z',school:'Western Govern
 
 test('the panel sits next to Growth, starts hidden and offers an owner CSV download',()=>{
  assert.match(html,/<section id="admin-growth"[\s\S]*?<\/section><section id="admin-leads" class="tw-card admin-growth admin-leads" aria-labelledby="admin-leads-heading" hidden>/);
- assert.match(html,/Nothing is sent automatically: download the CSV and forward each request by hand\./);
+ assert.match(html,/School contact and Plan review requests are not sent automatically: download the CSV and forward each request by hand\./);
+ assert.match(html,/id="admin-leads-followups"/);
+ assert.match(Leads.followupHtml({counts:{pending:2,sent:5,unsubscribed:1}}),/Pending<\/dt><dd>2<\/dd>/);
+ assert.match(Leads.followupHtml({counts:{pending:2,sent:5,unsubscribed:1}}),/Unsubscribed<\/dt><dd>1<\/dd>/);
  assert.match(html,/<script src="admin-leads\.js" defer><\/script>/);
  assert.match(fs.readFileSync('dist/admin.js','utf8'),/window\.DegreeAdminGrowth\?\.load\(\);window\.DegreeAdminLeads\?\.load\(\);/,'Loaded only for owners, with the Growth panel');
  const out=Leads.html(Leads.LISTS[0],data);
@@ -21,8 +24,8 @@ test('lists stay hidden when their feature is off (404) or the viewer is not an 
  const saved={document:globalThis.document,fetch:globalThis.fetch};
  globalThis.document={getElementById:node};
  try{
-  globalThis.fetch=async()=>new Response('{}',{status:404});assert.equal(await Leads.load(),false);assert.equal(node('admin-leads').hidden,true);assert.equal(node('admin-leads-inquiries').hidden,true);
-  globalThis.fetch=async url=>url.includes('plan-review')?Response.json({items:[],retentionDays:365}):new Response('{}',{status:403});
-  assert.equal(await Leads.load(),true);assert.equal(node('admin-leads').hidden,false);assert.equal(node('admin-leads-inquiries').hidden,true);assert.equal(node('admin-leads-reviews').hidden,false);
+  globalThis.fetch=async()=>new Response('{}',{status:404});assert.equal(await Leads.load(),false);assert.equal(node('admin-leads').hidden,true);assert.equal(node('admin-leads-inquiries').hidden,true);assert.equal(node('admin-leads-followups').hidden,true);
+  globalThis.fetch=async url=>url.includes('plan-review')?Response.json({items:[],retentionDays:365}):url.includes('plan-email-followups')?Response.json({counts:{pending:1,sent:2,unsubscribed:0},readOnly:true}):new Response('{}',{status:403});
+  assert.equal(await Leads.load(),true);assert.equal(node('admin-leads').hidden,false);assert.equal(node('admin-leads-inquiries').hidden,true);assert.equal(node('admin-leads-reviews').hidden,false);assert.equal(node('admin-leads-followups').hidden,false);
  }finally{globalThis.document=saved.document;globalThis.fetch=saved.fetch;}
 });
