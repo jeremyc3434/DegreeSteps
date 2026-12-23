@@ -17,6 +17,12 @@
 .public-page .plan-progress-next small,.public-page .plan-progress-status{display:block;color:#4e5e74;font-size:.8125rem;font-weight:400}
 .public-page .plan-progress-cutoff{margin:0;padding:8px 10px;border-left:3px solid #c9d3e2;background:#f6f8fb;color:#3d4d63;font-size:.875rem;line-height:1.45}
 .public-page .plan-progress-cutoff[hidden]{display:none}
+.public-page .plan-progress-handoff{display:grid;gap:8px;padding:10px 12px;border:1px solid #c9d3e2;border-radius:8px;background:#f6f8fb}
+.public-page .plan-progress-handoff[hidden]{display:none}
+.public-page .plan-progress-handoff p{margin:0}
+.public-page .plan-progress-handoff-actions{display:flex;flex-wrap:wrap;gap:8px}
+.public-page .plan-progress-handoff button{min-height:44px;padding:8px 12px;border:1px solid #9eacbf;border-radius:6px;background:#fff;color:#192c43;font:inherit}
+.public-page .plan-progress-handoff button[hidden]{display:none}
 .public-page .plan-progress-check{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .public-page .plan-progress-check input{width:20px;height:20px;margin:0;accent-color:#0f7a4a}
 .public-page .public-plan-table tr.is-complete th,.public-page .public-plan-table tr.is-complete td{background:#f4faf6}

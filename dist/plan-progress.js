@@ -15,6 +15,7 @@
  const KEY_PREFIX='degreesteps-plan-progress-v1:';
  const DRAFT_KEY='degreepath-guide-v3';
  const RECORD_PREFIX='plan-progress:';
+ const HANDOFF_KEY='degreesteps-credit-matcher-handoff-v1';
  const list=value=>Array.isArray(value)?value:[];
  const finite=value=>typeof value==='number'&&Number.isFinite(value);
  const money=value=>Math.round((value+Number.EPSILON)*100)/100;
@@ -43,6 +44,20 @@
  function writeState(store,state){
   try{store.setItem(storageKey(state.slug),JSON.stringify({v:1,slug:state.slug,completed:unique(state.completed),cleared:unique(state.cleared),updatedAt:Date.now()}));return true;}
   catch{return false;}
+ }
+ function readHandoff(store,slug){
+  try{
+   const raw=store?.getItem(HANDOFF_KEY);if(!raw)return null;
+   const value=JSON.parse(raw);
+   if(value?.v!==1||value.slug!==slug||!Array.isArray(value.ids))return null;
+   return{v:1,slug,ids:unique(value.ids.filter(id=>typeof id==='string'&&id)),savedAt:Number(value.savedAt)||0};
+  }catch{return null;}
+ }
+ function mergeHandoff(state,ids){
+  const known=unique(list(ids).filter(id=>typeof id==='string'&&id));
+  const completed=unique([...list(state.completed),...known]);
+  const cleared=list(state.cleared).filter(id=>!known.includes(id));
+  return{v:1,slug:state.slug,completed,cleared,updatedAt:Date.now()};
  }
  function courseDone(course,completed){return list(course.ids).length>0&&course.ids.every(id=>completed.has(id));}
  function completedSet(model,state,seeded){
@@ -303,10 +318,49 @@
    status=accountPlan?'Synced with your saved plan':'Saved on this device';
    paint();scheduleAccountSync();
   });
+  const handoffBox=panel.querySelector('[data-progress-handoff]');
+  const knownIds=new Set(model.courses.flatMap(course=>course.ids));
+  let handoffSnapshot=null;
+  function hideHandoff(){if(handoffBox)handoffBox.hidden=true;}
+  function showHandoff(){
+   if(!handoffBox)return;
+   const params=new URLSearchParams(root.location?.search||'');
+   if(params.get('from')!=='credit-matcher')return;
+   const handoff=readHandoff(store,model.slug);if(!handoff)return;
+   const ids=handoff.ids.filter(id=>knownIds.has(id));
+   if(!ids.length)return;
+   const pending=ids.filter(id=>!state.completed.includes(id));
+   const text=handoffBox.querySelector('[data-progress-handoff-text]');
+   const apply=handoffBox.querySelector('[data-progress-handoff-apply]');
+   const undo=handoffBox.querySelector('[data-progress-handoff-undo]');
+   if(!pending.length){
+    if(text)text.textContent='The matched courses from Credits You Already Have are already checked off on this plan.';
+    if(apply)apply.hidden=true;
+   }else{
+    if(text)text.textContent=pending.length+' matched course'+(pending.length===1?'':'s')+' from Credits You Already Have can be checked off. Existing checks on this plan stay in place.';
+    if(apply)apply.hidden=false;
+   }
+   if(undo)undo.hidden=true;
+   handoffBox.hidden=false;
+   apply?.addEventListener('click',()=>{
+    handoffSnapshot={...state,completed:[...state.completed],cleared:[...state.cleared]};
+    state=mergeHandoff(state,ids);persist();paint();scheduleAccountSync();
+    if(text)text.textContent='Matched courses are checked off. You can undo this change.';
+    if(apply)apply.hidden=true;
+    if(undo)undo.hidden=false;
+   },{once:true});
+   undo?.addEventListener('click',()=>{
+    if(!handoffSnapshot)return;
+    state=handoffSnapshot;handoffSnapshot=null;persist();paint();scheduleAccountSync();
+    hideHandoff();
+   });
+   handoffBox.querySelector('[data-progress-handoff-dismiss]')?.addEventListener('click',hideHandoff);
+  }
   paint();
+  showHandoff();
   loadAccount();
   root.addEventListener('resize',()=>doc.documentElement.style.setProperty('--plan-progress-offset',Math.ceil(panel.getBoundingClientRect().height)+'px'));
  }
 
- return Object.freeze({KEY_PREFIX,DRAFT_KEY,storageKey,readState,writeState,remainingSummary,seedFromDraft,applyDraftProgress,completedSet,mount});
+ return Object.freeze({KEY_PREFIX,DRAFT_KEY,HANDOFF_KEY,storageKey,readState,writeState,readHandoff,mergeHandoff,remainingSummary,seedFromDraft,applyDraftProgress,completedSet,mount});
 }));

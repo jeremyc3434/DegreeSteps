@@ -112,6 +112,13 @@ export function planProgressMarkup(model,estimate=null){
   '<p class="plan-progress-next"><a data-progress-next href="'+(first?'#course-'+esc(first.ids[0]):'#course-plan')+'">'+(first?'Start '+esc(first.title):'Review the course list')+'</a><small data-progress-next-detail>'+(first?esc(first.outside?first.provider:model.school):'Check off courses in the list below.')+'</small></p>'+
   '<p class="plan-progress-cutoff" data-progress-cutoff'+(model.cutoff&&model.courses.some(course=>course.outside)?'':' hidden')+'>'+esc(model.cutoff||'')+'</p>'+
   '<p class="plan-progress-status" data-progress-status>Saved on this device</p>'+
+  '<div class="plan-progress-handoff" data-progress-handoff hidden>'+
+  '<p data-progress-handoff-text></p>'+
+  '<div class="plan-progress-handoff-actions">'+
+  '<button type="button" data-progress-handoff-apply>Apply matched courses</button>'+
+  '<button type="button" data-progress-handoff-undo hidden>Undo</button>'+
+  '<button type="button" data-progress-handoff-dismiss>Not now</button>'+
+  '</div></div>'+
   '<details class="public-plan-about"><summary>How progress is saved</summary><p>Checks stay in this browser. If you already saved this same plan to an account, finishing a course updates that saved copy. Emailing the plan does not send these checks.</p></details>'+
   '</div><script type="application/json" id="plan-progress-data">'+payload+'</script></section>';
 }
