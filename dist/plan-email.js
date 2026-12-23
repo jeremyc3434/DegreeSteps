@@ -72,7 +72,12 @@
     }catch{show(status,'Email is temporarily unavailable. Please try again.','error');}
     finally{input.disabled=formNode.elements.updates.disabled=button.disabled=false;button.textContent=sendLabel;}
   }
+  function openPlanEmailFold(){
+    const fold=doc.querySelector('#email-this-plan details');
+    if(fold)fold.open=true;
+  }
   doc.addEventListener('click',event=>{
+    if(event.target?.closest?.('a[href="#email-this-plan"]'))openPlanEmailFold();
     const toggle=event.target?.closest?.('[data-plan-email-toggle]');
     if(toggle){const panel=doc.getElementById(toggle.getAttribute('aria-controls'));if(!panel)return;const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));panel.hidden=!open;if(open)panel.querySelector('input[type=email]')?.focus();return;}
     const copy=event.target?.closest?.('[data-plan-email-copy]');
@@ -101,6 +106,6 @@
     });
     bar.querySelector('.ds-plan-email-banner-close').addEventListener('click',()=>bar.remove());doc.body.appendChild(bar);
   }
-  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',reopenedBanner,{once:true});else reopenedBanner();
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',()=>{reopenedBanner();if(root.location.hash==='#email-this-plan')openPlanEmailFold();},{once:true});else{reopenedBanner();if(root.location.hash==='#email-this-plan')openPlanEmailFold();}
   root.DegreePlanEmail=Object.freeze({markup,bindReview,CONSENT_VERSION});
 }(typeof globalThis!=='undefined'?globalThis:this));

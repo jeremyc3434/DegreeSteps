@@ -132,7 +132,13 @@ test('the generated hub ships every plan without JS and the library controls hid
     for(const attr of ['data-plan-format','data-plan-subjects','data-plan-level','data-plan-school','data-plan-share','data-plan-title'])assert.ok(card.includes(attr+'="'),attr+' on every card');
     assert.notEqual(/data-plan-subjects="([^"]*)"/.exec(card)[1],'','every published plan belongs to at least one subject');
   }
-  assert.match(html,/<div class="plan-library-bar" data-plan-toolbar hidden>/);
+  assert.match(html,/<div class="plan-library-bar" data-plan-toolbar>/);
+  assert.match(html,/data-plan-school-filter/);
+  assert.match(html,/data-plan-subject-filter/);
+  assert.match(html,/matching plans/);
+  assert.match(html,/<details class="plan-school-group"/);
+  assert.match(html,/<h1>Free transfer degree plans<\/h1>/);
+  assert.doesNotMatch(html,/Degree plan previews/);
   assert.match(html,/<form id="plan-filters" class="plan-library-filters" data-plan-filters hidden/);
   assert.match(html,/data-no-step-trail/,'the library uses its own sticky toolbar instead of the step trail');
   assert.match(html,/<script src="\/plan-library\.js" defer><\/script>/);

@@ -38,7 +38,7 @@ test('the plan library scope is described once, from the finder’s index',()=>{
  for(const [id,plan]of Object.entries(courseIndex.plans)){assert.equal(plan.start.tier,'reviewed',id);assert(publishedIds.has(id),'Every route offered publicly passes the publication gate: '+id);assert(selectableIds.has(id),'Each model uses its canonical public route: '+id);}
  const total=selectable.length,schools=new Set(selectable.map(plan=>plan.school)).size,reviewed=selectable.filter(plan=>publishedIds.has(plan.id)).length;
  const hub=text(read('degree-plans/index.html')),compare=text(read('compare/index.html'));
- assert.equal(reviewed,total);assert(hub.includes(total+' complete, reviewed degree plans at '+schools+' schools'));assert(hub.includes('See all '+total+' plans in the plan finder'));assert.doesNotMatch(hub,/that still need school confirmation|including plans still awaiting school confirmation/);
+ assert.equal(reviewed,total);assert(hub.includes(total+' free plans at '+schools+' schools'));assert(hub.includes('See all '+total+' plans in the plan finder'));assert.doesNotMatch(hub,/that still need school confirmation|including plans still awaiting school confirmation/);
  assert(compare.includes(total+' complete, reviewed degree plans at '+schools+' schools'));
  assert.match(read('programs.js'),/' complete, reviewed degree plans at '\+new Set\(rows\.map\(p=>p\.school\)\)\.size/,'The coverage claim excludes starter-only schools from the shared filter list');
  assert.doesNotMatch(read('programs.js'),/' complete, reviewed degree plans at '\+schools\.length/);
