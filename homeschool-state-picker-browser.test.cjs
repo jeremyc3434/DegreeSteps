@@ -74,12 +74,12 @@ function programLinks(options) {
     assert.deepEqual(growthEvents, Array(2).fill({ event: 'landing_view', context: 'homeschool' }));
     assert.deepEqual(errors, []);
     assert.equal((await page.goto(origin + '/')).status(), 200);
-    const highSchool = page.locator('main details').filter({hasText:'Can I earn credits in high school?'});
-    await highSchool.locator('summary').click();
-    const homeschoolLink = highSchool.getByRole('link', { name: 'homeschool resources', exact: true });
+    const homeschoolLink = page.locator('footer a[href="' + hub + '"]');
     assert(await homeschoolLink.isVisible());
     assert.equal(await homeschoolLink.getAttribute('href'), hub);
-    await highSchool.getByRole('link', { name: 'college credit options', exact: true }).click();
+    const highSchoolLink = page.locator('footer a[href="' + highSchoolGuide + '"]');
+    assert(await highSchoolLink.isVisible());
+    await highSchoolLink.click();
     await page.waitForURL(origin + highSchoolGuide);
     const highSchoolHero = page.locator('.hs-hero');
     await highSchoolHero.getByRole('link', { name: 'See college-credit-only options' }).click();

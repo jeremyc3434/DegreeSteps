@@ -20,10 +20,21 @@ async function check(browser,width){
   const panel=page.locator('#ds-savings');
   const fits=async()=>assert(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().width<=innerWidth),'calculator fits viewport');
   const take=async name=>{if(process.env.DS_ASSESSMENT_CAPTURES)await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/'+name+'-'+width+'.png'});};
+  const openFromCompare=async()=>{
+    await page.goto(origin+'/');
+    await page.locator('footer a[href="/compare/"]').click();
+    await page.waitForURL(url=>url.pathname==='/compare/');
+    const open=page.locator('[data-savings-open]');
+    await open.click();
+    return open;
+  };
   try{
     await page.goto(origin+'/');
-    const open=page.getByRole('link',{name:'Estimate my savings',exact:true});
     assert(!reads.some(s=>s.includes('savings-assessment')));
+    await page.locator('footer a[href="/compare/"]').click();
+    await page.waitForURL(url=>url.pathname==='/compare/');
+    assert(!reads.some(s=>s.includes('savings-assessment')));
+    const open=page.locator('[data-savings-open]');
     await open.click();
     await panel.locator('#sa-subject').selectOption('business');
     await panel.locator('#sa-credits').fill('45');
@@ -96,8 +107,7 @@ async function check(browser,width){
       if(path.includes('/schools/'))assert.equal(await panel.locator('#sa-school').inputValue(),'Liberty University');
       await fits();
     }
-    await page.goto(origin+'/');
-    await open.click();
+    await openFromCompare();
     await panel.getByRole('button',{name:/Show my options/}).click();
     await panel.locator('.sa-links a').first().click();
     await page.waitForURL(url=>url.pathname.startsWith('/degree-plans/'));
@@ -107,15 +117,14 @@ async function check(browser,width){
       failedLoad=true;
       return route.fulfill({status:503,body:'Unavailable'});
     });
-    await page.goto(origin+'/');
-    await open.click();
+    await openFromCompare();
     await panel.getByRole('link',{name:'Browse degree plans'}).waitFor();
     await panel.getByRole('button',{name:'Try again'}).click();
     await panel.getByRole('button',{name:/Show my options/}).click();
     await panel.getByRole('button',{name:'Close estimate'}).click();
     await panel.waitFor({state:'detached'});
     await page.waitForFunction(()=>document.activeElement?.matches('[data-savings-open]'));
-    await page.goto(origin+'/');
+    await page.goto(origin+'/compare/');
     const signalled=events.filter(e=>e.event?.startsWith('assessment_'));
     for(const payload of signalled)assert.deepEqual(Object.keys(payload).sort(),['context','event']);
     for(const key of ['no_match','recovered','exit_form','exit_results','unavailable','courses_opened']){
@@ -132,7 +141,7 @@ async function check(browser,width){
     assert.deepEqual(discovery,steps.map(event=>({event,context:'workspace'})));
     const before=events.length;
     await page.evaluate(()=>localStorage.setItem('degreesteps-growth-choice-v1','off'));
-    await open.click();
+    await page.locator('[data-savings-open]').click();
     await panel.locator('#sa-subject').selectOption('faith');
     await panel.getByRole('radio',{name:'On campus'}).check();
     await panel.getByRole('button',{name:/Show my options/}).click();
