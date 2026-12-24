@@ -136,8 +136,10 @@ test('the generated hub ships every plan without JS and the library controls hid
   assert.match(html,/data-plan-school-filter/);
   assert.match(html,/data-plan-subject-filter/);
   assert.match(html,/matching plans/);
-  assert.match(html,/<details class="plan-school-group"/);
+  assert.match(html,/data-plan-subject-pill=/);
+  assert.match(html,/How plans work/);
   assert.match(html,/<h1>Free transfer degree plans<\/h1>/);
+  assert.doesNotMatch(html,/<details class="plan-school-group"/);
   assert.doesNotMatch(html,/Degree plan previews/);
   assert.match(html,/<form id="plan-filters" class="plan-library-filters" data-plan-filters hidden/);
   assert.match(html,/data-no-step-trail/,'the library uses its own sticky toolbar instead of the step trail');

@@ -25,7 +25,7 @@ body.course-plan-page .plan-next-action:has(.plan-return) { flex-wrap:wrap; }
 .plan-next-action:has(.plan-return) [data-action="all-tasks"] { display:none; }
 .plan-return {
   flex:1 1 100%; min-width:0; display:flex; flex-wrap:wrap; gap:10px; align-items:stretch;
-  border-top:1px solid var(--plan-line,#e6e2da); padding-top:14px;
+  border-top:1px solid var(--plan-line,#e2e8f0); padding-top:14px;
 }
 .plan-return button {
   min-height:44px; min-width:0; max-width:100%; border:0; border-radius:10px; cursor:pointer;
@@ -37,7 +37,7 @@ body.course-plan-page .plan-next-action:has(.plan-return) { flex-wrap:wrap; }
 .plan-return small { display:block; font-size:.875rem; font-weight:450; color:var(--plan-muted,#526174); }
 .plan-return .plan-return-task {
   display:flex; gap:8px; align-items:center; justify-content:space-between; flex:1 1 190px;
-  padding:10px 12px; background:var(--rise-tile,#f3f1ec); color:var(--plan-ink,#0b1220);
+  padding:10px 12px; background:var(--rise-tile,#e8eefc); color:var(--plan-ink,#0f172a);
 }
 .plan-return-task > span > span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .plan-return-task svg { flex:none; width:18px; height:18px; color:var(--tok-acc-text,#1D4ED8); }

@@ -242,7 +242,10 @@
         label:'Review audit steps'
       };
     }
-    const documented = outside.find(row=>row.option.evidence==='published' && !row.option.preapprovalRequired && !['confirm','conditional'].includes(reviewKind(row)));
+    const FirstCourse = (typeof module === 'object' && module.exports) ? require('./plan-first-course.js') : (typeof DegreePlanFirstCourse !== 'undefined' ? DegreePlanFirstCourse : null);
+    const documented = FirstCourse
+      ? outside.find(row => FirstCourse.documented({...row, status:'planned'}))
+      : outside.find(row=>row.option.evidence==='published' && !row.option.preapprovalRequired && !['confirm','conditional'].includes(reviewKind(row)));
     if (documented) return {id:'first-course',...link(documented),title:'Start '+documented.option.title,detail:documented.option.provider+' · '+(cutoff?transferNotice(draft):'See how this course fits your degree.'),label:'View this course'};
     if (outside.length) {
       const row=outside[0];

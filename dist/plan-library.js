@@ -63,6 +63,7 @@
     copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Link copied'; growth('share_link_copied'); } catch { copy.textContent = 'Copy the address bar to share'; } setTimeout(() => { copy.textContent = 'Copy link to this list'; }, 2400); });
   }
   const groups = new Map($$('[data-plan-group]').map(group => [group.dataset.planGroup, group]));
+  const cardHost = results.querySelector('.public-plan-cards') || results;
   const labelFor = (name, value) => { const input = form.querySelector('input[name="' + name + '"][value="' + CSS.escape(value) + '"]'); return input ? input.nextElementSibling.textContent : value; };
   const items = $$('.public-plan-card').map(card => ({
     card, title: card.dataset.planTitle || '', school: card.dataset.planSchool || '', format: card.dataset.planFormat || '', level: card.dataset.planLevel || '', pace: card.dataset.planPace || '', cbe:card.dataset.planCbe||'',billing:card.dataset.planBilling||'',
@@ -79,13 +80,13 @@
     const params = new URLSearchParams(location.search), state = {};
     for (const key of ['q', 'sort', 'share', 'budget', ...MULTI]) if (params.has(key)) state[key] = params.get(key);
     const next = normalize(state);
-    if (!params.has('sort')) next.sort = 'school';
+    if (!params.has('sort')) next.sort = 'outside';
     return next;
   }
   function writeURL(state) {
     const params = new URLSearchParams();
     if (state.q) params.set('q', state.q);
-    if (state.sort !== 'school') params.set('sort', state.sort);
+    if (state.sort !== 'outside') params.set('sort', state.sort);
     if (state.share) params.set('share', String(state.share));
     if (state.budget) params.set('budget', String(state.budget));
     for (const key of MULTI) if (state[key].length) params.set(key, state[key].join(','));
@@ -111,9 +112,9 @@
   function render(state, { resetPage = false } = {}) {
     if (resetPage) limit = PAGE;
     const { results: list, counts } = query(items, state);
-    const grouped = state.sort === 'school';
+    const grouped = state.sort === 'school' && groups.size > 0;
     const shown = new Set((grouped ? list : list.slice(0, limit)).map(item => item.card));
-    // Grouped view keeps school sections; other sorts use one flat, ordered grid.
+    // Grouped view keeps school sections when they exist; otherwise every sort uses one ordered grid.
     flat.hidden = grouped; flatHeading.hidden = grouped || list.length === 0;
     for (const item of items) item.card.hidden = !shown.has(item.card);
     const filtering = Boolean(state.q || MULTI.reduce((n, key) => n + state[key].length, 0) || state.share || state.budget);
@@ -125,11 +126,13 @@
         if (group.tagName === 'DETAILS') group.open = filtering && match;
       }
     } else {
-      for (const item of list) flat.appendChild(item.card);
-      for (const item of items) if (!shown.has(item.card) && item.card.parentElement !== flat) flat.appendChild(item.card);
+      const host = flat.hidden ? cardHost : flat;
+      for (const item of list) host.appendChild(item.card);
+      for (const item of items) if (!shown.has(item.card) && item.card.parentElement !== host) host.appendChild(item.card);
       for (const group of groups.values()) group.hidden = true;
     }
     library.classList.toggle('is-grouped', grouped);
+    for (const pill of document.querySelectorAll('[data-plan-subject-pill]')) pill.setAttribute('aria-pressed', String(state.subject.length === 1 && state.subject[0] === pill.dataset.planSubjectPill));
 
     // Facet counts reflect the other active filters; empty options are disabled unless selected.
     for (const input of $$('[data-plan-filters] input[type="checkbox"]')) {
@@ -178,6 +181,7 @@
   sort.addEventListener('change', () => { render(readForm(), { resetPage: true }); growth('finder_used'); });
   schoolSelect?.addEventListener('change', () => { setSingle('school', schoolSelect.value); render(readForm(), { resetPage: true }); growth('finder_used'); });
   subjectSelect?.addEventListener('change', () => { setSingle('subject', subjectSelect.value); render(readForm(), { resetPage: true }); growth('finder_used'); });
+  for (const pill of document.querySelectorAll('[data-plan-subject-pill]')) pill.addEventListener('click', () => { const next = readForm(); next.subject = next.subject.length === 1 && next.subject[0] === pill.dataset.planSubjectPill ? [] : [pill.dataset.planSubjectPill]; apply(next); growth('finder_used'); });
   form.addEventListener('change', () => { render(readForm(), { resetPage: true }); growth('finder_used'); });
   form.addEventListener('submit', event => event.preventDefault());
   for (const button of $$('[data-plan-clear]')) button.addEventListener('click', () => apply(normalize({ sort: sort.value })));

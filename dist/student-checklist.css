@@ -10,30 +10,30 @@
 .student-checklist summary::-webkit-details-marker { display:none; }
 .student-checklist summary > svg { flex:0 0 16px; width:16px; height:16px; margin-left:auto; color:#718299; transition:transform .15s ease; }
 .student-checklist details[open] > summary > svg { transform:rotate(180deg); }
-.student-checklist .dc-next { display:flex; align-items:center; gap:13px; min-width:0; padding:16px 22px; background:linear-gradient(100deg,#f7f6f3,#fdfcf9 80%); border-bottom:1px solid #DBEAFE; }
+.student-checklist .dc-next { display:flex; align-items:center; gap:13px; min-width:0; padding:16px 22px; background:linear-gradient(100deg,#f7f6f3,#f8fafc 80%); border-bottom:1px solid #DBEAFE; }
 .dc-next-icon { display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px; border:1px solid #DBEAFE; border-radius:10px; background:#fff; color:#1D4ED8; }
 .dc-next-icon svg { width:18px; height:18px; }
 .dc-next-copy { flex:1; min-width:0; }
 .dc-next-kicker { display:block; margin-bottom:2px; color:#1D4ED8; font-size:14px; font-weight:650; }
 .dc-next-copy h2 { margin:0; color:#1e3556; font-size:14px; font-weight:650; line-height:1.45; letter-spacing:-.2px; overflow-wrap:anywhere; }
-.dc-next-copy p { margin:4px 0 0; color:#63758f; font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
+.dc-next-copy p { margin:4px 0 0; color:#4e5e74; font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
 .dc-next-copy > .dc-status { display:inline-block; margin-top:5px; }
 .student-checklist .dc-next-button { display:inline-flex; flex:0 0 auto; justify-content:center; align-items:center; gap:9px; min-height:40px; max-width:100%; padding:9px 13px; border:1px solid #93C5FD; border-radius:7px; background:#fff; color:#1D4ED8; font-size:14px; font-weight:650; line-height:1.5; text-align:center; text-decoration:none; }
 .student-checklist .dc-next-button svg { width:14px; height:14px; flex:0 0 14px; }
 .student-checklist .dc-next-button:hover { border-color:var(--tok-acc-btn-hover,#2563EB); background:var(--tok-acc-btn-hover,#2563EB); color:#fff; }
 .student-checklist .dc-checklist > summary { padding:8px 22px; border-bottom:1px solid #e6ebf3; }
 .dc-checklist > summary > strong { color:#314563; font-size:14px; font-weight:650; }
-.dc-checklist > summary .dc-progress-copy { margin-left:auto; color:#63758f; font-size:14px; white-space:nowrap; }
+.dc-checklist > summary .dc-progress-copy { margin-left:auto; color:#4e5e74; font-size:14px; white-space:nowrap; }
 .dc-checklist > summary > svg { margin-left:0; }
 .dc-checklist progress { display:block; width:95px; height:5px; border:0; border-radius:10px; overflow:hidden; background:#eeedea; color:#1D4ED8; }
 .dc-checklist progress::-webkit-progress-bar { background:#eeedea; border-radius:10px; }
 .dc-checklist progress::-webkit-progress-value { background:#1D4ED8; border-radius:10px; }
 .dc-checklist progress::-moz-progress-bar { background:#1D4ED8; border-radius:10px; }
-.dc-checklist-body { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:18px 22px 20px; border-bottom:1px solid #e1e7f0; background:#fdfcf9; }
+.dc-checklist-body { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; padding:18px 22px 20px; border-bottom:1px solid #e1e7f0; background:#f8fafc; }
 .student-checklist .dc-group { min-width:0; border:1px solid #e0e7f1; border-radius:8px; background:#fff; }
 .student-checklist .dc-group > summary { padding:9px 14px; color:#233b5d; font-size:14px; font-weight:650; }
 .dc-group > summary > span { overflow-wrap:anywhere; }
-.dc-group > summary small { margin-left:auto; color:#718096; font-size:14px; font-weight:400; white-space:nowrap; }
+.dc-group > summary small { margin-left:auto; color:#4e5e74; font-size:14px; font-weight:400; white-space:nowrap; }
 .dc-group > summary > svg { margin-left:0; }
 .dc-group[open] > summary { border-bottom:1px solid #eaf0f6; }
 .dc-group-body { padding:0 14px; }
@@ -61,11 +61,11 @@
 .dc-task-tools > a svg { width:13px; height:13px; }
 .student-checklist .dc-task-details { min-width:0; flex:0 0 auto; }
 .student-checklist .dc-task-details[open] { flex-basis:100%; }
-.student-checklist .dc-task-details > summary { display:inline-flex; justify-content:flex-start; min-height:36px; gap:3px; color:#728097; font-size:14px; font-weight:400; }
+.student-checklist .dc-task-details > summary { display:inline-flex; justify-content:flex-start; min-height:36px; gap:3px; color:#4e5e74; font-size:14px; font-weight:400; }
 .dc-task-details > summary > svg { width:13px; height:13px; flex-basis:13px; margin-left:0; }
-.dc-edit-form { width:100%; min-width:0; padding:12px; margin:2px 0 3px; border:1px solid #e1e7f0; border-radius:7px; background:#fbfaf7; }
+.dc-edit-form { width:100%; min-width:0; padding:12px; margin:2px 0 3px; border:1px solid #e1e7f0; border-radius:7px; background:#f8fafc; }
 .student-checklist .dc-edit-form label, .student-checklist .dc-add-form label { display:block; min-width:0; margin:0; color:#53657f; font-size:14px; font-weight:550; }
-.student-checklist label > span, .dc-add-options > summary > span { color:#8290a3; font-size:14px; font-weight:400; }
+.student-checklist label > span, .dc-add-options > summary > span { color:#4e5e74; font-size:14px; font-weight:400; }
 .student-checklist :is(.dc-edit-form,.dc-add-form) :is(input,select,textarea) { display:block; width:100%; min-width:0; min-height:40px; margin:5px 0 0; padding:8px 10px; border:1px solid #d2dce9; border-radius:5px; background:#fff; color:#233854; font-size:14px; line-height:1.5; }
 .student-checklist :is(.dc-edit-form,.dc-add-form) textarea { resize:vertical; min-height:66px; }
 .dc-form-row { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 12px; }
@@ -75,23 +75,23 @@
 .student-checklist .dc-save { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 13px; border:1px solid #93C5FD; border-radius:6px; color:#1D4ED8; background:#fff; font-size:14px; font-weight:600; white-space:nowrap; }
 .student-checklist .dc-save:hover { border-color:var(--ds-cobalt); background:#E8EEFC; }
 .student-checklist .dc-delete { min-height:40px; padding:7px 3px; border:0; background:transparent; color:#976256; font-size:14px; }
-.dc-auto-note { margin:0 0 12px; color:#728097; font-size:14px; line-height:1.55; }
+.dc-auto-note { margin:0 0 12px; color:#4e5e74; font-size:14px; line-height:1.55; }
 .student-checklist .dc-done { border-top:1px solid #edf0f5; }
-.student-checklist .dc-done > summary { min-height:42px; padding:5px 0; color:#79889b; font-size:14px; font-weight:400; }
+.student-checklist .dc-done > summary { min-height:42px; padding:5px 0; color:#4e5e74; font-size:14px; font-weight:400; }
 .dc-done > summary > svg { margin-left:0; width:13px; height:13px; flex-basis:13px; }
-.dc-done .dc-task-detail { color:#8994a5; }
-.dc-group-complete { margin:12px 0; color:#718096; font-size:14px; }
+.dc-done .dc-task-detail { color:#4e5e74; }
+.dc-group-complete { margin:12px 0; color:#4e5e74; font-size:14px; }
 .dc-add-form { min-width:0; padding:4px 0 0; }
 .dc-add-form h3 { margin:0 0 10px; color:#3f526f; font-size:14px; font-weight:600; }
 .dc-add-row { display:flex; align-items:flex-end; gap:9px; }
 .dc-add-row > label { flex:1; }
 .dc-add-row .dc-save { min-height:40px; }
 .student-checklist .dc-add-options { margin-top:3px; }
-.student-checklist .dc-add-options > summary { justify-content:flex-start; min-height:40px; gap:4px; color:#708099; font-size:14px; font-weight:400; }
+.student-checklist .dc-add-options > summary { justify-content:flex-start; min-height:40px; gap:4px; color:#4e5e74; font-size:14px; font-weight:400; }
 .dc-add-options > summary > svg { margin-left:0; width:13px; height:13px; flex-basis:13px; }
 .dc-add-options .dc-form-row { max-width:240px; margin:4px 0 10px; }
 .student-checklist .dc-live { margin:0; color:#526d8f; font-size:14px; line-height:1.5; }
-.dc-live:not(:empty) { padding:9px 22px; border-bottom:1px solid #edece9; background:#fbfaf7; }
+.dc-live:not(:empty) { padding:9px 22px; border-bottom:1px solid #edece9; background:#f8fafc; }
 .student-checklist .dc-live.dc-error { color:#9d463b; background:#fff8f6; }
 .dc-unavailable { padding:14px 22px; border-bottom:1px solid #ecddd5; background:#fffaf7; color:#876449; }
 .dc-unavailable strong { display:block; font-size:14px; font-weight:600; }
