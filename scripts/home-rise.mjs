@@ -54,7 +54,7 @@ export function renderTrustLines(){
 
 /* Notion-like line illustrations: ink stroke, one orange accent, no filters. Decorative. */
 const S='fill="none" stroke="#0b1220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
-const A='#EB6600';
+const A='#1D4ED8';
 const svg=(body,vb='0 0 240 160')=>'<svg class="rise-ill" viewBox="'+vb+'" aria-hidden="true" focusable="false">'+body+'</svg>';
 export const illustrations={
   sources:svg('<path d="M88 61 L150 60" stroke="'+A+'" stroke-width="11" stroke-linecap="round"/>'

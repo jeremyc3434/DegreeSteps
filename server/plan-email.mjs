@@ -153,9 +153,9 @@ const PlanEmail=(()=>{
     const matcherLine=matcherUrl?'Match existing Sophia, Study.com, or CLEP credit: '+matcherUrl:'';
     const text=['Your '+item+': '+title,...lines,'','Reopen your '+item+': '+reopenUrl,planLine,matcherLine,'',saveHint,'',...notes,'—',why,'Unsubscribe from plan updates: '+unsubscribeUrl,postal?'DegreeSteps · '+postal:'DegreeSteps'].filter((line,i)=>line!==''||i>0).join('\n');
     const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">'+esc(title)+'</h1>'+lines.map(line=>'<p style="margin:0 0 12px">'+esc(line)+'</p>').join('')+
-      '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my '+item+'</a></p>'+
-      (planUrl?'<p style="margin:0 0 12px"><a href="'+esc(planUrl)+'" style="color:#C84A00">Open your degree plan and progress tracker</a></p>':'')+
-      (matcherUrl?'<p style="margin:0 0 20px"><a href="'+esc(matcherUrl)+'" style="color:#C84A00">Match existing credit</a></p>':'')+
+      '<p style="margin:0 0 20px"><a href="'+esc(reopenUrl)+'" style="display:inline-block;background:#1D4ED8;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my '+item+'</a></p>'+
+      (planUrl?'<p style="margin:0 0 12px"><a href="'+esc(planUrl)+'" style="color:#1D4ED8">Open your degree plan and progress tracker</a></p>':'')+
+      (matcherUrl?'<p style="margin:0 0 20px"><a href="'+esc(matcherUrl)+'" style="color:#1D4ED8">Match existing credit</a></p>':'')+
       (guide?'':'<p style="margin:0 0 24px">'+esc(saveHint)+'</p>')+
       notes.map(note=>'<p style="margin:0 0 12px;font-size:15px">'+esc(note)+'</p>').join('')+
       '<p style="margin:0;font-size:13px;color:#5a6275">'+esc(why)+' <a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a>.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
@@ -266,7 +266,7 @@ const PlanEmail=(()=>{
     return json(result);
   }
   function page(title,body,status=200){
-    return new Response('<!doctype html><html lang="en"><head>'+faviconLinks+'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>'+esc(title)+' — DegreeSteps</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/brand.css"><style>.alerts-page{max-width:560px;margin:0 auto;padding:56px 16px}.alerts-page button{font:inherit;padding:12px 20px;border-radius:10px;border:0;background:var(--tok-acc-btn,#C84A00);color:#fff;cursor:pointer;min-height:44px}.alerts-page p{line-height:1.55}</style></head><body><main class="alerts-page"><p><a href="/">DegreeSteps</a></p><h1>'+esc(title)+'</h1>'+body+'</main></body></html>',{status,headers:{...baseHeaders,'Content-Type':'text/html; charset=utf-8'}});
+    return new Response('<!doctype html><html lang="en"><head>'+faviconLinks+'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>'+esc(title)+' — DegreeSteps</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/brand.css"><style>.alerts-page{max-width:560px;margin:0 auto;padding:56px 16px}.alerts-page button{font:inherit;padding:12px 20px;border-radius:10px;border:0;background:var(--tok-acc-btn,#1D4ED8);color:#fff;cursor:pointer;min-height:44px}.alerts-page p{line-height:1.55}</style></head><body><main class="alerts-page"><p><a href="/">DegreeSteps</a></p><h1>'+esc(title)+'</h1>'+body+'</main></body></html>',{status,headers:{...baseHeaders,'Content-Type':'text/html; charset=utf-8'}});
   }
   const INCOMPLETE='<p>This link is not complete or has expired. Use the unsubscribe link from your most recent DegreeSteps email.</p>';
   async function unsubscribe(request,env,now){

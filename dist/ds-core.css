@@ -7,19 +7,19 @@
 :root {
   color-scheme:light;
   /* Color */
-  /* Cobalt carries data, links, active states and focus. Orange is reserved for primary CTAs.
-     Buttons: white labels (600) on --tok-acc-btn #c84a00 (4.73:1), hover #a83f00 (6.22:1), active #8f3500.
-     Accent-family text uses --tok-acc-text (5.05:1 on white). White text goes only on the button orange. */
-  --tok-acc:#c84a00; --tok-acc-hover:#a83f00; --tok-acc-btn:#c84a00; --tok-acc-btn-hover:#a83f00; --tok-acc-btn-active:#8f3500; --tok-acc-text:#b84f00; --tok-acc-2:#ffb27a; --tok-acc-soft:#fff0e3; --tok-on-acc:#ffffff;
-  --tok-cobalt:#1d4ed8; --tok-cobalt-hover:#1e40af; --tok-cobalt-soft:#e8eefc; --tok-cobalt-bright:#2563eb;
+  /* Cobalt is the single brand accent for CTAs, links, active states and focus.
+     Buttons: white labels on --tok-acc-btn #1d4ed8 (6.70:1), hover #2563eb (5.17:1), active #1e40af.
+     Accent-family text uses --tok-acc-text (6.70:1 on white). Emerald marks savings. */
+  --tok-acc:#1d4ed8; --tok-acc-hover:#2563eb; --tok-acc-btn:#1d4ed8; --tok-acc-btn-hover:#2563eb; --tok-acc-btn-active:#1e40af; --tok-acc-text:#1d4ed8; --tok-acc-2:#93c5fd; --tok-acc-soft:#e8eefc; --tok-on-acc:#ffffff;
+  --tok-cobalt:#1d4ed8; --tok-cobalt-hover:#2563eb; --tok-cobalt-soft:#e8eefc; --tok-cobalt-bright:#2563eb;
   --tok-ink:#0f172a; --tok-navy:#0b162c; --tok-navy-2:#0f1f3d; --tok-muted:#4e5e74; --tok-slate:#c9d3e6;
-  --tok-surface:#ffffff; --tok-canvas:#f4f7fb; --tok-nav:#ffffff; --tok-hero:#0b162c;
-  --tok-hero-deep:#071021; --tok-hero-mid:#0d1d3a; --tok-hero-spot:rgb(37 99 235 / 24%);
-  --tok-on-hero:#ffffff; --tok-on-hero-soft:rgb(255 255 255 / 84%); --tok-hero-line:rgb(255 255 255 / 9%);
-  --tok-hero-orange:#ffb27a;
-  --tok-border:#dce4f0; --tok-border-soft:#e8eef6; --tok-control-border:#7b899b;
+  --tok-surface:#ffffff; --tok-canvas:#f8fafc; --tok-nav:#ffffff; --tok-hero:#f8fafc;
+  --tok-hero-deep:#f8fafc; --tok-hero-mid:#ffffff; --tok-hero-spot:rgb(37 99 235 / 10%);
+  --tok-on-hero:#0f172a; --tok-on-hero-soft:#4e5e74; --tok-hero-line:#e2e8f0;
+  --tok-hero-orange:#1d4ed8;
+  --tok-border:#e2e8f0; --tok-border-soft:#e8eef6; --tok-control-border:#7b899b;
   /* Status: the bright hues are markers only; text uses the dark shade of each family. */
-  --tok-success:#22c55e; --tok-success-text:#166534; --tok-success-soft:#eaf8ef;
+  --tok-success:#059669; --tok-success-text:#047857; --tok-success-soft:#ecfdf5;
   --tok-pick:#f59e0b; --tok-pick-text:#92400e; --tok-pick-soft:#fff6e5;
   --tok-school:#5b6b83;
   --tok-error:#b42318; --tok-warning:#92400e;
@@ -39,9 +39,9 @@
   --tok-space-6:24px; --tok-space-8:32px; --tok-space-12:48px; --tok-space-16:64px;
   /* Shape */
   --tok-radius-sm:8px; --tok-radius-md:9px; --tok-radius-lg:12px; --tok-radius-xl:16px; --tok-radius-pill:999px;
-  --tok-shadow-panel:0 1px 1px rgb(7 16 33 / 6%), 0 10px 24px rgb(7 16 33 / 12%), 0 28px 56px rgb(7 16 33 / 16%);
-  --tok-shadow-card:0 1px 1px rgb(15 23 42 / 4%), 0 8px 20px rgb(15 23 42 / 7%), 0 18px 36px rgb(15 23 42 / 6%);
-  --tok-shadow-card-hover:0 2px 4px rgb(15 23 42 / 6%), 0 14px 28px rgb(15 23 42 / 10%), 0 24px 44px rgb(15 23 42 / 8%);
+  --tok-shadow-panel:0 1px 1px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 8%);
+  --tok-shadow-card:0 1px 1px rgb(15 23 42 / 4%), 0 8px 20px rgb(15 23 42 / 6%);
+  --tok-shadow-card-hover:0 2px 4px rgb(15 23 42 / 6%), 0 14px 28px rgb(15 23 42 / 8%);
   /* Interaction */
   --tok-target:44px;
   --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-cobalt);
@@ -59,7 +59,7 @@
   --ds-cobalt-hover:var(--tok-cobalt-hover,#1e40af);
   --ds-route-navy:var(--tok-hero,#0b162c); --ds-route-line:var(--tok-border,#dce4f0); --ds-route-muted:var(--tok-muted,#4e5e74); --ds-route-accent:var(--tok-cobalt,#1d4ed8);
   --ds-title-tracking:var(--tok-tracking-title,-.03em);
-  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f4f7fb); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#e8eefc);
+  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f8fafc); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#e8eefc);
   --ds-border:var(--tok-border,#dce4f0); --ds-control-border:var(--tok-control-border,#7b899b);
   --ds-success:var(--tok-success-text,#166534); --ds-warning:var(--tok-warning,#92400e); --ds-error:var(--tok-error,#b42318);
   --ds-font:var(--tok-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
@@ -76,11 +76,11 @@ body.dp-app-shell {
 }
 /* Accessible text wordmark, also used when no raster logo is present. */
 .ds-wordmark { display:inline-flex; align-items:baseline; gap:0; color:var(--ds-navy); font-family:var(--ds-font); font-size:27px; font-weight:750; letter-spacing:-1.2px; line-height:1.2; white-space:nowrap; text-decoration:none; }
-.ds-wordmark-steps { color:var(--tok-acc-text,#B84F00); }
+.ds-wordmark-steps { color:var(--tok-cobalt,#1d4ed8); }
 .ds-wordmark img { display:block; width:100%; height:auto; object-fit:contain; }
 .public-page .ds-wordmark { color:var(--ds-navy); }
 #degree-app-shell .dp-shell-brand.ds-wordmark { gap:0; color:var(--ds-navy); font-size:25px; }
-#degree-app-shell .dp-shell-brand.ds-wordmark .ds-wordmark-steps { color:var(--tok-acc-text,#B84F00); }
+#degree-app-shell .dp-shell-brand.ds-wordmark .ds-wordmark-steps { color:var(--tok-cobalt,#1d4ed8); }
 body.dp-app-shell :is(h1,h2,h3) { color:var(--ds-navy); }
 body.dp-app-shell :is(button,input,select,textarea) { font-family:var(--ds-font); }
 body.dp-app-shell :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]) { border-color:var(--ds-control-border); border-radius:var(--ds-radius-control); font-size:16px; }
@@ -203,29 +203,30 @@ body.ds-experience :where([role=alert]) { overflow-wrap:anywhere; }
   .ds-header-toggle span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .ds-header-toggle { padding:0 var(--tok-space-3); }
 }
-/* Hero pages: the public bar sits on the same midnight navy as the hero band. */
-body.ds-hero-navy .ds-header { background:var(--tok-hero-deep,#071021); border-bottom:1px solid var(--tok-hero-line,rgb(255 255 255 / 9%)); }
+/* One light app header on every page, including former navy-hero routes. */
+.ds-header { background:rgb(255 255 255 / 92%); backdrop-filter:saturate(1.2) blur(12px); }
+body.ds-hero-navy .ds-header { background:rgb(255 255 255 / 92%); border-bottom:1px solid var(--tok-border,#e2e8f0); }
 body.ds-hero-navy .ds-header .ds-header-brand,
-body.ds-hero-navy .ds-header .ds-wordmark { color:#fff; }
-body.ds-hero-navy .ds-header .ds-wordmark-steps { color:var(--tok-hero-orange,#ffb27a); }
-body.ds-hero-navy .ds-header .ds-header-link { color:var(--tok-on-hero-soft,rgb(255 255 255 / 84%)); }
-body.ds-hero-navy .ds-header .ds-header-link:hover { color:#fff; background:rgb(255 255 255 / 8%); }
-body.ds-hero-navy .ds-header .ds-header-link[aria-current="page"] { color:#fff; box-shadow:inset 0 -2px 0 #93c5fd; }
-body.ds-hero-navy .ds-header .ds-header-link--account { color:#fff; border-color:rgb(255 255 255 / 55%); background:rgb(255 255 255 / 6%); }
-body.ds-hero-navy .ds-header .ds-header-link--account:hover { color:#fff; background:rgb(255 255 255 / 12%); }
-body.ds-hero-navy .ds-header-toggle { border-color:rgb(255 255 255 / 55%); background:rgb(255 255 255 / 6%); color:#fff; }
-body.ds-hero-navy .ds-header :is(a,button):focus-visible { box-shadow:0 0 0 3px #071021, 0 0 0 6px #93c5fd; }
+body.ds-hero-navy .ds-header .ds-wordmark { color:var(--tok-navy,#0b162c); }
+body.ds-hero-navy .ds-header .ds-wordmark-steps { color:var(--tok-cobalt,#1d4ed8); }
+body.ds-hero-navy .ds-header .ds-header-link { color:var(--tok-muted,#4e5e74); }
+body.ds-hero-navy .ds-header .ds-header-link:hover { color:var(--tok-ink,#0f172a); background:var(--tok-canvas,#f8fafc); }
+body.ds-hero-navy .ds-header .ds-header-link[aria-current="page"] { color:var(--tok-ink,#0f172a); box-shadow:inset 0 -2px 0 var(--tok-cobalt,#1d4ed8); }
+body.ds-hero-navy .ds-header .ds-header-link--account { color:var(--tok-ink,#0f172a); border-color:var(--tok-control-border,#7b899b); background:transparent; }
+body.ds-hero-navy .ds-header .ds-header-link--account:hover { color:var(--tok-ink,#0f172a); background:var(--tok-canvas,#f8fafc); }
+body.ds-hero-navy .ds-header-toggle { border-color:var(--tok-control-border,#7b899b); background:var(--tok-surface,#fff); color:var(--tok-ink,#0f172a); }
+body.ds-hero-navy .ds-header :is(a,button):focus-visible { box-shadow:var(--tok-focus-ring); }
 @media (max-width:1100px) {
-  body.ds-hero-navy .ds-header .ds-header-nav { border-top-color:var(--tok-hero-line,rgb(255 255 255 / 9%)); }
-  body.ds-hero-navy .ds-header .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 #93c5fd; }
+  body.ds-hero-navy .ds-header .ds-header-nav { border-top-color:var(--tok-border-soft,#e8eef6); }
+  body.ds-hero-navy .ds-header .ds-header-link[aria-current="page"] { box-shadow:inset 3px 0 0 var(--tok-cobalt,#1d4ed8); }
 }
 @media print { .ds-header { display:none!important; } }
 
 /* ---------- Buttons ---------- */
 .ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--tok-space-2); min-height:var(--tok-target); padding:0 var(--tok-space-5); border:1.5px solid transparent; border-radius:var(--tok-radius-sm); font-family:var(--tok-font); font-size:var(--tok-text-body); font-weight:var(--tok-weight-bold); line-height:1.2; text-align:center; text-decoration:none; cursor:pointer; transition:background-color var(--tok-duration-fast), border-color var(--tok-duration-fast), color var(--tok-duration-fast); }
 .ds-btn:focus-visible { outline:none; box-shadow:var(--tok-focus-ring); }
-.ds-btn-primary { background:var(--tok-acc-btn,#C84A00); color:#fff; }
-.ds-btn-primary:hover { background:var(--tok-acc-btn-hover,#A83F00); color:#fff; }
+.ds-btn-primary { background:var(--tok-acc-btn,#1D4ED8); color:#fff; }
+.ds-btn-primary:hover { background:var(--tok-acc-btn-hover,#2563EB); color:#fff; }
 .ds-btn-secondary { border-color:var(--tok-border); background:var(--tok-surface); color:var(--tok-ink); }
 .ds-btn-secondary:hover { border-color:var(--tok-control-border); }
 .ds-btn-ghost { background:transparent; color:var(--tok-acc-text); padding-inline:var(--tok-space-3); }
@@ -236,7 +237,7 @@ body.ds-hero-navy .ds-header :is(a,button):focus-visible { box-shadow:0 0 0 3px 
 /* ---------- Chips ---------- */
 .ds-chip { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 var(--tok-space-3); border:1px solid var(--tok-border); border-radius:var(--tok-radius-pill); background:var(--tok-surface); color:var(--tok-ink); font-family:var(--tok-font); font-size:var(--tok-text-small); font-weight:var(--tok-weight-semibold); line-height:1.2; text-decoration:none; }
 .ds-chip--soft { border-color:transparent; background:var(--tok-cobalt-soft); color:var(--tok-acc-text); }
-.ds-chip--selected, .ds-chip[aria-pressed="true"] { border-color:var(--tok-acc-btn,#C84A00); background:var(--tok-acc-btn,#C84A00); color:#fff; }
+.ds-chip--selected, .ds-chip[aria-pressed="true"] { border-color:var(--tok-acc-btn,#1D4ED8); background:var(--tok-acc-btn,#1D4ED8); color:#fff; }
 button.ds-chip, a.ds-chip { cursor:pointer; min-height:var(--tok-target); }
 button.ds-chip:focus-visible, a.ds-chip:focus-visible { outline:none; box-shadow:var(--tok-focus-ring); }
 

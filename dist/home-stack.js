@@ -51,13 +51,13 @@
     if (track) track.setAttribute('aria-label', transferCount + ' transfer credits and ' + schoolCount + ' remaining toward ' + total);
     if (caption) caption.textContent = held > 0
       ? held + ' credits already held · ' + schoolCount + ' remaining toward 120'
-      : plan.outside + ' of ' + plan.total + ' ' + plan.unit + ' proposed outside';
-    if (outside) outside.textContent = held > 0 ? held + ' of 120 credits' : plan.outside + ' of ' + plan.total + ' ' + plan.unit;
-    if (university) university.textContent = (held > 0 ? schoolCount : plan.university) + ' ' + (held > 0 ? 'credits' : plan.unit);
+      : plan.outside + ' of ' + plan.total + ' credits you can take outside';
+    if (outside) outside.textContent = held > 0 ? held + ' of 120' : plan.outside + ' of ' + plan.total;
+    if (university) university.textContent = (held > 0 ? schoolCount : plan.university) + ' credits';
     if (estimate && Number.isFinite(plan.estimateMin)) estimate.textContent = money(plan.estimateMin) + '–' + money(plan.estimateMax);
     if (time) {
       if (plan.termsMin && plan.termsMax) time.textContent = plan.termsMin + '–' + plan.termsMax + ' six-month terms';
-      else if (plan.pace) time.textContent = plan.pace;
+      else if (plan.pace) time.textContent = String(plan.pace).replace(/YourPace sessions/gi,'self-paced terms').replace(/competency units/gi,'credits');
     }
     const maxCost = Math.max(plan.estimateMax || 0, plan.fullMax || 0, 1);
     if (costTransfer && Number.isFinite(plan.estimateMax)) costTransfer.style.width = Math.max(8, Math.round(plan.estimateMax / maxCost * 100)) + '%';

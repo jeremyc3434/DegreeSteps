@@ -5,7 +5,7 @@
   --ds-cobalt-hover:var(--tok-cobalt-hover,#1e40af);
   --ds-route-navy:var(--tok-hero,#0b162c); --ds-route-line:var(--tok-border,#dce4f0); --ds-route-muted:var(--tok-muted,#4e5e74); --ds-route-accent:var(--tok-cobalt,#1d4ed8);
   --ds-title-tracking:var(--tok-tracking-title,-.03em);
-  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f4f7fb); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#e8eefc);
+  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f8fafc); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#e8eefc);
   --ds-border:var(--tok-border,#dce4f0); --ds-control-border:var(--tok-control-border,#7b899b);
   --ds-success:var(--tok-success-text,#166534); --ds-warning:var(--tok-warning,#92400e); --ds-error:var(--tok-error,#b42318);
   --ds-font:var(--tok-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
@@ -22,11 +22,11 @@ body.dp-app-shell {
 }
 /* Accessible text wordmark, also used when no raster logo is present. */
 .ds-wordmark { display:inline-flex; align-items:baseline; gap:0; color:var(--ds-navy); font-family:var(--ds-font); font-size:27px; font-weight:750; letter-spacing:-1.2px; line-height:1.2; white-space:nowrap; text-decoration:none; }
-.ds-wordmark-steps { color:var(--tok-acc-text,#B84F00); }
+.ds-wordmark-steps { color:var(--tok-cobalt,#1d4ed8); }
 .ds-wordmark img { display:block; width:100%; height:auto; object-fit:contain; }
 .public-page .ds-wordmark { color:var(--ds-navy); }
 #degree-app-shell .dp-shell-brand.ds-wordmark { gap:0; color:var(--ds-navy); font-size:25px; }
-#degree-app-shell .dp-shell-brand.ds-wordmark .ds-wordmark-steps { color:var(--tok-acc-text,#B84F00); }
+#degree-app-shell .dp-shell-brand.ds-wordmark .ds-wordmark-steps { color:var(--tok-cobalt,#1d4ed8); }
 body.dp-app-shell :is(h1,h2,h3) { color:var(--ds-navy); }
 body.dp-app-shell :is(button,input,select,textarea) { font-family:var(--ds-font); }
 body.dp-app-shell :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]) { border-color:var(--ds-control-border); border-radius:var(--ds-radius-control); font-size:16px; }

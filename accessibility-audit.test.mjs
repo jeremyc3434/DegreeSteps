@@ -48,7 +48,7 @@ test('the school directory has a section heading and workspace skip links stay f
 
 test('course-category pills meet text contrast on their tint',()=>{
  const css=read('dist/public-design.css');
- assert.match(css,/--cat-courses-ink:#B84F00;/);
+ assert.match(css,/--cat-courses-ink:#1D4ED8;/);
  assert.match(read('dist/ds-tokens.css'),/--tok-cobalt:#1d4ed8/);
  assert.match(css,/\.source-group-count \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
  assert.match(css,/\.source-card > \.source-kind \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
@@ -72,7 +72,7 @@ test('navy page-intro cards and nested controls keep readable ink and cobalt col
 });
 
 test('muted text in expanded sections meets 4.5:1 (home route example, plan assessments, cost list, program coverage)',()=>{
- assert.match(read('dist/home-steps.css'),/body\.home-public \.home-route-example \{ --journey-muted:var\(--tok-slate,#c9d3e6\);/);
+ assert.match(read('dist/home-steps.css'),/body\.home-public \.home-route-example \{ --journey-muted:var\(--tok-muted,#4e5e74\);/);
  assert.match(read('dist/program-requirements.css'),/\.program-requirement-scope\{[^}]*color:#4e5e74\}/);
  assert.match(read('dist/course-assessment.css'),/\.course-assessment-reviewed\{[^}]*color:#4e5e74\}/);
  assert.match(read('dist/cost-comparison.css'),/\.cost-school-price del \{ color: #5f6b7a;/);

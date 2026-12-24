@@ -5,19 +5,19 @@
 :root {
   color-scheme:light;
   /* Color */
-  /* Cobalt carries data, links, active states and focus. Orange is reserved for primary CTAs.
-     Buttons: white labels (600) on --tok-acc-btn #c84a00 (4.73:1), hover #a83f00 (6.22:1), active #8f3500.
-     Accent-family text uses --tok-acc-text (5.05:1 on white). White text goes only on the button orange. */
-  --tok-acc:#c84a00; --tok-acc-hover:#a83f00; --tok-acc-btn:#c84a00; --tok-acc-btn-hover:#a83f00; --tok-acc-btn-active:#8f3500; --tok-acc-text:#b84f00; --tok-acc-2:#ffb27a; --tok-acc-soft:#fff0e3; --tok-on-acc:#ffffff;
-  --tok-cobalt:#1d4ed8; --tok-cobalt-hover:#1e40af; --tok-cobalt-soft:#e8eefc; --tok-cobalt-bright:#2563eb;
+  /* Cobalt is the single brand accent for CTAs, links, active states and focus.
+     Buttons: white labels on --tok-acc-btn #1d4ed8 (6.70:1), hover #2563eb (5.17:1), active #1e40af.
+     Accent-family text uses --tok-acc-text (6.70:1 on white). Emerald marks savings. */
+  --tok-acc:#1d4ed8; --tok-acc-hover:#2563eb; --tok-acc-btn:#1d4ed8; --tok-acc-btn-hover:#2563eb; --tok-acc-btn-active:#1e40af; --tok-acc-text:#1d4ed8; --tok-acc-2:#93c5fd; --tok-acc-soft:#e8eefc; --tok-on-acc:#ffffff;
+  --tok-cobalt:#1d4ed8; --tok-cobalt-hover:#2563eb; --tok-cobalt-soft:#e8eefc; --tok-cobalt-bright:#2563eb;
   --tok-ink:#0f172a; --tok-navy:#0b162c; --tok-navy-2:#0f1f3d; --tok-muted:#4e5e74; --tok-slate:#c9d3e6;
-  --tok-surface:#ffffff; --tok-canvas:#f4f7fb; --tok-nav:#ffffff; --tok-hero:#0b162c;
-  --tok-hero-deep:#071021; --tok-hero-mid:#0d1d3a; --tok-hero-spot:rgb(37 99 235 / 24%);
-  --tok-on-hero:#ffffff; --tok-on-hero-soft:rgb(255 255 255 / 84%); --tok-hero-line:rgb(255 255 255 / 9%);
-  --tok-hero-orange:#ffb27a;
-  --tok-border:#dce4f0; --tok-border-soft:#e8eef6; --tok-control-border:#7b899b;
+  --tok-surface:#ffffff; --tok-canvas:#f8fafc; --tok-nav:#ffffff; --tok-hero:#f8fafc;
+  --tok-hero-deep:#f8fafc; --tok-hero-mid:#ffffff; --tok-hero-spot:rgb(37 99 235 / 10%);
+  --tok-on-hero:#0f172a; --tok-on-hero-soft:#4e5e74; --tok-hero-line:#e2e8f0;
+  --tok-hero-orange:#1d4ed8;
+  --tok-border:#e2e8f0; --tok-border-soft:#e8eef6; --tok-control-border:#7b899b;
   /* Status: the bright hues are markers only; text uses the dark shade of each family. */
-  --tok-success:#22c55e; --tok-success-text:#166534; --tok-success-soft:#eaf8ef;
+  --tok-success:#059669; --tok-success-text:#047857; --tok-success-soft:#ecfdf5;
   --tok-pick:#f59e0b; --tok-pick-text:#92400e; --tok-pick-soft:#fff6e5;
   --tok-school:#5b6b83;
   --tok-error:#b42318; --tok-warning:#92400e;
@@ -37,9 +37,9 @@
   --tok-space-6:24px; --tok-space-8:32px; --tok-space-12:48px; --tok-space-16:64px;
   /* Shape */
   --tok-radius-sm:8px; --tok-radius-md:9px; --tok-radius-lg:12px; --tok-radius-xl:16px; --tok-radius-pill:999px;
-  --tok-shadow-panel:0 1px 1px rgb(7 16 33 / 6%), 0 10px 24px rgb(7 16 33 / 12%), 0 28px 56px rgb(7 16 33 / 16%);
-  --tok-shadow-card:0 1px 1px rgb(15 23 42 / 4%), 0 8px 20px rgb(15 23 42 / 7%), 0 18px 36px rgb(15 23 42 / 6%);
-  --tok-shadow-card-hover:0 2px 4px rgb(15 23 42 / 6%), 0 14px 28px rgb(15 23 42 / 10%), 0 24px 44px rgb(15 23 42 / 8%);
+  --tok-shadow-panel:0 1px 1px rgb(15 23 42 / 4%), 0 8px 24px rgb(15 23 42 / 8%);
+  --tok-shadow-card:0 1px 1px rgb(15 23 42 / 4%), 0 8px 20px rgb(15 23 42 / 6%);
+  --tok-shadow-card-hover:0 2px 4px rgb(15 23 42 / 6%), 0 14px 28px rgb(15 23 42 / 8%);
   /* Interaction */
   --tok-target:44px;
   --tok-focus-ring:0 0 0 3px #fff,0 0 0 6px var(--tok-cobalt);

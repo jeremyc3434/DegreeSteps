@@ -17,8 +17,8 @@ async function check(browser,width,scripts=true){
     page.setDefaultTimeout(15000);
     await page.goto(origin+'/');
     const hero=page.locator('#home-step-1');
-    const search=hero.getByRole('searchbox',{name:'Or search for a school or subject'});
-    const submit=hero.getByRole('button',{name:'Search'});
+    const search=page.getByRole('searchbox',{name:'School or subject'});
+    const submit=page.getByRole('button',{name:'Search'});
     const example=hero.locator('.home-featured-plan');
     const checkWidth=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal scrolling at '+width+'px');
     assert.equal(await page.locator('main h1').count(),1);
@@ -27,9 +27,9 @@ async function check(browser,width,scripts=true){
     assert.equal(await page.locator('a[href="/authors/carson-collins/"]').count()>0,true);
     assert.doesNotMatch(await page.content(),/Jeremy Collins|jeremy-collins/i);
     assert.match(await example.locator('h2').innerText(),/WGU Accounting/);
-    assert.equal(await hero.getByRole('link',{name:'Find my degree plan'}).getAttribute('href'),'/degree-plans/');
-    assert.equal(await hero.getByRole('link',{name:'Match credits I already have'}).getAttribute('href'),'/credit-matcher/');
-    for(const control of [hero.getByRole('link',{name:'Find my degree plan'}),hero.getByRole('link',{name:'Match credits I already have'})]){
+    assert.equal(await hero.getByRole('link',{name:'Find my plan in 60 seconds'}).getAttribute('href'),'/start.html?step=quiz');
+    assert.equal(await hero.getByRole('link',{name:'Already have college credits? Match them'}).getAttribute('href'),'/credit-matcher/');
+    for(const control of [hero.getByRole('link',{name:'Find my plan in 60 seconds'}),hero.getByRole('link',{name:'Already have college credits? Match them'})]){
       const box=await control.boundingBox();
       assert(box && box.height>=44,'Primary actions stay tappable at '+width+'px');
     }
@@ -94,7 +94,7 @@ async function returning(browser,width,hasPlan){
     await page.goto(origin+'/');
     const resume=page.locator('#home-resume'),link=resume.locator('[data-home-continue]');
     const toggle=resume.getByRole('button',{name:'Explore other degrees'});
-    const hero=page.locator('#home-step-1'),search=hero.getByRole('searchbox',{name:'Or search for a school or subject'});
+    const hero=page.locator('#home-step-1'),search=page.getByRole('searchbox',{name:'School or subject'});
     const checkLayout=async()=>{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       assert.doesNotMatch(await page.content(),/PRIVATE-/);
