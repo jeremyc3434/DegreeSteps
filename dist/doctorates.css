@@ -40,4 +40,6 @@
 /* One primary action (Compare doctorates) with the school's page as a secondary link. */
 .doctoral-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
 .doctoral-official{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;color:var(--tok-acc-text,#B84F00);text-underline-offset:3px}
+.doctoral-intro .doctoral-accreditation{color:#d7e2f5}
+.doctoral-intro .doctoral-accreditation a,.doctoral-intro .doctoral-official{color:#93c5fd}
 .breadcrumbs [aria-current="page"]{color:#4f6380}

@@ -61,6 +61,16 @@ test('step trail links are named by their own text, not an aria-label (axe label
  assert.match(js,/querySelector\('\.step-trail-pos'\)\.textContent = 'Section '/);
 });
 
+test('navy page-intro cards and nested controls keep readable ink and cobalt colors',()=>{
+ const css=read('dist/public-design.css'),benchmark=read('dist/transfer-benchmark.css');
+ assert.match(css,/body\.public-page \.page-intro \.benchmark-takeaways li \{[^}]*color:var\(--public-ink/);
+ assert.match(css,/body\.public-page \.page-intro \.benchmark-takeaways a:not\(\.site-button\) \{ color:var\(--tok-cobalt/);
+ assert.match(css,/body\.public-page \.page-intro \.transfer-hub-nav a:not\(\.site-button\) \{ color:var\(--public-ink/);
+ assert.match(css,/body\.public-page \.school-card-top \.ds-chip \{ color:var\(--tok-cobalt/);
+ assert.match(benchmark,/\.benchmark-takeaways li \{[^}]*color: var\(--public-ink/);
+ assert.match(benchmark,/\.benchmark-takeaways a \{ color: var\(--tok-cobalt/);
+});
+
 test('muted text in expanded sections meets 4.5:1 (home route example, plan assessments, cost list, program coverage)',()=>{
  assert.match(read('dist/home-steps.css'),/body\.home-public \.home-route-example \{ --journey-muted:var\(--tok-slate,#c9d3e6\);/);
  assert.match(read('dist/program-requirements.css'),/\.program-requirement-scope\{[^}]*color:#4e5e74\}/);
