@@ -7,6 +7,7 @@
   const title = hero?.querySelector('#home-title');
   const lede = hero?.querySelector('.home-journey-lede');
   const search = hero?.querySelector('.home-journey-start');
+  const later = typeof document.querySelector === 'function' ? document.querySelector('.home-search-later') : null;
   const input = typeof document.querySelector === 'function' ? document.querySelector('#home-search-q') : null;
   if (!title || !lede || !search) return;
 
@@ -53,6 +54,7 @@
   toggle.textContent = 'Explore other degrees';
   function expand(open) {
     search.hidden = !open;
+    if (later) later.hidden = !open;
     toggle.setAttribute('aria-expanded',String(open));
   }
   toggle.addEventListener('click', () => {
@@ -75,7 +77,7 @@
       if (!current) {
         resume.replaceChildren(link,toggle);
         // Never hide a search in progress when another tab creates a plan.
-        expand(search.contains(document.activeElement) || Boolean(input?.value));
+        expand(search.contains(document.activeElement) || later?.contains(document.activeElement) || Boolean(input?.value));
       }
       resume.hidden = false;
     } else {
@@ -83,6 +85,7 @@
       resume.hidden = true;
       resume.replaceChildren();
       search.hidden = false;
+      if (later) later.hidden = false;
       if (restoreFocus && input) input.focus();
     }
     current = next;

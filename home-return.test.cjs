@@ -21,14 +21,14 @@ function mount(initial,blocked=false) {
       focus(){document.activeElement=this;}
     };
   }
-  const title=element('Find your degree'),lede=element('Ordinary search'),input=element(),resume=element(),search=element();
+  const title=element('Find your degree'),lede=element('Ordinary search'),input=element(),resume=element(),search=element(),later=element();
   resume.hidden=true;
   const copy={'#home-title':title,'.home-journey-lede':lede,'.home-journey-start':search};
   resume.closest=selector=>selector==='.home-goal-copy'?{querySelector:name=>copy[name]}:null;
   search.querySelector=selector=>selector==='#home-search-q'?input:null;
-  search.replaceChildren(input);
+  later.replaceChildren(input);
   document.getElementById=id=>id==='home-resume'?resume:null;
-  document.querySelector=selector=>selector==='#home-search-q'?input:null;
+  document.querySelector=selector=>selector==='#home-search-q'?input:selector==='.home-search-later'?later:null;
   document.createElement=()=>element();
   let current=initial;
   const calls=[];
@@ -43,7 +43,7 @@ function mount(initial,blocked=false) {
   };
   window.fetch=()=>calls.push('network');
   vm.runInNewContext(source,{window,document,fetch:window.fetch});
-  return {document,window,title,lede,input,resume,search,calls,
+  return {document,window,title,lede,input,resume,search,later,calls,
     change(next,eventKey=key){current=next;window.events.storage({key:eventKey});},
     restore(next){current=next;window.events.pageshow({persisted:true});}
   };
@@ -59,6 +59,7 @@ test('new, invalid, sample and inaccessible drafts leave the normal homepage alo
     assert.equal(f.title.textContent,'Find your degree');
     assert.equal(f.lede.textContent,'Ordinary search');
     assert.equal(f.search.hidden,false);
+    assert.equal(f.later.hidden,false);
     assert.equal(f.resume.hidden,true);
     assert.equal(f.resume.children.length,0);
     assert.deepEqual(f.calls,[key]);
@@ -79,6 +80,7 @@ test('only static copy and fixed destinations reach the hero',()=>{
     const f=mount(state);
     assert.equal(f.resume.hidden,false);
     assert.equal(f.search.hidden,true);
+    assert.equal(f.later.hidden,true);
     const [link,toggle]=f.resume.children;
     assert.equal(link.href,url);
     assert.equal(link.textContent,label);
@@ -95,6 +97,7 @@ test('the disclosure keeps the original search input, text and keyboard focus',(
   toggle.events.click();
   assert.equal(toggle.attributes['aria-expanded'],'true');
   assert.equal(f.search.hidden,false);
+  assert.equal(f.later.hidden,false);
   assert.equal(f.document.activeElement,f.input);
   f.input.value='business';
   f.restore(plan);
@@ -102,8 +105,9 @@ test('the disclosure keeps the original search input, text and keyboard focus',(
   toggle.focus();
   toggle.events.click();
   assert.equal(f.search.hidden,true);
+  assert.equal(f.later.hidden,true);
   toggle.events.click();
-  assert.equal(f.search.children[0],f.input);
+  assert.equal(f.later.children[0],f.input);
   assert.equal(f.input.value,'business');
 });
 
@@ -114,6 +118,7 @@ test('storage events and browser back keep relevant actions without interrupting
   f.input.focus();
   f.change(courses);
   assert.equal(f.search.hidden,false);
+  assert.equal(f.later.hidden,false);
   assert.equal(f.document.activeElement,f.input);
   const link=f.resume.children[0];
   f.restore(plan);
@@ -123,6 +128,7 @@ test('storage events and browser back keep relevant actions without interrupting
   assert.equal(f.resume.hidden,true);
   assert.equal(f.title.textContent,'Find your degree');
   assert.equal(f.search.hidden,false);
+  assert.equal(f.later.hidden,false);
   assert.equal(f.document.activeElement,f.input);
   assert.deepEqual(f.calls,[key,key,key,key]);
 });
