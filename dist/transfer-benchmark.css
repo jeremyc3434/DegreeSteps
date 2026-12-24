@@ -1,6 +1,8 @@
 .benchmark-page { overflow-x: clip; }
 .benchmark-takeaways { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.benchmark-takeaways li { padding: 10px 12px; border: 1px solid var(--public-line, #d9e1ea); border-radius: 8px; background: #fff; }
+.benchmark-takeaways li { padding: 10px 12px; border: 1px solid var(--public-line, #d9e1ea); border-radius: 8px; background: #fff; color: var(--public-ink, #0f172a); }
+.benchmark-takeaways strong { color: var(--public-ink, #0f172a); }
+.benchmark-takeaways a { color: var(--tok-cobalt, #1d4ed8); font-weight: 650; }
 .benchmark-table-wrap { margin: 12px 0 24px; max-width: 100%; }
 .benchmark-table { width: 100%; border-collapse: collapse; background: #fff; }
 .benchmark-table caption { text-align: left; font-weight: 600; margin: 0 0 10px; }

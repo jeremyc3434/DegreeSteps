@@ -377,7 +377,7 @@ body.public-page .resource-feature-copy .site-button { margin-top:10px; }
 body.public-page .resource-feature-section { padding-bottom:0; }
 body.public-page .reading-path { margin:8px 0 10px; padding:52px 0 56px; background:var(--public-route); color:var(--public-ink); }
 body.public-page .reading-path-head { max-width:640px; }
-body.public-page .reading-path .ds-step-kicker { color:var(--tok-acc-text,#B84F00); }
+body.public-page .reading-path .ds-step-kicker { color:var(--tok-cobalt,#1d4ed8); }
 body.public-page .reading-path-head h2 { margin:0 0 10px; color:var(--public-ink); font-size:2rem; line-height:1.2; font-weight:600; letter-spacing:-.03em; }
 body.public-page .reading-path-head > p:last-child { margin:0; color:var(--public-muted); }
 body.public-page .reading-path-steps { position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; margin:34px 0 0; padding:0; list-style:none; }
@@ -454,7 +454,7 @@ body.public-page .school-card:hover { border-color:#FFB27A; box-shadow:0 10px 24
 body.public-page .school-grid { gap:16px; }
 body.public-page .school-card-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
 body.public-page .school-card-top > span:not(.ds-school-mark) { flex:1; color:var(--public-muted); font-size:.875rem; }
-body.public-page .school-card-top .ds-chip { color:var(--tok-acc-text,#B84F00); font-weight:600; }
+body.public-page .school-card-top .ds-chip { color:var(--tok-cobalt,#1d4ed8); font-weight:600; }
 body.public-page .school-card .text-link { margin-top:auto; min-height:44px; display:inline-flex; align-items:center; align-self:flex-start; }
 body.public-page .story-rail > section { position:relative; padding-left:30px; border-left:1px solid var(--ds-rail-line); }
 body.public-page .story-rail > section::before { content:""; position:absolute; left:-2px; top:4px; height:32px; border-left:3px solid var(--public-cobalt); }
@@ -766,4 +766,49 @@ body[data-growth-context="transfer"] .transfer-hub-table td, body[data-growth-co
   body[data-growth-context="transfer"] .transfer-summary-table tr { grid-template-columns:minmax(0,1fr); }
   body[data-growth-context="transfer"] .transfer-summary-table td { grid-column:1; display:block; }
   body[data-growth-context="transfer"] .transfer-summary-table td::before { content:attr(data-label); display:block; margin-bottom:2px; font:600 11px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--rise-muted); }
+}
+
+/* Navy page-intro: keep copy and links readable on the dark band, and restore
+   ink/cobalt contrast on nested light cards, chips, and controls. */
+body.public-page .page-intro { color:#fff; }
+body.public-page .page-intro :is(h1,h2,h3) { color:#fff; }
+body.public-page .page-intro :is(.page-lede,.intro-note,.page-context,.ds-step-kicker,.transfer-schools,.transfer-byline,.transfer-source-date,.transfer-facts,.search-count,.doctoral-accreditation) { color:#d7e2f5; }
+body.public-page .page-intro .hs-actions>span,
+body.public-page .page-intro [data-hs-progress-storage] { color:#d7e2f5; }
+body.public-page .page-intro a:not(.site-button) { color:#93c5fd; }
+body.public-page .page-intro .resource-search>span { color:#d7e2f5; }
+body.public-page .page-intro .plan-hub-stats,
+body.public-page .page-intro .plan-hub-stats strong { color:#fff; }
+body.public-page .page-intro .transfer-my-course [data-my-course-default]>span { color:#d7e2f5; }
+body.public-page[data-growth-context="transfer"] .page-intro h1,
+body.public-page[data-growth-context="transfer"] .page-intro .page-lede { color:#fff; }
+body.public-page[data-growth-context="transfer"] .page-intro .page-lede { color:#d7e2f5; }
+body.public-page[data-growth-context="transfer"] .page-intro .ds-step-kicker { color:#d7e2f5; }
+body.public-page .page-intro :is(.benchmark-takeaways li,.plan-hub-key,.hs-state-finder,.transfer-stats,.source-jump) { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .benchmark-takeaways li { background:#fff; border-color:rgb(255 255 255 / 18%); color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .benchmark-takeaways :is(strong,li) { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .benchmark-takeaways a:not(.site-button) { color:var(--tok-cobalt,#1d4ed8); font-weight:650; }
+body.public-page .page-intro .plan-hub-key,
+body.public-page .page-intro .plan-hub-key :is(p,dt,dd,strong,h2,h3) { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .plan-hub-key-label,
+body.public-page .page-intro .plan-hub-key-note,
+body.public-page .page-intro .plan-hub-key-example { color:var(--public-muted,#4e5e74); }
+body.public-page .page-intro .hs-state-finder,
+body.public-page .page-intro .hs-state-finder :is(label,p,select,h2,h3) { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .hs-state-finder #hs-state-storage,
+body.public-page .page-intro .hs-state-finder .hs-nationwide { color:var(--public-muted,#4e5e74); }
+body.public-page .page-intro .hs-state-finder a:not(.site-button) { color:var(--tok-cobalt,#1d4ed8); }
+body.public-page .page-intro .transfer-stats,
+body.public-page .page-intro .transfer-stats strong { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .transfer-stats span { color:var(--public-muted,#4e5e74); }
+body.public-page .page-intro .transfer-hub-nav a:not(.site-button) { color:var(--public-ink,#0f172a); background:#fff; }
+body.public-page .page-intro .source-jump { background:#fff; color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .source-jump .source-jump-label { color:var(--public-muted,#4e5e74); }
+body.public-page .page-intro .source-jump a:not(.site-button) { color:var(--public-ink,#0f172a); }
+body.public-page .page-intro .hs-hub-goal-control h2 { color:#fff; }
+body.public-page .page-intro .hs-hub-goals :is(button,a) { color:var(--tok-navy,#0b162c); }
+body.public-page .page-intro .hs-hub-goals button[aria-pressed="true"] { color:#fff; }
+@media (max-width:1100px) {
+  body.public-page .page-intro .source-jump { padding:0; border:0; background:transparent; }
+  body.public-page .page-intro .source-jump .source-jump-label { color:#d7e2f5; }
 }

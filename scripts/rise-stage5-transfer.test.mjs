@@ -48,7 +48,7 @@ test('directory copy leads with the action and keeps real counts',()=>{
 });
 
 test('Rise styles are scoped to the transfer pages and keep the orange primary',async()=>{
-  const css=await readFile(new URL('../dist/public-design.css',import.meta.url),'utf8'),rise=css.slice(css.indexOf('/* ===== Rise stage 5: transfer guide pages ===== */'));
+  const css=await readFile(new URL('../dist/public-design.css',import.meta.url),'utf8'),riseStart=css.indexOf('/* ===== Rise stage 5: transfer guide pages ===== */'),contrastStart=css.indexOf('/* Navy page-intro:'),rise=css.slice(riseStart,contrastStart>riseStart?contrastStart:undefined);
   assert.ok(rise.length>200);
   for(const rule of rise.replace(/\/\*[\s\S]*?\*\//g,'').match(/^[^@\s}][^{]*\{/gm))assert.match(rule,/data-growth-context="transfer"/,rule);
   assert.match(rise,/\.transfer-my-course \.site-button, body\[data-growth-context="transfer"\] \.final-cta \.site-button \{[^}]*background:var\(--tok-acc-btn,#C84A00\); color:#fff; font-weight:600;/);
