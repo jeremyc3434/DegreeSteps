@@ -14,6 +14,15 @@ const LABELS = {'public': 'Public', 'private-nonprofit': 'Private nonprofit', 'p
 const errors = [], failures = [], results = [];
 
 async function ready(page) { await page.locator('[data-rankings-ready="true"]').waitFor(); }
+async function revealSchool(page, item) {
+  const selector = `[data-school-id="${item.id}"]`;
+  if (await page.locator(selector).count()) return page.locator(selector);
+  const query = item.displayName || item.name;
+  await page.locator('#rankings-query').fill(query);
+  await page.waitForFunction(value => (new URL(location.href).searchParams.get('q') || '') === value, query);
+  await page.locator(selector).waitFor();
+  return page.locator(selector);
+}
 async function fits(page, label) {
   const size = await page.evaluate(() => ({width: innerWidth, document: document.documentElement.scrollWidth}));
   assert(size.document <= size.width + 1, `${label} fits its viewport: ${JSON.stringify(size)}`);
@@ -59,6 +68,7 @@ async function journeys(browser, device, viewport, data) {
     // Legal and regulatory record: collapsed inside each school’s notes.
     await page.goto(ORIGIN + '/rankings/');
     await ready(page);
+    assert.equal(await page.locator('#rankings-sort').inputValue(), 'plans', 'The default sort lists schools with DegreeSteps plans first');
     const legalRows = await page.locator('#rankings-results [data-school-id]').evaluateAll(nodes => nodes.map(node => { const details = node.querySelector('details.reputation-legal'); return {id: node.dataset.schoolId, state: details?.dataset.legalState || null, open: !!details?.open, label: details?.querySelector('.reputation-legal-count')?.textContent.trim() || ''}; }));
     for (const row of legalRows) {
       const entry = Rep.find(reputation, [row.id]);
@@ -67,12 +77,9 @@ async function journeys(browser, device, viewport, data) {
       assert.equal(row.open, false, `${row.id} record starts collapsed`);
       assert.equal(row.label, Rep.legalLabel(entry));
     }
-    const withRecord = expected.find(item => Rep.find(reputation, [item.id]).legal.entries.length);
-    if (!(await page.locator(`[data-school-id="${withRecord.id}"]`).count())) {
-      await page.locator('#rankings-query').fill(withRecord.displayName || withRecord.name);
-      await ready(page);
-    }
-    const card = page.locator(`[data-school-id="${withRecord.id}"]`);
+    const phoenix = expected.find(item => item.id === 'university-of-phoenix');
+    const withRecord = phoenix && Rep.find(reputation, [phoenix.id]).legal.entries.length ? phoenix : expected.find(item => Rep.find(reputation, [item.id]).legal.entries.length);
+    const card = await revealSchool(page, withRecord);
     await card.locator('details.rankings-row-details > summary').click();
     const summary = card.locator('details.reputation-legal > summary');
     await summary.focus();
@@ -90,11 +97,7 @@ async function journeys(browser, device, viewport, data) {
 
     const themed = expected.find(item => Rep.find(reputation, [item.id]).sentiment && Rep.find(reputation, [item.id]).sentiment.state === 'themes');
     if (themed) {
-      if (!(await page.locator(`[data-school-id="${themed.id}"]`).count())) {
-        await page.locator('#rankings-query').fill(themed.displayName || themed.name);
-        await ready(page);
-      }
-      const themedCard = page.locator(`[data-school-id="${themed.id}"]`);
+      const themedCard = await revealSchool(page, themed);
       if (!(await themedCard.locator('details.rankings-row-details').evaluate(node => node.open))) await themedCard.locator('details.rankings-row-details > summary').click();
       const sentiment = themedCard.locator('details.reputation-sentiment');
       await sentiment.locator('summary').click();

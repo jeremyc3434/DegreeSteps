@@ -212,7 +212,9 @@ async function national(page, device, data, byId) {
   assert.equal(await page.locator('h1').innerText(), 'Compare transfer-friendly online colleges');
   assert.equal(await cards(page).count(), 40, 'The comparison table starts with a compact first page.');
   const main = normal(await page.locator('main').innerText());
-  assert.match(main, /Compare transfer limits, published tuition, study format, and free DegreeSteps plans/);
+  assert.match(main, /Compare top transfer-friendly schools by transfer limits, published tuition, study format, and free DegreeSteps plans/);
+  assert.match(main, /Schools with published plans appear first/);
+  assert.equal(await page.locator('#rankings-sort').inputValue(), 'plans', 'The default sort lists schools with DegreeSteps plans first.');
   assert.doesNotMatch(main, /Opportunity, with the evidence in view/);
   assert.doesNotMatch(main, /\b[1-5](?:\.\d)?\s*(?:stars|out of 5)\b/i, 'Planning assessments do not impersonate student star reviews.');
   for (const id of await ids(page)) assert(byId.has(id), 'Every visible result is an actual national school.');

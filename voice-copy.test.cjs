@@ -46,7 +46,8 @@ test('the rankings page leads with the student’s search phrase and a short why
   assert.equal(title,'Compare transfer-friendly online colleges | DegreeSteps');assert(title.length<=60);
   assert.match(html,/<h1>Compare transfer-friendly online colleges<\/h1>/);
   assert(attr(html,/<meta name="description" content="([^"]*)"/).length<=155);
-  assert.match(html,/Compare transfer limits, published tuition, study format, and free DegreeSteps plans/);
+  assert.match(html,/Compare top transfer-friendly schools by transfer limits, published tuition, study format, and free DegreeSteps plans/);
+  assert.match(attr(html,/<meta name="description" content="([^"]*)"/),/Compare transfer limits, published tuition, study format, and free DegreeSteps plans/);
   assert.doesNotMatch(html,/Opportunity, with the evidence in view/);
 });
 test('the voice guide keeps the audit rules and the journey steps',()=>{
