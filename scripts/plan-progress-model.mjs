@@ -1,16 +1,20 @@
 /** Compact public-plan progress payload and the matching course checkbox. */
+import {createRequire} from 'node:module';
+const FirstCourse=createRequire(import.meta.url)('../dist/plan-first-course.js');
 const list=value=>Array.isArray(value)?value:[];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
 
 function collectCourses(plan){
  const courses=[],seen=new Set();
+ const rows=new Map(list(plan.plan?.rows).map((row,index)=>[row.requirementId,{row,index}]));
  const walk=section=>{
   for(const entry of list(section.entries)){
    const ids=list(entry.requirementIds).filter(Boolean);
    if(!ids.length||ids.some(id=>seen.has(id)))continue;
    ids.forEach(id=>seen.add(id));
    const outside=entry.provider&&entry.provider!=='University';
+   const saved=rows.get(ids[0]);
    courses.push({
     ids,credits:finite(entry.credits)?entry.credits:0,
     sourceCredits:finite(entry.sourceCredits)?entry.sourceCredits:null,
@@ -18,13 +22,25 @@ function collectCourses(plan){
     provider:outside?entry.provider:'University',
     code:String(entry.code||''),
     title:String(entry.title||entry.requirements?.[0]?.title||'this course'),
-    outside:Boolean(outside)
+    outside:Boolean(outside),
+    evidence:saved?.row?.option?.evidence||entry.evidence||'',
+    preapprovalRequired:saved?.row?.option?.preapprovalRequired===true,
+    selectionRequired:saved?.row?.selectionRequired===true||saved?.row?.option?.selectionRequired===true,
+    order:Number.isInteger(saved?.index)?saved.index:courses.length
    });
   }
   for(const child of list(section.children))walk(child);
  };
  for(const section of list(plan.view?.sections))walk(section);
+ courses.sort((a,b)=>a.order-b.order);
  return courses;
+}
+
+export function firstPlanCourse(plan){
+ const fromRows=FirstCourse.firstFromRows(plan.plan?.rows);
+ if(fromRows)return{requirementId:fromRows.requirementId,title:fromRows.option?.title||fromRows.title||'this course',provider:fromRows.option?.provider||'University',code:fromRows.option?.code||'',outside:fromRows.option?.provider!=='University'};
+ const course=FirstCourse.firstFromCourses(collectCourses(plan));
+ return course?{requirementId:course.ids[0],title:course.title,provider:course.provider,code:course.code,outside:course.outside}:null;
 }
 
 function cutoffFor(plan){
@@ -95,7 +111,7 @@ export function planProgressMarkup(model,estimate=null){
  if(!model?.slug)return '';
  const payload=JSON.stringify(model).replace(/</g,'\\u003c');
  const unit=esc(model.unit||'credits');
- const first=model.courses.find(course=>course.outside)||model.courses[0];
+ const first=FirstCourse.firstFromCourses(model.courses);
  const cost=estimate?.available?((estimate.status==='partial-range'?'Known remaining ':'Remaining ')+range(estimate.costs.knownRange,money)):'Remaining cost estimate unavailable';
  const time=estimate?.available?(estimate.timing.totalMonths?'About '+range(estimate.timing.totalMonths,number)+' months left':'About '+range(estimate.timing.outsideMonths,number)+' months outside + '+range(estimate.timing.universityTerms,number)+' '+(estimate.timing.termLabel||'terms')+' left'):'Remaining time estimate unavailable';
  return '<section class="site-container plan-progress" data-plan-progress aria-labelledby="plan-progress-title">'+

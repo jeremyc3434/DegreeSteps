@@ -160,7 +160,8 @@
 
  function nextAction(model,nextOutside,nextUniversity,remainingOutsideCount){
   if(nextOutside.length){
-   const course=nextOutside[0];
+   const documented=nextOutside.find(course=>course.evidence==='published'&&!course.preapprovalRequired&&!course.selectionRequired);
+   const course=documented||nextOutside[0];
    return{id:'outside',label:'Start '+course.title,detail:course.provider+(course.code?' · '+course.code:''),href:'#course-'+encodeURIComponent(course.ids[0])};
   }
   if(remainingOutsideCount===0&&nextUniversity.length){
@@ -232,6 +233,9 @@
  function mount(root){
   const doc=root.document,panel=doc.querySelector('[data-plan-progress]'),payload=doc.getElementById('plan-progress-data');
   if(!panel||!payload)return;
+  const openCourseHash=()=>{const id=decodeURIComponent((root.location.hash||'').slice(1));if(!id)return;const target=doc.getElementById(id);if(!target)return;for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;};
+  openCourseHash();
+  root.addEventListener('hashchange',openCourseHash);
   let model;try{model=JSON.parse(payload.textContent);}catch{return;}
   if(!model?.slug||!Array.isArray(model.courses))return;
   const store=(()=>{try{return root.localStorage;}catch{return null;}})();

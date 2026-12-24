@@ -54,6 +54,19 @@ test('checking a course lowers remaining credits, cost and time using the same e
  assert.match(next.next.label,/^Start /);
 });
 
+test('UMPI leadership Step 1 matches the workspace documented first course',async()=>{
+ const {firstPlanCourse}=await import('./plan-progress-model.mjs');
+ const plan=plans.find(item=>item.slug==='umpi-ba-business-leadership');
+ const start=firstPlanCourse(plan);
+ assert.equal(start.title,'English Composition I');
+ const html=renderPublicPlan(plan,plans);
+ assert.match(html,/data-plan-start-course="English Composition I"/);
+ assert.match(html,/Step 1: Do this today/);
+ assert.match(html,/Start English Composition I/);
+ assert.doesNotMatch(html,/Start Financial Accounting/);
+ assert.match(html,/Catalog &amp; verification details/);
+});
+
 test('public plan pages render the tracker, checkboxes and compact saved-progress details',()=>{
  const plan=plans.find(item=>item.slug==='wgu-business-management');
  const html=renderPublicPlan(plan,plans);
