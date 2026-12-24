@@ -1,5 +1,6 @@
 /** Public Transfer Credit Benchmark page. Figures come from published plans and transfer maps. */
 import {BENCHMARK_PATH,BENCHMARK_DATA_PATH} from './citation-assets.mjs';
+import {compareViewsNav} from './compare-views.mjs';
 
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -51,7 +52,7 @@ export function renderTransferCreditBenchmark(benchmark){
       +'<td data-label="Outside credit in plans">'+esc(outsideLabel(school))+'</td>'
       +'<td data-label="Residency minimum">'+esc(school.residencyLabel)+'</td>'
       +'<td data-label="Verified providers">'+esc(providerLabel(school))+'</td>'
-      +'<td data-label="Plans"><a href="'+esc(school.plans[0]?.path||school.plansPath)+'">Open a plan</a></td>'
+      +'<td data-label="Open a plan"><a href="'+esc(school.plans[0]?.path||school.plansPath)+'">Open a plan</a></td>'
       +'</tr>'
       +'<tr class="benchmark-plan-row"><td colspan="6"><details><summary>'+esc(school.shortName)+' published plans ('+school.publishedPlanCount+')</summary><ul>'+plans+'</ul>'
       +(school.school==='Western Governors University'?'<p>'+esc(WGU_TRANSFER_CAVEAT)+'</p>':'')
@@ -63,7 +64,8 @@ export function renderTransferCreditBenchmark(benchmark){
     +'<section class="site-container page-intro">'
     +'<p class="page-context">Transfer Credit Benchmark</p>'
     +'<h1>Compare transfer-credit plans at '+benchmark.schoolCount+' schools</h1>'
-    +'<p class="page-lede">See how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
+    +'<p class="page-lede">This is the full 13-school data table: how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
+    +compareViewsNav('benchmark')
     +'<ul class="benchmark-takeaways">'
     +'<li><strong>'+benchmark.publishedPlanCount+'</strong> published plans across <strong>'+benchmark.schoolCount+'</strong> schools.</li>'
     +(top?'<li>The highest outside-credit share in a published plan is <strong>'+top.plan.outside+' of '+top.plan.total+' '+esc(top.plan.unit)+'</strong> in <a href="'+esc(top.plan.path)+'">'+esc(top.school.shortName+' '+top.plan.title)+'</a>.</li>':'')
@@ -75,7 +77,7 @@ export function renderTransferCreditBenchmark(benchmark){
     +'<h2 id="benchmark-table-title">School comparison</h2>'
     +'<div class="benchmark-table-wrap" role="region" tabindex="0" aria-label="Transfer credit comparison by school">'
     +'<table class="benchmark-table"><caption>Published DegreeSteps plans, outside-credit ranges, residency minimums, and verified providers</caption>'
-    +'<thead><tr><th scope="col">School</th><th scope="col">Published plans</th><th scope="col">Outside credit in plans</th><th scope="col">Residency minimum</th><th scope="col">Verified providers</th><th scope="col">Plans</th></tr></thead>'
+    +'<thead><tr><th scope="col">School</th><th scope="col">Published plans</th><th scope="col">Outside credit in plans</th><th scope="col">Residency minimum</th><th scope="col">Verified providers</th><th scope="col">Open a plan</th></tr></thead>'
     +'<tbody>'+rows+'</tbody></table></div>'
     +'</section>'
     +'<section class="site-container benchmark-notes">'

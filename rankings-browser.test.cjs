@@ -147,7 +147,7 @@ async function reset(page) {
   await search(page, '');
   for (const [selector, value] of [
     ['#rankings-modality', 'any'], ['#rankings-transfer', 'any'],
-    ['#rankings-plans', 'any'], ['#rankings-sort', 'transfer']
+    ['#rankings-plans', 'any'], ['#rankings-sort', 'plans']
   ]) {
     if (await page.locator(selector).count()) await select(page, selector, value);
   }
@@ -333,7 +333,9 @@ async function orderAndEvidenceFilters(page, device, data, byId) {
   while (await page.locator('[data-rankings-more]').isVisible()) await page.locator('[data-rankings-more]').click();
   const credits = await cards(page).evaluateAll(nodes => nodes.map(node => node.querySelector('[data-transfer-credits]').dataset.transferCredits === '' ? -1 : Number(node.querySelector('[data-transfer-credits]').dataset.transferCredits)));
   for (let index = 1; index < credits.length; index++) assert(credits[index - 1] >= credits[index], 'Transfer-credit sort is high to low, with unknown limits last.');
-  assert.deepEqual(await ids(page), initial, 'Returning to transfer-credit sort restores the same stable school order.');
+  await select(page, '#rankings-sort', 'plans');
+  while (await page.locator('[data-rankings-more]').isVisible()) await page.locator('[data-rankings-more]').click();
+  assert.deepEqual(await ids(page), initial, 'Returning to the default plans-first sort restores the same stable school order.');
   mark(device, 'name, plan, tuition and transfer-credit sorts use real structured values');
 }
 

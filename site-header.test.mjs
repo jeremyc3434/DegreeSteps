@@ -17,7 +17,7 @@ const PUBLIC=['degrees','matcher','clep','schools','plan','account'];
 test('the shared header names the five public student links and keeps workspace destinations',()=>{
  const pub=Header.html({surface:'public',current:'degrees'}),app=Header.html({surface:'app',current:'plan'});
  assert.deepEqual(destinations(pub),PUBLIC);assert.deepEqual(destinations(app),FIVE);
- for(const [label,href] of [['Degree plans','/degree-plans/'],['Match my credits','/credit-matcher/'],['CLEP prep','/membership/'],['Schools','/schools/'],['My plan','/plan.html'],['Sign in','/account.html']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
+ for(const [label,href] of [['Degree plans','/degree-plans/'],['Match my credits','/credit-matcher/'],['Exam prep','/membership/'],['Schools','/schools/'],['My plan','/plan.html'],['Sign in','/account.html']])assert(pub.includes('href="'+href.replace('&','&amp;')+'"')&&pub.includes('>'+label+'<'),label);
  assert(app.includes('href="/programs.html"'),'Degrees opens the degree finder inside the workspace');
  assert.match(pub,/href="\/degree-plans\/"[^>]*aria-current="page"/);assert.match(app,/data-shell-nav="plan"[^>]*aria-current="page"/);
  assert.match(pub,/data-fallback-href="\/start.html"/,'My plan falls back to Build my plan when no plan exists');

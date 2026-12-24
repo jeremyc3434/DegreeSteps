@@ -68,6 +68,10 @@ async function journeys(browser, device, viewport, data) {
       assert.equal(row.label, Rep.legalLabel(entry));
     }
     const withRecord = expected.find(item => Rep.find(reputation, [item.id]).legal.entries.length);
+    if (!(await page.locator(`[data-school-id="${withRecord.id}"]`).count())) {
+      await page.locator('#rankings-query').fill(withRecord.displayName || withRecord.name);
+      await ready(page);
+    }
     const card = page.locator(`[data-school-id="${withRecord.id}"]`);
     await card.locator('details.rankings-row-details > summary').click();
     const summary = card.locator('details.reputation-legal > summary');
@@ -86,6 +90,10 @@ async function journeys(browser, device, viewport, data) {
 
     const themed = expected.find(item => Rep.find(reputation, [item.id]).sentiment && Rep.find(reputation, [item.id]).sentiment.state === 'themes');
     if (themed) {
+      if (!(await page.locator(`[data-school-id="${themed.id}"]`).count())) {
+        await page.locator('#rankings-query').fill(themed.displayName || themed.name);
+        await ready(page);
+      }
       const themedCard = page.locator(`[data-school-id="${themed.id}"]`);
       if (!(await themedCard.locator('details.rankings-row-details').evaluate(node => node.open))) await themedCard.locator('details.rankings-row-details > summary').click();
       const sentiment = themedCard.locator('details.reputation-sentiment');

@@ -40,7 +40,8 @@ test('career guides fold their complete source lists',()=>{
 });
 
 test('the school directory has a section heading and workspace skip links stay first',()=>{
- assert.match(read('dist/schools/index.html'),/<h1>[^<]*<\/h1>.*?<h2 id="school-grid-title" class="ds-visually-hidden">All schools<\/h2><article class="school-card">/s);
+ assert.match(read('dist/schools/index.html'),/<h1>[^<]*<\/h1>.*?<h2 id="featured-schools-title">Schools with published degree plans<\/h2>.*?<article class="school-card/s);
+ assert.match(read('dist/schools/index.html'),/<h2 id="school-grid-title" class="ds-visually-hidden">All schools<\/h2>/);
  const shell=read('dist/app-shell.js');
  for(const skip of ['start-skip','pf-skip','starter-review-skip'])assert(new RegExp('\\.'+skip+'[,)]').test(shell),skip);
  assert.match(read('dist/start.html'),/<body[^>]*>\s*<a class="start-skip" href="#start-app">/);

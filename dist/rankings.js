@@ -269,7 +269,7 @@
       if (field('modality').value && field('modality').value !== 'any') params.set('modality', field('modality').value);
       if (field('transfer').value && field('transfer').value !== 'any') params.set('transfer', field('transfer').value);
       if (field('plans').value && field('plans').value !== 'any') params.set('plans', field('plans').value);
-      if (field('sort').value && field('sort').value !== 'transfer') params.set('sort', field('sort').value);
+      if (field('sort').value && field('sort').value !== 'plans') params.set('sort', field('sort').value);
       var query = params.toString();
       history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
     }
@@ -280,12 +280,12 @@
       if (modality === 'self-paced') items = items.filter(function (item) { return ((item.relevance || {}).reasons || []).some(function (reason) { return reason.kind === 'accelerated-format'; }); });
       if (field('transfer').value === 'published') items = items.filter(function (item) { return transferEvidence(item).state === 'published-limit'; });
       if (field('plans').value === 'ready') items = items.filter(function (item) { return planCount(item) > 0; });
-      var sort = field('sort').value || 'transfer';
+      var sort = field('sort').value || 'plans';
       items = items.slice();
       if (sort === 'name') items.sort(function (a, b) { return publicName(a).localeCompare(publicName(b)); });
       else if (sort === 'tuition') items.sort(function (a, b) { var av = tuition(a).amount, bv = tuition(b).amount; return (av == null ? Infinity : av) - (bv == null ? Infinity : bv) || publicName(a).localeCompare(publicName(b)); });
-      else if (sort === 'plans') items.sort(function (a, b) { return planCount(b) - planCount(a) || publicName(a).localeCompare(publicName(b)); });
-      else items.sort(function (a, b) { var av = transferCreditNumber(a), bv = transferCreditNumber(b); return (bv == null ? -1 : bv) - (av == null ? -1 : av) || publicName(a).localeCompare(publicName(b)); });
+      else if (sort === 'transfer') items.sort(function (a, b) { var av = transferCreditNumber(a), bv = transferCreditNumber(b); return (bv == null ? -1 : bv) - (av == null ? -1 : av) || publicName(a).localeCompare(publicName(b)); });
+      else items.sort(function (a, b) { return planCount(b) - planCount(a) || publicName(a).localeCompare(publicName(b)); });
       return items;
     }
     function render() {
@@ -301,7 +301,7 @@
       host.setAttribute('data-rankings-ready', 'true');
       if (window.DegreeCommunitySignals && typeof window.DegreeCommunitySignals.mountVotes === 'function') window.DegreeCommunitySignals.mountVotes(document);
     }
-    function reset() { form.reset(); field('sort').value = 'transfer'; shown = 40; render(); }
+    function reset() { form.reset(); field('sort').value = 'plans'; shown = 40; render(); }
     host.addEventListener('click', function (event) {
       if (event.target.closest('[data-rankings-reset]')) reset();
       if (event.target.closest('[data-rankings-more]')) { shown += 40; render(); }

@@ -851,3 +851,22 @@ body.public-page .public-plan-hero h1 { max-width:22ch; }
   body.public-page .plan-library-bar { margin-bottom:12px; padding:8px 0; }
   body.public-page .plan-library-copy { display:none; }
 }
+body.public-page .compare-views { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0 0; }
+body.public-page .compare-views a { display:grid; gap:2px; min-height:44px; padding:12px 14px; border:1px solid var(--public-line); border-radius:12px; background:#fff; color:var(--public-ink); text-decoration:none; }
+body.public-page .compare-views a[aria-current="page"] { border-color:var(--public-cobalt); background:#eff6ff; }
+body.public-page .compare-views strong { font-size:.95rem; }
+body.public-page .compare-views span { color:var(--public-muted); font-size:.8125rem; }
+body.public-page .schools-directory { margin:8px auto 32px; }
+body.public-page .school-grid--featured { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 0 24px; }
+body.public-page .school-grid--featured h2 { grid-column:1/-1; margin:0; font-size:1.5rem; }
+body.public-page .school-grid--featured .page-lede { grid-column:1/-1; margin:0; }
+body.public-page .schools-more { margin:0 0 24px; padding:14px 16px; border:1px solid var(--public-line); border-radius:12px; background:#fff; }
+body.public-page .schools-more > summary { font-weight:650; }
+body.public-page .schools-search { display:grid; gap:6px; margin:12px 0; }
+body.public-page .schools-search input { width:100%; min-height:44px; padding:8px 12px; border:1px solid #9eacbf; border-radius:8px; }
+body.public-page .schools-more .school-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:12px; }
+@media (max-width:800px) {
+  body.public-page .compare-views,
+  body.public-page .school-grid--featured,
+  body.public-page .schools-more .school-grid { grid-template-columns:minmax(0,1fr); }
+}
