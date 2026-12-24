@@ -1,5 +1,5 @@
-/* Degree-plan progress. Not sticky, so it cannot cover the course table or squeeze the heading. */
-.public-page .plan-progress{position:relative;z-index:1;margin:0 0 20px;padding:16px 0 18px;background:#fff;box-shadow:0 1px 0 #d9e2ee}
+/* Sticky degree-plan progress. Compact layout keeps the heading readable and the course table clear. */
+.public-page .plan-progress{position:sticky;top:56px;z-index:36;margin:0 0 20px;padding:12px 0 14px;background:#fff;box-shadow:0 1px 0 #d9e2ee}
 .public-page .plan-progress-inner{display:grid;gap:10px}
 .public-page .plan-progress-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .public-page .plan-progress-head > div:first-child{flex:1 1 16rem;min-width:min(16rem,100%)}
@@ -29,10 +29,11 @@
 .public-page .plan-progress-check{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
 .public-page .plan-progress-check input{width:20px;height:20px;margin:0;accent-color:#059669}
 .public-page .public-plan-table tr.is-complete th,.public-page .public-plan-table tr.is-complete td{background:#ecfdf5}
-.public-page .public-plan-tools{top:56px}
-.public-page .plan-progress,.public-page #course-plan,.public-page [id^="course-"]{scroll-margin-top:72px}
+.public-page .public-plan-tools{top:calc(56px + var(--plan-progress-offset,132px))}
+.public-page .plan-progress,.public-page #course-plan,.public-page [id^="course-"]{scroll-margin-top:calc(64px + var(--plan-progress-offset,132px))}
 @media (max-width:760px){
- .public-page .plan-progress{padding:12px 0 14px}
+ .public-page .plan-progress{top:46px;padding:10px 0 12px}
+ .public-page .public-plan-tools{top:calc(46px + var(--plan-progress-offset,120px))}
  .public-page .plan-progress-stats{grid-template-columns:1fr 1fr}
  .public-page .plan-progress-head{align-items:flex-start}
  .public-page .plan-progress-lead,.public-page .plan-progress-status,.public-page .plan-progress details{display:none}

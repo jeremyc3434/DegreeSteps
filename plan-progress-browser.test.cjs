@@ -38,6 +38,7 @@ async function runAxe(page){
         await page.goto(origin+PLAN);
         const panel=page.locator('[data-plan-progress]');
         await panel.waitFor();
+        await page.evaluate(()=>{for(const node of document.querySelectorAll('details.public-plan-leaf, details.public-plan-section'))node.open=true;});
         await page.locator('[data-progress-course]').first().waitFor();
         assert.equal(await page.locator('[data-progress-course]').first().isDisabled(),false);
         await noOverflow(page);
@@ -67,6 +68,7 @@ async function runAxe(page){
         assert(stored.completed.includes(ids.split(' ')[0]));
         await page.reload();
         await page.locator('[data-plan-progress]').waitFor();
+        await page.evaluate(()=>{for(const node of document.querySelectorAll('details.public-plan-leaf, details.public-plan-section'))node.open=true;});
         assert.equal(await page.locator('[data-progress-course="'+ids+'"]').isChecked(),true);
         assert.equal(await page.locator('[data-progress-credits]').innerText()!==beforeCredits,true);
         await page.locator('[data-progress-reset]').click();
