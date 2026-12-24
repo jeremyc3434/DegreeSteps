@@ -79,6 +79,12 @@ test('native assets preserve the exact public routes, bytes, MIME types, HEAD an
   const first=await f.call('/brand.css'),etag=first.headers.get('ETag');assert(etag);assert.equal((await f.call('/brand.css',{headers:{'If-None-Match':etag}})).status,304);
   const head=await f.call('/data/credit-import-template.xlsx',{method:'HEAD'});assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
   assert.equal((await f.call('/unknown-native-route')).status,404);assert.equal((await f.call('/index.html')).status,301);assert.deepEqual(f.external,[]);
+  for(const path of ['/authors/jeremy-collins','/authors/jeremy-collins/']){
+    const moved=await f.call(path);assert.equal(moved.status,301,path);assert.equal(moved.headers.get('Location'),origin+'/authors/carson-collins/');
+    assert.doesNotMatch(await moved.text(),/Jeremy Collins|jeremy-collins/i);
+  }
+  assert.equal((await f.call('/authors/jeremy-collins/?from=legacy')).headers.get('Location'),origin+'/authors/carson-collins/?from=legacy');
+  const carson=await f.call('/authors/carson-collins/');assert.equal(carson.status,200);assert.match(await carson.text(),/Carson Collins/);
 });
 
 test('private native HTML overrides permissive asset-cache headers and API paths never fall through to assets',async t=>{

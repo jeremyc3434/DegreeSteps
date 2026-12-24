@@ -24,6 +24,19 @@ async function noOverflow(page){const sizes=await page.evaluate(()=>({screen:inn
     await page.waitForURL(u=>u.pathname==='/'||u.pathname==='/index.html');
     assert.equal(await page.locator('#portal-question-title').count(),0);assert(await page.locator('main h1').isVisible());
   });
+  await journey('public author pages name Carson Collins and do not show Jeremy Collins',async()=>{
+    const{page}=await context({viewport:{width:1200,height:900}});
+    for(const path of ['/','/about/','/authors/','/authors/carson-collins/','/guides/','/blog/']){
+      await navigate(page,path);
+      const html=await page.content();
+      assert.match(html,/Carson Collins/,path);
+      assert.match(html,/\/authors\/carson-collins\//,path);
+      assert.doesNotMatch(html,/Jeremy Collins|jeremy-collins/i,path);
+    }
+    await navigate(page,'/authors/carson-collins/');
+    assert.equal((await page.locator('main h1').innerText()).trim(),'Carson Collins');
+    assert.match(await page.locator('main').innerText(),/Liberty University student/);
+  });
   await journey('student guides and blog articles are fully readable with JavaScript disabled',async()=>{
     const{page}=await context({javaScriptEnabled:false,viewport:{width:1200,height:900}});
     for(const path of [paths.guide,paths.article]){

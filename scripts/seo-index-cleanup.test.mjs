@@ -65,23 +65,48 @@ test('every live transfer course page is noindex,follow and still renders',async
   assert.ok(coursePages>=150,'live transfer course pages remain available');
 });
 
-test('Jeremy Collins founder bio and Person JSON-LD appear on about, author, guides and blog hubs',async()=>{
-  for(const path of ['about/index.html','authors/index.html','authors/jeremy-collins/index.html','guides/index.html','blog/index.html']){
+test('Carson Collins bio and Person JSON-LD appear on about, author, guides and blog hubs',async()=>{
+  for(const path of ['about/index.html','authors/index.html','authors/carson-collins/index.html','guides/index.html','blog/index.html','index.html']){
     const html=await read(path);
-    assert.match(html,/Jeremy Collins/);
+    assert.match(html,/Carson Collins/);
+    assert.match(html,/\/authors\/carson-collins\//);
+    assert.doesNotMatch(html,/Jeremy Collins|jeremy-collins/);
     assert.match(html,/"@type":"Person"/);
-    assert.match(html,/South College/);
     const blocks=[...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(match=>JSON.parse(match[1]));
-    assert.ok(blocks.some(block=>block['@type']==='Person'&&block.name==='Jeremy Collins'),path+' Person JSON-LD');
+    const person=blocks.find(block=>block['@type']==='Person'&&block.name==='Carson Collins');
+    assert.ok(person,path+' Person JSON-LD');
+    assert.equal(person.url,'https://degreesteps.com/authors/carson-collins/');
+    assert.doesNotMatch(JSON.stringify(person),/alumniOf|South College|DBA|Jeremy/);
   }
   const about=await read('about/index.html');
   assert.match(about,new RegExp(FOUNDER_BIO.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
   assert.match(about,/"@type":"Organization"/);
-  assert.match(about,/"founder":\{/);
-  const author=await read('authors/jeremy-collins/index.html');
-  assert.match(author,/<h1>Jeremy Collins<\/h1>/);
-  assert.match(author,/Founder of DegreeSteps/);
-  assert.doesNotMatch(author,/BSBA|MBA from Purdue|without student debt/);
-  const orgHome=await read('index.html');
-  assert.match(orgHome,/"founder":\{/);
+  assert.doesNotMatch(about,/Jeremy Collins|DBA|South College/);
+  const author=await read('authors/carson-collins/index.html');
+  assert.match(author,/<h1>Carson Collins<\/h1>/);
+  assert.match(author,/Liberty University student/);
+  assert.doesNotMatch(author,/BSBA|MBA from Purdue|without student debt|Founder of DegreeSteps|DBA/);
+  const sitemap=await read('sitemap.xml');
+  assert.match(sitemap,/https:\/\/degreesteps.com\/authors\/carson-collins\//);
+  assert.doesNotMatch(sitemap,/jeremy-collins/);
+  const llms=await read('llms.txt');
+  assert.match(llms,/Carson Collins/);
+  assert.match(llms,/\/authors\/carson-collins\//);
+  await assert.rejects(()=>read('authors/jeremy-collins/index.html'));
+});
+
+test('public dist pages do not mention Jeremy Collins or the old author slug',async()=>{
+  const files=[];
+  async function walk(dir){
+    for(const entry of await readdir(dir,{withFileTypes:true})){
+      const path=resolve(dir,entry.name);
+      if(entry.isDirectory())await walk(path);
+      else if(/\.(?:html|txt|xml|json|js)$/.test(entry.name))files.push(path);
+    }
+  }
+  await walk(dist);
+  for(const file of files){
+    const text=await readFile(file,'utf8');
+    assert.doesNotMatch(text,/jeremy collins|jeremy-collins/i,file);
+  }
 });

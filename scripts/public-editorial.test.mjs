@@ -26,10 +26,13 @@ test('rich editorial blocks are accessible escaped HTML with validated table sha
 
 test('authorship uses the actual editorial identity without creating a human reviewer or credential',()=>{
  for(const article of content.articles){const author=articleAuthor(article,content);assert(author);assert.equal(author.type,'Organization');assert.equal(authorPath(author),'/authors/degreesteps-editorial/');assert(author.bio.length>100);}
- const founder=content.authors.find(author=>author.id==='jeremy-collins');
- assert(founder);assert.equal(founder.type,'Person');assert.equal(authorPath(founder),'/authors/jeremy-collins/');
- assert.match(founder.bio,/Doctor of Business Administration \(DBA\) from South College in 12 months/);
- assert.doesNotMatch(founder.bio,/BSBA|MBA|student debt|testimonial/i);
+ const founder=content.authors.find(author=>author.id==='carson-collins');
+ assert(founder);assert.equal(founder.type,'Person');assert.equal(authorPath(founder),'/authors/carson-collins/');
+ assert.equal(founder.name,'Carson Collins');
+ assert.match(founder.bio,/Liberty University student/);
+ assert.match(founder.bio,/Sophia, Study.com, CLEP/);
+ assert.doesNotMatch(founder.bio,/Jeremy|DBA|South College|12 months|BSBA|MBA|student debt|testimonial/i);
+ assert.equal(content.authors.some(author=>author.id==='jeremy-collins'||author.name==='Jeremy Collins'),false);
  assert.equal(authorPath({id:'../bad'}),'');
 });
 

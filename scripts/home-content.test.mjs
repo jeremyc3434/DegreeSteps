@@ -80,7 +80,8 @@ test('the homepage is short, action-first, and uses the published WGU Accounting
  assert.match(html,/Published savings/);
  assert.doesNotMatch(html,/home-stack-path/);
  assert.match(html,/liberty-lynchburg\.webp/);
- assert.match(html,/Jeremy Collins/);
+ assert.match(html,/Carson Collins/);
+ assert.doesNotMatch(html,/Jeremy Collins|jeremy-collins/);
  for(const plan of popularPlans)assert(html.includes('href="'+plan.path+'"'),plan.slug);
  assert.equal((html.match(/<details\b/g)||[]).length,5);
  assert.match(html,new RegExp(WGU_TRANSFER_CAVEAT.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));

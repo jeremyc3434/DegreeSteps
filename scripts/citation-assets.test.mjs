@@ -43,5 +43,8 @@ test('the transfer credit benchmark uses published plans, excludes Lone Star and
   assert.match(llms,/https:\/\/degreesteps.com\/transfer-credit-benchmark\//);
   assert.match(llms,/https:\/\/degreesteps.com\/credit-matcher\//);
   assert.match(llms,new RegExp(String(benchmark.publishedPlanCount)+' published degree plans'));
+  assert.match(llms,/Carson Collins/);
+  assert.match(llms,/https:\/\/degreesteps.com\/authors\/carson-collins\//);
+  assert.doesNotMatch(llms,/Jeremy Collins|jeremy-collins/);
   assert.equal(BENCHMARK_PATH,'/transfer-credit-benchmark/');
 });
