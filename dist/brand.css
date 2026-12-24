@@ -1,12 +1,12 @@
 /* DegreeSteps semantic design roles. Keep fallbacks aligned with ds-tokens.css and brand-tokens.json. */
 :root {
   color-scheme:light;
-  --ds-navy:var(--tok-navy,#13213d); --ds-cobalt:var(--tok-cobalt,#EB6600); --ds-ink:var(--tok-ink,#0b1220); --ds-muted:var(--tok-muted,#4e5e74);
-  --ds-cobalt-hover:var(--tok-cobalt-hover,#A83F00);
-  --ds-route-navy:var(--tok-hero,#f7f6f3); --ds-route-line:var(--tok-border,#d9e1ec); --ds-route-muted:var(--tok-muted,#4e5e74); --ds-route-accent:var(--tok-cobalt,#EB6600);
+  --ds-navy:var(--tok-navy,#0b162c); --ds-cobalt:var(--tok-cobalt,#1d4ed8); --ds-ink:var(--tok-ink,#0f172a); --ds-muted:var(--tok-muted,#4e5e74);
+  --ds-cobalt-hover:var(--tok-cobalt-hover,#1e40af);
+  --ds-route-navy:var(--tok-hero,#0b162c); --ds-route-line:var(--tok-border,#dce4f0); --ds-route-muted:var(--tok-muted,#4e5e74); --ds-route-accent:var(--tok-cobalt,#1d4ed8);
   --ds-title-tracking:var(--tok-tracking-title,-.03em);
-  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f7f6f3); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#FFF0E3);
-  --ds-border:var(--tok-border,#d9e1ec); --ds-control-border:var(--tok-control-border,#7b899b);
+  --ds-surface:var(--tok-surface,#fff); --ds-canvas:var(--tok-canvas,#f4f7fb); --ds-nav:var(--tok-nav,#fff); --ds-soft-blue:var(--tok-cobalt-soft,#e8eefc);
+  --ds-border:var(--tok-border,#dce4f0); --ds-control-border:var(--tok-control-border,#7b899b);
   --ds-success:var(--tok-success-text,#166534); --ds-warning:var(--tok-warning,#92400e); --ds-error:var(--tok-error,#b42318);
   --ds-font:var(--tok-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
   --ds-space-1:4px; --ds-space-2:8px; --ds-space-3:12px; --ds-space-4:16px;
@@ -35,6 +35,7 @@ body.dp-app-shell :is(.button,.portal-primary,.portal-secondary,.courses-primary
 :where(button,a,input,select,textarea) { transition-duration:var(--ds-duration-fast); }
 :where([role=alert],.course-inline-error,.sheet-error,.courses-error) { color:var(--ds-error); }
 .ds-focus:focus-visible { outline:3px solid var(--ds-cobalt); outline-offset:3px; }
+.ds-tabular, [data-tabular], .home-featured-stats dd, .rankings-compare-cost, .matcher-stats dd { font-variant-numeric:tabular-nums; }
 @media(max-width:760px) {
   .ds-wordmark { font-size:25px; }
   #degree-app-shell .dp-shell-mobile-brand.ds-wordmark { min-width:145px; color:var(--ds-navy); font-size:25px; }

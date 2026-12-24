@@ -157,7 +157,7 @@ export function renderCreditMatcher(index){
   +'<div class="matcher-providers" role="group" aria-label="Credit providers">'
   +providerTabs.map((name,i)=>'<button type="button" class="matcher-provider" data-matcher-provider="'+(name==='All'?'':esc(name))+'" aria-pressed="'+(i===0?'true':'false')+'">'+esc(name)+'</button>').join('')
   +'</div>'
-  +'<p class="matcher-selected" data-matcher-selected role="status" aria-live="polite">No courses selected yet.</p>'
+  +'<div class="matcher-meter" data-matcher-meter><p class="matcher-selected" data-matcher-selected role="status" aria-live="polite">No courses selected yet.</p><div class="matcher-meter-track" aria-hidden="true"><span data-matcher-meter-fill style="width:0%"></span></div><p class="matcher-meter-label" data-matcher-meter-label>0 courses selected</p></div>'
   +'<div class="matcher-course-list" data-matcher-courses tabindex="0" aria-label="Alternative credits"></div>'
   +'<p class="matcher-course-empty" data-matcher-course-empty hidden>No listed courses match that search.</p>'
   +'</section>'

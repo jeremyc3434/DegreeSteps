@@ -1,16 +1,17 @@
 {
   "brand": {
-    "navy": "#13213D",
-    "accent": "#EB6600",
-    "accentText": "#B84F00"
+    "navy": "#0B162C",
+    "accent": "#C84A00",
+    "accentText": "#B84F00",
+    "cobalt": "#1D4ED8"
   },
   "color": {
-    "ink": "#0B1220",
+    "ink": "#0F172A",
     "muted": "#4E5E74",
     "surface": "#FFFFFF",
-    "canvas": "#F7F6F3",
-    "border": "#D9E1EC",
-    "borderSoft": "#E3E9F1",
+    "canvas": "#F4F7FB",
+    "border": "#DCE4F0",
+    "borderSoft": "#E8EEF6",
     "controlBorder": "#7B899B",
     "success": "#166534",
     "successMarker": "#22C55E",
@@ -18,7 +19,10 @@
     "warning": "#92400E",
     "error": "#B42318",
     "navigation": "#FFFFFF",
-    "hero": "#F7F6F3",
+    "hero": "#0B162C",
+    "navyAlt": "#0F1F3D",
+    "cobalt": "#1D4ED8",
+    "cobaltBright": "#2563EB",
     "accentSoft": "#FFF0E3",
     "accentTint": "#FFB27A",
     "accentHover": "#A83F00",
@@ -59,12 +63,13 @@
     "bodyPx": 16,
     "bodyLineHeight": 1.55,
     "headingTracking": "-.03em",
+    "numeric": "tabular-nums",
     "scalePx": {
       "h1": [
         36,
-        40
+        52
       ],
-      "h2": 26,
+      "h2": 30,
       "h3": 19,
       "body": [
         16,
@@ -81,10 +86,10 @@
     "normal": 180
   },
   "route": {
-    "surface": "#EDF2FF",
-    "border": "#D9E1EC",
+    "surface": "#E8EEFC",
+    "border": "#DCE4F0",
     "muted": "#4E5E74",
-    "accent": "#3458D4"
+    "accent": "#1D4ED8"
   },
   "colorScheme": "light"
 }
