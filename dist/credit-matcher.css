@@ -21,7 +21,8 @@
 .matcher-course small{color:#4e5e74;font-size:.8125rem}
 .matcher-subhead{margin:16px 0 8px;font-size:1.05rem}
 .matcher-school-list{margin:0 0 16px;padding-left:1.2em}
-.matcher-card{margin:0 0 12px;padding:14px 16px;border:1px solid var(--public-line,#d9e1ea);border-radius:8px;background:#fff}
+.matcher-card{margin:0 0 12px;padding:14px 16px;border:1px solid #d5deea;border-radius:12px;background:#fff;box-shadow:0 1px 1px rgb(15 23 42 / 4%),0 8px 20px rgb(15 23 42 / 7%);transition:transform 120ms ease,box-shadow 120ms ease}
+.matcher-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(15 23 42 / 6%),0 14px 28px rgb(15 23 42 / 10%)}
 .matcher-card-school{margin:0;color:#4e5e74;font-size:.875rem}
 .matcher-card h3{margin:4px 0 10px;font-size:1.125rem;overflow-wrap:anywhere}
 .matcher-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 10px}
@@ -42,4 +43,6 @@
 @media (max-width:760px){
  .matcher-toolbar,.matcher-stats{grid-template-columns:1fr}
  .matcher-course-list{grid-template-columns:1fr;max-height:22rem}
+ .matcher-card:hover{transform:none}
 }
+@media (prefers-reduced-motion:reduce){.matcher-card:hover{transform:none}}

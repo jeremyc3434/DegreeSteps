@@ -31,6 +31,17 @@ async function check(browser,width,scripts=true){
       assert(box && box.height>=44,'Primary actions stay tappable at '+width+'px');
     }
     assert(await example.locator('.home-featured-stats').isVisible());
+    assert.equal(await example.locator('.home-stack-path').count(),0);
+    const planSelect=example.getByLabel('Degree plan');
+    assert.equal(await planSelect.inputValue(),'wgu-accounting');
+    if(scripts){
+      await planSelect.selectOption('wgu-computer-science');
+      assert.match(await example.locator('h2').innerText(),/WGU Computer Science/);
+      await example.getByRole('button',{name:'30 cr'}).click();
+      assert.equal(await example.getByRole('button',{name:'30 cr'}).getAttribute('aria-pressed'),'true');
+      await planSelect.selectOption('wgu-accounting');
+      assert.match(await example.locator('h2').innerText(),/WGU Accounting/);
+    }
     await checkWidth();
     if(scripts && process.env.DS_ASSESSMENT_CAPTURES){
       await page.screenshot({path:process.env.DS_ASSESSMENT_CAPTURES+'/home-'+width+'.png'});

@@ -71,9 +71,14 @@ test('the homepage is short, action-first, and uses the published WGU Accounting
  assert.match(html,/Transfer them in/);
  assert.equal((html.match(/home-popular-list[\s\S]*?<\/ul>/)[0].match(/<li\b/g)||[]).length,6);
  assert.match(html,/data-home-stack/);
- assert.match(html,/Starting from 0/);
- assert.match(html,/Have 30 credits/);
- assert.match(html,/Have 60 credits/);
+ assert.match(html,/id="home-stack-plan"/);
+ assert.match(html,/<select id="home-stack-plan"/);
+ assert.match(html,/WGU Accounting – B.S./);
+ assert.match(html,/>0 cr</);
+ assert.match(html,/>30 cr</);
+ assert.match(html,/>60 cr</);
+ assert.match(html,/Published savings/);
+ assert.doesNotMatch(html,/home-stack-path/);
  assert.match(html,/liberty-lynchburg\.webp/);
  assert.match(html,/Jeremy Collins/);
  for(const plan of popularPlans)assert(html.includes('href="'+plan.path+'"'),plan.slug);

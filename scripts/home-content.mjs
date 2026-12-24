@@ -6,12 +6,12 @@ const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD
 
 export const HOME_FEATURED_PLAN_ID='wgu-catalog-358f1e10651bf3d8';
 export const HOME_POPULAR_PLANS=Object.freeze([
-  Object.freeze({slug:'wgu-accounting',label:'WGU Accounting'}),
-  Object.freeze({slug:'wgu-computer-science',label:'WGU Computer Science'}),
-  Object.freeze({slug:'wgu-information-technology',label:'WGU Information Technology'}),
-  Object.freeze({slug:'umpi-ba-business-leadership',label:'UMPI Business Leadership'}),
-  Object.freeze({slug:'snhu-ba-psychology',label:'SNHU Psychology'}),
-  Object.freeze({slug:'liberty-business-finance-bs-online',label:'Liberty Business Finance'})
+  Object.freeze({slug:'wgu-accounting',label:'WGU Accounting',heroLabel:'WGU Accounting – B.S.'}),
+  Object.freeze({slug:'wgu-computer-science',label:'WGU Computer Science',heroLabel:'WGU Computer Science'}),
+  Object.freeze({slug:'wgu-information-technology',label:'WGU Information Technology',heroLabel:'WGU Information Technology'}),
+  Object.freeze({slug:'umpi-ba-business-leadership',label:'UMPI Business Leadership',heroLabel:'UMPI Business Leadership'}),
+  Object.freeze({slug:'snhu-ba-psychology',label:'SNHU Psychology',heroLabel:'SNHU Psychology'}),
+  Object.freeze({slug:'liberty-business-finance-bs-online',label:'Liberty Business Finance',heroLabel:'Liberty Business Finance'})
 ]);
 
 export function buildHomeExample({program,baseline,Planner}) {
@@ -91,7 +91,7 @@ export function resolveHomePopularPlans(publicPlans=[]) {
   return HOME_POPULAR_PLANS.map(item=>{
     const plan=bySlug.get(item.slug);
     if(!plan?.path)throw Error('Popular homepage plan is not published: '+item.slug);
-    return {slug:item.slug,label:item.label,path:plan.path,school:plan.school,outside:plan.outside,university:plan.university,total:plan.total,unit:plan.unit,format:plan.format};
+    return {slug:item.slug,label:item.label,heroLabel:item.heroLabel||item.label,path:plan.path,school:plan.school,outside:plan.outside,university:plan.university,total:plan.total,unit:plan.unit,format:plan.format};
   });
 }
 
@@ -128,20 +128,20 @@ function savingsFor(path,savingsPlans){
 export function buildHomeStackModel({featured,popularPlans=[],savingsPlans=[]}={}) {
   const paths=popularPlans.map(plan=>{
     const savings=savingsFor(plan.path,savingsPlans);
-    return {id:plan.slug,label:plan.label,path:plan.path,school:plan.school,outside:plan.outside,university:plan.university??Math.max(0,plan.total-plan.outside),total:plan.total,unit:plan.unit||'credits',estimateMin:savings?.estMin??null,estimateMax:savings?.estMax??null,fullMin:savings?.fullMin??null,fullMax:savings?.fullMax??null,saveMin:savings?.saveMin??null,saveMax:savings?.saveMax??null,pace:savings?.pace||''};
+    return {id:plan.slug,label:plan.label,heroLabel:plan.heroLabel||plan.label,path:plan.path,school:plan.school,shortSchool:(plan.label||'').split(' ')[0],format:plan.format||'',outside:plan.outside,university:plan.university??Math.max(0,plan.total-plan.outside),total:plan.total,unit:plan.unit||'credits',estimateMin:savings?.estMin??null,estimateMax:savings?.estMax??null,fullMin:savings?.fullMin??null,fullMax:savings?.fullMax??null,saveMin:savings?.saveMin??null,saveMax:savings?.saveMax??null,pace:savings?.pace||''};
   });
   const featuredSavings=savingsFor(featured.path,savingsPlans);
   return {
     featured:{
-      id:'wgu-accounting',label:'WGU Accounting',path:featured.path,school:featured.school,outside:featured.outside,university:featured.university,total:featured.total,unit:featured.unit,
+      id:'wgu-accounting',label:'WGU Accounting',heroLabel:'WGU Accounting – B.S.',path:featured.path,school:featured.school,shortSchool:featured.shortSchool,format:featured.format,outside:featured.outside,university:featured.university,total:featured.total,unit:featured.unit,
       estimateMin:featured.estimateMin,estimateMax:featured.estimateMax,fullMin:featuredSavings?.fullMin??null,fullMax:featuredSavings?.fullMax??null,saveMin:featuredSavings?.saveMin??null,saveMax:featuredSavings?.saveMax??null,
       termsMin:featured.termsMin,termsMax:featured.termsMax,pace:featuredSavings?.pace||''
     },
     paths,
     credits:[
-      {id:'zero',label:'Starting from 0',held:0,total:120},
-      {id:'thirty',label:'Have 30 credits',held:30,total:120},
-      {id:'sixty',label:'Have 60 credits',held:60,total:120}
+      {id:'zero',label:'0 cr',held:0,total:120},
+      {id:'thirty',label:'30 cr',held:30,total:120},
+      {id:'sixty',label:'60 cr',held:60,total:120}
     ]
   };
 }
@@ -183,13 +183,17 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
       </div>
     </div>
     <aside class="home-step-visual home-featured-plan home-stack-card" aria-labelledby="home-featured-title" data-home-stack>
-      <header class="home-route-example-heading">${schoolMarkHTML(featured.school,'ds-school-mark home-route-school-mark')}<div><p class="home-featured-kicker">Published plan example</p><h2 id="home-featured-title">${esc(featured.shortSchool)} ${esc(featured.degree)}</h2><p>${esc(featured.school)} · ${esc(featured.format)}</p></div></header>
-      <div class="home-stack-presets" role="group" aria-label="Credit starting points">
-        ${stack.credits.map((preset,i)=>`<button type="button" class="home-stack-preset" data-stack-credits="${preset.held}" aria-pressed="${i===0?'true':'false'}">${esc(preset.label)}</button>`).join('')}
+      <header class="home-route-example-heading">${schoolMarkHTML(featured.school,'ds-school-mark home-route-school-mark')}<div><p class="home-featured-kicker">Published plan example</p><h2 id="home-featured-title">${esc(featured.shortSchool)} ${esc(featured.degree)}</h2><p data-stack-school-line>${esc(featured.school)} · ${esc(featured.format)}</p></div></header>
+      <div class="home-stack-controls">
+        <label class="home-stack-plan-label" for="home-stack-plan">Degree plan</label>
+        <select id="home-stack-plan" class="home-stack-plan" data-stack-plan>
+          ${stack.paths.map(plan=>`<option value="${esc(plan.id)}"${plan.path===featured.path?' selected':''}>${esc(plan.heroLabel||plan.label)}</option>`).join('')}
+        </select>
+        <div class="home-stack-credits" role="group" aria-label="Credits already held">
+          ${stack.credits.map((preset,i)=>`<button type="button" class="home-stack-preset" data-stack-credits="${preset.held}" aria-pressed="${i===0?'true':'false'}">${esc(preset.label)}</button>`).join('')}
+        </div>
       </div>
-      <div class="home-stack-paths" role="group" aria-label="Published transfer paths">
-        ${stack.paths.map(plan=>`<button type="button" class="home-stack-path" data-stack-path="${esc(plan.id)}" aria-pressed="${plan.path===featured.path?'true':'false'}">${esc(plan.label)}</button>`).join('')}
-      </div>
+      ${featuredSavings&&Number.isFinite(featuredSavings.saveMin)?`<p class="home-stack-savings" data-stack-savings><span>Published savings</span><strong data-stack-savings-value>${money(featuredSavings.saveMin)}–${money(featuredSavings.saveMax)}</strong><span>vs finishing all credits at the university</span></p>`:`<p class="home-stack-savings" data-stack-savings hidden></p>`}
       <p class="home-stack-label" data-stack-caption>${featured.outside} of ${featured.total} ${esc(featured.unit)} proposed outside</p>
       <div class="home-stack-track" data-stack-track role="img" aria-label="${featured.outside} transfer ${esc(featured.unit)} and ${featured.university} at the university">
         <span class="home-stack-transfer" data-stack-transfer style="width:${Math.round(featured.outside/featured.total*100)}%"></span>
@@ -207,7 +211,7 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
         <div class="home-cost-row"><span>Transfer path</span><span class="home-cost-bar"><span data-stack-cost-transfer style="width:${transferWidth}%"></span></span><strong data-stack-cost-transfer-label>${money(featured.estimateMin)}–${money(featured.estimateMax)}</strong></div>
         ${featuredSavings?`<div class="home-cost-row"><span>All at the university</span><span class="home-cost-bar is-full"><span data-stack-cost-full style="width:${fullWidth}%"></span></span><strong data-stack-cost-full-label>${money(featuredSavings.fullMin)}–${money(featuredSavings.fullMax)}</strong></div>`:''}
       </div>
-      <p class="home-example-note">These numbers come from the published ${esc(featured.shortSchool)} Accounting plan. ${esc(featured.shortSchool)} decides which credits transfer. Estimate is before aid, books, and living costs.</p>
+      <p class="home-example-note" data-stack-note>These numbers come from the published ${esc(featured.shortSchool)} Accounting plan. ${esc(featured.shortSchool)} decides which credits transfer. Estimate is before aid, books, and living costs.</p>
       <p><a class="home-example-plan-link" href="${esc(featured.path)}" data-stack-plan-link>See the ${esc(featured.shortSchool)} Accounting plan</a></p>
       <details class="home-featured-notes"><summary>Plan notes</summary>
         <p>${esc(WGU_TRANSFER_CAVEAT)}</p>
