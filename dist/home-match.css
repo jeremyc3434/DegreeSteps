@@ -1,28 +1,30 @@
 /* Home quick matches. The ordinary finder link also works without this dialog. */
 html:has(#home-match[open]){overflow:hidden}
 #home-match{
-  --accent:var(--tok-acc-btn,#b74400);--line:var(--ds-border,#dce1e9);--muted:var(--ds-muted,#475873);
+  --accent:var(--tok-acc-btn,#1d4ed8);--line:var(--ds-border,#dce1e9);--muted:var(--ds-muted,#475873);
   color:var(--ds-ink,#15243d);background:#fff;font:inherit;color-scheme:light;
   width:min(580px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);
   margin:auto;padding:0;border:0;border-radius:20px;box-shadow:0 24px 80px #10213f40;
-  overflow-y:auto;overscroll-behavior:contain;
+  overflow:hidden;overscroll-behavior:contain;
 }
+#home-match[open]{display:flex;flex-direction:column}
+#home-match:not([open]){display:none}
 #home-match,#home-match *{box-sizing:border-box}
 #home-match::backdrop{background:rgb(15 29 50 / .45);backdrop-filter:blur(3px)}
 #home-match :is(button,a,summary){font:inherit;font-weight:600;color:inherit;min-height:44px;cursor:pointer;text-decoration:none;touch-action:manipulation}
 #home-match button{background:none;border:0;padding:0}
-#home-match .hm-bar{display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:1;background:white;padding:10px 16px 4px 28px}
+#home-match .hm-bar{display:flex;align-items:center;gap:16px;position:relative;z-index:2;flex:none;background:white;padding:10px 16px 10px 28px;box-shadow:0 1px 0 #e2e8f0}
 #home-match .hm-count{font-size:.95rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 #home-match .hm-close{margin-left:auto;width:44px;border-radius:50%;font-size:1.65rem;line-height:1}
 #home-match .hm-close:hover{background:#f5f4f0}
-#home-match .hm-body{padding:0 28px 20px;overflow-wrap:anywhere;line-height:1.4}
+#home-match .hm-body{padding:8px 28px 20px;overflow-wrap:anywhere;line-height:1.4;overflow-y:auto;flex:1;min-height:0}
 #home-match h2{font-size:clamp(1.4rem,4vw,1.75rem);line-height:1.16;letter-spacing:-.035em;margin:6px 0 12px;outline:none}
 #home-match p{margin:10px 0;color:var(--muted);font-size:1rem}
 #home-match .hm-context{color:var(--ds-ink,#15243d);font-weight:550}
-#home-match .hm-link,#home-match .hm-back{display:inline-flex;align-items:center;justify-content:center;color:var(--tok-acc-text,#af4100);text-underline-offset:4px;text-decoration:underline}
+#home-match .hm-link,#home-match .hm-back{display:inline-flex;align-items:center;justify-content:center;color:var(--tok-acc-text,#1d4ed8);text-underline-offset:4px;text-decoration:underline}
 #home-match .hm-body>.hm-back{margin-left:16px}
 #home-match .hm-main{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;background:var(--accent);color:white;border-radius:9px;text-align:center}
-#home-match .hm-main:hover{background:#993900}
+#home-match .hm-main:hover{background:var(--tok-acc-btn-hover,#2563eb)}
 #home-match .hm-level{display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#f0eee9;margin:4px 0 18px;max-width:100%}
 #home-match .hm-level button{padding:6px 16px;border-radius:9px;color:var(--muted)}
 #home-match .hm-level button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #182a4626;color:var(--ds-ink,#15243d)}
@@ -33,9 +35,9 @@ html:has(#home-match[open]){overflow:hidden}
 #home-match .hm-options .hm-option:enabled::after{content:'›';font-size:1.6rem;position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--accent)}
 #home-match .hm-option small{display:block;font-size:.9375rem;line-height:1.4;font-weight:400;margin-top:4px;color:var(--muted)}
 #home-match .hm-option:disabled{background:#f6f6f5;color:var(--muted);cursor:default}
-#home-match .hm-option:enabled:hover,#home-match .hm-plan>summary:hover{background:#fff7ef;border-color:var(--accent)}
+#home-match .hm-option:enabled:hover,#home-match .hm-plan>summary:hover{background:#f8fafc;border-color:var(--accent)}
 #home-match .hm-plan{border:1px solid var(--line);border-radius:14px;padding:0;margin:0}
-#home-match .hm-plan[open]{border-color:#f0b98e;background:linear-gradient(155deg,#fffaf4,#fff1e4)}
+#home-match .hm-plan[open]{border-color:#bfdbfe;background:#eff6ff}
 #home-match .hm-plan>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px;list-style:none;border-radius:14px}
 #home-match .hm-plan>summary::-webkit-details-marker{display:none}
 #home-match .hm-rank{display:grid;place-items:center;align-self:start;height:26px;width:26px;border-radius:50%;background:#efefee;font-size:.95rem}
@@ -53,8 +55,8 @@ html:has(#home-match[open]){overflow:hidden}
 #home-match .hm-note,#home-match .hm-check,#home-match .hm-method{font-size:.9375rem}
 #home-match :is(button,a,summary):focus-visible{outline:3px solid #16699b;outline-offset:2px}
 @media(max-width:510px){
-  #home-match .hm-body{padding:0 16px 12px}
-  #home-match .hm-bar{padding:5px 6px 0 16px}
+  #home-match .hm-body{padding:8px 16px 12px}
+  #home-match .hm-bar{padding:8px 6px 10px 16px}
   #home-match .hm-subjects{gap:7px}
   #home-match .hm-subjects .hm-option{padding:10px;font-size:.9375rem}
   #home-match .hm-level{display:grid;margin:10px 0 14px}

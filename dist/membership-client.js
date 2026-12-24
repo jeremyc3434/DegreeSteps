@@ -13,8 +13,10 @@
 
   async function bootMembership(){
     const button=$('membership-checkout');if(!button)return;
-    const current=await status();
-    const checkoutOpen=current.data.checkoutAvailable===true||current.data.testMode===true;
+    button.disabled=true;
+    button.textContent='Checking membership…';
+    const current=await status().catch(()=>({ok:false,data:{}}));
+    const checkoutOpen=current.ok===true&&(current.data.checkoutAvailable===true||current.data.testMode===true);
     const note=document.getElementById('membership-checkout-note');
     if(current.data.entitled){
       setText('membership-status','Membership is active on this account.');
@@ -27,12 +29,18 @@
       if(note)note.textContent='Paid membership is not open yet. You can still check which exams fit your degree at no cost.';
     }else if(!current.data.signedIn){
       setText('membership-status','Sign in to start membership. Degree-fit lookup and the diagnostic preview stay free.');
+      button.disabled=false;
+      button.textContent='Start membership';
       if(note)note.textContent='Looking up exam fit stays free. Membership unlocks lessons and timed practice.';
     }else if(current.data.testMode){
       setText('membership-status','Preview checkout is available for signed-in test accounts. No live payment is taken.');
+      button.disabled=false;
+      button.textContent='Start membership';
       if(note)note.textContent='This preview lets you open member tools without a live charge.';
     }else{
       setText('membership-status','Membership is $9.99/month. Cancel anytime. The official exam fee is separate.');
+      button.disabled=false;
+      button.textContent='Start membership';
       if(note)note.textContent='Cancel anytime. DegreeSteps does not award college credit.';
     }
     button.addEventListener('click',async()=>{
@@ -97,10 +105,12 @@
   async function bootClepWorkspace(){
     const lessons=$('clep-lessons');if(!lessons)return;
     const data=await loadCourse();if(!data)return;
-    const current=await status();
+    const current=await status().catch(()=>({ok:false,data:{}}));
     const entitled=current.data.entitled===true;
-    setText('clep-access',entitled?'Membership is active. Lessons and the timed practice exam are open.':'Lessons and the timed practice exam need the $9.99 membership. The diagnostic preview stays free.');
-    lessons.innerHTML='<h2>Lessons</h2>'+data.course.lessons.map(lesson=>'<details class="membership-card"'+(entitled?'':'')+'><summary>'+lesson.title+'</summary>'+(entitled?'<ul>'+lesson.points.map(point=>'<li>'+point+'</li>').join('')+'</ul>':'<p>Join membership to open this lesson. <a href="/membership/">See membership</a>.</p>')+'</details>').join('');
+    const checkoutOpen=current.ok===true&&(current.data.checkoutAvailable===true||current.data.testMode===true);
+    setText('clep-access',entitled?'Membership is active. Lessons and the timed practice exam are open.':checkoutOpen?'Lessons and the timed practice exam need the $9.99 membership. The diagnostic preview stays free.':'Membership is coming soon. Lessons stay closed until checkout opens. The diagnostic preview stays free.');
+    const lockedCopy=checkoutOpen?'Join membership to open this lesson. <a href="/membership/">See membership</a>.':'Membership is coming soon. <a href="/membership/">See membership</a>.';
+    lessons.innerHTML='<h2>Lessons</h2>'+data.course.lessons.map(lesson=>'<details class="membership-card"'+(entitled?'':'')+'><summary>'+lesson.title+'</summary>'+(entitled?'<ul>'+lesson.points.map(point=>'<li>'+point+'</li>').join('')+'</ul>':'<p>'+lockedCopy+'</p>')+'</details>').join('');
     let started=0,timer=null;
     $('clep-start-practice')?.addEventListener('click',()=>{
       if(!entitled){setText('clep-access','Timed practice exams need membership.');return;}

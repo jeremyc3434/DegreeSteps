@@ -27,13 +27,15 @@
 .rankings-page--compare h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1px;margin:0 0 10px;max-width:none}
 .rankings-page--compare .rankings-lede{font-size:17px;margin:0;max-width:46rem}
 .rankings-filter-panel--compact{padding:16px;margin:16px 0}
-.rankings-primary-filters--compare{display:grid;grid-template-columns:minmax(180px,1.4fr) repeat(4,minmax(140px,1fr));gap:12px}
+.rankings-primary-filters--compare{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(150px,.9fr) minmax(190px,1.1fr) minmax(190px,1.1fr) minmax(210px,1.2fr);gap:12px}
+.rankings-primary-filters--compare .rankings-field select{min-width:0;width:100%}
 .rankings-results-head--compare{margin:8px 0 12px}
 .rankings-results--compare{display:block}
 .rankings-table-wrap{width:100%;overflow:visible}
 .rankings-compare-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--rk-line);border-radius:12px}
 .rankings-compare-table th,.rankings-compare-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e7ebf3;overflow-wrap:anywhere}
 .rankings-compare-table thead th{font-size:13px;color:#40516a;background:#f4f7fb}
+.rankings-compare-table thead th:nth-child(4){white-space:nowrap;min-width:6.75rem;width:7.5rem}
 .rankings-compare-table tbody th{font-weight:650}
 .rankings-compare-table tbody th a{color:var(--rk-ink);text-decoration:none}
 .rankings-compare-table tbody th a:hover{text-decoration:underline;color:var(--tok-acc-text,#1D4ED8)}

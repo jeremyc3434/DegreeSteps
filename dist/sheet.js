@@ -151,7 +151,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
   }
   function creditPostPlaceholder(row) {
     const target=creditPostTarget(row);if(!target)return '';
-    return DegreeCreditPost.placeholder(target).replace('data-credit-post ', 'data-credit-post data-requirement="'+esc(row.requirementId)+'" ');
+    return DegreeCreditPost.placeholder(target,true).replace('data-credit-post ', 'data-credit-post data-requirement="'+esc(row.requirementId)+'" ');
   }
   async function mountCreditPosts() {
     if(!window.DegreeCreditPost||!program)return;
@@ -1029,7 +1029,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(done&&record&&row.status!=='confirmed')html+='<form id="confirm-placement"><label class="sheet-checklist"><span><input type="checkbox" name="confirm" required> My school’s evaluation confirms this exact placement.</span></label><button type="submit" class="button secondary">Record school confirmation</button></form>';
     html+='<details class="sheet-detail"><summary>Private note</summary><label class="sheet-field"><span>Only in your private plan</span><textarea id="sheet-row-note" maxlength="6000">'+esc(state.sheet.notes?.[program.id]?.[id]||'')+'</textarea></label>'+button('save-note','Save note')+'</details>';
     const outcome=courseOutcomeButton(row,'Student transfer reports');if(outcome)html+='<p>'+outcome+'</p>';
-    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail"><strong>Did this credit post?</strong>'+posting+'</div>';
+    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail">'+posting+'</div>';
     openDialog(html,'Course details for '+entry.title);
     if(openSlot(row))void slotCommunityLink();
   }
@@ -1086,7 +1086,7 @@ if(typeof module==='object'&&module['exports'])module['exports']={reviewedBaseli
     if(o&&!['reported','confirmed'].includes(row.status))html+=optionAssessmentHTML(o);
     if(o?.evidence==='conditional'&&o.provider!=='University'&&!['reported','confirmed'].includes(row.status))html+='<div class="sheet-detail"><a class="button secondary" href="portal.html?view=school&amp;requirement='+encodeURIComponent(id)+'">Review eligibility condition</a></div>';
     const outcome=courseOutcomeButton(row,'View / report a school outcome');if(outcome)html+='<div class="sheet-detail"><strong>Student outcomes</strong><p>For this placement and catalog '+esc(reportYear())+'. School approval remains separate.</p>'+outcome+'</div>';
-    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail"><strong>Did this credit post?</strong><p>Student reports. The school decides transfer credit.</p>'+posting+'</div>';
+    const posting=creditPostPlaceholder(row);if(posting)html+='<div class="sheet-detail">'+posting+'</div>';
     const issues=[...new Set([...(row.conditions||[]),row.notes,row.prerequisiteNotes].filter(Boolean))];
     html+='<details class="sheet-detail"><summary>Transfer conditions'+(issues.length?' · '+issues.length:'')+'</summary>'+(issues.length?'<ul>'+issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<p>No additional course-specific conditions are recorded.</p>')+'</details>';
     html+='<details><summary>Evidence & checked dates</summary><div class="sheet-detail">'+(evidence.map(s=>'<p>'+link(s.url,s.title)+'<br>Checked '+esc(s.checked||s.checkedOn||'date not recorded')+'</p>').join('')||'<p>No course-specific evidence is recorded.</p>')+'</div></details>';

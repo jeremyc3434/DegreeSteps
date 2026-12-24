@@ -52,7 +52,7 @@ test('Rise styles: one cobalt primary with a 600 label, mono labels, phone rows 
   assert.match(rise,/^\/\* ===== Rise stage 4: plan page ===== \*\/[\s\S]*?@media screen \{/);
   assert.match(rise,/\.plan-next-action-buttons \.primary \{[^}]*background:var\(--tok-acc-btn,#1D4ED8\); color:#fff;/);
   assert.match(rise,/\.plan-next-action-buttons \.button \{ font-weight:600;/);
-  assert.match(rise,/\.plan-head-start-label, body\.course-plan-page \.plan-summary-stat > span:first-child \{ font:600 11\.5px\/1\.4 "Geist Mono"/);
+  assert.match(rise,/\.plan-head-start-label, body\.course-plan-page \.plan-summary-stat > span:first-child \{ font:600 12px\/1\.4 "Geist Mono"/);
   assert.match(rise,/\.plan-status-chip \{[^}]*border:1px solid #bfdbfe;[^}]*background:#e8eefc; color:#1d4ed8;/);
   assert.match(rise,/@media screen and \(max-width:880px\) \{[\s\S]*\.course-plan-table \.course-plan-row \{ grid-template-columns:minmax\(0,1fr\) auto;/);
   assert.doesNotMatch(rise,/@media print/);

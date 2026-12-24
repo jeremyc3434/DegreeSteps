@@ -34,7 +34,7 @@ test('built membership, matcher, schools, rankings, and benchmark pages keep the
     assert.doesNotMatch(schools,/Explore school resources/);
     assert.equal((schools.match(/school-card--featured/g)||[]).length,13);
     assert.match(rankings,/Compare top transfer-friendly schools/);
-    assert.match(rankings,/Schools with DegreeSteps plans first/);
+    assert.match(rankings,/DegreeSteps plans first/);
     assert.match(benchmark,/full 13-school data table/);
     assert.match(benchmark,/Published plans/);
     assert.match(css,/background: #f8fafc/);

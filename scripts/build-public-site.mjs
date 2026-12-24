@@ -401,18 +401,18 @@ function schoolPlanCount(name){
 }
 function schoolDirectoryCard({name,href,plans,featured=false,note=''}){
   const count=plans?plans+' published degree plan'+(plans===1?'':'s'):'';
-  return '<article class="school-card'+(featured?' school-card--featured':'')+'" data-school-card data-school-name="'+esc(name)+'"><div class="school-card-top">'+schoolMarkHTML(name,'ds-school-mark ds-school-mark-sm')+(count?'<strong class="ds-chip">'+esc(count)+'</strong>':'')+'</div><h3><a href="'+esc(href)+'">'+esc(name)+'</a></h3><p>'+esc(note||(plans?count+' with transfer details for this school.':'School research and transfer notes.'))+'</p></article>';
+  return '<article class="school-card'+(featured?' school-card--featured':'')+'" data-school-card data-school-name="'+esc(name)+'"><div class="school-card-top">'+schoolMarkHTML(name,'ds-school-mark ds-school-mark-sm')+(count?'<strong class="ds-chip">'+esc(count)+'</strong>':'')+'</div><h3><a href="'+esc(href)+'">'+esc(name)+'</a></h3><p>'+esc(note||(plans?'Transfer details and degree plans for this school.':'School research and transfer notes.'))+'</p></article>';
 }
 const directorySchools=new Map();
-for(const [name,routes] of schoolEntries)directorySchools.set(name,{name,href:schoolIndexHref(name),plans:schoolPlanCount(name),note:schoolPlanCount(name)?schoolPlanCount(name)+' published degree plans, plus transfer notes for this school.':'School research and transfer notes.'});
+for(const [name,routes] of schoolEntries)directorySchools.set(name,{name,href:schoolIndexHref(name),plans:schoolPlanCount(name),note:schoolPlanCount(name)?'Transfer details and degree plans for this school.':'School research and transfer notes.'});
 for(const [name,landing] of schoolLandings){
   if(directorySchools.has(name)||directorySchools.has(landing.planSchool))continue;
   const display=landing.school||name;
-  directorySchools.set(display,{name:display,href:'/schools/'+landing.slug+'/',plans:schoolPlanCount(name)||schoolPlanCount(landing.planSchool),note:schoolPlanCount(landing.planSchool||name)?(schoolPlanCount(landing.planSchool||name)+' published degree plans, plus transfer notes for this school.'):'Transfer limits, tuition, and the low-cost credit this school lists.'});
+  directorySchools.set(display,{name:display,href:'/schools/'+landing.slug+'/',plans:schoolPlanCount(name)||schoolPlanCount(landing.planSchool),note:schoolPlanCount(landing.planSchool||name)?'Transfer details and degree plans for this school.':'Transfer limits, tuition, and the low-cost credit this school lists.'});
 }
 for(const name of publishedPlanCounts.keys()){
   if([...directorySchools.values()].some(entry=>entry.name===name||landingForSchool(entry.name)?.planSchool===name))continue;
-  directorySchools.set(name,{name,href:schoolIndexHref(name),plans:publishedPlanCounts.get(name),note:publishedPlanCounts.get(name)+' published degree plans. Open the plan list for this school.'});
+  directorySchools.set(name,{name,href:schoolIndexHref(name),plans:publishedPlanCounts.get(name),note:'Open the plan list for this school.'});
 }
 const directoryEntries=[...directorySchools.values()].sort((a,b)=>a.name.localeCompare(b.name));
 const featuredSchools=directoryEntries.filter(entry=>entry.plans>0).sort((a,b)=>b.plans-a.plans||a.name.localeCompare(b.name));

@@ -28,7 +28,9 @@
  function formatTime(time){
   if(!time)return'Remaining time estimate unavailable';
   if(time.totalMonths)return'About '+range(time.totalMonths,number)+' months left';
-  return'About '+range(time.outsideMonths,number)+' months outside + '+range(time.universityTerms,number)+' '+(time.termLabel||'terms')+' left';
+  const termLabel=time.termLabel||'term';
+  const termWord=(time.universityTerms&&time.universityTerms.max===1)||/s$/i.test(termLabel)?termLabel:termLabel+'s';
+  return'About '+range(time.outsideMonths,number)+' months outside + '+range(time.universityTerms,number)+' '+termWord+' left';
  }
  function formatCost(cost){
   if(!cost?.knownRange)return'Remaining cost estimate unavailable';
@@ -70,10 +72,9 @@
   function renderResults(){
    const chosen=[...selected];
    selectedNote.textContent=chosen.length?chosen.length+' course'+(chosen.length===1?'':'s')+' selected.':'No courses selected yet.';
-   const meterFill=page.querySelector('[data-matcher-meter-fill]'),meterLabel=page.querySelector('[data-matcher-meter-label]');
+   const meterFill=page.querySelector('[data-matcher-meter-fill]');
    const meterMax=Math.max(12,chosen.length);
    if(meterFill)meterFill.style.width=Math.min(100,Math.round(chosen.length/meterMax*100))+'%';
-   if(meterLabel)meterLabel.textContent=chosen.length+' course'+(chosen.length===1?'':'s')+' selected';
    if(jump)jump.hidden=chosen.length<1;
    if(jumpLabel)jumpLabel.textContent=chosen.length+' course'+(chosen.length===1?'':'s')+' selected';
    if(!chosen.length){

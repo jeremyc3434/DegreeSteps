@@ -94,21 +94,53 @@ async function saveSubscription(env,input){
   return planView(env,await first(db,'SELECT * FROM membership_subscriptions WHERE user_id=?',userId),stamp);
 }
 
-async function status(request,env){
-  const userId=env.PORTAL_USER?.id&&USER.test(env.PORTAL_USER.id)?env.PORTAL_USER.id.toLowerCase():null;
-  const access=userId?await membershipAccess(env,userId):{entitled:false,source:null,plan:null,learningPlan:false};
-  return json({
+function unsignedStatus(env={}){
+  let checkoutAvailable=false,testMode=false,paymentsConfigured=false,planConfigured=false,priceConfigured=false;
+  try{checkoutAvailable=membershipCheckoutConfigured(env);}catch{checkoutAvailable=false;}
+  try{testMode=membershipTestMode(env);}catch{testMode=false;}
+  try{paymentsConfigured=learningPaymentsConfigured(env);}catch{paymentsConfigured=false;}
+  try{planConfigured=learningPlanConfigured(env);}catch{planConfigured=false;}
+  try{priceConfigured=Boolean(priceId(env));}catch{priceConfigured=false;}
+  return{
     product:PRODUCT,
-    checkoutAvailable:membershipCheckoutConfigured(env),
-    testMode:membershipTestMode(env),
-    paymentsConfigured:learningPaymentsConfigured(env),
-    learningPlanConfigured:learningPlanConfigured(env),
-    priceConfigured:Boolean(priceId(env)),
-    signedIn:Boolean(userId),
-    entitled:access.entitled,
-    source:access.source,
-    plan:access.plan?{status:access.plan.status,entitled:access.plan.entitled,accessUntil:access.plan.accessUntil,cancelAtPeriodEnd:access.plan.cancelAtPeriodEnd,paymentIssue:access.plan.paymentIssue}:null
-  });
+    checkoutAvailable,
+    testMode,
+    paymentsConfigured,
+    paymentsEnabled:paymentsConfigured,
+    learningPlanConfigured:planConfigured,
+    priceConfigured,
+    signedIn:false,
+    authenticated:false,
+    entitled:false,
+    active:false,
+    source:null,
+    plan:null
+  };
+}
+
+async function status(request,env={}){
+  try{
+    const userId=env.PORTAL_USER?.id&&USER.test(env.PORTAL_USER.id)?env.PORTAL_USER.id.toLowerCase():null;
+    const access=userId?await membershipAccess(env,userId):{entitled:false,source:null,plan:null,learningPlan:false};
+    const paymentsConfigured=learningPaymentsConfigured(env);
+    return json({
+      product:PRODUCT,
+      checkoutAvailable:membershipCheckoutConfigured(env),
+      testMode:membershipTestMode(env),
+      paymentsConfigured,
+      paymentsEnabled:paymentsConfigured,
+      learningPlanConfigured:learningPlanConfigured(env),
+      priceConfigured:Boolean(priceId(env)),
+      signedIn:Boolean(userId),
+      authenticated:Boolean(userId),
+      entitled:access.entitled===true,
+      active:access.entitled===true,
+      source:access.source,
+      plan:access.plan?{status:access.plan.status,entitled:access.plan.entitled,accessUntil:access.plan.accessUntil,cancelAtPeriodEnd:access.plan.cancelAtPeriodEnd,paymentIssue:access.plan.paymentIssue}:null
+    });
+  }catch{
+    return json(unsignedStatus(env));
+  }
 }
 
 async function checkout(request,env){
@@ -248,6 +280,7 @@ export async function handleMembership(request,env={}){
     if(path==='/api/membership/pla/export')return await plaExport(request,env);
     return json({error:'Not found.'},404);
   }catch(error){
+    if(path==='/api/membership/status'&&request.method==='GET')return json(unsignedStatus(env));
     const known=error instanceof Problem;
     return json({error:known?error.message:'Membership is temporarily unavailable.',code:known?error.code:'membership_unavailable'},known?error.status:503);
   }

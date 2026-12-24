@@ -352,7 +352,7 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page .plan-summary-overview { padding:20px 22px; border:1px solid var(--plan-line); border-radius:16px; background:#fff; }
   body.course-plan-page .plan-head-start { display:flex; flex-direction:column; gap:6px; padding:20px 18px; background:var(--rise-tile); border-right:1px solid var(--plan-line); min-width:0; }
   body.course-plan-page .plan-head-start p { margin:0; }
-  body.course-plan-page .plan-head-start-label, body.course-plan-page .plan-summary-stat > span:first-child { font:600 11.5px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--plan-muted); }
+  body.course-plan-page .plan-head-start-label, body.course-plan-page .plan-summary-stat > span:first-child { font:600 12px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--plan-muted); }
   body.course-plan-page .plan-head-start-score { display:flex; flex-direction:column; gap:4px; }
   body.course-plan-page .plan-head-start-value { display:flex; align-items:baseline; gap:1px; color:var(--plan-ink); letter-spacing:-.04em; line-height:1; }
   body.course-plan-page .plan-head-start-value strong { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; }
@@ -381,7 +381,7 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
   body.course-plan-page .starter-capacity > dl { margin:12px 0 4px; gap:0; border-top:1px solid #ece9e2; }
   body.course-plan-page .starter-capacity > dl > div { padding:12px 16px 4px 0; }
   body.course-plan-page .starter-capacity > dl > div + div { padding-left:16px; border-left:1px solid #ece9e2; }
-  body.course-plan-page .starter-capacity dt { font:600 11.5px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--plan-muted); }
+  body.course-plan-page .starter-capacity dt { font:600 12px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--plan-muted); }
   body.course-plan-page .starter-capacity dd { font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:1.375rem; font-weight:600; letter-spacing:-.02em; color:var(--plan-ink); }
   body.course-plan-page .starter-capacity .starter-capacity-room { border-radius:0; background:transparent; }
   body.course-plan-page .starter-capacity .starter-capacity-room dd { color:var(--plan-ink); }
@@ -392,7 +392,7 @@ body.course-plan-page .course-plan-provider-notice ul { margin:8px 0 0; padding-
 
   /* Course groups: white cards, mono column labels, and a quieter next-course highlight. */
   body.course-plan-page .course-plan-group { border-color:var(--plan-line); border-radius:16px; }
-  body.course-plan-page .course-plan-table th { font:600 11px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; background:var(--rise-tile); color:var(--plan-muted); }
+  body.course-plan-page .course-plan-table th { font:600 12px/1.4 "Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.06em; text-transform:uppercase; background:var(--rise-tile); color:var(--plan-muted); }
   body.course-plan-page .course-plan-table tr[data-next-course="true"] { background:#e8eefc; box-shadow:inset 3px 0 var(--tok-acc,#1d4ed8); }
   body.course-plan-page .course-plan-overlap { color:var(--plan-muted); }
   body.course-plan-page .plan-bucket-head h2 { font-size:1.0625rem; font-weight:650; }

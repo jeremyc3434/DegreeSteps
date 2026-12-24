@@ -41,7 +41,8 @@ body.public-page.ds-hero-navy .breadcrumbs,
 body.public-page.ds-hero-navy .breadcrumbs :is(span,li,ol),
 body.public-page.ds-hero-navy .breadcrumbs [aria-current] { margin-top:0; color:var(--public-muted); }
 body.public-page.ds-hero-navy .breadcrumbs a { color:var(--tok-cobalt,#1d4ed8); }
-body.public-page.ds-hero-navy .breadcrumbs li+li::before { color:var(--public-muted); }
+body.public-page.ds-hero-navy .breadcrumbs li+li::before { content:none; }
+body.public-page.ds-hero-navy .breadcrumbs li:not(:last-child)::after { content:'/'; color:var(--public-muted); }
 body.public-page.ds-hero-navy .page-intro {
   width:calc(100% - 64px); max-width:1200px; margin:8px auto 0; border-radius:0;
   padding:28px 0 36px;

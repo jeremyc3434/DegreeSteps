@@ -67,6 +67,7 @@
     if(!dialog.open)dialog.showModal();
     heading.focus({preventScroll:true});
     dialog.scrollTop=0;
+    body.scrollTop=0;
     return body;
   }
   function context(){
