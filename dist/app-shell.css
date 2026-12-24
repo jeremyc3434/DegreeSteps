@@ -5,19 +5,19 @@ body.dp-app-shell {
   --dp-sidebar-width:240px;
   --dp-header-height:72px;
   --dp-bottom-nav-height:0px;
-  --dp-ink:var(--tok-navy,#13213d);
+  --dp-ink:var(--tok-navy,#0b162c);
   --dp-muted:var(--tok-muted,#4e5e74);
   --dp-blue:var(--tok-acc-btn,#C84A00);
-  --dp-line:#e6e2da;
-  --dp-tile:#f6f4ef;
-  --dp-current:#f5efe7;
-  --dp-quiet-border:#d6d0c4;
+  --dp-line:var(--tok-border,#dce4f0);
+  --dp-tile:#eef3fa;
+  --dp-current:#e8eefc;
+  --dp-quiet-border:#dce4f0;
   margin:0;
   padding:var(--dp-header-height) 0 var(--dp-bottom-nav-height) var(--dp-sidebar-width);
   min-width:0;
   min-height:100dvh;
   color-scheme:light;
-  background:var(--tok-canvas,#f7f6f3);
+  background:var(--tok-canvas,#f4f7fb);
   color:var(--dp-ink);
   font-family:var(--ds-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif);
   font-size:16px;
@@ -66,7 +66,7 @@ html:has(> body.dp-app-shell) { scroll-padding-top:calc(var(--dp-header-height,7
 #degree-app-shell .dp-shell-tools a { margin-left:8px; }
 #degree-app-shell .dp-shell-secondary .dp-shell-website { font-size:15px; min-height:44px; }
 .dp-shell-sidebar-bottom { margin-top:auto; padding-top:20px; }
-#degree-app-shell .dp-shell-account { display:flex; align-items:center; gap:10px; min-height:60px; padding:10px; border:1px solid var(--dp-line); border-radius:12px; color:var(--dp-ink); background:var(--tok-canvas,#f7f6f3); }
+#degree-app-shell .dp-shell-account { display:flex; align-items:center; gap:10px; min-height:60px; padding:10px; border:1px solid var(--dp-line); border-radius:12px; color:var(--dp-ink); background:var(--tok-canvas,#f4f7fb); }
 #degree-app-shell .dp-shell-account:hover { border-color:var(--dp-quiet-border); background:var(--dp-tile); }
 #degree-app-shell .dp-shell-account[aria-current="page"] { border-color:var(--dp-quiet-border); background:var(--tok-surface,#fff); }
 .dp-shell-avatar { display:grid; place-items:center; flex:none; width:36px; height:36px; border:1px solid var(--dp-line); border-radius:50%; color:var(--dp-ink); background:var(--tok-surface,#fff); }
@@ -257,7 +257,7 @@ html:has(> body.dp-app-shell) { scroll-padding-top:calc(var(--dp-header-height,7
    On the Build my plan page the same padding is reserved from first paint, so the content does not jump when the shell arrives.
    Browsers without JavaScript keep the plain full-width page. */
 @media (scripting:enabled) {
-  body.start-page:not(.dp-app-shell) { margin:0; padding:72px 0 0 240px; min-height:100dvh; background:var(--tok-canvas,#f7f6f3); font-family:var(--ds-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif); font-size:16px; line-height:1.55; }
+  body.start-page:not(.dp-app-shell) { margin:0; padding:72px 0 0 240px; min-height:100dvh; background:var(--tok-canvas,#f4f7fb); font-family:var(--ds-font,"Geist",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif); font-size:16px; line-height:1.55; }
 }
 @media (scripting:enabled) and (max-width:1100px) and (min-width:901px) {
   body.start-page:not(.dp-app-shell) { padding-left:224px; }

@@ -91,7 +91,7 @@ export function resolveHomePopularPlans(publicPlans=[]) {
   return HOME_POPULAR_PLANS.map(item=>{
     const plan=bySlug.get(item.slug);
     if(!plan?.path)throw Error('Popular homepage plan is not published: '+item.slug);
-    return {slug:item.slug,label:item.label,path:plan.path,school:plan.school,outside:plan.outside,total:plan.total,unit:plan.unit};
+    return {slug:item.slug,label:item.label,path:plan.path,school:plan.school,outside:plan.outside,university:plan.university,total:plan.total,unit:plan.unit,format:plan.format};
   });
 }
 
@@ -102,17 +102,69 @@ export const HOME_FAQS=Object.freeze([
   ['What does DegreeSteps cost?','Looking up plans and matching credits is free. CLEP prep membership is $9.99 a month. Course fees, exam fees, and tuition are separate.']
 ]);
 
-export function renderHome({featured,popularPlans=[]}={}) {
+/** Real campus photos already licensed in content/school-landing. Maps are never used here. */
+export const HOME_CAMPUS_PHOTOS=Object.freeze({
+  'Liberty University':Object.freeze({src:'/images/schools/liberty-lynchburg.webp',alt:'Students on the Commons Lawn at Liberty University in Lynchburg, Virginia, with brick residence halls and the Vines Center behind.',width:1200,height:900}),
+  'Thomas Edison State University':Object.freeze({src:'/images/schools/tesu-trenton.webp',alt:'The historic red-brick Kelsey Building of Thomas Edison State University on a street corner in Trenton, New Jersey.',width:1200,height:900})
+});
+
+const STEP_ICONS={
+  pick:'<svg class="home-step-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="4"/><path d="M16 20h16M16 26h10"/><circle cx="34" cy="32" r="6"/><path d="m32.2 32 1.4 1.4 2.6-2.8"/></svg>',
+  classes:'<svg class="home-step-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14h20v24H10z"/><path d="M18 10h20v24"/><path d="M16 22h8M16 28h8"/></svg>',
+  transfer:'<svg class="home-step-icon" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30h18"/><path d="m20 24 8 6-8 6"/><path d="M14 14h20v8"/><path d="M28 10v12"/></svg>'
+};
+
+function photoFor(school){return HOME_CAMPUS_PHOTOS[school]||null;}
+function fillBar(outside,total){
+  const pct=total>0?Math.max(0,Math.min(100,Math.round(outside/total*100))):0;
+  return `<span class="home-fill" aria-hidden="true"><span class="home-fill-transfer" style="width:${pct}%"></span></span>`;
+}
+function savingsFor(path,savingsPlans){
+  const row=(savingsPlans||[]).find(plan=>plan.page===path);
+  if(!row?.fullCost||!row?.estimate)return null;
+  return {fullMin:row.fullCost.min,fullMax:row.fullCost.max,estMin:row.estimate.min,estMax:row.estimate.max,saveMin:row.savings?.min,saveMax:row.savings?.max,pace:row.pace||''};
+}
+
+export function buildHomeStackModel({featured,popularPlans=[],savingsPlans=[]}={}) {
+  const paths=popularPlans.map(plan=>{
+    const savings=savingsFor(plan.path,savingsPlans);
+    return {id:plan.slug,label:plan.label,path:plan.path,school:plan.school,outside:plan.outside,university:plan.university??Math.max(0,plan.total-plan.outside),total:plan.total,unit:plan.unit||'credits',estimateMin:savings?.estMin??null,estimateMax:savings?.estMax??null,fullMin:savings?.fullMin??null,fullMax:savings?.fullMax??null,saveMin:savings?.saveMin??null,saveMax:savings?.saveMax??null,pace:savings?.pace||''};
+  });
+  const featuredSavings=savingsFor(featured.path,savingsPlans);
+  return {
+    featured:{
+      id:'wgu-accounting',label:'WGU Accounting',path:featured.path,school:featured.school,outside:featured.outside,university:featured.university,total:featured.total,unit:featured.unit,
+      estimateMin:featured.estimateMin,estimateMax:featured.estimateMax,fullMin:featuredSavings?.fullMin??null,fullMax:featuredSavings?.fullMax??null,saveMin:featuredSavings?.saveMin??null,saveMax:featuredSavings?.saveMax??null,
+      termsMin:featured.termsMin,termsMax:featured.termsMax,pace:featuredSavings?.pace||''
+    },
+    paths,
+    credits:[
+      {id:'zero',label:'Starting from 0',held:0,total:120},
+      {id:'thirty',label:'Have 30 credits',held:30,total:120},
+      {id:'sixty',label:'Have 60 credits',held:60,total:120}
+    ]
+  };
+}
+
+export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
   if(!featured)throw Error('A published featured degree plan is required.');
   if(!Array.isArray(popularPlans)||popularPlans.length<4)throw Error('The homepage needs published popular degree plans.');
-  const termWord=featured.termsMin===featured.termsMax?(featured.termsMin===1?'term':'terms'):'terms';
   const questions=HOME_FAQS;
+  const stack=buildHomeStackModel({featured,popularPlans,savingsPlans});
+  const featuredSavings=savingsFor(featured.path,savingsPlans);
+  const maxCost=Math.max(featured.estimateMax,featuredSavings?.fullMax||featured.estimateMax);
+  const transferWidth=Math.max(8,Math.round(featured.estimateMax/maxCost*100));
+  const fullWidth=featuredSavings?Math.max(8,Math.round(featuredSavings.fullMax/maxCost*100)):100;
+  const schoolCards=[
+    {school:'Liberty University',href:'/schools/liberty-university/',plan:'/degree-plans/liberty-business-finance-bs-online/',label:'Liberty University'},
+    {school:'Thomas Edison State University',href:'/schools/thomas-edison-state-university/',plan:'/degree-plans/',label:'Thomas Edison State University'}
+  ];
   return `
 <div class="home-route-hero home-steps-hero home-journey" data-home-steps data-home-route-example>
   <section class="home-step-card home-goal-chapter" id="home-step-1" data-home-step data-step-title="Find your degree" aria-labelledby="home-title"><div class="site-container home-journey-inner home-goal-layout">
     <div class="home-step-copy home-goal-copy">
       <h1 id="home-title" class="home-goal-title">Finish your college degree faster and for less</h1>
-      <p class="home-journey-lede">DegreeSteps helps you transfer Sophia, Study.com, and CLEP credits into accredited online degrees at schools such as WGU, UMPI, SNHU, and Liberty. Open a published plan, see which classes you can take before you enroll, and check the remaining cost and time.</p>
+      <p class="home-journey-lede">Transfer Sophia, Study.com, and CLEP credits into accredited online degrees, then finish the rest at the university.</p>
       <div id="home-resume" hidden></div>
       <div class="home-journey-start">
         <div class="home-primary-actions">
@@ -130,37 +182,64 @@ export function renderHome({featured,popularPlans=[]}={}) {
         </form>
       </div>
     </div>
-    <aside class="home-step-visual home-featured-plan" aria-labelledby="home-featured-title">
+    <aside class="home-step-visual home-featured-plan home-stack-card" aria-labelledby="home-featured-title" data-home-stack>
       <header class="home-route-example-heading">${schoolMarkHTML(featured.school,'ds-school-mark home-route-school-mark')}<div><p class="home-featured-kicker">Published plan example</p><h2 id="home-featured-title">${esc(featured.shortSchool)} ${esc(featured.degree)}</h2><p>${esc(featured.school)} · ${esc(featured.format)}</p></div></header>
+      <div class="home-stack-presets" role="group" aria-label="Credit starting points">
+        ${stack.credits.map((preset,i)=>`<button type="button" class="home-stack-preset" data-stack-credits="${preset.held}" aria-pressed="${i===0?'true':'false'}">${esc(preset.label)}</button>`).join('')}
+      </div>
+      <div class="home-stack-paths" role="group" aria-label="Published transfer paths">
+        ${stack.paths.map(plan=>`<button type="button" class="home-stack-path" data-stack-path="${esc(plan.id)}" aria-pressed="${plan.path===featured.path?'true':'false'}">${esc(plan.label)}</button>`).join('')}
+      </div>
+      <p class="home-stack-label" data-stack-caption>${featured.outside} of ${featured.total} ${esc(featured.unit)} proposed outside</p>
+      <div class="home-stack-track" data-stack-track role="img" aria-label="${featured.outside} transfer ${esc(featured.unit)} and ${featured.university} at the university">
+        <span class="home-stack-transfer" data-stack-transfer style="width:${Math.round(featured.outside/featured.total*100)}%"></span>
+        <span class="home-stack-school" data-stack-school style="width:${Math.round(featured.university/featured.total*100)}%"></span>
+      </div>
+      <p class="home-stack-legend"><span class="is-transfer">Transfer credits</span><span class="is-school">Finish at the university</span></p>
       <dl class="home-featured-stats">
-        <div><dt>Outside courses</dt><dd>${featured.outside} of ${featured.total} ${esc(featured.unit)}</dd></div>
-        <div><dt>Finish at ${esc(featured.shortSchool)}</dt><dd>${featured.university} ${esc(featured.unit)}</dd></div>
-        <div><dt>Planning estimate</dt><dd>${money(featured.estimateMin)}–${money(featured.estimateMax)}</dd></div>
-        <div><dt>Time at ${esc(featured.shortSchool)}</dt><dd>${featured.termsMin}–${featured.termsMax} six-month terms</dd></div>
+        <div><dt>Outside courses</dt><dd data-stack-outside>${featured.outside} of ${featured.total} ${esc(featured.unit)}</dd></div>
+        <div><dt>Finish at ${esc(featured.shortSchool)}</dt><dd data-stack-university>${featured.university} ${esc(featured.unit)}</dd></div>
+        <div><dt>Planning estimate</dt><dd data-stack-estimate>${money(featured.estimateMin)}–${money(featured.estimateMax)}</dd></div>
+        <div><dt>Time at ${esc(featured.shortSchool)}</dt><dd data-stack-time>${featured.termsMin}–${featured.termsMax} six-month terms</dd></div>
       </dl>
+      <div class="home-cost-chart" data-stack-chart>
+        <p class="home-cost-chart-title">Estimated cost vs finishing all credits at the university</p>
+        <div class="home-cost-row"><span>Transfer path</span><span class="home-cost-bar"><span data-stack-cost-transfer style="width:${transferWidth}%"></span></span><strong data-stack-cost-transfer-label>${money(featured.estimateMin)}–${money(featured.estimateMax)}</strong></div>
+        ${featuredSavings?`<div class="home-cost-row"><span>All at the university</span><span class="home-cost-bar is-full"><span data-stack-cost-full style="width:${fullWidth}%"></span></span><strong data-stack-cost-full-label>${money(featuredSavings.fullMin)}–${money(featuredSavings.fullMax)}</strong></div>`:''}
+      </div>
       <p class="home-example-note">These numbers come from the published ${esc(featured.shortSchool)} Accounting plan. ${esc(featured.shortSchool)} decides which credits transfer. Estimate is before aid, books, and living costs.</p>
-      <p><a class="home-example-plan-link" href="${esc(featured.path)}">See the ${esc(featured.shortSchool)} Accounting plan</a></p>
+      <p><a class="home-example-plan-link" href="${esc(featured.path)}" data-stack-plan-link>See the ${esc(featured.shortSchool)} Accounting plan</a></p>
       <details class="home-featured-notes"><summary>Plan notes</summary>
         <p>${esc(WGU_TRANSFER_CAVEAT)}</p>
         <p>Lone Star College and the University of New Hampshire College of Professional Studies are excluded from this published-plan set.</p>
         ${Number.isFinite(featured.outsideMonthsMin)?`<p>Outside courses in this plan are estimated at ${featured.outsideMonthsMin}–${featured.outsideMonthsMax} months, then ${featured.termsMin}–${featured.termsMax} ${esc(featured.termLabel)}s at WGU.</p>`:''}
       </details>
+      <script type="application/json" id="home-stack-data">${JSON.stringify(stack).replace(/</g,'\\u003c')}</script>
     </aside>
   </div></section>
   <section class="home-step-card home-courses-chapter" id="home-step-2" data-home-step data-step-title="How it works" aria-labelledby="home-step-title-2"><div class="site-container">
     <header class="rise-section-head"><div><h2 id="home-step-title-2">How it works</h2><p>Three steps most students follow.</p></div></header>
-    <ol class="home-plain-steps">
-      <li><span>1</span><div><h3>Pick your degree</h3><p>Choose a published degree plan, or check off credits you already have.</p></div></li>
-      <li><span>2</span><div><h3>Take approved classes first</h3><p>Finish approved Sophia, Study.com, or CLEP classes before you enroll.</p></div></li>
-      <li><span>3</span><div><h3>Transfer them in</h3><p>Send those credits to your university and finish the remaining classes there.</p></div></li>
+    <ol class="home-plain-steps home-visual-steps">
+      <li><span>1</span>${STEP_ICONS.pick}<div><h3>Pick your degree</h3><p>Choose a published plan.</p></div></li>
+      <li><span>2</span>${STEP_ICONS.classes}<div><h3>Take approved classes first</h3><p>Sophia, Study.com, or CLEP.</p></div></li>
+      <li><span>3</span>${STEP_ICONS.transfer}<div><h3>Transfer them in</h3><p>Finish remaining classes at the university.</p></div></li>
     </ol>
   </div></section>
 </div>
+<section class="home-campus-band" aria-labelledby="home-campus-title"><div class="site-container">
+  <header class="home-section-heading"><h2 id="home-campus-title">Featured schools</h2><a class="home-text-link" href="/schools/">See schools</a></header>
+  <ul class="home-campus-list">${schoolCards.map(card=>{const photo=photoFor(card.school);return `<li><a class="home-campus-card" href="${esc(card.href)}">${photo?`<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async">`:''}<span class="home-campus-scrim"><strong>${esc(card.label)}</strong></span></a></li>`;}).join('')}</ul>
+</div></section>
 <section class="site-container home-popular" aria-labelledby="home-popular-title">
   <header class="home-section-heading"><h2 id="home-popular-title">Popular degree plans</h2><a class="home-text-link" href="/degree-plans/">See all degree plans</a></header>
   <p>These published plans show how many credits can be proposed through outside courses. Open a plan to see every class.</p>
-  <ul class="home-popular-list">${popularPlans.map(plan=>`<li><a href="${esc(plan.path)}"><strong>${esc(plan.label)}</strong><span>${plan.outside} of ${plan.total} ${esc(plan.unit||'credits')} proposed outside</span></a></li>`).join('')}</ul>
+  <ul class="home-popular-list">${popularPlans.map(plan=>{const photo=photoFor(plan.school);return `<li class="home-plan-card${photo?' has-photo':' has-type'}"><a href="${esc(plan.path)}">${photo?`<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><span class="home-plan-scrim"></span>`:`<span class="home-plan-typeband" aria-hidden="true">${esc(plan.label.split(' ')[0])}</span>`}<strong>${esc(plan.label)}</strong>${fillBar(plan.outside,plan.total)}<span>${plan.outside} of ${plan.total} ${esc(plan.unit||'credits')} proposed outside</span></a></li>`;}).join('')}</ul>
 </section>
+<aside class="site-container home-founder" aria-labelledby="home-founder-title">
+  <p class="home-founder-kicker">Founder</p>
+  <h2 id="home-founder-title">Jeremy Collins finished a DBA in 12 months</h2>
+  <p>He built DegreeSteps so students can map transfer credit before they enroll. <a href="/authors/jeremy-collins/">Read the founder bio</a>.</p>
+</aside>
 <section class="site-container home-questions"><header class="home-section-heading"><h2>Common questions</h2></header><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 <section class="home-final"><div class="site-container"><div class="home-final-copy"><h2>Ready to map your degree?</h2><p>Open a published plan or match the credits you already have.</p><div class="home-primary-actions"><a class="site-button" href="/degree-plans/">Find my degree plan</a><a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a></div></div></div></section>
 `;

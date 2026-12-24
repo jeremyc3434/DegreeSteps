@@ -17,7 +17,8 @@ const estimate=buildHomeEstimate({example,program,baseline,Planner,Estimate,rate
 const publicPlans=await loadPublicPlans();
 const featured=buildHomeFeaturedPlan({indexEntry:index.plans[HOME_FEATURED_PLAN_ID],plan:publicPlans.find(plan=>plan.path==='/degree-plans/wgu-accounting/')});
 const popularPlans=resolveHomePopularPlans(publicPlans);
-const html=renderHome({featured,popularPlans});
+const savings=require('../dist/data/savings-assessment.json');
+const html=renderHome({featured,popularPlans,savingsPlans:savings.plans});
 const textOnly=value=>value.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 
 test('homepage rows reproduce actual baseline requirements and source choices, without completed awards',()=>{
@@ -68,7 +69,13 @@ test('the homepage is short, action-first, and uses the published WGU Accounting
  assert.match(html,/Pick your degree/);
  assert.match(html,/Take approved classes first/);
  assert.match(html,/Transfer them in/);
- assert.equal((html.match(/home-popular-list[\s\S]*?<\/ul>/)[0].match(/<li>/g)||[]).length,6);
+ assert.equal((html.match(/home-popular-list[\s\S]*?<\/ul>/)[0].match(/<li\b/g)||[]).length,6);
+ assert.match(html,/data-home-stack/);
+ assert.match(html,/Starting from 0/);
+ assert.match(html,/Have 30 credits/);
+ assert.match(html,/Have 60 credits/);
+ assert.match(html,/liberty-lynchburg\.webp/);
+ assert.match(html,/Jeremy Collins/);
  for(const plan of popularPlans)assert(html.includes('href="'+plan.path+'"'),plan.slug);
  assert.equal((html.match(/<details\b/g)||[]).length,5);
  assert.match(html,new RegExp(WGU_TRANSFER_CAVEAT.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));

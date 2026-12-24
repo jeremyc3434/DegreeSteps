@@ -49,6 +49,7 @@ test('the school directory has a section heading and workspace skip links stay f
 test('course-category pills meet text contrast on their tint',()=>{
  const css=read('dist/public-design.css');
  assert.match(css,/--cat-courses-ink:#B84F00;/);
+ assert.match(read('dist/ds-tokens.css'),/--tok-cobalt:#1d4ed8/);
  assert.match(css,/\.source-group-count \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
  assert.match(css,/\.source-card > \.source-kind \{[^}]*color:var\(--cat-ink,var\(--cat\)\)/);
 });

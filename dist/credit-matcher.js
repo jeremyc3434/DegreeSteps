@@ -68,6 +68,10 @@
   function renderResults(){
    const chosen=[...selected];
    selectedNote.textContent=chosen.length?chosen.length+' course'+(chosen.length===1?'':'s')+' selected.':'No courses selected yet.';
+   const meterFill=page.querySelector('[data-matcher-meter-fill]'),meterLabel=page.querySelector('[data-matcher-meter-label]');
+   const meterMax=Math.max(12,chosen.length);
+   if(meterFill)meterFill.style.width=Math.min(100,Math.round(chosen.length/meterMax*100))+'%';
+   if(meterLabel)meterLabel.textContent=chosen.length+' course'+(chosen.length===1?'':'s')+' selected';
    if(!chosen.length){
     countNote.textContent='Select a course to rank published plans.';
     schoolBox.innerHTML='';planBox.innerHTML='';more.hidden=true;return;
