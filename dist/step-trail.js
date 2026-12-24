@@ -3,7 +3,15 @@
 (function () {
   'use strict';
   const main = document.querySelector('main');
-  // Slide-style progress bars are retired so the header logo stays visible on every page.
+  // Keep the guide save control, but do not render the slide-style progress bar.
+  if (window.DegreeGuideSave && document.querySelector('[data-guide-save-title]')) {
+    const bar = document.createElement('div');
+    bar.className = 'guide-save-bar';
+    bar.innerHTML = '<div class="step-trail-inner"></div>';
+    const header = document.querySelector('body > header');
+    if (header) header.after(bar); else document.body.prepend(bar);
+    window.DegreeGuideSave.attach(bar);
+  }
   return;
   // The homepage runs its own step journey; long filterable lists use their own sticky toolbar instead.
   if (!main || document.querySelector('[data-home-steps], [data-no-step-trail]')) return;
