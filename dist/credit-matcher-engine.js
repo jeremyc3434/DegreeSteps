@@ -183,14 +183,71 @@
   return[...best.values()].sort(compareMatches);
  }
 
+ const SEARCH_STOP=new Set(['to','of','the','a','an','and','for','in','on']);
+ const SEARCH_SYNONYMS={
+  intro:['intro','introduction','introductory'],
+  introduction:['intro','introduction','introductory'],
+  introductory:['intro','introduction','introductory'],
+  psych:['psych','psychology'],
+  psychology:['psych','psychology'],
+  soc:['soc','sociology'],
+  sociology:['soc','sociology'],
+  eng:['eng','engl','english'],
+  engl:['eng','engl','english'],
+  english:['eng','engl','english'],
+  math:['math','mathematics'],
+  us:['us','usa','united','states'],
+  usa:['us','usa','united','states'],
+  united:['us','usa','united'],
+  states:['states','us','usa']
+ };
+
+ function searchTokens(value){
+  return String(value??'').normalize('NFKD').toLowerCase()
+   .replace(/u\.s\.a?\.?/g,' us ')
+   .replace(/&/g,' and ')
+   .replace(/[^a-z0-9]+/g,' ')
+   .trim().split(/\s+/).filter(token=>token&&!SEARCH_STOP.has(token));
+ }
+
+ function everydayAliases(course){
+  const title=String(course?.title||'').toLowerCase();
+  const extra=[];
+  const compositionTwo=/composition ii\b|composition 2\b|college composition ii/.test(title);
+  if(!compositionTwo&&(/english composition i\b|college composition i\b|college composition modular|english 104/.test(title)))
+   extra.push('English 101','ENG 101','English Composition','College Composition');
+  if(compositionTwo)extra.push('English 102','ENG 102','English Composition');
+  if(/intro(?:duction|ductory)?(?: to)? psychology|introductory psychology/.test(title)&&!/social|abnormal|developmental|physiological|industrial|life span|adulthood/.test(title))
+   extra.push('Psych 101','Psychology 101','Intro Psychology','Introductory Psychology');
+  if(/college algebra|math 101/.test(title))extra.push('College Algebra','Math 101','Algebra');
+  if(/intro(?:duction|ductory)?(?: to)? sociology|introductory sociology/.test(title))
+   extra.push('Sociology 101','Intro to Sociology','Introduction to Sociology','Introductory Sociology');
+  if(/\bu\.?s\.? history|united states history|history of the united states/.test(title))
+   extra.push('US History','U.S. History','United States History','American History');
+  return extra;
+ }
+
+ function courseSearchText(course){
+  return [course.provider,course.code,course.title,...list(course.aliases),...everydayAliases(course)].join(' ');
+ }
+
+ function tokenMatches(hayTokens,queryToken){
+  const options=SEARCH_SYNONYMS[queryToken]||[queryToken];
+  return options.some(opt=>hayTokens.includes(opt));
+ }
+
  function filterCourses(courses,query,provider){
   const needle=normalized(query),providerId=provider?providerKey(provider):'';
+  const qTokens=searchTokens(query);
   return list(courses).filter(course=>{
    if(providerId&&providerKey(course.provider)!==providerId)return false;
    if(!needle)return true;
-   return normalized([course.provider,course.code,course.title,...list(course.aliases)].join(' ')).includes(needle);
+   const text=courseSearchText(course);
+   if(normalized(text).includes(needle))return true;
+   const hay=searchTokens(text);
+   return qTokens.length>0&&qTokens.every(token=>tokenMatches(hay,token));
   });
  }
 
- return Object.freeze({courseId,optionKeys,providerKey,normalized,expandIndex,validIndex,matchPlan,rankPlans,schoolLeaders,filterCourses,remainingFromProgress,progressIds});
+ return Object.freeze({courseId,optionKeys,providerKey,normalized,expandIndex,validIndex,matchPlan,rankPlans,schoolLeaders,filterCourses,remainingFromProgress,progressIds,everydayAliases,searchTokens});
 }));

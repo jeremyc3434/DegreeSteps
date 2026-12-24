@@ -81,9 +81,12 @@ test('one selected course fills at most one requirement and does not invent a ma
 
 test('the matcher page keeps methodology in details and links plans to the progress tracker',()=>{
  const html=renderCreditMatcher(index).body;
- assert.match(html,/See which degrees accept the credits you already have/);
- assert.match(html,/Check off Sophia, Study.com, CLEP, or StraighterLine classes you already finished/);
+ assert.match(html,/See which college classes, exams, or online courses you already have count toward a degree/);
+ assert.match(html,/No credits yet\?/);
+ assert.match(html,/Find your degree plan in 60 seconds/);
  assert.match(html,/Your university makes the final transfer call/);
+ assert.match(html,/data-matcher-jump/);
+ assert.match(html,/id="matcher-results"/);
  assert.doesNotMatch(html,/Plans rank by verified matches from published equivalencies/);
  assert.doesNotMatch(html,/Your school decides each award/);
  assert.match(html,/data-matcher-search/);
@@ -106,6 +109,18 @@ test('progress-tracker handoff merges matched courses without dropping existing 
  assert.deepEqual(merged.completed.sort(),['already-checked','matched-course']);
  assert.equal(merged.cleared.includes('matched-course'),false);
  assert.equal(Progress.readHandoff(memory,'wgu-psychology'),null);
+});
+
+test('everyday course searches such as English 101 return matching listed courses',()=>{
+ const queries=['English 101','Psych 101','College Algebra','Intro to Sociology','US History'];
+ for(const query of queries){
+  const hits=Matcher.filterCourses(index.courses,query,'');
+  assert.ok(hits.length>0,query+' should return matching courses');
+ }
+ const english=Matcher.filterCourses(index.courses,'English 101','');
+ assert.ok(english.some(course=>/english composition i\b|college composition/i.test(course.title)),'English 101 finds composition courses');
+ assert.equal(Matcher.filterCourses(index.courses,'English 101','').some(course=>/composition ii/i.test(course.title)),false,'English 101 does not treat Composition II as the first writing course');
+ assert.ok(Matcher.filterCourses(index.courses,'English','').length>0,'plain English search still works');
 });
 
 test('the built matcher page and index are published together',async()=>{

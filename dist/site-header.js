@@ -24,7 +24,7 @@
   const PUBLIC_LINKS = Object.freeze([
     Object.freeze({id:'degrees', label:'Degree plans', publicHref:'/degree-plans/'}),
     Object.freeze({id:'matcher', label:'Match my credits', publicHref:'/credit-matcher/'}),
-    Object.freeze({id:'clep', label:'CLEP prep', publicHref:'/membership/'}),
+    Object.freeze({id:'clep', label:'Exam prep', publicHref:'/membership/'}),
     Object.freeze({id:'schools', label:'Schools', publicHref:'/schools/'}),
     Object.freeze({id:'plan', label:'My plan', publicHref:'/plan.html', fallbackHref:'/start.html'})
   ]);

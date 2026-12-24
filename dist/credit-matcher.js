@@ -47,6 +47,8 @@
   const more=page.querySelector('[data-matcher-more]');
   const search=page.querySelector('[data-matcher-search]');
   const subject=page.querySelector('[data-matcher-subject]');
+  const jump=page.querySelector('[data-matcher-jump]');
+  const jumpLabel=page.querySelector('[data-matcher-jump-label]');
   let index=null,selected=new Set(readSelected()),provider='',shown=PAGE;
 
   function visibleCourses(){
@@ -72,6 +74,8 @@
    const meterMax=Math.max(12,chosen.length);
    if(meterFill)meterFill.style.width=Math.min(100,Math.round(chosen.length/meterMax*100))+'%';
    if(meterLabel)meterLabel.textContent=chosen.length+' course'+(chosen.length===1?'':'s')+' selected';
+   if(jump)jump.hidden=chosen.length<1;
+   if(jumpLabel)jumpLabel.textContent=chosen.length+' course'+(chosen.length===1?'':'s')+' selected';
    if(!chosen.length){
     countNote.textContent='Select a course to rank published plans.';
     schoolBox.innerHTML='';planBox.innerHTML='';more.hidden=true;return;

@@ -14,12 +14,29 @@
   async function bootMembership(){
     const button=$('membership-checkout');if(!button)return;
     const current=await status();
-    if(current.data.entitled)setText('membership-status','Membership is active on this account.');
-    else if(!current.data.signedIn)setText('membership-status','Sign in to start membership. Degree-fit lookup and the diagnostic preview stay free.');
-    else if(current.data.testMode)setText('membership-status','Checkout is in local test mode because Stripe keys are not set. Signed-in preview accounts can open member tools.');
-    else if(!current.data.checkoutAvailable)setText('membership-status','Membership checkout is not connected yet. No payment will be taken.');
-    else setText('membership-status','Membership is $9.99/month. Cancel anytime. The official CLEP exam fee is separate.');
+    const checkoutOpen=current.data.checkoutAvailable===true||current.data.testMode===true;
+    const note=document.getElementById('membership-checkout-note');
+    if(current.data.entitled){
+      setText('membership-status','Membership is active on this account.');
+      button.hidden=true;
+      if(note)note.textContent='Exam study tools are open on this account.';
+    }else if(!checkoutOpen){
+      setText('membership-status','Membership is coming soon. Degree-fit lookup and the diagnostic preview stay free.');
+      button.textContent='Coming soon';
+      button.disabled=true;
+      if(note)note.textContent='Paid membership is not open yet. You can still check which exams fit your degree at no cost.';
+    }else if(!current.data.signedIn){
+      setText('membership-status','Sign in to start membership. Degree-fit lookup and the diagnostic preview stay free.');
+      if(note)note.textContent='Looking up exam fit stays free. Membership unlocks lessons and timed practice.';
+    }else if(current.data.testMode){
+      setText('membership-status','Preview checkout is available for signed-in test accounts. No live payment is taken.');
+      if(note)note.textContent='This preview lets you open member tools without a live charge.';
+    }else{
+      setText('membership-status','Membership is $9.99/month. Cancel anytime. The official exam fee is separate.');
+      if(note)note.textContent='Cancel anytime. DegreeSteps does not award college credit.';
+    }
     button.addEventListener('click',async()=>{
+      if(button.disabled)return;
       if(!current.data.signedIn){location.href='/account.html?returnTo='+encodeURIComponent('/membership/');return;}
       track('membership_checkout_started');
       const result=await api('/api/membership/checkout',{method:'POST',body:{productId:'degreesteps-membership',requestId:crypto.randomUUID()}});
