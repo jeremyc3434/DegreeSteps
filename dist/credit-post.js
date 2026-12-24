@@ -58,17 +58,22 @@
     return safe ? '/account.html?returnTo=' + encodeURIComponent(safe) : '/account.html';
   }
   const widgetId = target => 'credit-post-' + target.schoolId + '-' + String(target.routeId || target.requirementId || target.courseKey || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 80);
-  function widgetHTML(target, state) {
+  function widgetHTML(target, state, compact) {
     const summary = state?.summary || { reportCount: 0 };
     const own = state?.own;
     const id = widgetId(target);
-    return '<div class="credit-post" id="' + esc(id) + '" data-credit-post data-school-id="' + esc(target.schoolId) + '" data-course-key="' + esc(target.courseKey) + '">' +
-      '<p class="credit-post-kicker">Student reports</p>' +
+    const body =
       '<p class="credit-post-summary" data-credit-post-summary>' + esc(summaryText(summary)) + '</p>' +
       '<p class="credit-post-note">The school decides transfer credit.</p>' +
       (own ? '<p class="credit-post-own">Your report: ' + esc(own.outcome === 'posted' ? 'Posted' : own.outcome === 'partial' ? 'Partial' : 'Did not post') + ', ' + esc(own.termLabel) + '.</p>' : '') +
       '<button type="button" class="credit-post-open" data-credit-post-open>' + (own ? 'Change your report' : 'Did this credit post?') + '</button>' +
-      '<div class="credit-post-form" data-credit-post-form hidden></div></div>';
+      '<div class="credit-post-form" data-credit-post-form hidden></div>';
+    if (compact) {
+      return '<details class="credit-post credit-post--compact" id="' + esc(id) + '" data-credit-post data-credit-post-compact data-school-id="' + esc(target.schoolId) + '" data-course-key="' + esc(target.courseKey) + '">' +
+        '<summary>Report if this credit posted</summary>' + body + '</details>';
+    }
+    return '<div class="credit-post" id="' + esc(id) + '" data-credit-post data-school-id="' + esc(target.schoolId) + '" data-course-key="' + esc(target.courseKey) + '">' +
+      '<p class="credit-post-kicker">Student reports</p>' + body + '</div>';
   }
   function formHTML(target, own) {
     const year = new Date().getUTCFullYear();
@@ -141,7 +146,7 @@
           if (note) body.note = note;
           const next = await api('/credit-posts', { method: 'POST', body });
           const id = rootEl.id || widgetId(target);
-          rootEl.outerHTML = widgetHTML(target, next).replace('id="' + widgetId(target) + '"', 'id="' + id + '"');
+          rootEl.outerHTML = widgetHTML(target, next, rootEl.hasAttribute('data-credit-post-compact')).replace('id="' + widgetId(target) + '"', 'id="' + id + '"');
           const replaced = root.document.getElementById(id);
           if (replaced) bindWidget(replaced, target, next);
         } catch (error) {
@@ -164,7 +169,7 @@
       const target = { schoolId: widget.dataset.schoolId, courseKey: widget.dataset.courseKey, routeId: widget.dataset.routeId || '' };
       const state = bySchool.get(target.schoolId) || { summary: { reportCount: 0 }, own: null };
       const id = widget.id;
-      widget.outerHTML = widgetHTML(target, state).replace('id="' + widgetId(target) + '"', 'id="' + id + '"');
+      widget.outerHTML = widgetHTML(target, state, widget.hasAttribute('data-credit-post-compact')).replace('id="' + widgetId(target) + '"', 'id="' + id + '"');
       const mounted = (doc || root.document).getElementById(id);
       if (mounted) bindWidget(mounted, target, state);
     }
@@ -185,7 +190,7 @@
       const host = container.querySelector(selector);
       if (!host) continue;
       const state = byKey.get(target.courseKey) || { summary: { reportCount: 0 }, own: null };
-      host.outerHTML = widgetHTML(target, state).replace('data-credit-post ', target.requirementId ? 'data-credit-post data-requirement="' + esc(target.requirementId) + '" ' : 'data-credit-post ');
+      host.outerHTML = widgetHTML(target, state, true).replace('data-credit-post ', target.requirementId ? 'data-credit-post data-requirement="' + esc(target.requirementId) + '" ' : 'data-credit-post ');
     }
     for (const target of targets) {
       const selector = target.requirementId
@@ -195,8 +200,8 @@
       if (mounted) bindWidget(mounted, target, byKey.get(target.courseKey) || { summary: { reportCount: 0 }, own: null });
     }
   }
-  function placeholder(target) {
-    return widgetHTML(target, { summary: { reportCount: 0 }, own: null });
+  function placeholder(target, compact) {
+    return widgetHTML(target, { summary: { reportCount: 0 }, own: null }, compact === true);
   }
   async function moderate() {
     const modal = root.document.createElement('dialog');

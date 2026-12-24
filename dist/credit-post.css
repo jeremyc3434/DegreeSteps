@@ -16,6 +16,9 @@
 .credit-post-moderation { max-width: 40rem; width: calc(100% - 24px); padding: 16px; }
 .credit-post-review { margin: 0 0 12px; padding: 12px; border: 1px solid #e6e2da; border-radius: 12px; }
 body[data-growth-context="transfer"] .credit-post { margin-top: 10px; }
+.credit-post--compact { margin: 6px 0 0; max-width: 100%; }
+.credit-post--compact > summary { cursor: pointer; font-size: .875rem; font-weight: 550; color: #3d4d63; min-height: 44px; display: flex; align-items: center; }
+.credit-post--compact .credit-post-summary, .credit-post--compact .credit-post-note { font-size: .8125rem; }
 @media (max-width: 640px) {
   body[data-growth-context="transfer"] .transfer-table td[data-label="Student reports"] { grid-column: 1 / -1; }
 }

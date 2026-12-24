@@ -594,13 +594,22 @@ export default {
     // snapshot, pause the entire application API before identity or data access.
     if(target.pathname==='/api/learning'||target.pathname.startsWith('/api/learning/'))return learningResponse(request,env);
     if(target.pathname==='/api/membership'||target.pathname.startsWith('/api/membership/')){
-      if(target.pathname==='/api/membership/webhook')return handleMembership(request,{...env,PORTAL_USER:null});
-      const identity=await resolvePortalIdentity(request,env);
-      if(identity.unavailable)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store'}});
-      const response=await handleMembership(request,{...env,PORTAL_USER:identity.user});
-      if(!identity.setCookies?.length)return response;
-      const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
-      return new Response(response.body,{status:response.status,headers});
+      const statusGet=target.pathname==='/api/membership/status'&&request.method==='GET';
+      const unsignedStatus=()=>Response.json({authenticated:false,active:false,signedIn:false,entitled:false,paymentsEnabled:false,paymentsConfigured:false,checkoutAvailable:false,testMode:false,learningPlanConfigured:false,priceConfigured:false,source:null,plan:null,product:{id:'degreesteps-membership',name:'DegreeSteps membership',priceCents:999,currency:'USD',interval:'month'}},{status:200,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Vary':'Cookie, Authorization'}});
+      try{
+        if(target.pathname==='/api/membership/webhook')return handleMembership(request,{...env,PORTAL_USER:null});
+        let identity={user:null,setCookies:[]};
+        try{identity=await resolvePortalIdentity(request,env)||identity;}catch{identity={user:null,setCookies:[]};}
+        if(identity.unavailable&&!statusGet)return Response.json({error:'Sign-in is temporarily unavailable. Please try again.',code:'auth_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store'}});
+        const response=await handleMembership(request,{...env,PORTAL_USER:identity.unavailable?null:identity.user});
+        if(!response)return statusGet?unsignedStatus():Response.json({error:'Not found.'},{status:404,headers:{'Cache-Control':'private, no-store'}});
+        if(!identity.setCookies?.length)return response;
+        const headers=new Headers(response.headers);for(const cookie of identity.setCookies)headers.append('Set-Cookie',cookie);
+        return new Response(response.body,{status:response.status,headers});
+      }catch{
+        if(statusGet)return unsignedStatus();
+        return Response.json({error:'Membership is temporarily unavailable.',code:'membership_unavailable'},{status:503,headers:{'Cache-Control':'private, no-store'}});
+      }
     }
     if(target.pathname==='/api/coach'||target.pathname.startsWith('/api/coach/')){
       if(env?.COACH_ENABLED!=='1')return handleCoach(request,{});

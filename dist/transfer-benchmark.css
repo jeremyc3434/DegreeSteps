@@ -21,6 +21,7 @@
 .benchmark-notes > details { padding: 12px 14px; border: 1px solid var(--public-line, #d9e1ea); border-radius: 8px; background: #fff; }
 @media (max-width: 800px) {
   .benchmark-table, .benchmark-table tbody, .benchmark-table tr, .benchmark-table th, .benchmark-table td { display: block; width: 100%; }
+  .benchmark-table caption { display: block; width: 100%; max-width: 100%; caption-side: top; }
   .benchmark-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .benchmark-table tr { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--public-line, #d9e1ea); border-radius: 8px; background: #fff; }
   .benchmark-table th[scope="row"] { padding: 0 0 8px; border: 0; font-size: 1rem; }

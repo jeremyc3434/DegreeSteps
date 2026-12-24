@@ -66,6 +66,25 @@ test('PLA packet export lists verified UMPI facts and flags gaps before fees',()
   assert.match(complete.markdown,/Shift lead/);
 });
 
+test('membership status stays 200 and unsigned when nobody is signed in and Stripe keys are unset',async()=>{
+  const closed=await handleMembership(new Request(origin+'/api/membership/status'),{});
+  assert.equal(closed.status,200);
+  const payload=await closed.json();
+  assert.equal(payload.authenticated,false);
+  assert.equal(payload.signedIn,false);
+  assert.equal(payload.active,false);
+  assert.equal(payload.entitled,false);
+  assert.equal(payload.paymentsEnabled,false);
+  assert.equal(payload.paymentsConfigured,false);
+  assert.equal(payload.checkoutAvailable,false);
+  const flagged=await handleMembership(new Request(origin+'/api/membership/status'),{LEARNING_PAYMENTS_ENABLED:'0'});
+  assert.equal(flagged.status,200);
+  const closedPayload=await flagged.json();
+  assert.equal(closedPayload.authenticated,false);
+  assert.equal(closedPayload.paymentsEnabled,false);
+  assert.equal(closedPayload.checkoutAvailable,false);
+});
+
 test('membership checkout stays closed without Stripe keys and builds a $9.99 subscription payload when configured',async t=>{
   const f=db();t.after(()=>f.sqlite.close());
   const env={DB:f.DB,PORTAL_USER:{id:owner},LEARNING_PAYMENTS_ENABLED:'0'};

@@ -106,6 +106,7 @@ export function planProgressCourseControl(entry){
 const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
 const number=value=>new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(value);
 const range=(value,format)=>!value?'':value.min===value.max?format(value.min):format(value.min)+'–'+format(value.max);
+const pluralTerm=(label,terms)=>{const unit=String(label||'term');const n=terms&&Number.isFinite(terms.max)?terms.max:1;return n===1||/s$/i.test(unit)?unit:unit+'s';};
 
 export function planProgressMarkup(model,estimate=null){
  if(!model?.slug)return '';
@@ -113,7 +114,7 @@ export function planProgressMarkup(model,estimate=null){
  const unit=esc(model.unit||'credits');
  const first=FirstCourse.firstFromCourses(model.courses);
  const cost=estimate?.available?((estimate.status==='partial-range'?'Known remaining ':'Remaining ')+range(estimate.costs.knownRange,money)):'Remaining cost estimate unavailable';
- const time=estimate?.available?(estimate.timing.totalMonths?'About '+range(estimate.timing.totalMonths,number)+' months left':'About '+range(estimate.timing.outsideMonths,number)+' months outside + '+range(estimate.timing.universityTerms,number)+' '+(estimate.timing.termLabel||'terms')+' left'):'Remaining time estimate unavailable';
+ const time=estimate?.available?(estimate.timing.totalMonths?'About '+range(estimate.timing.totalMonths,number)+' months left':'About '+range(estimate.timing.outsideMonths,number)+' months outside + '+range(estimate.timing.universityTerms,number)+' '+pluralTerm(estimate.timing.termLabel,estimate.timing.universityTerms)+' left'):'Remaining time estimate unavailable';
  return '<section class="site-container plan-progress" data-plan-progress aria-labelledby="plan-progress-title">'+
   '<div class="plan-progress-inner">'+
   '<div class="plan-progress-head"><div><h2 id="plan-progress-title">Track this degree</h2><p class="plan-progress-lead">Check off classes you already have to see what\'s left.</p></div>'+

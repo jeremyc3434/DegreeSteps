@@ -217,7 +217,9 @@
   set('[data-progress-remaining-credits]',formatNumber(summary.remainingCredits)+' remaining');
   if(summary.estimateAvailable){
    set('[data-progress-cost]',(summary.cost.partial?'Known remaining ':'Remaining ')+formatRange(summary.cost.knownRange,formatMoney));
-   const time=summary.time.totalMonths?'About '+formatRange(summary.time.totalMonths,formatNumber)+' months left':'About '+formatRange(summary.time.outsideMonths,formatNumber)+' months outside + '+formatRange(summary.time.universityTerms,formatNumber)+' '+(summary.time.termLabel||'terms')+' left';
+   const termLabel=summary.time.termLabel||'term';
+   const termWord=(summary.time.universityTerms&&summary.time.universityTerms.max===1)||/s$/i.test(termLabel)?termLabel:termLabel+'s';
+   const time=summary.time.totalMonths?'About '+formatRange(summary.time.totalMonths,formatNumber)+' months left':'About '+formatRange(summary.time.outsideMonths,formatNumber)+' months outside + '+formatRange(summary.time.universityTerms,formatNumber)+' '+termWord+' left';
    set('[data-progress-time]',time);
   }else{
    set('[data-progress-cost]','Remaining cost estimate unavailable');
