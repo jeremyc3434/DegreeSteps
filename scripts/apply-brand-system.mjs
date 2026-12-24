@@ -3,8 +3,8 @@ import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {resolve,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {faviconLinks} from '../server/site-icons.mjs';
-// Geist (self-hosted, OFL) is the body face; preloading it keeps the swap early and layout shift low.
-const fontPreload='<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>';
+// Geist (self-hosted, OFL) is the body face; Plus Jakarta Sans is the self-hosted display face.
+const fontPreload='<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>';
 
 const dist=resolve(import.meta.dirname,'../dist');
 const workspacePages=new Set(['owner.html','help.html','account.html','admin.html','audit.html','campuses.html','community.html','compare-plans.html','courses.html','coverage.html','degree-audit.html','growth.html','guided.html','import-courses.html','library.html','plan.html','portal.html','programs.html','credits-worth.html','request-plan.html','school.html','start.html','template-import.html','plan-starter-review.html','saved.html']);
@@ -33,7 +33,8 @@ const planEmailPage=(name,source)=>name==='plan.html'||name==='reopen-plan.html'
 const coachPages=new Set(['programs.html','portal.html','plan.html','start.html']);
 // School contact requests and Plan review (both off by default): the script renders nothing unless /api/leads/status reports a feature on.
 const leadsPages=new Set(['portal.html','plan.html','plan-review/index.html']);
-const managedClasses=new Set(['ds-experience','ds-public-page','ds-workspace-page','ds-discovery-page','ds-collection-page','ds-comparison-page','ds-community-page','ds-settings-page']);
+const managedClasses=new Set(['ds-experience','ds-public-page','ds-workspace-page','ds-discovery-page','ds-collection-page','ds-comparison-page','ds-community-page','ds-settings-page','ds-hero-navy']);
+const heroNavyPages=new Set(['index.html','degree-plans/index.html','rankings/index.html','credit-matcher/index.html','membership/index.html']);
 
 export function pageExperience(name,source){
   const publicPage=/<body\b[^>]*\bclass=["'][^"']*\bpublic-page\b/i.test(source);
@@ -42,6 +43,7 @@ export function pageExperience(name,source){
   const styles=['ds-core.css'];
   const classes=['ds-experience'];
   if(publicPage)classes.push('ds-public-page');
+  if(heroNavyPages.has(name))classes.push('ds-hero-navy');
   if(workspace){classes.push('ds-workspace-page');styles.push('workspace-design.css');}
   // Small component styles go before the family and page designs, which stay last.
   if(alertPages.has(name))styles.push('plan-alerts.css');
@@ -111,7 +113,7 @@ export function applyExperience(source,name){
     const value=[...new Set([...existing,...selected.classes])].join(' ');
     return '<body'+(match?attributes.replace(match[0],'class="'+value+'"'):attributes+' class="'+value+'"')+'>';
   });
-  next=next.replace(/(<meta\b[^>]*name=["']theme-color["'][^>]*content=)["'][^"']*["']/gi,'$1"#ffffff"');
+  next=next.replace(/(<meta\b[^>]*name=["']theme-color["'][^>]*content=)["'][^"']*["']/gi,'$1"'+(heroNavyPages.has(name)?'#071021':'#ffffff')+'"');
   return {html:next,...selected};
 }
 

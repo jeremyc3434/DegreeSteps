@@ -7,7 +7,8 @@ body.ds-experience {
 }
 body.ds-experience *,body.ds-experience *::before,body.ds-experience *::after { box-sizing:border-box; }
 body.ds-experience [hidden] { display:none!important; }
-body.ds-experience :where(h1,h2,h3,h4) { font-family:var(--ds-font); letter-spacing:var(--ds-title-tracking); }
+body.ds-experience :where(h1,h2) { font-family:var(--ds-font-display); font-weight:750; letter-spacing:var(--ds-title-tracking); }
+body.ds-experience :where(h3,h4) { font-family:var(--ds-font); letter-spacing:var(--ds-title-tracking); }
 body.ds-experience :where(button,input,select,textarea) { font-family:var(--ds-font); }
 body.ds-experience :where(button,.button,.site-button,.portal-primary,.courses-primary,.import-button) { min-height:44px; }
 body.ds-experience :where(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]) { font-size:1rem; }

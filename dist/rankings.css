@@ -38,9 +38,14 @@
 .rankings-compare-table tbody th a{color:var(--rk-ink);text-decoration:none}
 .rankings-compare-table tbody th a:hover{text-decoration:underline;color:var(--tok-acc-text,#B84F00)}
 .rankings-compare-cost,.rankings-compare-pace{display:block}
-.rankings-hero--navy{background:var(--tok-navy,#0b162c);color:#fff;padding-block:22px 18px;margin:0 0 8px}
+.rankings-hero--navy{position:relative;overflow:hidden;background:radial-gradient(ellipse 50% 80% at 88% 40%,rgb(37 99 235 / 24%),transparent 62%),linear-gradient(180deg,#071021 0%,#0d1d3a 100%);color:#fff;padding-block:22px 22px;margin:0 0 8px}
+.rankings-hero--navy::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgb(255 255 255 / 3.5%) 1px,transparent 1.15px);background-size:22px 22px;mask-image:linear-gradient(180deg,rgb(0 0 0 / 65%),transparent 90%)}
+.rankings-hero--navy>.site-container{position:relative;z-index:1}
 .rankings-hero--navy h1,.rankings-hero--navy .rankings-lede{color:#fff}
+.rankings-hero--navy h1{font-family:var(--tok-font-display,"Plus Jakarta Sans","Geist",sans-serif);font-weight:800;letter-spacing:-.035em}
 .rankings-hero--navy .rankings-lede{color:#d7e2f5}
+.rankings-compare-table tbody tr{transition:background-color 120ms ease}
+.rankings-compare-table tbody tr:hover{background:#f8fbff}
 .rankings-transfer-bar{display:block;height:8px;margin-top:6px;border-radius:999px;background:#e8eef6;overflow:hidden}
 .rankings-transfer-bar>span{display:block;height:100%;background:var(--tok-cobalt,#1d4ed8)}
 .rankings-transfer-meter{display:block;margin-top:4px;color:var(--rk-muted);font-size:12px;font-variant-numeric:tabular-nums}

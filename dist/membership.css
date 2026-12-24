@@ -1,6 +1,7 @@
 .membership-hero .page-lede,.membership-grid p,.membership-form p{max-width:46rem}
 .membership-hero--compact{padding-block:18px}
-.membership-grid article{border-color:#dce4f0;box-shadow:0 10px 28px rgb(15 23 42 / 8%)}
+.membership-grid article{border-color:#d5deea;box-shadow:0 1px 1px rgb(15 23 42 / 4%),0 8px 20px rgb(15 23 42 / 7%),0 18px 36px rgb(15 23 42 / 6%);transition:transform 120ms ease,box-shadow 120ms ease}
+.membership-grid article:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgb(15 23 42 / 6%),0 14px 28px rgb(15 23 42 / 10%)}
 .membership-footnote{margin-top:18px;color:#52647c;font-size:.875rem}
 .membership-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin:32px auto}
 .membership-grid article,.membership-card,.clep-question,.pla-evidence{border:1px solid #d7deea;border-radius:12px;padding:20px;background:#fff;min-width:0}
@@ -16,5 +17,6 @@
 .clep-timer{font-variant-numeric:tabular-nums;font-weight:700}
 .pla-evidence{margin:0 0 12px}
 #pla-packet{white-space:pre-wrap}
-@media (max-width:800px){.membership-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:800px){.membership-grid{grid-template-columns:minmax(0,1fr)}.membership-grid article:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.membership-grid article:hover{transform:none}}
 @media print{.public-header,.public-footer,.site-skip,.membership-form button,.final-cta{display:none!important}#pla-packet{display:block!important}}

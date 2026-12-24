@@ -26,6 +26,15 @@
   const costTransferLabel = root.querySelector('[data-stack-cost-transfer-label]');
   const costFullLabel = root.querySelector('[data-stack-cost-full-label]');
   const planLink = root.querySelector('[data-stack-plan-link]');
+  const planSelect = root.querySelector('[data-stack-plan]');
+  const title = root.querySelector('#home-featured-title');
+  const schoolLine = root.querySelector('[data-stack-school-line]');
+  const schoolMark = root.querySelector('.home-route-school-mark');
+  const savings = root.querySelector('[data-stack-savings]');
+  const savingsValue = root.querySelector('[data-stack-savings-value]');
+  const note = root.querySelector('[data-stack-note]');
+  const finishLabel = root.querySelector('.home-featured-stats > div:nth-child(2) dt');
+  const timeLabel = root.querySelector('.home-featured-stats > div:nth-child(4) dt');
 
   function setPressed(selector, attr, value) {
     root.querySelectorAll(selector).forEach(button => button.setAttribute('aria-pressed', button.getAttribute(attr) === String(value) ? 'true' : 'false'));
@@ -59,6 +68,27 @@
       planLink.href = plan.path;
       planLink.textContent = 'See the ' + plan.label + ' plan';
     }
+    if (title) title.textContent = plan.heroLabel || plan.label;
+    if (schoolLine) schoolLine.textContent = [plan.school, plan.format].filter(Boolean).join(' · ');
+    if (schoolMark && plan.shortSchool && !schoolMark.querySelector('img')) schoolMark.textContent = plan.shortSchool;
+    if (finishLabel) finishLabel.textContent = 'Finish at ' + (plan.shortSchool || 'the university');
+    if (timeLabel) timeLabel.textContent = 'Time at ' + (plan.shortSchool || 'the university');
+    if (note) note.textContent = 'These numbers come from the published ' + plan.label + ' plan. ' + (plan.shortSchool || 'The university') + ' decides which credits transfer. Estimate is before aid, books, and living costs.';
+    if (savings) {
+      const hasSavings = Number.isFinite(plan.saveMin) && Number.isFinite(plan.saveMax);
+      savings.hidden = !hasSavings;
+      if (hasSavings && savingsValue) savingsValue.textContent = money(plan.saveMin) + '–' + money(plan.saveMax);
+    }
+    if (planSelect && plan.id) planSelect.value = plan.id;
+  }
+
+  function choosePlan(id) {
+    const next = paths.get(id);
+    if (!next) return;
+    current = next;
+    held = 0;
+    setPressed('[data-stack-credits]', 'data-stack-credits', '0');
+    render();
   }
 
   root.addEventListener('click', event => {
@@ -67,17 +97,7 @@
       held = Number(creditBtn.getAttribute('data-stack-credits')) || 0;
       setPressed('[data-stack-credits]', 'data-stack-credits', held);
       render();
-      return;
-    }
-    const pathBtn = event.target.closest('[data-stack-path]');
-    if (pathBtn) {
-      const next = paths.get(pathBtn.getAttribute('data-stack-path'));
-      if (!next) return;
-      current = next;
-      held = 0;
-      setPressed('[data-stack-path]', 'data-stack-path', next.id);
-      setPressed('[data-stack-credits]', 'data-stack-credits', '0');
-      render();
     }
   });
+  if (planSelect) planSelect.addEventListener('change', () => choosePlan(planSelect.value));
 })();
