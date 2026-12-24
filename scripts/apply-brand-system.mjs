@@ -34,7 +34,7 @@ const coachPages=new Set(['programs.html','portal.html','plan.html','start.html'
 // School contact requests and Plan review (both off by default): the script renders nothing unless /api/leads/status reports a feature on.
 const leadsPages=new Set(['portal.html','plan.html','plan-review/index.html']);
 const managedClasses=new Set(['ds-experience','ds-public-page','ds-workspace-page','ds-discovery-page','ds-collection-page','ds-comparison-page','ds-community-page','ds-settings-page','ds-hero-navy']);
-const heroNavyPages=new Set(['index.html','degree-plans/index.html','rankings/index.html','credit-matcher/index.html','membership/index.html']);
+const heroNavyPages=new Set();
 
 export function pageExperience(name,source){
   const publicPage=/<body\b[^>]*\bclass=["'][^"']*\bpublic-page\b/i.test(source);

@@ -7,8 +7,8 @@
   const title = hero?.querySelector('#home-title');
   const lede = hero?.querySelector('.home-journey-lede');
   const search = hero?.querySelector('.home-journey-start');
-  const input = search?.querySelector('#home-search-q');
-  if (!title || !lede || !input) return;
+  const input = typeof document.querySelector === 'function' ? document.querySelector('#home-search-q') : null;
+  if (!title || !lede || !search) return;
 
   const original = {title:title.textContent, lede:lede.textContent};
   const destinations = {
@@ -57,7 +57,7 @@
   }
   toggle.addEventListener('click', () => {
     expand(search.hidden);
-    if (!search.hidden) input.focus();
+    if (!search.hidden && input) input.focus();
   });
 
   let current = null;
@@ -75,7 +75,7 @@
       if (!current) {
         resume.replaceChildren(link,toggle);
         // Never hide a search in progress when another tab creates a plan.
-        expand(search.contains(document.activeElement) || Boolean(input.value));
+        expand(search.contains(document.activeElement) || Boolean(input?.value));
       }
       resume.hidden = false;
     } else {
@@ -83,7 +83,7 @@
       resume.hidden = true;
       resume.replaceChildren();
       search.hidden = false;
-      if (restoreFocus) input.focus();
+      if (restoreFocus && input) input.focus();
     }
     current = next;
   }

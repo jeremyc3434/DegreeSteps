@@ -40,9 +40,9 @@ test('the public homepage explains the product and offers a clear separate build
   assert.match(home.html,/<meta name="twitter:title" content="Finish your college degree faster and for less">/,'The social card title matches the headline');
   assert.match(home.html,/<h1 id="home-title" class="home-goal-title">/i,'The page title keeps its accessible id');
   assert.match(strip(home.html.match(/<h2 id="home-featured-title"[^>]*>([\s\S]*?)<\/h2>/i)?.[1]||''),/^WGU Accounting/i,'The visual example identifies the published WGU Accounting plan');
-  assert.match(strip(home.html),/Sophia, Study.com, and CLEP/,'The supporting sentence names the transfer sources students actually use');
-  assert.match(home.html,/href="\/degree-plans\/">Find my degree plan/);
-  assert.match(home.html,/href="\/credit-matcher\/">Match credits I already have/);
+  assert.match(strip(home.html),/Sophia, Study.com, or CLEP exams/,'How it works names the approved credit providers in plain English');
+  assert.match(home.html,/href="\/start.html\?step=quiz">Find my plan in 60 seconds/);
+  assert.match(home.html,/href="\/credit-matcher\/">Already have college credits\? Match them/);
   const chapters=[...home.html.matchAll(/<section\b(?=[^>]*\bdata-home-step(?:\s|>))[^>]*>/gi)];
   assert.deepEqual(chapters.map(chapter=>attr(chapter[0],'id')),['home-step-1','home-step-2'],'The journey has two ordered semantic chapters: the hero and how it works');
   for(const [chapter] of chapters){
@@ -92,8 +92,8 @@ test('the public homepage example matches the published WGU Accounting plan and 
   const plan=index.plans['wgu-catalog-358f1e10651bf3d8'];
   assert.equal(plan.published,true);assert.equal(plan.page,'/degree-plans/wgu-accounting/');
   assert.match(home,/href="\/degree-plans\/wgu-accounting\/"/);
-  assert(strip(home).includes(plan.start.outside+' of '+plan.start.total+' competency units'));
-  assert(strip(home).includes(plan.start.university+' competency units'));
+  assert(strip(home).includes(plan.start.outside+' of '+plan.start.total+' credits you can take outside'));
+  assert(strip(home).includes(plan.start.university+' credits'));
   const money=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
   assert(strip(home).includes(money(plan.estimate.min)+'–'+money(plan.estimate.max)));
   assert.doesNotMatch(home,/personalCreditsAwarded|home-route-example-data/);

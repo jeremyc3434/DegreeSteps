@@ -59,9 +59,10 @@ test('the homepage is short, action-first, and uses the published WGU Accounting
  assert.deepEqual([featured.termsMin,featured.termsMax],[published.timing.universityTerms.min,published.timing.universityTerms.max]);
  assert.match(html,/<h1 id="home-title" class="home-goal-title">Finish your college degree faster and for less<\/h1>/);
  assert.equal((html.match(/<h1\b/g)||[]).length,1);
- assert.match(html,/href="\/degree-plans\/">Find my degree plan/);
- assert.match(html,/href="\/credit-matcher\/">Match credits I already have/);
- assert.match(html,/Sophia, Study.com, and CLEP/);
+ assert.match(html,/href="\/start.html\?step=quiz">Find my plan in 60 seconds/);
+ assert.match(html,/href="\/credit-matcher\/">Already have college credits\? Match them/);
+ assert.match(html,/credits you can take outside/);
+ assert.match(html,/Sophia, Study.com, or CLEP exams/);
  assert.match(html,/WGU Accounting/);
  assert(html.includes(String(featured.outside)+' of '+featured.total));
  assert(html.includes(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(featured.estimateMin)));

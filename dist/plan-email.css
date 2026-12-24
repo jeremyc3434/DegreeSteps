@@ -40,7 +40,7 @@
 /* Reopened plan: a fixed bar so nothing on the page shifts. */
 .ds-plan-email-banner{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:min(640px,calc(100% - 24px));padding:12px 14px 12px 16px;border-radius:12px;background:var(--tok-navy,#1d2433);color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.25);font-size:14px;line-height:1.45}
 .ds-plan-email-banner p{margin:0;flex:1 1 220px}
-.ds-plan-email-banner-cta{display:inline-flex;align-items:center;min-height:44px;border:0;cursor:pointer;font:inherit;padding:8px 14px;border-radius:8px;background:var(--tok-acc-btn,#C84A00);color:#fff;font-weight:600;text-decoration:none}
+.ds-plan-email-banner-cta{display:inline-flex;align-items:center;min-height:44px;border:0;cursor:pointer;font:inherit;padding:8px 14px;border-radius:8px;background:var(--tok-acc-btn,#1D4ED8);color:#fff;font-weight:600;text-decoration:none}
 .ds-plan-email-banner-close{min-width:44px;min-height:44px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .public-plan-email{margin-top:14px}
 .public-plan-email-section{margin-block:28px}
@@ -54,7 +54,7 @@
 .ds-reopen-page .ds-plan-email-check{align-items:center;min-height:44px;font-size:1rem}
 .ds-reopen-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .ds-reopen-actions button,.ds-reopen-actions a{min-height:44px;padding:10px 18px;border-radius:8px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.ds-reopen-primary{border:1px solid var(--tok-acc-btn,#C84A00);background:var(--tok-acc-btn,#C84A00);color:#fff}
+.ds-reopen-primary{border:1px solid var(--tok-acc-btn,#1D4ED8);background:var(--tok-acc-btn,#1D4ED8);color:#fff}
 .ds-reopen-primary:disabled{cursor:not-allowed;background:var(--tok-border,#dfe3ea);border-color:transparent;color:var(--tok-muted,#5a6275)}
 .ds-reopen-secondary{border:1px solid var(--tok-control-border,#8a93a6);background:transparent;color:inherit}
 @media(max-width:480px){.ds-reopen-actions>*{width:100%;justify-content:center}}

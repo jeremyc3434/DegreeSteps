@@ -87,7 +87,7 @@ const PlanEmailFollowups=(()=>{
       const html=wrapHTML(subject,'<p style="margin:0 0 4px;font-size:14px;color:#5a6275">DegreeSteps</p><h1 style="margin:0 0 12px;font-size:22px;line-height:1.3">Start your first course</h1>'+
         '<p style="margin:0 0 12px">You emailed yourself '+esc(name)+' a few days ago.</p>'+
         '<p style="margin:0 0 20px">'+esc(action)+'</p>'+
-        '<p style="margin:0 0 20px"><a href="'+esc(planUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my plan</a></p>'+
+        '<p style="margin:0 0 20px"><a href="'+esc(planUrl)+'" style="display:inline-block;background:#1D4ED8;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my plan</a></p>'+
         (reminder?'<p style="margin:0 0 20px">'+esc(reminder)+'</p>':'')+
         '<p style="margin:0;font-size:13px;color:#5a6275"><a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a> from these follow-ups.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
       return{subject,text,html};
@@ -98,8 +98,8 @@ const PlanEmailFollowups=(()=>{
       '<p style="margin:0 0 12px">You emailed yourself '+esc(name)+' a week ago.</p>'+
       '<p style="margin:0 0 12px">Open the progress tracker on your plan and check off any course you finished.</p>'+
       '<p style="margin:0 0 20px">If you already have Sophia, Study.com, or CLEP credit, match it in the Credit Matcher.</p>'+
-      '<p style="margin:0 0 12px"><a href="'+esc(planUrl)+'" style="display:inline-block;background:#C84A00;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my progress tracker</a></p>'+
-      '<p style="margin:0 0 20px"><a href="'+esc(matcherUrl)+'" style="color:#C84A00">Match existing credit</a></p>'+
+      '<p style="margin:0 0 12px"><a href="'+esc(planUrl)+'" style="display:inline-block;background:#1D4ED8;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px">Open my progress tracker</a></p>'+
+      '<p style="margin:0 0 20px"><a href="'+esc(matcherUrl)+'" style="color:#1D4ED8">Match existing credit</a></p>'+
       '<p style="margin:0 0 20px">If you are stuck, reply to this email.</p>'+
       '<p style="margin:0;font-size:13px;color:#5a6275"><a href="'+esc(unsubscribeUrl)+'" style="color:#5a6275">Unsubscribe</a> from these follow-ups.<br>'+esc(postal?'DegreeSteps · '+postal:'DegreeSteps')+'</p>');
     return{subject,text,html};

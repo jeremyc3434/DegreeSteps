@@ -28,6 +28,7 @@ function mount(initial,blocked=false) {
   search.querySelector=selector=>selector==='#home-search-q'?input:null;
   search.replaceChildren(input);
   document.getElementById=id=>id==='home-resume'?resume:null;
+  document.querySelector=selector=>selector==='#home-search-q'?input:null;
   document.createElement=()=>element();
   let current=initial;
   const calls=[];

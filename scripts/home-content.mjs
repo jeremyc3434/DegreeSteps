@@ -119,6 +119,15 @@ function fillBar(outside,total){
   const pct=total>0?Math.max(0,Math.min(100,Math.round(outside/total*100))):0;
   return `<span class="home-fill" aria-hidden="true"><span class="home-fill-transfer" style="width:${pct}%"></span></span>`;
 }
+function outsideLabel(outside,total){
+  return `${outside} of ${total} credits you can take outside`;
+}
+function plainPace(value){
+  return String(value||'').replace(/YourPace sessions/gi,'self-paced terms').replace(/competency units/gi,'credits');
+}
+function schoolMark(label){
+  return String(label||'').split(' ')[0];
+}
 function savingsFor(path,savingsPlans){
   const row=(savingsPlans||[]).find(plan=>plan.page===path);
   if(!row?.fullCost||!row?.estimate)return null;
@@ -128,14 +137,14 @@ function savingsFor(path,savingsPlans){
 export function buildHomeStackModel({featured,popularPlans=[],savingsPlans=[]}={}) {
   const paths=popularPlans.map(plan=>{
     const savings=savingsFor(plan.path,savingsPlans);
-    return {id:plan.slug,label:plan.label,heroLabel:plan.heroLabel||plan.label,path:plan.path,school:plan.school,shortSchool:(plan.label||'').split(' ')[0],format:plan.format||'',outside:plan.outside,university:plan.university??Math.max(0,plan.total-plan.outside),total:plan.total,unit:plan.unit||'credits',estimateMin:savings?.estMin??null,estimateMax:savings?.estMax??null,fullMin:savings?.fullMin??null,fullMax:savings?.fullMax??null,saveMin:savings?.saveMin??null,saveMax:savings?.saveMax??null,pace:savings?.pace||''};
+    return {id:plan.slug,label:plan.label,heroLabel:plan.heroLabel||plan.label,path:plan.path,school:plan.school,shortSchool:(plan.label||'').split(' ')[0],format:plan.format||'',outside:plan.outside,university:plan.university??Math.max(0,plan.total-plan.outside),total:plan.total,unit:'credits',estimateMin:savings?.estMin??null,estimateMax:savings?.estMax??null,fullMin:savings?.fullMin??null,fullMax:savings?.fullMax??null,saveMin:savings?.saveMin??null,saveMax:savings?.saveMax??null,pace:plainPace(savings?.pace||'')};
   });
   const featuredSavings=savingsFor(featured.path,savingsPlans);
   return {
     featured:{
       id:'wgu-accounting',label:'WGU Accounting',heroLabel:'WGU Accounting – B.S.',path:featured.path,school:featured.school,shortSchool:featured.shortSchool,format:featured.format,outside:featured.outside,university:featured.university,total:featured.total,unit:featured.unit,
       estimateMin:featured.estimateMin,estimateMax:featured.estimateMax,fullMin:featuredSavings?.fullMin??null,fullMax:featuredSavings?.fullMax??null,saveMin:featuredSavings?.saveMin??null,saveMax:featuredSavings?.saveMax??null,
-      termsMin:featured.termsMin,termsMax:featured.termsMax,pace:featuredSavings?.pace||''
+      termsMin:featured.termsMin,termsMax:featured.termsMax,pace:plainPace(featuredSavings?.pace||'')
     },
     paths,
     credits:[
@@ -164,22 +173,13 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
   <section class="home-step-card home-goal-chapter" id="home-step-1" data-home-step data-step-title="Find your degree" aria-labelledby="home-title"><div class="site-container home-journey-inner home-goal-layout">
     <div class="home-step-copy home-goal-copy">
       <h1 id="home-title" class="home-goal-title">Finish your college degree faster and for less</h1>
-      <p class="home-journey-lede">Transfer Sophia, Study.com, and CLEP credits into accredited online degrees, then finish the rest at the university.</p>
+      <p class="home-journey-lede">Take low-cost online classes first, transfer them into an accredited online degree, and see your exact plan, cost, and first step.</p>
       <div id="home-resume" hidden></div>
       <div class="home-journey-start">
         <div class="home-primary-actions">
-          <a class="site-button" href="/degree-plans/">Find my degree plan</a>
-          <a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a>
+          <a class="site-button" data-home-match href="/start.html?step=quiz">Find my plan in 60 seconds</a>
         </div>
-        <p class="home-quiet-help"><a data-home-match href="/start.html?step=quiz">Help me choose a degree</a></p>
-        <form class="home-search-form" action="/start.html" method="get" role="search" aria-label="Find a degree">
-          <label for="home-search-q">Or search for a school or subject</label>
-          <div class="home-search-field">
-            <input id="home-search-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="School or subject" aria-describedby="home-search-tip">
-            <button type="submit" class="site-button home-search-submit">Search</button>
-          </div>
-          <span id="home-search-tip">Free to use. No transcript needed to look around.</span>
-        </form>
+        <p class="home-quiet-help"><a class="home-secondary-link" href="/credit-matcher/">Already have college credits? Match them</a></p>
       </div>
     </div>
     <aside class="home-step-visual home-featured-plan home-stack-card" aria-labelledby="home-featured-title" data-home-stack>
@@ -194,15 +194,15 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
         </div>
       </div>
       ${featuredSavings&&Number.isFinite(featuredSavings.saveMin)?`<p class="home-stack-savings" data-stack-savings><span>Published savings</span><strong data-stack-savings-value>${money(featuredSavings.saveMin)}–${money(featuredSavings.saveMax)}</strong><span>vs finishing all credits at the university</span></p>`:`<p class="home-stack-savings" data-stack-savings hidden></p>`}
-      <p class="home-stack-label" data-stack-caption>${featured.outside} of ${featured.total} ${esc(featured.unit)} proposed outside</p>
-      <div class="home-stack-track" data-stack-track role="img" aria-label="${featured.outside} transfer ${esc(featured.unit)} and ${featured.university} at the university">
+      <p class="home-stack-label" data-stack-caption>${esc(outsideLabel(featured.outside,featured.total))}</p>
+      <div class="home-stack-track" data-stack-track role="img" aria-label="${featured.outside} transfer credits and ${featured.university} at the university">
         <span class="home-stack-transfer" data-stack-transfer style="width:${Math.round(featured.outside/featured.total*100)}%"></span>
         <span class="home-stack-school" data-stack-school style="width:${Math.round(featured.university/featured.total*100)}%"></span>
       </div>
       <p class="home-stack-legend"><span class="is-transfer">Transfer credits</span><span class="is-school">Finish at the university</span></p>
       <dl class="home-featured-stats">
-        <div><dt>Outside courses</dt><dd data-stack-outside>${featured.outside} of ${featured.total} ${esc(featured.unit)}</dd></div>
-        <div><dt>Finish at ${esc(featured.shortSchool)}</dt><dd data-stack-university>${featured.university} ${esc(featured.unit)}</dd></div>
+        <div><dt>Credits you can take outside</dt><dd data-stack-outside>${featured.outside} of ${featured.total}</dd></div>
+        <div><dt>Finish at ${esc(featured.shortSchool)}</dt><dd data-stack-university>${featured.university} credits</dd></div>
         <div><dt>Planning estimate</dt><dd data-stack-estimate>${money(featured.estimateMin)}–${money(featured.estimateMax)}</dd></div>
         <div><dt>Time at ${esc(featured.shortSchool)}</dt><dd data-stack-time>${featured.termsMin}–${featured.termsMax} six-month terms</dd></div>
       </dl>
@@ -225,7 +225,7 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
     <header class="rise-section-head"><div><h2 id="home-step-title-2">How it works</h2><p>Three steps most students follow.</p></div></header>
     <ol class="home-plain-steps home-visual-steps">
       <li><span>1</span>${STEP_ICONS.pick}<div><h3>Pick your degree</h3><p>Choose a published plan.</p></div></li>
-      <li><span>2</span>${STEP_ICONS.classes}<div><h3>Take approved classes first</h3><p>Sophia, Study.com, or CLEP.</p></div></li>
+      <li><span>2</span>${STEP_ICONS.classes}<div><h3>Take approved classes first</h3><p>Take low-cost online courses from approved credit providers like Sophia, Study.com, or CLEP exams.</p></div></li>
       <li><span>3</span>${STEP_ICONS.transfer}<div><h3>Transfer them in</h3><p>Finish remaining classes at the university.</p></div></li>
     </ol>
   </div></section>
@@ -236,8 +236,19 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
 </div></section>
 <section class="site-container home-popular" aria-labelledby="home-popular-title">
   <header class="home-section-heading"><h2 id="home-popular-title">Popular degree plans</h2><a class="home-text-link" href="/degree-plans/">See all degree plans</a></header>
-  <p>These published plans show how many credits can be proposed through outside courses. Open a plan to see every class.</p>
-  <ul class="home-popular-list">${popularPlans.map(plan=>{const photo=photoFor(plan.school);return `<li class="home-plan-card${photo?' has-photo':' has-type'}"><a href="${esc(plan.path)}">${photo?`<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><span class="home-plan-scrim"></span>`:`<span class="home-plan-typeband" aria-hidden="true">${esc(plan.label.split(' ')[0])}</span>`}<strong>${esc(plan.label)}</strong>${fillBar(plan.outside,plan.total)}<span>${plan.outside} of ${plan.total} ${esc(plan.unit||'credits')} proposed outside</span></a></li>`;}).join('')}</ul>
+  <p>These published plans show how many credits you can take outside before you enroll. Open a plan to see every class.</p>
+  <ul class="home-popular-list">${popularPlans.map(plan=>{const savings=savingsFor(plan.path,savingsPlans);return `<li class="home-plan-card"><a href="${esc(plan.path)}"><span class="home-plan-mark">${esc(schoolMark(plan.label))}</span><strong>${esc(plan.label)}</strong>${fillBar(plan.outside,plan.total)}<span>${esc(outsideLabel(plan.outside,plan.total))}</span>${savings&&Number.isFinite(savings.saveMin)?`<span class="home-plan-save">Save ${money(savings.saveMin)}–${money(savings.saveMax)}</span>`:''}</a></li>`;}).join('')}</ul>
+</section>
+<section class="site-container home-search-later" aria-labelledby="home-search-title">
+  <h2 id="home-search-title">Search for a school or subject</h2>
+  <form class="home-search-form" action="/start.html" method="get" role="search" aria-label="Find a degree">
+    <label for="home-search-q">School or subject</label>
+    <div class="home-search-field">
+      <input id="home-search-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="School or subject" aria-describedby="home-search-tip">
+      <button type="submit" class="site-button home-search-submit">Search</button>
+    </div>
+    <span id="home-search-tip">Free to use. No transcript needed to look around.</span>
+  </form>
 </section>
 <aside class="site-container home-founder" aria-labelledby="home-founder-title">
   <p class="home-founder-kicker">DegreeSteps</p>
@@ -245,6 +256,6 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
   <p>He is the face of DegreeSteps and helps students map faster, lower-cost online bachelor’s degrees using accredited transfer credit. <a href="/authors/carson-collins/">Read more about Carson</a>.</p>
 </aside>
 <section class="site-container home-questions"><header class="home-section-heading"><h2>Common questions</h2></header><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
-<section class="home-final"><div class="site-container"><div class="home-final-copy"><h2>Ready to map your degree?</h2><p>Open a published plan or match the credits you already have.</p><div class="home-primary-actions"><a class="site-button" href="/degree-plans/">Find my degree plan</a><a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a></div></div></div></section>
+<section class="home-final"><div class="site-container"><div class="home-final-copy"><h2>Ready to map your degree?</h2><p>Answer a few questions and see a plan, cost, and first step.</p><div class="home-primary-actions"><a class="site-button" href="/start.html?step=quiz">Find my plan in 60 seconds</a></div><p class="home-quiet-help"><a class="home-secondary-link" href="/credit-matcher/">Already have college credits? Match them</a></p></div></div></section>
 `;
 }

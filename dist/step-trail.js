@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const main = document.querySelector('main');
+  // Slide-style progress bars are retired so the header logo stays visible on every page.
+  return;
   // The homepage runs its own step journey; long filterable lists use their own sticky toolbar instead.
   if (!main || document.querySelector('[data-home-steps], [data-no-step-trail]')) return;
 

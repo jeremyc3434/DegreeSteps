@@ -50,7 +50,7 @@ test('progress filter buttons are named by their visible label',()=>{
 
 test('Rise styles: one orange primary with a 600 label, mono labels, phone rows and print left alone',()=>{
   assert.match(rise,/^\/\* ===== Rise stage 4: plan page ===== \*\/[\s\S]*?@media screen \{/);
-  assert.match(rise,/\.plan-next-action-buttons \.primary \{[^}]*background:var\(--tok-acc-btn,#C84A00\); color:#fff;/);
+  assert.match(rise,/\.plan-next-action-buttons \.primary \{[^}]*background:var\(--tok-acc-btn,#1D4ED8\); color:#fff;/);
   assert.match(rise,/\.plan-next-action-buttons \.button \{ font-weight:600;/);
   assert.match(rise,/\.plan-head-start-label, body\.course-plan-page \.plan-summary-stat > span:first-child \{ font:600 11\.5px\/1\.4 "Geist Mono"/);
   assert.match(rise,/\.plan-status-chip \{[^}]*border:1px solid #e8cf9f;[^}]*background:#fffaf0; color:#7a4a12;/);

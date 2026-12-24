@@ -17,7 +17,7 @@ body.public-page .student-journey-copy p { color:var(--public-muted); font-size:
 body.public-page :is(.student-goal-example,.student-worksheet-example,.student-next-example) { border:1px solid var(--public-line); background:#fff; border-radius:14px; box-shadow:0 12px 36px #142c5109; padding:26px; min-width:0; }
 body.public-page .student-goal-example > strong { display:block; font-size:1.75rem; margin:12px 0 20px; }
 body.public-page .student-goal-example > div { display:flex; flex-wrap:wrap; gap:10px; }
-body.public-page .student-goal-example > div > span { border-radius:5px; padding:8px 12px; background:#FFF0E3; color:#B84F00; font-size:1rem; }
+body.public-page .student-goal-example > div > span { border-radius:5px; padding:8px 12px; background:#E8EEFC; color:#1D4ED8; font-size:1rem; }
 body.public-page .student-goal-example > p { font-size:1rem; line-height:1.6; color:var(--public-muted); margin:22px 0 0; }
 body.public-page .student-example-heading { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin-bottom:20px; font-size:1rem; }
 body.public-page .student-example-heading span { font-size:.875rem; color:var(--public-muted); }
@@ -30,7 +30,7 @@ body.public-page .student-example-table :is(th,td):last-child { text-align:right
 body.public-page .student-next-example ul { list-style:none; padding:0; margin:14px 0 18px; }
 body.public-page .student-next-example li { display:flex; align-items:center; gap:12px; min-height:52px; font-size:1rem; }
 body.public-page .student-next-example li > span { flex:none; width:18px; height:18px; border:2px solid #a3b2c6; border-radius:50%; }
-body.public-page .student-next-example a { display:inline-flex; min-height:44px; align-items:center; font-size:1rem; color:var(--tok-acc-text,#B84F00); text-decoration:underline; text-underline-offset:4px; }
+body.public-page .student-next-example a { display:inline-flex; min-height:44px; align-items:center; font-size:1rem; color:var(--tok-acc-text,#1D4ED8); text-decoration:underline; text-underline-offset:4px; }
 body.public-page .student-example-note { color:var(--public-muted); font-size:.875rem; line-height:1.65; }
 body.public-page .student-school-plans { padding-block:8px 46px; }
 body.public-page .student-school-mix { padding-bottom:42px; }
