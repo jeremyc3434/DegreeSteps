@@ -240,9 +240,9 @@ export function renderHome({featured,popularPlans=[],savingsPlans=[]}={}) {
   <ul class="home-popular-list">${popularPlans.map(plan=>{const photo=photoFor(plan.school);return `<li class="home-plan-card${photo?' has-photo':' has-type'}"><a href="${esc(plan.path)}">${photo?`<img src="${esc(photo.src)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async"><span class="home-plan-scrim"></span>`:`<span class="home-plan-typeband" aria-hidden="true">${esc(plan.label.split(' ')[0])}</span>`}<strong>${esc(plan.label)}</strong>${fillBar(plan.outside,plan.total)}<span>${plan.outside} of ${plan.total} ${esc(plan.unit||'credits')} proposed outside</span></a></li>`;}).join('')}</ul>
 </section>
 <aside class="site-container home-founder" aria-labelledby="home-founder-title">
-  <p class="home-founder-kicker">Founder</p>
-  <h2 id="home-founder-title">Jeremy Collins finished a DBA in 12 months</h2>
-  <p>He built DegreeSteps so students can map transfer credit before they enroll. <a href="/authors/jeremy-collins/">Read the founder bio</a>.</p>
+  <p class="home-founder-kicker">DegreeSteps</p>
+  <h2 id="home-founder-title">Carson Collins is a Liberty University student</h2>
+  <p>He is the face of DegreeSteps and helps students map faster, lower-cost online bachelor’s degrees using accredited transfer credit. <a href="/authors/carson-collins/">Read more about Carson</a>.</p>
 </aside>
 <section class="site-container home-questions"><header class="home-section-heading"><h2>Common questions</h2></header><div class="faq-list">${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
 <section class="home-final"><div class="site-container"><div class="home-final-copy"><h2>Ready to map your degree?</h2><p>Open a published plan or match the credits you already have.</p><div class="home-primary-actions"><a class="site-button" href="/degree-plans/">Find my degree plan</a><a class="site-button home-secondary-button" href="/credit-matcher/">Match credits I already have</a></div></div></div></section>

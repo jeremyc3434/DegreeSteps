@@ -52,6 +52,7 @@ test('the Worker 301s legacy school views and sends /high-school/ to the high sc
  assert.match(worker,/legacySchoolRedirect\(schoolPageIndex,target\.searchParams\)/);
  assert.match(worker,/\['\/school\.html','\/school\.html\/'\]\.includes\(target\.pathname\)\)return Response\.redirect\(target\.origin\+legacySchoolRedirect\(schoolPageIndex,target\.searchParams\),301\)/);
  assert.match(worker,/'\/high-school\/'\]\.includes\(target\.pathname\)\)return Response\.redirect\(target\.origin\+'\/high-school\/dual-enrollment\/',301\)/);
+ assert.match(worker,/\['\/authors\/jeremy-collins','\/authors\/jeremy-collins\/'\]\.includes\(target\.pathname\)\)return Response\.redirect\(target\.origin\+'\/authors\/carson-collins\/'\+target\.search,301\)/);
  assert(read('dist/high-school/dual-enrollment/index.html').includes('<h1'));
 });
 

@@ -30,19 +30,19 @@ export function robotsTxt(origin){
   return groups.join('\n\n')+'\n\nSitemap: '+origin+'/sitemap.xml\n';
 }
 
-export const FOUNDER_PATH='/authors/jeremy-collins/';
-export const FOUNDER_BIO='Jeremy Collins founded DegreeSteps. He earned his Doctor of Business Administration (DBA) from South College in 12 months. He built DegreeSteps to map verified transfer-credit paths from CLEP, Sophia, Study.com, StraighterLine, and accredited competency-based and online programs into clear, step-by-step degree plans.';
+export const FOUNDER_PATH='/authors/carson-collins/';
+export const FOUNDER_NAME='Carson Collins';
+export const FOUNDER_BIO='Carson Collins is a Liberty University student and the face of DegreeSteps. He helps students map faster, lower-cost online bachelor\'s degrees using accredited transfer credit from Sophia, Study.com, CLEP, and published university transfer policies.';
 
 export function founderPersonSchema(origin){
   return {
     '@context':'https://schema.org',
     '@type':'Person',
     '@id':origin+FOUNDER_PATH+'#person',
-    name:'Jeremy Collins',
-    jobTitle:'Founder',
+    name:FOUNDER_NAME,
     url:origin+FOUNDER_PATH,
     description:FOUNDER_BIO,
-    alumniOf:{'@type':'CollegeOrUniversity',name:'South College'},
+    affiliation:{'@type':'CollegeOrUniversity',name:'Liberty University'},
     worksFor:{'@id':origin+'/#organization'}
   };
 }
@@ -56,7 +56,6 @@ export function organizationSchema(origin){
     url:origin+'/',
     logo:origin+'/apple-touch-icon.png',
     email:'hello@degreesteps.com',
-    founder:{'@type':'Person','@id':origin+FOUNDER_PATH+'#person',name:'Jeremy Collins',url:origin+FOUNDER_PATH},
     description:'DegreeSteps helps students compare affordable courses, potential transfer credit, and flexible college plans. A receiving school decides each credit award.'
   };
 }
@@ -228,6 +227,7 @@ export function renderLlmsTxt({origin,benchmark,guides=[]}){
     '',
     '- [Sitemap]('+origin+'/sitemap.xml)',
     '- [About]('+origin+'/about/)',
+    '- ['+FOUNDER_NAME+']('+origin+FOUNDER_PATH+'): Liberty University student and the face of DegreeSteps.',
     ''
   ].filter((line,index,all)=>line!==''||all[index-1]!=='').join('\n');
 }

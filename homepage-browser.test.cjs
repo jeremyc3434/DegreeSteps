@@ -23,6 +23,9 @@ async function check(browser,width,scripts=true){
     const checkWidth=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal scrolling at '+width+'px');
     assert.equal(await page.locator('main h1').count(),1);
     assert.equal(await hero.locator('h1').innerText(),'Finish your college degree faster and for less');
+    assert.match(await page.locator('main').innerText(),/Carson Collins/);
+    assert.equal(await page.locator('a[href="/authors/carson-collins/"]').count()>0,true);
+    assert.doesNotMatch(await page.content(),/Jeremy Collins|jeremy-collins/i);
     assert.match(await example.locator('h2').innerText(),/WGU Accounting/);
     assert.equal(await hero.getByRole('link',{name:'Find my degree plan'}).getAttribute('href'),'/degree-plans/');
     assert.equal(await hero.getByRole('link',{name:'Match credits I already have'}).getAttribute('href'),'/credit-matcher/');

@@ -731,6 +731,8 @@ export default {
     if(['/login','/signup'].includes(target.pathname))return Response.redirect(target.origin+'/account.html'+target.search,302);
     // There is no /high-school/ page; the high school guide lives at /high-school/dual-enrollment/.
     if(['/high-school','/high-school/'].includes(target.pathname))return Response.redirect(target.origin+'/high-school/dual-enrollment/',301);
+    // The former public author URL permanently moves to the current public author page.
+    if(['/authors/jeremy-collins','/authors/jeremy-collins/'].includes(target.pathname))return Response.redirect(target.origin+'/authors/carson-collins/'+target.search,301);
     // Legacy school insights URLs permanently move to the canonical school page, or the schools hub.
     if(['/school.html','/school.html/'].includes(target.pathname))return Response.redirect(target.origin+legacySchoolRedirect(schoolPageIndex,target.searchParams),301);
     // Consolidated course URLs and retired Study.com slugs. The fragment is the course row on the hub.
