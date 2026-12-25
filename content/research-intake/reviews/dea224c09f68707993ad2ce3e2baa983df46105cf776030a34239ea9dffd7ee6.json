@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-d0cf7d16ed0f6a35eaf13e9f8e39f12853a2a5e4843112f12bee44222334dc3e",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-25",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-08",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "unknown",
+  "summary": "Separate Earned Admission eligibility from later degree credit. The reported age threshold, excluded high-school and exam credit, engineering minimum and map count require a fresh ASU source check.",
+  "evidence": [],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+    "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+    "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "content/public-content.json"
+    ],
+    "notes": "Hold activation until official age 22 boundary, GPA and program-specific map evidence is available. No automatic transfer assignment, no proctoring inference."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [
+      "https://degreesteps.com/credit-sources/asu-ulc/",
+      "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/"
+    ],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/credit-sources/asu-ulc/",
+      "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Determine how to qualify for entry without paying for credits that will not count toward admission.",
+    "novelty": "Existing Universal Learner coverage addresses credit posting. The new lead is about admission.",
+    "searchIntent": "Can I start an ASU degree without traditional admission?",
+    "debtFreeRelevance": "At the submitted prices, four or eight fully posted courses would cost $1,700 or $3,400. Eligibility and additional fees remain unverified.",
+    "urgency": "Follow up January 8.",
+    "overlapNotes": "Use the existing ASU source and comparison, with no new thin admission page.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

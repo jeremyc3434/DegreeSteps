@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-25",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-26",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "correction",
+  "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date.",
+  "evidence": [
+    {
+      "id": "wgu-course-cost",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "title": "WGU single-course costs and assessments",
+      "quote": "Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
+    "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
+    "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+    "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+    "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "Western Governors University",
+      "program": "Single courses and two-course bundles",
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "drafted",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "content/public-content.json",
+      "scripts/provider-research-facts.test.mjs"
+    ],
+    "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only."
+  },
+  "release": null,
+  "editorial": {
+    "status": "proposed",
+    "proposedUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Decide whether to purchase a course or a bundle and how much to set aside for renewals.",
+    "novelty": "New price report overlaps the December 5 observation. Keep the old quote dated and require fresh offer evidence.",
+    "searchIntent": "How much does a WGU single course cost if I need another month?",
+    "debtFreeRelevance": "One standard extension changes the example by $99. Count purchases separately from courses.",
+    "urgency": "Potential underbudgeting on a currently advertised price. Recheck next run.",
+    "overlapNotes": "Existing correction #292 covers the provider, guide and subscription comparison. Do not create another article.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}
