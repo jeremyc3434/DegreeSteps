@@ -20,6 +20,7 @@
  const planning=[
   ['worksheet_ready','Worksheets displayed'],['plan_email_requested','Link requests'],['email_link_opened','Links reopened']
  ];
+ const editorial=[['editorial_planner_clicked','Planner links clicked'],['editorial_courses_clicked','Course browser links clicked']];
  const diagnostics=[
   ['save_failed','Save errors','Check account saves','Try saving a plan through sign-in and again while already signed in. Confirm it appears in My account after each save.'],
   ['assessment_unavailable','Load errors','Check the calculator','Open the estimate on a phone and make sure the form and reviewed plans load.'],
@@ -101,10 +102,25 @@
    '<p>Degree results include homepage shortlists, filtered degree searches and matched savings estimates. Plans include returning to a valid worksheet. The two-minute check uses the first public page in the same tab. Email signup returns count a signed-in response or return through the confirmation screen. Existing accounts may also return this way. Google sign-ins are excluded. Some saves have no next button.</p>'+
    '<p>Course actions include choosing, saving or starting a course. Planning also includes setting a pace or completing a first task. Shared browsers, different devices, privacy settings, blocked events and midnight can affect these counts. Shares are hidden if the starting count is missing or smaller.</p></details></section>'+quiz;
  }
+ function editorialReport(totals,data){
+  const available=editorial.filter(([key])=>totals.has(key));
+  if(!available.length)return '';
+  const counts=new Map(available.map(([key])=>[key,0]));
+  for(const row of data.rows){
+   if(!counts.has(row.event)||row.context!=='article'||row.planId||row.plan_id||row.detail||
+     !/^\d{4}-\d{2}-\d{2}$/.test(row.day)||row.day<data.period.start||row.day>data.period.end)continue;
+   counts.set(row.event,counts.get(row.event)+count(row.count));
+  }
+  return '<section class="growth-card"><h2>Article and guide next steps</h2><dl>'+
+   available.map(([key,label])=>'<div><dt>'+label+'</dt><dd>'+format(counts.get(key))+'</dd></div>').join('')+
+   '</dl><p>Content links on guide and blog pages, once per destination category per page load. These count clicks, not destination loads, started plans or saved courses. Calculator links keep their separate estimate counters.</p>'+
+   '<p>Counts begin with rollout and respect measurement choices. No article URL, search query or student identity is recorded; these totals cannot attribute a conversion or compare individual articles.</p></section>';
+ }
  function conversionReport(data){
   const totals=new Map(data.events.map(item=>[item.event,count(item.count)]));
   const available=items=>items.filter(([key])=>totals.has(key));
-  if(!available(estimates).length&&!available(saves).length)return '<p class="growth-method">Detailed conversion activity is unavailable. Refresh to try again.</p>';
+  const editorialPanel=editorialReport(totals,data);
+  if(!available(estimates).length&&!available(saves).length)return editorialPanel||'<p class="growth-method">Detailed conversion activity is unavailable. Refresh to try again.</p>';
   const group=(title,items,description)=>!available(items).length?'':'<section class="growth-card"><h2>'+title+'</h2><dl>'+
    available(items).map(([key,label])=>'<div'+(totals.get(key)&&(key==='save_failed'||key==='assessment_unavailable')?' class="growth-error"':'')+'><dt>'+label+'</dt><dd>'+format(totals.get(key))+'</dd></div>').join('')+
    '</dl><p>'+description+'</p></section>';
@@ -118,7 +134,7 @@
    group('Account saves',saves,'Students already signed in can save directly. Errors include problems opening the save screen.'),
    group('Plans and email links',planning,'Plan start actions show intent. A worksheet can also open on a return visit. Link requests can include copyable links. <a href="/owner.html#marketing/email" target="_top">View email signups</a>')
   ].join('');
-  return recommendation(totals,sources,days)+activationReport(totals,data)+
+  return recommendation(totals,sources,days)+activationReport(totals,data)+editorialPanel+
    '<p class="growth-method">'+(missing?'This report lacks some newer counters. Only available actions are shown.':'Newer counts cover only the time since tracking began. A zero can mean an older page did not report the action.')+
    ' One person can trigger several counts.</p>'+
    '<div class="growth-paths">'+panels+'</div>'+
@@ -157,3 +173,4 @@
  }
  $('growth-range-form').addEventListener('submit',event=>{event.preventDefault();load();});load();
 }());
+

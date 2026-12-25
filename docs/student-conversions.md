@@ -38,6 +38,18 @@ A reviewed pair can open directly in comparison from a guide or the degree finde
 
 A successful private save offers a next step based on the current worksheet, course list or pace. My account uses the worksheet's progress rules and separates courses in progress from credit awaiting school review. The full worksheet stays available. Hide outside-study estimates when a school requires transfer before the first term and enrollment is unknown or already underway.
 
+## Article and guide next steps
+
+Marketing activity and the management Growth panel show **Planner links clicked** and **Course browser links clicked** separately from plan starts, estimate selections and course saves.
+
+The browser observes an unblocked native click on a main-content link on a `/guides/` or `/blog/` article with the `article` growth context. Planner destinations are the same-origin `/start.html`, `/portal.html`, `/programs.html` and `/plan.html`; the course-browser destination is `/courses.html`. Header/footer navigation, downloads, hidden or disabled links, other origins, and the savings calculator are excluded. Calculator actions keep their existing dedicated events.
+
+Each destination category counts at most once per page load. Clicking a link does not establish that the destination loaded, a plan started, or a course was saved. Repeated page loads can count again. Counters begin at rollout and do not reconstruct earlier activity. They cannot rank individual articles or attribute students to search queries.
+
+Only `{event: "editorial_planner_clicked", context: "article"}` or `{event: "editorial_courses_clicked", context: "article"}` is sent. Link text, source and destination URLs, query parameters, plan IDs and student details are not transmitted or retained for these counters. Existing opt-out, DNT, GPC, bot checks, quotas and retention still apply. There is no new storage key or cross-page measurement.
+
+Deploy only after migration 0039 has been reviewed and applied in staging, then production through the normal owner-controlled release. See [release checks](editorial-next-step-release.md).
+
 ## Measuring the first useful action
 
 In Marketing activity, each row starts with the event on its left. A browser adds a paired count only when it observes the second action afterward on the same UTC day. Each pair can count once per day. A browser can start in the middle of the journey. Never subtract totals from adjacent rows. For example, a student signed in with Google can save without an email confirmation.
@@ -74,3 +86,4 @@ The questions use temporary page state. Following the full finder link passes se
 ## Release checks
 
 Use `npm run build`, `npm test` and `npm run check:source`. Run the Chromium fixtures `homepage-browser.test.cjs`, `home-match-browser.test.cjs`, `estimate-email-browser.test.cjs`, `estimate-account-browser.test.cjs`, `growth-journey-browser.test.cjs`, `account-browser.test.cjs`, `plan-email-browser.test.cjs`, `savings-assessment-browser.test.cjs`, `plan-return-browser.test.cjs` and `welcome-settings-browser.test.cjs` with Playwright available and CHROMIUM_PATH set. They isolate network requests. Migration 0030 preserves historical event counts. Migration 0031 adds empty tables for the new series. Migration 0032 expands the allowed events and copies existing counts intact. Migration 0033 preserves prior counts and restricts the new ordered steps to the workspace without identifiers. The new events accept only the event name and entry category. The staging and production checks require the exact built assets on the host. Check both before announcing availability.
+
