@@ -12,7 +12,7 @@
     "href": "/portal.html?school=University%20of%20Maine%20at%20Presque%20Isle"
   },
   "actionNote": "Free to use. UMPI decides how your credit applies.",
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-19",
   "sources": [
     {
       "id": "umpi-faq",
@@ -61,6 +61,12 @@
       "title": "UMPI Credit for Prior Learning options and limits",
       "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
       "checkedOn": "2026-12-12"
+    },
+    {
+      "id": "umpi-transfer-2027",
+      "title": "UMPI Spring 2027 catalog, transfer credit and prior learning",
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "checkedOn": "2026-12-19"
     }
   ],
   "facts": [
@@ -107,10 +113,11 @@
     {
       "label": "Credit for prior learning",
       "value": "30 credits combined",
-      "note": "UMPI lists a separate bachelor’s limit for prior learning, including ACE recommendations. Count these credits within the 90, never on top of them.",
+      "note": "UMPI lists ACE training under both prior learning and alternative transfer credit. Ask which of your courses count toward the bachelor’s prior learning limit.",
       "sourceIds": [
         "umpi-cpl",
-        "umpi-ace"
+        "umpi-ace",
+        "umpi-transfer-2027"
       ]
     }
   ],
@@ -184,16 +191,24 @@
   "faq": [
     {
       "question": "Can I use 90 ACE credits toward a YourPace bachelor’s degree?",
-      "answer": "The 90-credit figure comes from reserving 30 of the degree’s 120 credits for UMPI. UMPI separately lists a combined 30-credit limit for prior learning. Send an official ACE transcript to Student Records and ask how each course applies to your major before buying another one."
+      "answer": "The 90 credits are the most that could fit after you reserve 30 of 120 credits for UMPI. They are not a guaranteed ACE allowance. UMPI separately lists a combined 30-credit limit for bachelor’s credit for prior learning. Send your official ACE transcript to Student Records for evaluation."
     },
     {
       "question": "Which deadline matters if I have already applied?",
-      "answer": "Check the row for your start date. Admission documents and alternative credit have separate columns. For Spring 1 of 2027, the calendar lists December 15, 2026 for admission documents and December 28, 2026 for alternative credit. A timely submission still needs a course evaluation."
+      "answer": "Check the row for your first session. For Spring 1 of 2027, admission documents were due December 15, 2026. UMPI must receive alternative credit by December 28, 2026 for the January 11 start. Finishing a course or ordering its transcript by that date may be too late."
+    },
+    {
+      "question": "Can I take Sophia or Study.com courses after starting YourPace?",
+      "answer": "For new students under the Spring 2027 catalog, UMPI must receive alternative credit by the transcript deadline for your first session unless your program publishes an exception in the catalog. The next session does not reset that deadline. If you already attend UMPI, check the catalog that applies to you before you pay."
+    },
+    {
+      "question": "Can alternative credit count toward my major?",
+      "answer": "Under the Spring 2027 rule for new students, alternative credit can fill General Education Core (GEC) requirements and general electives. It counts toward your major only when the same GEC course also satisfies a major requirement. If an accredited course and an alternative course fit the same requirement, UMPI uses the accredited course."
     }
   ],
   "deadlines": {
     "title": "When does UMPI need your credits?",
-    "intro": "For a January 11, 2027 start, the application was due December 7, 2026. Only alternative credit has a December 28 deadline. If you miss your application date, check the next session before buying a course.",
+    "intro": "Find your first session below. If classes start January 11, 2027, the application was due December 7, 2026. UMPI must receive alternative credit by December 28, 2026. The February 22, 2027 deadline is for students starting March 8.",
     "heading": "YourPace sessions starting in 2027",
     "columns": [
       "Session",
@@ -250,7 +265,8 @@
     "sourceIds": [
       "umpi-calendar",
       "umpi-business",
-      "umpi-ace"
+      "umpi-ace",
+      "umpi-transfer-2027"
     ]
   }
 }
