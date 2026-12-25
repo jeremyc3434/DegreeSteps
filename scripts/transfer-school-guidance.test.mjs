@@ -78,6 +78,30 @@ test('YourPace first-session rules agree across the school FAQ, schema and busin
   }
 });
 
+test('official CLEP transcript processing is distinct from the course transcript estimate',()=>{
+  const school=read('school-landing/umpi.json');
+  const {body}=renderSchoolLanding(school,{asOf:'2026-12-25'});
+  const source=school.sources.find(s=>s.id==='umpi-clep-timing');
+  assert(school.deadlines.sourceIds.includes(source.id));
+  const path='source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9';
+  const capture=read(path+'.json');
+  assert.equal(source.url,capture.finalUrl);
+  assert.equal(source.checkedOn,capture.fetchedAt.slice(0,10));
+  const page=readFileSync(new URL('../content/'+path+'.txt',import.meta.url),'utf8');
+  assert.match(page,/4-6 weeks from the date of request.*receive and process your scores/);
+  assert.match(page,/permission may be required for CLEP/);
+  const article=read('public-content.json').articles.find(a=>a.slug==='umpi-yourpace-vs-umass-global-mypath-business');
+  assert(article.sources.some(s=>s.url===source.url && s.checkedOn===source.checkedOn));
+  const table=body.match(/<section [^>]*id="sl-deadlines"[\s\S]*?<\/section>/)[0];
+  assert.match(table,/10 business days for course transcripts/);
+  for(const copy of [table,article.sections.flatMap(s=>s.paragraphs).join(' ')]){
+    assert.match(copy,/official CLEP transcript/);
+    assert.match(copy,/4–6 weeks from your request.*receipt and processing/);
+    assert.match(copy,/which deadline applies/);
+    assert.match(copy,/whether you need permission/);
+  }
+});
+
 test('South College surfaces the undergraduate exclusions before the planner and separates graduate CBE',()=>{
   const {body,schema}=render('south-college');
   const beforeStart=body.split('class="sl-hero-actions"')[0];
