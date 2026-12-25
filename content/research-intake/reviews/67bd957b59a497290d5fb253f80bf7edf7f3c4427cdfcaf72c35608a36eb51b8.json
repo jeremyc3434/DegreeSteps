@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0",
+  "revision": 3,
+  "previousReviewHash": "324e90d9a2f7a360e33bf748487558a2a2d4b7d685f763e3822304aa76077c96",
+  "sourceRevisions": [
+    "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
+  ],
+  "reviewer": "DegreeSteps production verification via Codex",
+  "reviewedOn": "2026-12-13",
+  "verifiedOn": "2026-12-12",
+  "announcedOn": null,
+  "effectiveOn": "2026-12-01",
+  "followUpOn": "2026-12-18",
+  "triage": "BOTH",
+  "status": "implemented",
+  "changeKind": "correction",
+  "summary": "ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+  "evidence": [
+    {
+      "id": "dec12-google-0",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+      "title": "ACE National Guide: Google organization",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-1",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=49ddc095-0bdc-ea11-a813-000d3a33232a",
+      "title": "ACE National Guide: Coursera Inc. organization",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "Course ACE ID: GOOG-0009 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Advanced Data Analytics Professional Certificate Course ACE ID: GOOG-0008 12/01/2026 to 11/30/2029 Recommended credits: 7 Read More Course Google Business Intelligence Professional Certificate Course ACE ID: GOOG-0007 12/01/2026 to 11/30/2029 Recommended credits: 10 Read More Course Google Cybersecurity Professional Certificate",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-2",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Advanced Data Analytics Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0009 Version: 3 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 6 Introduction to Data Science Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-3",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Cybersecurity Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0007 Version: 3 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Security Fundamentals Lower-Division Baccalaureate 3 Introduction to Command Line Lower-Division Baccalaureate 3 Incident Response Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-4",
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "Google Business Intelligence Professional Certificate",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "ACE ID: GOOG-0008 Version: 3 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Lower-Division Baccalaureate 3 Foundations of Business Intelligence Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-5",
+      "url": "https://degreesteps.com/credit-sources/google-certificates/",
+      "title": "DegreeSteps Google Career Certificates before correction",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "no later recommendation was found in the Google or Coursera registries on December 5, 2026. No later recommendation was found in the Google or Coursera ACE registries on December 5, 2026.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-6",
+      "url": "https://degreesteps.com/credit-sources/",
+      "title": "DegreeSteps credit sources directory before correction",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "no later recommendation was found in the Google or Coursera registries on December 5, 2026.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-google-price-us-ca",
+      "url": "https://grow.google/certificates/",
+      "title": "Online Certificates for Job-Ready Skills | Grow with Google",
+      "kind": "provider",
+      "checkedOn": "2026-12-12",
+      "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
+    "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": "Google Career Certificates GOOG-0007, GOOG-0008 and GOOG-0009",
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [
+      {
+        "amount": 49,
+        "currency": "USD",
+        "unit": "monthly subscription after initial seven-day free trial",
+        "scope": "Google Career Certificates/Essentials advertised in the United States and Canada",
+        "assumptions": "Provider-advertised region-specific base subscription; paid months vary; not a guaranteed total or college award.",
+        "includes": [
+          "Advertised monthly program subscription"
+        ],
+        "excludes": [
+          "Additional paid months",
+          "Applicable taxes/locale charges not independently established",
+          "Receiving-school and transcript charges not modeled"
+        ],
+        "evidenceIds": [
+          "dec12-google-price-us-ca"
+        ]
+      }
+    ],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0009",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-2"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0007",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 10,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-3"
+        ]
+      },
+      {
+        "provider": "Google",
+        "aceId": "GOOG-0008",
+        "version": "3",
+        "startsOn": "2026-12-01",
+        "endsOn": "2029-11-30",
+        "sourceCredits": 7,
+        "sourceCreditSystem": "semester",
+        "evidenceIds": [
+          "dec12-google-4"
+        ]
+      }
+    ],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "implemented",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "scripts/provider-research-facts.mjs",
+      "content/public-content.json"
+    ],
+    "notes": "The scoped change is live under PR #240. ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. Existing course history, units and confirmed evaluations remain intact."
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "3628356062531c1544243097749417525ca6afc2",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+    "verifiedOn": "2026-12-13",
+    "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+    "verifiedUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+      "https://degreesteps.com/data/credit-sources.json"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+    ]
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+    ],
+    "existingUrls": [
+      "https://degreesteps.com/credit-sources/google-certificates/",
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+    ],
+    "title": "Google Career Certificates credit and transfer checklist",
+    "metaDescription": "Check ACE credit recommendations through November 2029 for Google Cybersecurity, Advanced Data Analytics and Business Intelligence certificates.",
+    "canonicalUrl": "https://degreesteps.com/credit-sources/google-certificates/",
+    "internalLinks": [
+      "https://degreesteps.com/credit-sources/",
+      "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+      "https://degreesteps.com/portal.html"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Avoid incorrectly discarding post-December1 completions or assuming ACE recommends an automatic university award.",
+    "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
+    "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
+    "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
+    "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+    "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
+    "evidenceIds": [
+      "dec12-google-0",
+      "dec12-google-1",
+      "dec12-google-2",
+      "dec12-google-3",
+      "dec12-google-4",
+      "dec12-google-5",
+      "dec12-google-6",
+      "dec12-google-price-us-ca"
+    ],
+    "metrics": null
+  }
+}
