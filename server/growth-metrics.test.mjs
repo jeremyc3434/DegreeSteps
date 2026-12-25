@@ -127,7 +127,7 @@ test('funnel v2 events accept only their fixed detail: a provider allowlist for 
  ])assert.equal((await send(f,body)).status,400,JSON.stringify(body));
  const providers=f.sqlite.prepare("SELECT detail FROM growth_daily_counts WHERE event='provider_click' ORDER BY detail").all().map(row=>row.detail);assert.equal(providers.length,8);
  const summary=await (await handleGrowthMetrics(request('/api/admin/growth-summary?days=28',{method:'GET'}),f.env,{now:f.now})).json();
- assert.equal(summary.events.length,44+milestones.length);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-5).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','membership_paid']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
+ assert.equal(summary.events.length,46+milestones.length);assert.equal(summary.events.find(row=>row.event==='guided_quiz_started')?.count,0,'the dashboard summary lists the quiz counter');assert.deepEqual(summary.events.slice(-5).map(row=>row.event),['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','membership_paid']);assert.equal(summary.events.find(row=>row.event==='provider_click').count,8);assert.equal(summary.events.find(row=>row.event==='school_email').count,2);
  assert(summary.rows.some(row=>row.event==='school_email'&&row.detail==='copy'));assert.deepEqual(summary.dimensions.schoolEmailActions,['open','copy']);assert.equal(summary.dimensions.providers.length,8);
  // The database itself refuses details outside the fixed lists, even if a caller bypasses validation.
  assert.throws(()=>f.sqlite.prepare("INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES('2026-11-19','school_inquiry','workspace','','jane@example.com',1)").run(),/CHECK/);
@@ -410,3 +410,65 @@ test('the growth counter ignores bots, crawlers, missing User-Agent and verified
  const summary=await (await handleGrowthMetrics(request('/api/admin/growth-summary?days=7',{method:'GET'}),f.env,{now:f.now})).json();
  assert.match(summary.methodology.limits,/bots, AI crawlers, missing User-Agent/);
 });
+
+const editorialEvents=['editorial_planner_clicked','editorial_courses_clicked'];
+test('editorial navigation events store only a category, use existing owner reports and reject private dimensions',async t=>{
+ const f=fixture(t);
+ for(const event of editorialEvents){
+  assert.equal((await send(f,{event,context:'article'})).status,204);
+  for(const context of ['home','workspace','school','homeschool','degree-plan'])assert.equal((await send(f,{event,context})).status,400);
+  for(const extra of [{planId:plan},{planId:''},{provider:'Sophia'},{action:'open'},{url:'/private'},{source:'/blog/synthetic/'},{email:'synthetic@example.invalid'}])assert.equal((await send(f,{event,context:'article',...extra})).status,400);
+ }
+ const rows=f.sqlite.prepare('SELECT * FROM growth_daily_counts ORDER BY event').all();
+ assert.equal(rows.length,2);assert(rows.every(row=>row.context==='article'&&row.plan_id===''&&row.detail===''&&row.count===1));
+ const response=await handleGrowthMetrics(request('/api/admin/growth-summary?days=7',{method:'GET'}),f.env,{now:f.now}),summary=await response.json();
+ assert.equal(response.status,200);
+ for(const event of editorialEvents)assert.equal(summary.events.find(item=>item.event===event).count,1);
+ assert.equal(summary.methodology.uniquePeopleMeasured,false);assert.equal(summary.methodology.conversionRateMeasured,false);
+ assert(f.DB.prepared.every(sql=>sql.includes('growth_daily_counts')||sql.includes('community_users')));
+});
+test('editorial navigation events keep browser privacy, bot, origin and disable guards',async t=>{
+ const f=fixture(t),body={event:'editorial_planner_clicked',context:'article'};
+ for(const headers of [{DNT:'1'},{'Sec-GPC':'1'},{'User-Agent':'Googlebot/2.1'},{'User-Agent':''}])assert.equal((await send(f,body,{headers})).status,204);
+ assert.equal((await handleGrowthMetrics(request('/api/growth/events',{body}),{...f.env,GROWTH_METRICS_DISABLED:'1'},{now:f.now})).status,204);
+ assert.equal((await send(f,body,{headers:{Origin:'https://outside.example'}})).status,403);
+ assert.equal(count(f),0);assert.equal(f.DB.prepared.length,0);
+});
+test('migration 0039 preserves every historical bucket and enforces dimension-free article clicks in SQL',async()=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {D1_SNAPSHOT_SCHEMA}=await import('../db/d1-snapshot-registry.mjs');
+ const journal=JSON.parse(readFileSync(new URL('../drizzle/meta/_journal.json',import.meta.url),'utf8')).entries;
+ const at=journal.findIndex(entry=>entry.tag==='0039_editorial_next_step_events');assert(at>0);
+ const db=new DatabaseSync(':memory:');
+ try{
+  db.exec('PRAGMA foreign_keys=ON');
+  for(const entry of journal.slice(0,at))db.exec(readFileSync(new URL('../drizzle/'+entry.tag+'.sql',import.meta.url),'utf8'));
+  const insert=()=>db.prepare('INSERT INTO growth_daily_counts(day,event,context,plan_id,detail,count) VALUES(?,?,?,?,?,?)');
+  for(const values of [
+   ['2026-11-20','provider_click','degree-plan',plan,'Sophia',17],
+   ['2026-11-21','plan_started','workspace','','',1000000],
+   ['2026-11-22','plan_built','homeschool','','',3],
+   ['2026-11-23','alert_unsubscribed','email',plan,'one-click',9],
+   ['2026-11-24','membership_paid','membership','','',2],
+   ['2026-11-25','account_plan_saved','workspace','','',6]
+  ])insert().run(...values);
+  const before=db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all();
+  const otherSchema=()=>db.prepare("SELECT type,name,sql FROM sqlite_master WHERE tbl_name<>'growth_daily_counts' ORDER BY type,name").all();
+  const unchanged=otherSchema();
+  assert.throws(()=>insert().run('2026-11-26',editorialEvents[0],'article','','',1),/CHECK/);
+  db.exec(readFileSync(new URL('../drizzle/0039_editorial_next_step_events.sql',import.meta.url),'utf8'));
+  assert.deepEqual(db.prepare('SELECT * FROM growth_daily_counts ORDER BY day,event').all(),before);
+  assert.deepEqual(otherSchema(),unchanged,'no unrelated table, index or trigger changes');
+  assert.equal(db.prepare('PRAGMA foreign_keys').get().foreign_keys,1);
+  for(const event of editorialEvents){
+   insert().run('2026-11-27',event,'article','','',1);
+   for(const context of ['home','workspace','homeschool'])assert.throws(()=>insert().run('2026-11-27',event,context,'','',1),/CHECK/);
+   assert.throws(()=>insert().run('2026-11-27',event,'article',plan,'',1),/CHECK/);
+   assert.throws(()=>insert().run('2026-11-27',event,'article','','Sophia',1),/CHECK/);
+  }
+  const actual=db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='growth_daily_counts'").get().sql;
+  assert.equal(D1_SNAPSHOT_SCHEMA.find(item=>item.name==='growth_daily_counts'&&item.type==='table').sql,actual,'operator registry stays in parity with the migration');
+  assert.equal(db.prepare('PRAGMA quick_check').get().quick_check,'ok');
+ }finally{db.close();}
+});
+
