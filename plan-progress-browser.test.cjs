@@ -24,6 +24,34 @@ async function noOverflow(page){
   assert(overflow.scroll<=overflow.width+1,'horizontal overflow '+overflow.scroll+' > '+overflow.width);
 }
 
+async function checkUmpiDeadline(page){
+  const calendar='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
+  await page.goto(origin+'/degree-plans/umpi-ba-business-leadership/');
+  const cue=page.locator('[data-progress-cutoff] a');
+  await cue.waitFor({state:'visible'});
+  assert.equal(await cue.getAttribute('href'),calendar);
+  await noOverflow(page);
+  // Marking a course complete is distinct from sending its official transcript.
+  await page.evaluate(()=>{
+    const model=JSON.parse(document.getElementById('plan-progress-data').textContent);
+    const completed=model.courses.filter(c=>c.outside).flatMap(c=>c.ids);
+    localStorage.setItem('degreesteps-plan-progress-v1:'+model.slug,JSON.stringify({v:1,slug:model.slug,completed}));
+  });
+  await page.reload();
+  await cue.waitFor({state:'visible'});
+  assert.match(await page.locator('[data-progress-next]').innerText(),/Send transcripts/);
+  assert.equal(await cue.count(),1);
+  await cue.click();
+  await page.waitForURL(origin+calendar);
+  const table=page.locator('#sl-deadlines table');
+  assert.match(await table.innerText(),/Alternative credit due/);
+  assert.match(await table.innerText(),/Classes start/);
+  for(const slug of ['umpi-maol-yourpace','wgu-business-management']){
+    await page.goto(origin+'/degree-plans/'+slug+'/');
+    assert.equal(await page.locator('[data-progress-cutoff] a').count(),0);
+  }
+}
+
 async function runAxe(page){
   await page.addScriptTag({content:axe.source});
   const result=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
@@ -34,6 +62,7 @@ async function runAxe(page){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
   try{
     for(const width of [1440,390]){
+      await withPage(browser,width,checkUmpiDeadline);
       await withPage(browser,width,async page=>{
         await page.goto(origin+PLAN);
         const panel=page.locator('[data-plan-progress]');
