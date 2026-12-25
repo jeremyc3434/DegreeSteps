@@ -2,7 +2,7 @@
  * Use --online with a read-only GitHub token, or --input for complete REST snapshots.
  * A successful deployment is a prompt to inspect receipts, never permission to publish.
  */
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {day, fetchSnapshot, isIntakeIssue, leadsFromSubmission, REPOSITORY, submissionsFromSnapshot} from './research-intake.mjs';
 import {buildResearchImpact} from './research-impact.mjs';
@@ -13,7 +13,44 @@ const unique=a=>[...new Set(a)].sort();
 const shift=(date,offset)=>new Date(Date.parse(day(date)+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
 const validId=n=>Number.isSafeInteger(n)&&n>0;
 
-export function auditHandoffs(ledger, {snapshots, releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
+// Reader-facing citations can overlap even where the review record lists just one page.
+// Preserve query parameters (course identifiers) and drop only the section fragment.
+function citation(value){
+  try{const url=new URL(value);if(url.protocol!=='https:'||url.username||url.password)return null;url.hash='';return url.href;}catch{return null;}
+}
+export function citationIndex({articles,providers,schools}){
+  const index=new Map();
+  const list=value=>Array.isArray(value)?value:[];
+  function add(refs,slug,section,file){
+    if(typeof slug!=='string'||!/^[a-z0-9-]+$/.test(slug))return;
+    const route='https://degreesteps.com/'+section+'/'+slug+'/';
+    for(const ref of refs){
+      const key=citation(typeof ref==='string'?ref:ref?.url);if(!key)continue;
+      if(!index.has(key))index.set(key,[]);
+      index.get(key).push({file,route});
+    }
+  }
+  for(const a of articles)if(['guide','article'].includes(a.type))
+    add(list(a.sources),a.slug,a.type==='guide'?'guides':'blog','content/public-content.json');
+  for(const p of providers)add([p.url,...list(p.evidence)],p.id,'credit-sources','dist/data/credit-sources.json');
+  for(const {file,data} of schools)add([data.officialUrl,...list(data.sources)],data.slug,'schools',file);
+  return index;
+}
+
+async function currentCitations(){
+  const read=async file=>JSON.parse(await readFile(new URL('../'+file,import.meta.url),'utf8'));
+  const articles=(await read('content/public-content.json')).articles;
+  const providers=(await read('dist/data/credit-sources.json')).sources;
+  const schools=[];
+  for(const name of (await readdir(new URL('../content/school-landing/',import.meta.url))).sort()){
+    if(!/^[a-z0-9-]+\.json$/i.test(name))continue;
+    const file='content/school-landing/'+name;
+    schools.push({file,data:await read(file)});
+  }
+  return citationIndex({articles,providers,schools});
+}
+
+export function auditHandoffs(ledger, {snapshots, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
   day(asOf);day(through);
   if(through>asOf||!Number.isInteger(days)||days<1||days>366||!Array.isArray(snapshots)||!Array.isArray(releases))throw Error('Invalid audit window or input.');
   const impact=buildResearchImpact(ledger,{asOf});
@@ -38,7 +75,8 @@ export function auditHandoffs(ledger, {snapshots, releases=[], asOf=pacific(), t
       for(const lead of leads){
         const affected=unique([...(byId.has(lead.id)?[lead.id]:[]),...lead.sourceUrls.flatMap(url=>sources.get(url)??[])]);
         const rows=affected.map(id=>byId.get(id));
-        changed.push({issue:number,source:record.source.url,finding:lead.id,
+        const refs=lead.sourceUrls.flatMap(url=>citations.get(citation(url))??[]);
+        changed.push({citationPaths:unique(refs.map(r=>r.file)),citationRoutes:unique(refs.map(r=>r.route)),issue:number,source:record.source.url,finding:lead.id,
           priority:lead.section.match(/\bP[012]\b/i)?.[0]?.toUpperCase()??null,
           reviewCandidates:affected,productPaths:unique(rows.flatMap(r=>r.productPaths)),
           editorialUrls:unique(rows.flatMap(r=>r.editorialUrls))});
@@ -116,7 +154,7 @@ async function main(args){
   if(online===Boolean(input))throw Error('Choose --online or --input FILE.');
   const data=online?await collect():JSON.parse(await readFile(input,'utf8'));
   const ledger=JSON.parse(await readFile(new URL('../content/research-intake/findings.json',import.meta.url),'utf8'));
-  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,...opts}),null,2));
+  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,citations:await currentCitations(),...opts}),null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   main(process.argv.slice(2)).catch(err=>{console.error(err.message);process.exitCode=1;});
