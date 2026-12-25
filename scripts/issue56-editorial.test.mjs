@@ -79,6 +79,28 @@ test('time-sensitive guidance distinguishes historical awards, closed enrollment
   assert.match(body('umpi-yourpace-vs-umass-global-mypath-business'), /separately limits combined bachelor’s CPL/);
 });
 
+test('WGU advertised prices and scenario totals stay consistent across the guide, profile and search result', async () => {
+  const article = bySlug.get('wgu-single-courses-prices-transfer-and-assessments');
+  const profile = JSON.parse(await read('dist/data/credit-sources.json')).sources.find(s => s.id === 'wgu-single-courses');
+  const search = JSON.parse(await read('content/seo/page-copy.json')).pages[pathFor(article)];
+  const rows = article.sections.find(section => section.table).table.rows;
+  const examples = [[/Typical/, 59, 99], [/IT and Tech Fundamentals/, 99, 149], [/Basic Skills for Educators/, 99, 99]];
+  assert.equal(rows.length, examples.length);
+  for (const [name, initial, monthly] of examples) {
+    const row = rows.find(([label]) => name.test(label));
+    assert.ok(row, String(name));
+    assert.deepEqual(row.slice(1), [0, 1, 2].map(months => '$' + (initial + months * monthly)));
+  }
+  for (const copy of [article.title, article.lede, search.title, search.description, profile.priceNote]) {
+    assert.match(copy, /\$59\b/);
+    assert.doesNotMatch(copy, /\$(?:25|49|199)\b/);
+  }
+  assert.match(article.sections[0].paragraphs.join(' '), /November 27, 2026.*\$25.*\$49/);
+  assert.match(profile.priceNote, /two-course bundles at \$99/);
+  assert.equal(article.sources.find(s => s.url === profile.url).checkedOn, profile.evidence.find(s => s.url === profile.url).checkedOn);
+  assert.equal(article.reviewedOn, '2026-12-25');
+});
+
 test('weekly content is substantive and all actions stay within existing public tools or editorial routes', () => {
   for (const slug of inventory.changedArticleSlugs) {
     const article = bySlug.get(slug);

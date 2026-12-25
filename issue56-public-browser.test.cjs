@@ -47,7 +47,7 @@ const root=__dirname,origin='http://127.0.0.1:8133';
      await page.screenshot({path:path.join(artifacts,'national-90-credit-'+device+'.png'),fullPage:true});
     }
     if(url==='/credit-sources/wgu-single-courses/'){
-     const text=await page.locator('main').innerText();assert(text.includes('$750'));assert(text.includes('$199'));assert(text.includes('C957A'));assert(text.includes('not established'));
+     const text=await page.locator('main').innerText();assert(text.includes('$750'));assert(text.includes('$59'));assert(text.includes('$149/month'));assert(!text.includes('$199/month'));assert(text.includes('C957A'));assert(text.includes('not established'));
      await page.screenshot({path:path.join(artifacts,'wgu-source-'+device+'.png'),fullPage:true});
     }
     if(url==='/credit-sources/asu-ulc/'){
