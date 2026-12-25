@@ -50,6 +50,11 @@ test('YourPace first-session rules agree across the school FAQ, schema and busin
   const answers=schema[1].mainEntity.map(item=>item.acceptedAnswer.text);
   for(const answer of answers)assert(body.includes(answer));
   const article=read('public-content.json').articles.find(item=>item.slug==='umpi-yourpace-vs-umass-global-mypath-business');
+  assert.equal(read('seo/page-copy.json').pages['/blog/'+article.slug+'/'].description,article.description);
+  assert.match(article.description,/historical UMass Global MyPath rates/);
+  const subscription=read('public-content.json').articles.find(item=>item.slug==='plan-subscriptions-before-paying');
+  assert.match(JSON.stringify(subscription.sections),/2025–26 tuition table listed .3,500 per 24-week.*November 27, 2026.*3,400 for six months.*historical/);
+  assert.doesNotMatch(JSON.stringify(subscription),/current BBA page|live MyPath tuition/);
   const handoff=article.sections.find(section=>section.callout?.href==='/schools/'+school.slug+'/#sl-deadlines');
   assert(handoff && body.includes('id="sl-deadlines"'));
   for(const copy of [answers.join(' '),handoff.paragraphs.join(' ')]){
