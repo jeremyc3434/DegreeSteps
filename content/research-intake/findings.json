@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 14,
-  "reviewRevisions": 126,
+  "reviewRevisions": 127,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -5353,7 +5353,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "c4561f06eff246d4db0e50d51d80f305ad6f8cd8df74f500345707a06a2d58a9",
+      "reviewHash": "b726e4d9a27be35df70a78c28b95c6a0601eb4ef9d37871fbc64f05fa0aa5e5e",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -5361,8 +5361,8 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
-        "revision": 2,
-        "previousReviewHash": "4165bbd5d557070564fcbafd49df119fa3054fc80c07df34048e08d3f8efd768",
+        "revision": 3,
+        "previousReviewHash": "c4561f06eff246d4db0e50d51d80f305ad6f8cd8df74f500345707a06a2d58a9",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
@@ -5375,7 +5375,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date.",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. Five of the six templates include CLEP. UMPI separately estimates four to six weeks to receive and process an official CLEP transcript after a request. Check whether permission is required and which deadline applies to the exam.",
         "evidence": [
           {
             "id": "dec12-umpi-0",
@@ -5496,6 +5496,26 @@
             "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
             "checkedOn": "2026-12-19",
             "quote": "Students who began Sophia or Study courses before May 1, 2025, will still be considered under the previous transfer rules. If your transfer evaluation does not reflect this and you believe it should, please contact your assigned Professional Academic Advisor, YourPace Academic Success Coach, or YourPace New Student Enrollment Specialist. PLEASE NOTE: This equivalency ends on Friday, September 26, 2025."
+          },
+          {
+            "id": "umpi-clep-permission",
+            "kind": "university",
+            "title": "UMPI Testing Services, CLEP permission and official score delivery",
+            "url": "https://www.umpi.edu/offices/testing-services/clep/",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+            "contentHash": "5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d",
+            "checkedOn": "2026-12-19",
+            "quote": "Each CLEP is a 90-minute, computer-based, multiple-choice exam. Acceptance of CLEP exams varies among institution. Advanced permission may be required for CLEP examinations, so be sure to check with your academic advisor or the Office of Student Records before registering for a CLEP."
+          },
+          {
+            "id": "umpi-clep-transcript",
+            "kind": "university",
+            "title": "UMPI Testing Services, CLEP permission and official score delivery",
+            "url": "https://www.umpi.edu/offices/testing-services/clep/",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+            "contentHash": "5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d",
+            "checkedOn": "2026-12-19",
+            "quote": "If you designate UMPI as the recipient of your official CLEP transcript, it will take approximately 4-6 weeks from the date of request through College Board/CLEP for the UMPI Office of Student Records to receive and process your scores. Please contact the Office of Student Records directly at 207-768-9581 if you need to check on receipt of an official CLEP transcript."
           }
         ],
         "receiptPaths": [
@@ -5503,7 +5523,8 @@
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue290/d7db45cb3c782601cfa4bb0d48235a3508e336210b4f9d391e8eab80a695f136.json"
         ],
         "facts": {
           "scope": {
@@ -5554,13 +5575,25 @@
         "product": {
           "status": "drafted",
           "paths": [
-            "dist/plan-progress.js",
-            "content/school-landing/umpi.json",
+            "content/pathway-kits/umpi/programs/ba-business-accounting.json",
+            "content/pathway-kits/umpi/programs/ba-business-leadership.json",
+            "content/pathway-kits/umpi/programs/ba-business-marketing.json",
+            "content/pathway-kits/umpi/programs/ba-business-project-management.json",
+            "content/pathway-kits/umpi/programs/ba-criminal-justice.json",
+            "content/pathway-kits/umpi/programs/ba-psychology.json",
             "content/public-content.json",
+            "content/school-landing/umpi.json",
             "content/transfer-maps/umpi.json",
+            "dist/degree-plans/umpi-ba-business-accounting/index.html",
+            "dist/degree-plans/umpi-ba-business-leadership/index.html",
+            "dist/degree-plans/umpi-ba-business-marketing/index.html",
+            "dist/degree-plans/umpi-ba-business-project-management/index.html",
+            "dist/degree-plans/umpi-ba-criminal-justice/index.html",
+            "dist/degree-plans/umpi-ba-psychology/index.html",
+            "dist/plan-progress.js",
             "dist/planner.js"
           ],
-          "notes": "PR #294 at 4a4f7474009c03dd7a6c642c221fb81616f99fd7 has the first-session clarification. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
+          "notes": "PR #294 at c21cfd68ee55be2c1d181528d1cce5677e33525f has the first-session clarification. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation."
         },
         "release": null,
         "editorial": {
@@ -5588,7 +5621,7 @@
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
           "urgency": "The Spring 1 alternative-credit receipt deadline is December 28, 2026. Earlier application and document dates have passed. Recheck on December 26.",
-          "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
+          "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap. The school calendar and business comparison now separate the CLEP request window from course transcript delivery. No universal exam cutoff is asserted.",
           "evidenceIds": [
             "spring-2027-first-session",
             "spring-2027-overlap",
@@ -5599,7 +5632,9 @@
             "dec12-umpi-0",
             "dec12-umpi-1",
             "dec12-umpi-2",
-            "dec12-umpi-3"
+            "dec12-umpi-3",
+            "umpi-clep-permission",
+            "umpi-clep-transcript"
           ],
           "metrics": null
         }
@@ -12095,5 +12130,5 @@
       }
     }
   ],
-  "revision": "64baff68082f1b5fff6fb48f859b039aaa69511fcf9c44410d86c98770cfa38b"
+  "revision": "52d5ca17dce95467ba5564126cc85a9a204ea0510f4f2076604a6ba360be7e89"
 }
