@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 14,
-  "reviewRevisions": 127,
+  "reviewRevisions": 130,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -2325,7 +2325,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "892f55d0f314355f76d591e228c89dfdcb9dc7cb04f011566557b6c9fcc28e42",
+      "reviewHash": "240da598c1541ca1759b39b1e79b6ec6f13801728a39878907c925d9316dcbc1",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -2333,17 +2333,17 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5078ba68daabdc9fa19d513bcb67a43cbb2f11649a9734065ee4b892559ef908",
-        "revision": 5,
-        "previousReviewHash": "392fe17a7f1e350a04789a1fa122af6ab3e6c03af3c762bd41efcf0ac71be493",
+        "revision": 6,
+        "previousReviewHash": "892f55d0f314355f76d591e228c89dfdcb9dc7cb04f011566557b6c9fcc28e42",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-26",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-26",
+        "followUpOn": "2026-12-27",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
@@ -2496,7 +2496,8 @@
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
         ],
         "facts": {
           "scope": {
@@ -2551,9 +2552,13 @@
             "content/school-landing/umpi.json",
             "content/public-content.json",
             "content/transfer-maps/umpi.json",
-            "dist/planner.js"
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
           ],
-          "notes": "PR #294 at 4a4f7474009c03dd7a6c642c221fb81616f99fd7 has the first-session clarification. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
         },
         "release": null,
         "editorial": {
@@ -2580,7 +2585,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "The Spring 1 alternative-credit receipt deadline is December 28, 2026. Earlier application and document dates have passed. Recheck on December 26.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -5353,7 +5358,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "b726e4d9a27be35df70a78c28b95c6a0601eb4ef9d37871fbc64f05fa0aa5e5e",
+      "reviewHash": "dd20ead3cf8af07c5480e1e21fb9a6bd4e2f0042c6f96485544fdc47e638de49",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -5361,17 +5366,17 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
-        "revision": 3,
-        "previousReviewHash": "c4561f06eff246d4db0e50d51d80f305ad6f8cd8df74f500345707a06a2d58a9",
+        "revision": 4,
+        "previousReviewHash": "b726e4d9a27be35df70a78c28b95c6a0601eb4ef9d37871fbc64f05fa0aa5e5e",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-26",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-26",
+        "followUpOn": "2026-12-27",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
@@ -5524,7 +5529,8 @@
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
           "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
-          "content/research-intake/evidence/issue290/d7db45cb3c782601cfa4bb0d48235a3508e336210b4f9d391e8eab80a695f136.json"
+          "content/research-intake/evidence/issue290/d7db45cb3c782601cfa4bb0d48235a3508e336210b4f9d391e8eab80a695f136.json",
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
         ],
         "facts": {
           "scope": {
@@ -5591,9 +5597,13 @@
             "dist/degree-plans/umpi-ba-criminal-justice/index.html",
             "dist/degree-plans/umpi-ba-psychology/index.html",
             "dist/plan-progress.js",
-            "dist/planner.js"
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
           ],
-          "notes": "PR #294 at c21cfd68ee55be2c1d181528d1cce5677e33525f has the first-session clarification. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation."
         },
         "release": null,
         "editorial": {
@@ -5620,7 +5630,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "The Spring 1 alternative-credit receipt deadline is December 28, 2026. Earlier application and document dates have passed. Recheck on December 26.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap. The school calendar and business comparison now separate the CLEP request window from course transcript delivery. No universal exam cutoff is asserted.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -8233,7 +8243,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "63a204112ff4ac8987266b618f06e0b4e5a79bd89f3a51704e20684b69519a0c",
+      "reviewHash": "9e4f52b0d5bd93c226e4a9036a2638e370f5dacb5fab6dc63417df2dec6e3c12",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -8241,19 +8251,19 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668",
-        "revision": 7,
-        "previousReviewHash": "36c1511226000758c1e145ca5c8dbd51a2431a72f48312ef5836aea5f951a82d",
+        "revision": 8,
+        "previousReviewHash": "63a204112ff4ac8987266b618f06e0b4e5a79bd89f3a51704e20684b69519a0c",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-26",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-26",
+        "followUpOn": "2026-12-27",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
@@ -8459,7 +8469,8 @@
           "content/research-intake/evidence/issue56/7abab939dea429504ad5e5498b8434682c416e6917f43014cb56fc6287195791.json",
           "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
           "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
-          "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json"
+          "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
         ],
         "facts": {
           "scope": {
@@ -8514,9 +8525,13 @@
             "content/school-landing/umpi.json",
             "content/public-content.json",
             "content/transfer-maps/umpi.json",
-            "dist/planner.js"
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
           ],
-          "notes": "PR #294 at 4a4f7474009c03dd7a6c642c221fb81616f99fd7 has the first-session clarification. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
         },
         "editorial": {
           "status": "drafted",
@@ -8542,7 +8557,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "The Spring 1 alternative-credit receipt deadline is December 28, 2026. Earlier application and document dates have passed. Recheck on December 26.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -12130,5 +12145,5 @@
       }
     }
   ],
-  "revision": "52d5ca17dce95467ba5564126cc85a9a204ea0510f4f2076604a6ba360be7e89"
+  "revision": "1c253f0cfff0ef11cd6692a63230783a4eef92e700e3d2e591617f2365189613"
 }
