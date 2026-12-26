@@ -44,6 +44,64 @@ test('the YourPace calendar associates all six alternative deadlines with the ri
   assert.match(schema[1].mainEntity[0].acceptedAnswer.text,/combined 30-credit limit/);
 });
 
+test('YourPace first-session rules agree across the school FAQ, schema and business comparison',()=>{
+  const school=read('school-landing/umpi.json');
+  const {body,schema}=renderSchoolLanding(school,{asOf:'2026-12-25'});
+  const answers=schema[1].mainEntity.map(item=>item.acceptedAnswer.text);
+  for(const answer of answers)assert(body.includes(answer));
+  const article=read('public-content.json').articles.find(item=>item.slug==='umpi-yourpace-vs-umass-global-mypath-business');
+  assert.equal(read('seo/page-copy.json').pages['/blog/'+article.slug+'/'].description,article.description);
+  assert.match(article.description,/historical UMass Global MyPath rates/);
+  const subscription=read('public-content.json').articles.find(item=>item.slug==='plan-subscriptions-before-paying');
+  assert.match(JSON.stringify(subscription.sections),/2025–26 tuition table listed .3,500 per 24-week.*November 27, 2026.*3,400 for six months.*historical/);
+  assert.doesNotMatch(JSON.stringify(subscription),/current BBA page|live MyPath tuition/);
+  const handoff=article.sections.find(section=>section.callout?.href==='/schools/'+school.slug+'/#sl-deadlines');
+  assert(handoff && body.includes('id="sl-deadlines"'));
+  for(const copy of [answers.join(' '),handoff.paragraphs.join(' ')]){
+    assert.match(copy,/new student.*Spring 2027 catalog/i);
+    assert.match(copy,/must receive alternative credit by the transcript deadline for your first session unless your program publishes an exception/);
+    assert.match(copy,/general electives/i);
+    assert.match(copy,/major only when the same GEC course/);
+    assert.match(copy,/December 28, 2026/);
+  }
+  assert.match(answers.join(' '),/next session does not reset/);
+  assert.match(handoff.paragraphs.join(' '),/preserved finalized evaluations/);
+  assert.match(handoff.paragraphs.join(' '),/before May 1, 2025.*ended September 26, 2025/);
+  assert.doesNotMatch(JSON.stringify(article),/inaccessible catalog page|don’t yet have course maps/);
+  assert.match(JSON.stringify(article.sections),/November 27, 2026.*3,400.*historical/);
+  assert.doesNotMatch(JSON.stringify(article.sections),/still advertises|still displays/);
+  const catalog=school.sources.find(s=>s.url==='https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
+  assert(school.deadlines.sourceIds.includes(catalog.id));
+  assert(body.includes(catalog.url.replace('&','&amp;')));
+  for(const source of [catalog,school.sources.find(s=>s.id==='umpi-calendar')]){
+    assert(article.sources.some(s=>s.url===source.url && s.checkedOn===source.checkedOn));
+  }
+});
+
+test('official CLEP transcript processing is distinct from the course transcript estimate',()=>{
+  const school=read('school-landing/umpi.json');
+  const {body}=renderSchoolLanding(school,{asOf:'2026-12-25'});
+  const source=school.sources.find(s=>s.id==='umpi-clep-timing');
+  assert(school.deadlines.sourceIds.includes(source.id));
+  const path='source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9';
+  const capture=read(path+'.json');
+  assert.equal(source.url,capture.finalUrl);
+  assert.equal(source.checkedOn,capture.fetchedAt.slice(0,10));
+  const page=readFileSync(new URL('../content/'+path+'.txt',import.meta.url),'utf8');
+  assert.match(page,/4-6 weeks from the date of request.*receive and process your scores/);
+  assert.match(page,/permission may be required for CLEP/);
+  const article=read('public-content.json').articles.find(a=>a.slug==='umpi-yourpace-vs-umass-global-mypath-business');
+  assert(article.sources.some(s=>s.url===source.url && s.checkedOn===source.checkedOn));
+  const table=body.match(/<section [^>]*id="sl-deadlines"[\s\S]*?<\/section>/)[0];
+  assert.match(table,/10 business days for course transcripts/);
+  for(const copy of [table,article.sections.flatMap(s=>s.paragraphs).join(' ')]){
+    assert.match(copy,/official CLEP transcript/);
+    assert.match(copy,/4–6 weeks from your request.*receipt and processing/);
+    assert.match(copy,/which deadline applies/);
+    assert.match(copy,/whether you need permission/);
+  }
+});
+
 test('South College surfaces the undergraduate exclusions before the planner and separates graduate CBE',()=>{
   const {body,schema}=render('south-college');
   const beforeStart=body.split('class="sl-hero-actions"')[0];

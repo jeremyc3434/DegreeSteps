@@ -229,7 +229,20 @@
   if(next){next.textContent=summary.next.label;next.setAttribute('href',summary.next.href);}
   set('[data-progress-next-detail]',summary.next.detail);
   const cutoff=root.querySelector('[data-progress-cutoff]');
-  if(cutoff){cutoff.hidden=!summary.cutoff;cutoff.textContent=summary.cutoff||'';}
+  if(cutoff){
+   // Keep a single calendar on the school page. The plan does not know the student's start date.
+   const showCalendar=model.school==='University of Maine at Presque Isle'&&
+    /^umpi-ba-/.test(model.planId)&&model.cutoff&&(summary.cutoff||summary.next.id==='transcripts');
+   cutoff.hidden=!summary.cutoff&&!showCalendar;
+   cutoff.textContent=summary.cutoff||'';
+   if(showCalendar){
+    const link=cutoff.ownerDocument.createElement('a');
+    link.href='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
+    link.textContent='Check YourPace deadlines for your session';
+    if(summary.cutoff)cutoff.append(' ');
+    cutoff.append(link);
+   }
+  }
  }
 
  function mount(root){
