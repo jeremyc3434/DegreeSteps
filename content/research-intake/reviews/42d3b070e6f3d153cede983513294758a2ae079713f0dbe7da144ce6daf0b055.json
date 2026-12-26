@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-24cd898490f00b7f509c2df4876409901d30fe15333b3e61a4cff88cc639134f",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-25",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-08",
+  "triage": "WATCH",
+  "status": "watch",
+  "changeKind": "unknown",
+  "summary": "The retained MyPath tuition table is for 2025–26. The November BBA page was a different observation. Neither establishes a current price for a 2024 entrant. Verify the latest catalog and enrollment history separately.",
+  "evidence": [
+    {
+      "id": "dec12-baseline-2",
+      "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "title": "UMass Global Tuition Costs & Payment Options | UMass Global",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "2025 - 2026 Tuition UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-baseline-3",
+      "url": "https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/",
+      "title": "Undergraduate Competency-Based Degree Requirements < UMass Global",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "2025-2026 Academic Catalog 2025-2026 Catalog Navigation Graduation Requirements–Bachelor Degrees Completion of LBSC 100 Mastery of all competencies required for the degree program(s) Minimum of 30 equivalent credits completed in residency at University of Massachusetts Global, including LBSC 320 and LBSC 321 Second or Additional Bachelor’s Degree at University of Massachusetts Global (After initial Bachelors degree has been conferred) A student must apply and be admitted to seek a second bachelor degree or major. All major requirements must be met. A minimum of 30 equivalent credits in residence beyond the minimum requirements for the first bachelor’s degree. LBSC 100 Student Success Strategies, LBSC 320 Information Literacy Level A, and LBSC 321 Information Literacy Level B are waived for all bachelor degree holders from another institutionally accredited institution.",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json",
+    "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+    "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+    "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+    "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [
+      "content/public-content.json"
+    ],
+    "notes": "The December 12 capture shows a 12-unit minimum per 24 weeks for 2025–26 only. No fresh retrieval, no current MyPath price activated. Academic evaluations, previously earned credits and historical rate versions remain unchanged."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Compare the cost of remaining university periods after an official degree audit.",
+    "novelty": "The new submission reports a different BBA display. PR #294 now labels both older quotes as historical.",
+    "searchIntent": "What would two paid periods cost at UMPI, MyPath or Purdue Global?",
+    "debtFreeRelevance": "Compare eight weeks, 24 weeks and a term separately. Preserve semester and quarter units. Do not add outside credits above the applicable cap or quote a total degree cost.",
+    "urgency": "Follow up January 8.",
+    "overlapNotes": "Reuse the comparison and subscription guide. Current MyPath classification, Purdue capstone, accreditation and assessment exceptions need direct confirmation.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

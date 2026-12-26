@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
-  "submissionRevisions": 13,
-  "reviewRevisions": 109,
+  "submissionRevisions": 14,
+  "reviewRevisions": 130,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -245,6 +245,309 @@
           "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
           "urgency": "Source-specific follow-up; no unsupported release.",
           "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "BOTH — East Texas A&M BAAS Organizational Leadership promoted from watchlist to program-level candidate (NOT an approved ACE plan). Official CBE FAQ https://www.etamu.edu/cbe-faq/ explicitly lists 42 core + 42 general electives + 6 upper-level elective transferable, 30 applied major institutional = 90/120 (75%) maximum. 2026–27 degree catalog https://coursecatalog.tamuc.edu/undergrad/colleges-and-departments/education-human-services/higher-ed-learn-tech/baas-in-organizational-leadership/ confirms 42 core/48 professional development electives/30 applied major. FAQ confirms no video/in-person proctoring, letter grades, 80% mastery, three attempts, two courses initially each seven-week term, add courses individually by Friday week 5, finish within term. $1,000 TX or qualifying bordering counties/$2,000 other out-of-state per term, required materials and one-time $60 enrollment fee included in first payment; neighboring states special rate. https://www.etamu.edu/cbe/cost/ ; university SACSCOC reaffirmation Dec 2024 https://www.etamu.edu/news/east-texas-am-university-earns-full-reaccreditation-secures-future-of-excellence/ . Transfer admission 12 transferable hours and 2.0 GPA for automatic route https://www.etamu.edu/programs/organizational-leadership-baas-orgl/ . Academic transfer grades/upper-level rules, nontraditional/ACE quantitative ceiling, Sophia/Study.com mapping and other degree-specific assessment exceptions remain unresolved. Workplace ACE and JST eligible for review only. At 90 applicable prior credits, 10 three-credit courses remaining; 5 terms at 2 courses/term = $5k TX/$10k other; 3 terms accelerated = $3k/$6k, 21 instructional weeks excluding breaks, no guarantee. Do not assume Sophia credit acquisition. Editorial: 'East Texas A&M vs. UMPI: two affordable self-paced degree options' or existing page refresh; focus ETAMU explicitly published assessment format, term deadlines, residency prices and 90-credit ceiling vs actual mapped credit. Meta: Compare East Texas A&M's seven-week online leadership degree, transfer rules and tuition with UMPI YourPace. Audit existing content first; search did not surface a matching ETAMU page, not proof absent. Follow up Jan 1.",
+      "section": "Research brief — 2026-12-25 Pacific / P1",
+      "kind": "lead",
+      "id": "finding-110e2def86a661e0f5603ec3c63c7967a393882147b67b7cdaa3fe7d8db98bb5",
+      "sourceUrls": [
+        "https://coursecatalog.tamuc.edu/undergrad/colleges-and-departments/education-human-services/higher-ed-learn-tech/baas-in-organizational-leadership/",
+        "https://www.etamu.edu/cbe-faq/",
+        "https://www.etamu.edu/cbe/cost/",
+        "https://www.etamu.edu/news/east-texas-am-university-earns-full-reaccreditation-secures-future-of-excellence/",
+        "https://www.etamu.edu/programs/organizational-leadership-baas-orgl/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "52792a0294bb54efb796e589b38e52dfa522f09a7825b4acf98d2ff7e618da4c",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-110e2def86a661e0f5603ec3c63c7967a393882147b67b7cdaa3fe7d8db98bb5",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-01",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "The December 12 CBE FAQ describes 42 core, 42 general elective and 6 upper-level elective credits with a 30-credit applied major. The degree catalog groups 48 professional development electives, while the program overview reports a different split. Do not advertise a complete 90-credit route.",
+        "evidence": [
+          {
+            "id": "dec12-etamu-0",
+            "url": "https://www.etamu.edu/programs/organizational-leadership-baas-orgl/",
+            "title": "Organizational Leadership (BAAS) Competency-Based | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Curriculum There are three components to the 120-credit-hour degree. You may customize your professional development and career readiness courses. You may also transfer previous college credits, WECM and military experience to apply toward your degree. General Education/Core Curriculum (42 semester credit hours) You have the opportunity to demonstrate mastery of general education competencies without needlessly sitting through introductory courses. Professional Development Electives (66 semester credit hours*) You are able to demonstrate competency in a variety of related fields. Upper Division Applied Coursework (12 semester credit hours) You can build on and apply work-related skills. You begin each term by registering for up to two courses. When you complete all of your current courses before the end of a term, you have the opportunity to take and complete another course by the end of the term. You can accelerate an unlimited number of times in a given term. Using this method, you can shorten the time needed to complete a degree. You are not allowed to add courses during the final week of the term. A total of 36 semester credit hours must be upper-level courses. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000 East Texas A&M is committed to making the transfer process as smooth as possible. To meet automatic admission requirements as a transfer student, you must have: At least 12 transferable hours, excluding developmental coursework. A 2.0 or higher grade point average (GPA) on all transferable coursework. Applicants who do not meet the standards for full admission may be considered through the multi-tiered admission review process.",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-1",
+            "url": "https://coursecatalog.tamuc.edu/undergrad/colleges-and-departments/education-human-services/higher-ed-learn-tech/baas-in-organizational-leadership/",
+            "title": "BAAS in Organizational Leadership | Texas A&M University-Commerce Catalogs",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Undergraduate 2025-2026 2026-27 Undergraduate Catalog All competency-based coursework must be completed with a mastery of 80% or higher on all posttests and required assignments. Core Curriculum Courses See the Core Curriculum Requirements 42 Professional Development Electives* 48 Students may transfer in coursework to fulfill this requirement, or select from a range of courses. Applied Major Courses 30 Total Hours 120 Second Bachelor's Degree in BAAS-Organizational Leadership For students who have already acquired a Bachelor’s degree and are seeking a 2nd Bachelor’s degree in BAAS-Organizational Leadership, the following courses need to be completed: ORGL 3311; ORGL 3321; ORGL 3322; ORGL 3331; ORGL 3332; ORGL 4341; ORGL 4343; ORGL 4342; ORGL 4352; ORGL 4361. © 2026-27 All rights reserved.",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-2",
+            "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+            "title": "Cost and Aid: Competency-Based | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Though competency-based students are not eligible for institutional scholarships , you may browse for external scholarships. Undergraduate Program Costs Earning a degree is more affordable than ever. Our competency-based undergraduate programs offer quality education at an affordable price. These rates include all required course materials. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-3",
+            "url": "https://www.etamu.edu/cbe-faq/",
+            "title": "CBE: Frequently Asked Questions | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Our tuition structure is uniquely affordable: In-State Tuition: $1,000 per 7-week term (minimum two courses) Out-of-State Tuition: $2,000 per 7-week term Criminal Justice Discount: Texas peace officers with TCOLE certification receive a $300 scholarship per term, reducing tuition to $700 Course Materials: All e-books and online resources are included at no additional cost Note: A one-time $60 enrollment fee is included in your first tuition payment. How many credits are required for a Bachelor's Degree, and how many can I transfer? University Approved Core Courses: Credit Hours: 42 credits (14 courses) Max Transfer Allowed: 42 credits General Electives: Credit Hours: 42 credits (14 courses) Max Transfer Allowed: 42 credits Upper-Level Electives: Credit Hours: 6 credits (2 courses) Max Transfer Allowed: 6 credits Applied Major Courses (must be taken at ETAMU): Credit Hours: 30 credits (10 courses) Max Transfer Allowed: 0 credits Will I know how many credit hours transferred? Yes. Once we receive your official application and transcripts, we'll build a custom degree plan for you. This blueprint identifies what transferred, what you still need to complete, and helps you estimate a clear graduation timeline. Can I use my JST (Joint Services Transcript)? Yes. We accept Joint Services Transcripts for evaluation and potential transfer credit. What is a JST used for? A JST may be used to satisfy Professional Development elective requirements based on your military training, education and experience. Credits are awarded following a review of your transcript in accordance with university policy. Do Continuing Education (CE) credits count toward my degree? No. CE credits are not eligible for transfer. Only coursework completed for academic credit at an accredited institution may be considered. Can I receive college credit for workplace experience? Possibly. Credit may be granted for educational experiences — such as in-service training or government/industry programs — if they have been recommended for college credit by the American Council on Education (ACE).",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-4",
+            "url": "https://www.etamu.edu/institutional-effectiveness/",
+            "title": "Office of Institutional Effectiveness | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "East Texas A&M University is accredited by the Southern Association of Colleges and Schools Commission on Colleges (SACSCOC) to award baccalaureate, masters, educational specialist, and doctorate degrees. East Texas A&M University also may offer credentials such as certificates and diplomas at approved degree levels. Questions about the accreditation of East Texas A&M University may be directed in writing to the Southern Association of Colleges and Schools Commission on Colleges at 1866 Southern Lane, Decatur, GA 30033-4097, by calling",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-5",
+            "url": "https://www.etamu.edu/college-of-innovation-and-design/",
+            "title": "College of Innovation and Design | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Our college offers six degree programs that will each transfer up to 84 semester credit hours. No other college can accept that many transfer credits! Courses that you have completed as part of an A.S. or AAS degree may be applied to one of our bachelor’s degrees, which you can complete in as little as 36 hours.",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-etamu-pace",
+            "url": "https://www.etamu.edu/cbe-faq/",
+            "title": "CBE: Frequently Asked Questions | East Texas A&M University, ETAMU",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Term Structure and Timelines How many terms are there per year? We use six short, 7-week terms per year rather than traditional 16-week semesters: Fall 1 Fall 2 Spring 1 Spring 2 May Mini Summer How do Accelerations work? Each term, you're enrolled in two courses, which you must complete within the 7 weeks. If you finish both courses before the end of Week 5, you're eligible to accelerate — meaning you can add an additional course at no extra tuition cost. You may add as many courses as you like within a single term, one at a time. Each additional course must be added by 5 p.m. on the Friday of Week 5 to ensure you have two full weeks remaining to complete it. To accelerate, simply email your advisor before that deadline.",
+            "capturePath": null,
+            "contentHash": null
+          }
+        ],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue239/760b8d9a6aabe4f4d9f9f9a6714313bd03333b1c093529fcf8acd0b64ebec77a.json",
+          "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": "East Texas A&M University",
+            "program": "BAAS Organizational Leadership",
+            "level": "Bachelor",
+            "modality": "Online CBE",
+            "catalog": "2026–27"
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "content/school-landing/east-texas-aandm.json"
+          ],
+          "notes": "Retain the 2026–27 program candidate. Check the correct cost page, the interior-county per-credit surcharge, exam format and accreditation with the accreditor. No new school awards, course identities or ACE limits."
+        },
+        "release": null,
+        "editorial": {
+          "status": "proposed",
+          "proposedUrls": [
+            "https://degreesteps.com/schools/east-texas-aandm-university/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/schools/east-texas-aandm-university/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Compare a seven-week degree option with a term-based alternative after prior college or military credit.",
+          "novelty": "The existing school page already covers transfer categories, the fee, acceleration and the neighboring-state exception. Course-level and proctoring evidence is still needed.",
+          "searchIntent": "How many East Texas A&M Organizational Leadership courses would I have left?",
+          "debtFreeRelevance": "At two courses per term, ten remaining courses would require five terms. Verify county rates and charges before quoting tuition.",
+          "urgency": "Review January 1. No fresh check of the revised FAQ was possible.",
+          "overlapNotes": "Use the school page first. Hold a second comparison until the discrepancy and assessment exceptions are resolved.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "BOTH — WGU single-course advertised price changed from $25 to $59 (most courses; +136%); two-course bundles $49 to $99 (+102%). Current standard extension $99/month, IT & Tech Fundamentals $149/month, Basic Skills for Educators $99/month. Exact effective date and catalog/checkout reconciliation unknown. Current official https://www.wgu.edu/single-courses.html vs live stale https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/ (reviewed Nov 27). Refresh existing article, source pricing and calculators; preserve historical offer version, distinguish bundle purchase vs course, no assumption of discounts or external transfer. $59/$158/$257 for zero/one/two standard extension months; 10 individually purchased courses $590 vs $250 previous advertised baseline, 20 $1,180 vs $500, before extensions. Recheck Jan 1.",
+      "section": "Research brief — 2026-12-25 Pacific / P0",
+      "kind": "lead",
+      "id": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
+      "sourceUrls": [
+        "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+        "https://www.wgu.edu/single-courses.html"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "d98ab8aec2a8bc627ddf7a7d1799594db808f6edfc419d72fa83fc2eca7789f9",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2026-12-26",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "correction",
+        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date.",
+        "evidence": [
+          {
+            "id": "wgu-course-cost",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "title": "WGU single-course costs and assessments",
+            "quote": "Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each.",
+            "kind": "university",
+            "checkedOn": "2026-12-05",
+            "capturePath": null,
+            "contentHash": null
+          }
+        ],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
+          "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": "Western Governors University",
+            "program": "Single courses and two-course bundles",
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "drafted",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json",
+            "scripts/provider-research-facts.test.mjs"
+          ],
+          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only."
+        },
+        "release": null,
+        "editorial": {
+          "status": "proposed",
+          "proposedUrls": [
+            "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+            "https://degreesteps.com/credit-sources/wgu-single-courses/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+            "https://degreesteps.com/credit-sources/wgu-single-courses/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Decide whether to purchase a course or a bundle and how much to set aside for renewals.",
+          "novelty": "New price report overlaps the December 5 observation. Keep the old quote dated and require fresh offer evidence.",
+          "searchIntent": "How much does a WGU single course cost if I need another month?",
+          "debtFreeRelevance": "One standard extension changes the example by $99. Count purchases separately from courses.",
+          "urgency": "Potential underbudgeting on a currently advertised price. Recheck next run.",
+          "overlapNotes": "Existing correction #292 covers the provider, guide and subscription comparison. Do not create another article.",
           "evidenceIds": [],
           "metrics": null
         }
@@ -750,7 +1053,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "7dc8d115dcc962eb9064d4d891de76469d545c28fefda257f8778abada0a67ad",
+      "reviewHash": "654ae55e8f7b9299689d2b6684c607527e6ec727bc5e0d452cdb8d5aa27dd8d5",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -758,21 +1061,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-23428298a21d83f1ba4eb1fa5a347de2dddf2f2c72ee5b608a70e9ce6a53fe05",
-        "revision": 2,
-        "previousReviewHash": "265cf16b067823aaf1f62797cec450e99daabd61586790c33654108813286b49",
+        "revision": 3,
+        "previousReviewHash": "7dc8d115dcc962eb9064d4d891de76469d545c28fefda257f8778abada0a67ad",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
-        "triage": "PRODUCT",
+        "followUpOn": "2027-01-08",
+        "triage": "WATCH",
         "status": "watch",
-        "changeKind": "confirmation",
-        "summary": "December12 scoped follow-up: Current public MyPath tuition still carries a 2025–2026 heading, as does the retrieved competency-based requirements catalog. The source-dated $3500 per 24 weeks/$7000 per48 weeks remains a historical rate, not an independently verified current enrollment quote. The submission does not resolve current academic-year/cohort pricing. Keep public current pricing unknown and separate original dated observations. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "changeKind": "unknown",
+        "summary": "The retained MyPath tuition table is for 2025–26. The November BBA page was a different observation. Neither establishes a current price for a 2024 entrant. Verify the latest catalog and enrollment history separately.",
         "evidence": [
           {
             "id": "mypath-table",
@@ -917,7 +1220,10 @@
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json",
-          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json"
+          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
         ],
         "facts": {
           "scope": {
@@ -963,16 +1269,19 @@
         },
         "product": {
           "status": "blocked",
-          "paths": [],
-          "notes": "Current pricing stays unknown; no change warranted without an applicable current catalog/rate."
+          "paths": [
+            "content/public-content.json"
+          ],
+          "notes": "The December 12 capture shows a 12-unit minimum per 24 weeks for 2025–26 only. No fresh retrieval, no current MyPath price activated. Academic evaluations, previously earned credits and historical rate versions remain unchanged."
         },
         "release": null,
         "editorial": {
-          "status": "not-needed",
+          "status": "blocked",
           "proposedUrls": [],
           "publishedUrls": [],
           "existingUrls": [
-            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/"
           ],
           "title": null,
           "metaDescription": null,
@@ -980,12 +1289,143 @@
           "internalLinks": [],
           "structuredData": null,
           "sitemap": null,
-          "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
-          "novelty": "Compared with current main and existing source-bound work.",
-          "searchIntent": "Program availability, applicable credit and remaining cost.",
-          "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
-          "urgency": "Source-specific follow-up; no unsupported release.",
-          "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+          "studentUsefulness": "Compare the cost of remaining university periods after an official degree audit.",
+          "novelty": "The new submission reports a different BBA display. PR #294 now labels both older quotes as historical.",
+          "searchIntent": "What would two paid periods cost at UMPI, MyPath or Purdue Global?",
+          "debtFreeRelevance": "Compare eight weeks, 24 weeks and a term separately. Preserve semester and quarter units. Do not add outside credits above the applicable cap or quote a total degree cost.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Reuse the comparison and subscription guide. Current MyPath classification, Purdue capstone, accreditation and assessment exceptions need direct confirmation.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "WATCH — Baseline candidates: UMPI $1,800/8 weeks, 90/120 applicable max, NECHE system accreditation https://www.neche.org/institutions/university-of-maine-at-presque-isle/ ; UMass MyPath BBA $3,500/24 weeks, 90/120 https://www.umassglobal.edu/academic-programs/business-and-professional-studies/bba-in-general-business-mypath , WSCUC https://www.wscuc.org/institutions/university-of-massachusetts-global/ ; 12 units minimum per billing period https://www.umassglobal.edu/tuition-and-aid/tuition ; residency 30 plus LBSC courses per older 2025–26 catalog https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/ ; current catalog and ACE cap need confirmation. Purdue ExcelTrack BSBA $2,500 + mandatory $345 resource/term = $2,845 https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/ ; 75% combined external prior learning cap, no capstone transfer, 1 semester=1.5 quarter credits https://catalog.purdueglobal.edu/policy-information/prior-learning/ ; 180-quarter-credit baseline = 135 maximum, verify program catalog; HLC per program https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/ . Non-proctored status unverified for all three. Two-period illustrative university charges $3,600/$7,000/$5,690; external credits, transcript and unverified other fees excluded. Do not claim complete degree costs. Follow up Jan 8.",
+      "section": "Research brief — 2026-12-25 Pacific / P2 / watch and baseline",
+      "kind": "lead",
+      "id": "finding-24cd898490f00b7f509c2df4876409901d30fe15333b3e61a4cff88cc639134f",
+      "sourceUrls": [
+        "https://catalog.purdueglobal.edu/policy-information/prior-learning/",
+        "https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/",
+        "https://www.neche.org/institutions/university-of-maine-at-presque-isle/",
+        "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+        "https://www.purdueglobal.edu/tuition-financial-aid/undergraduate-graduate-tuition-and-fees/",
+        "https://www.umassglobal.edu/academic-programs/business-and-professional-studies/bba-in-general-business-mypath",
+        "https://www.umassglobal.edu/tuition-and-aid/tuition",
+        "https://www.wscuc.org/institutions/university-of-massachusetts-global/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "42d3b070e6f3d153cede983513294758a2ae079713f0dbe7da144ce6daf0b055",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-24cd898490f00b7f509c2df4876409901d30fe15333b3e61a4cff88cc639134f",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-08",
+        "triage": "WATCH",
+        "status": "watch",
+        "changeKind": "unknown",
+        "summary": "The retained MyPath tuition table is for 2025–26. The November BBA page was a different observation. Neither establishes a current price for a 2024 entrant. Verify the latest catalog and enrollment history separately.",
+        "evidence": [
+          {
+            "id": "dec12-baseline-2",
+            "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+            "title": "UMass Global Tuition Costs & Payment Options | UMass Global",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "2025 - 2026 Tuition UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-baseline-3",
+            "url": "https://catalog.umassglobal.edu/academic-policies-procedures/undergraduate-competency-based-degree-requirement/",
+            "title": "Undergraduate Competency-Based Degree Requirements < UMass Global",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "2025-2026 Academic Catalog 2025-2026 Catalog Navigation Graduation Requirements–Bachelor Degrees Completion of LBSC 100 Mastery of all competencies required for the degree program(s) Minimum of 30 equivalent credits completed in residency at University of Massachusetts Global, including LBSC 320 and LBSC 321 Second or Additional Bachelor’s Degree at University of Massachusetts Global (After initial Bachelors degree has been conferred) A student must apply and be admitted to seek a second bachelor degree or major. All major requirements must be met. A minimum of 30 equivalent credits in residence beyond the minimum requirements for the first bachelor’s degree. LBSC 100 Student Success Strategies, LBSC 320 Information Literacy Level A, and LBSC 321 Information Literacy Level B are waived for all bachelor degree holders from another institutionally accredited institution.",
+            "capturePath": null,
+            "contentHash": null
+          }
+        ],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json",
+          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "content/public-content.json"
+          ],
+          "notes": "The December 12 capture shows a 12-unit minimum per 24 weeks for 2025–26 only. No fresh retrieval, no current MyPath price activated. Academic evaluations, previously earned credits and historical rate versions remain unchanged."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Compare the cost of remaining university periods after an official degree audit.",
+          "novelty": "The new submission reports a different BBA display. PR #294 now labels both older quotes as historical.",
+          "searchIntent": "What would two paid periods cost at UMPI, MyPath or Purdue Global?",
+          "debtFreeRelevance": "Compare eight weeks, 24 weeks and a term separately. Preserve semester and quarter units. Do not add outside credits above the applicable cap or quote a total degree cost.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Reuse the comparison and subscription guide. Current MyPath classification, Purdue capstone, accreditation and assessment exceptions need direct confirmation.",
           "evidenceIds": [],
           "metrics": null
         }
@@ -1362,7 +1802,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "95c9d774b4d7dca8b42ecf40e7525d7946d21b521600e2f88512d1dfd09e8768",
+      "reviewHash": "fa2041136866aa7d69c2dfb8e093fdc2fca7f021e8db824089556cc03e3ebaed",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1370,21 +1810,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-2699440a212c4a728ead2f002cd2e0997f190f5f09cd056e0fbe1ffeb5908f6c",
-        "revision": 2,
-        "previousReviewHash": "a54bfbfd687d894c0949b21dde80a07b90caded2e5ac453f7dca211ac3492620",
+        "revision": 3,
+        "previousReviewHash": "95c9d774b4d7dca8b42ecf40e7525d7946d21b521600e2f88512d1dfd09e8768",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
-        "triage": "WATCH",
-        "status": "watch",
-        "changeKind": "confirmation",
-        "summary": "All three exact ACE version-1 records were independently checked, including SDCM-0267 not read individually in the submission. SDCM-0267 Responsible and Ethical Use of Generative AI, SDCM-0268 Business Communication with Generative AI and SDCM-0269 Introduction to Business Analytics with Generative AI each recommend three lower-division semester hours, minimum score 70, for December 1, 2026 through November 30, 2029. Listed lengths are 30, 38 and 30 hours. The Study.com FAQ fetch returned HTTP 403. Availability, subscription inclusion, course-specific assessments and receiving-school maps remain unverified. Retain source candidates on watch; no public buy recommendation, new degree match or speculative article.",
+        "followUpOn": "2027-01-08",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "The retained December 12 ACE entries identify three version 1 recommendations for three original semester credits each. No receiving awards were established. Provider project counts, technology, plan eligibility and checkout require direct rechecking.",
         "evidence": [
           {
             "id": "dec12-study-0",
@@ -1428,7 +1868,10 @@
           }
         ],
         "receiptPaths": [
-          "content/research-intake/evidence/issue239/3e09e96b9ddacf9c0d0631280037498497c3b80fc21eab7402331809a829e17b.json"
+          "content/research-intake/evidence/issue239/3e09e96b9ddacf9c0d0631280037498497c3b80fc21eab7402331809a829e17b.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
         ],
         "facts": {
           "scope": {
@@ -1493,27 +1936,34 @@
         },
         "product": {
           "status": "blocked",
-          "paths": [],
-          "notes": "All three exact ACE version-1 records were independently checked, including SDCM-0267 not read individually in the submission. SDCM-0267 Responsible and Ethical Use of Generative AI, SDCM-0268 Business Communication with Generative AI and SDCM-0269 Introduction to Business Analytics with Generative AI each recommend three lower-division semester hours, minimum score 70, for December 1, 2026 through November 30, 2029. Listed lengths are 30, 38 and 30 hours. The Study.com FAQ fetch returned HTTP 403. Availability, subscription inclusion, course-specific assessments and receiving-school maps remain unverified. Retain source candidates on watch; no public buy recommendation, new degree match or speculative article."
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json"
+          ],
+          "notes": "December 2026 through November 2029 is the historical recommendation interval on record. Do not expire earned credit at the end of that window. Fresh provider and ACE retrieval failed."
         },
         "release": null,
         "editorial": {
-          "status": "not-needed",
-          "proposedUrls": [],
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/credit-sources/study-com/"
+          ],
           "publishedUrls": [],
-          "existingUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/credit-sources/study-com/"
+          ],
           "title": null,
           "metaDescription": null,
           "canonicalUrl": null,
           "internalLinks": [],
           "structuredData": null,
           "sitemap": null,
-          "studentUsefulness": "Discover new ACE-recommended AI learning without treating an unverified provider listing as a buyable degree match.",
-          "novelty": "All three individual version1records were checked, including0267that submission only saw at registry level.",
-          "searchIntent": "Can Study.com AI courses count toward a business degree?",
-          "debtFreeRelevance": "Preserve earned credit and compare actual scoped charges before spending.",
-          "urgency": "Hold purchases until provider availability, subscription and destination evidence are available.",
-          "overlapNotes": "Existing AI career/resource material is separate; no new speculative AI-credit article until course availability and usefulness are established.",
+          "studentUsefulness": "Check required equipment and coursework before starting a paid month.",
+          "novelty": "The new submission links provider pages for SDCM-0267, 0268 and 0269. It does not replace the existing ACE record or prove transfer.",
+          "searchIntent": "Will my school count a Study.com course about AI?",
+          "debtFreeRelevance": "Confirm the eligible subscription tier and other account costs before paying.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Keep the three distinct course identities. Start with the Study.com page until the editorial and receiving evidence is sufficient.",
           "evidenceIds": [
             "dec12-study-0",
             "dec12-study-1",
@@ -1543,7 +1993,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "da419b935eff11d0d46aaa0cf1ffcf76f574f908abd19c3c1cdf280cd331120b",
+      "reviewHash": "fe5242c4888dc0b1cf0caef52125763e52e1ace10bbf5b356bc25166d4bccffd",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1551,21 +2001,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-42990c527e811d24f765c2afe1afa3659a2cba0efb8f85f657e577e211e1aaad",
-        "revision": 1,
-        "previousReviewHash": null,
+        "revision": 2,
+        "previousReviewHash": "da419b935eff11d0d46aaa0cf1ffcf76f574f908abd19c3c1cdf280cd331120b",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps weekly primary-source and independent product/editorial review",
-        "reviewedOn": "2026-12-05",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
-        "triage": "WATCH",
-        "status": "watch",
-        "changeKind": "confirmation",
-        "summary": "WGU single-course page still lists most courses at$25, two-course bundles at$49 and course-specific assessment formats including proctored exams. Existing detailed source and guide already cover this. Do not duplicate content or infer 10–20 receiving-school awards; destination course maps, current program tuition and agreement-specific restrictions still need source evidence.",
+        "followUpOn": "2026-12-26",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "correction",
+        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date.",
         "evidence": [
           {
             "id": "wgu-course-cost",
@@ -1580,12 +2030,15 @@
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
-          "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json"
+          "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
         ],
         "facts": {
           "scope": {
-            "institution": null,
-            "program": null,
+            "institution": "Western Governors University",
+            "program": "Single courses and two-course bundles",
             "level": null,
             "modality": null,
             "catalog": null
@@ -1607,17 +2060,29 @@
           "assessments": []
         },
         "product": {
-          "status": "blocked",
-          "paths": [],
-          "notes": "No new exact mappings approved."
+          "status": "drafted",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json",
+            "scripts/provider-research-facts.test.mjs"
+          ],
+          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only."
         },
         "release": null,
         "editorial": {
-          "status": "not-needed",
-          "proposedUrls": [],
+          "status": "proposed",
+          "proposedUrls": [
+            "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+            "https://degreesteps.com/credit-sources/wgu-single-courses/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+          ],
           "publishedUrls": [],
           "existingUrls": [
-            "https://degreesteps.com/credit-sources/wgu-single-courses/"
+            "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+            "https://degreesteps.com/credit-sources/wgu-single-courses/",
+            "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/"
           ],
           "title": null,
           "metaDescription": null,
@@ -1625,12 +2090,12 @@
           "internalLinks": [],
           "structuredData": null,
           "sitemap": null,
-          "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
-          "novelty": "Compared with current main and existing source-bound work.",
-          "searchIntent": "Program availability, applicable credit and remaining cost.",
-          "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
-          "urgency": "Source-specific follow-up; no unsupported release.",
-          "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
+          "studentUsefulness": "Decide whether to purchase a course or a bundle and how much to set aside for renewals.",
+          "novelty": "New price report overlaps the December 5 observation. Keep the old quote dated and require fresh offer evidence.",
+          "searchIntent": "How much does a WGU single course cost if I need another month?",
+          "debtFreeRelevance": "One standard extension changes the example by $99. Count purchases separately from courses.",
+          "urgency": "Potential underbudgeting on a currently advertised price. Recheck next run.",
+          "overlapNotes": "Existing correction #292 covers the provider, guide and subscription comparison. Do not create another article.",
           "evidenceIds": [],
           "metrics": null
         }
@@ -1746,6 +2211,104 @@
       }
     },
     {
+      "claim": "WATCH — American College of Education (HLC per university) explicitly partners Sophia for 60-credit entry https://ace.edu/strategic-partners/sophia-learning/ ; business completion program lists $10,014/36 credits/18 months, institutional maximum 90 but 120 minus fixed 36 = 84 (70%) illustrative ceiling if all 36 required; education studies $8,370/30 credits/15 months. https://ace.edu/degree-programs/bachelors-degrees/bachelors-business/bachelor-of-science-in-business-administration-leadership/ ; https://ace.sophia.org/ . Program page admission language references accredited institution while partnership permits Sophia: verify exceptions, cadence/deadlines, capstone/proctoring and complete costs, do not list as accelerated CBE. Follow up Jan 8.",
+      "section": "Research brief — 2026-12-25 Pacific / P2 / watch and baseline",
+      "kind": "lead",
+      "id": "finding-4debd0acf6921b0d2f0abc85ab9b5a73410cdc46ab79d24d0a4808be0926ccea",
+      "sourceUrls": [
+        "https://ace.edu/degree-programs/bachelors-degrees/bachelors-business/bachelor-of-science-in-business-administration-leadership/",
+        "https://ace.edu/strategic-partners/sophia-learning/",
+        "https://ace.sophia.org/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "56460931eb3f7dfe5ba047059021d6d462a1087c054d23fe960c801f85f69a2f",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-4debd0acf6921b0d2f0abc85ab9b5a73410cdc46ab79d24d0a4808be0926ccea",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-08",
+        "triage": "WATCH",
+        "status": "watch",
+        "changeKind": "unknown",
+        "summary": "The American College of Education and Sophia partnership is an admission lead. Neither the fixed degree remainder nor the institutional ceiling establishes an individual award.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [],
+          "notes": "Direct evidence was unavailable. Verify HLC standing, program-specific admissions, capstone, tuition, modality and assessment rules. Do not label this a CBE pathway."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [],
+          "publishedUrls": [],
+          "existingUrls": [],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Screen a business completion program for students with substantial prior coursework.",
+          "novelty": "Partnership wording and institutional admission language may differ.",
+          "searchIntent": "Can Sophia courses meet entry requirements for American College of Education?",
+          "debtFreeRelevance": "A fixed 36-credit remainder would leave at most 84 of 120 credits. Do not price a 90-credit transfer scenario.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Hold any new profile until current accredited-institution requirements and partnership exceptions are documented.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
       "claim": "WATCH — UMPI rumored Dec28 transcript deadline and ACE major restriction still not independently verified in public university policy; official https://www.umpi.edu/academics/credit-for-prior-learning/ace/ and https://www.umpi.edu/yourpace/faqs/ continue to describe evaluation, residency 30 SH including 12 major/9 upper. Community lead https://www.reddit.com/r/UMPI/comments/1y0j9pa/equivalency_changes_111926/ only. Do not apply rumor as fact; hold affected uncertain mappings per existing safeguards, verify catalog/equivalencies and grandfathering; recheck Dec11 and before Dec28.",
       "section": "P0",
       "kind": "lead",
@@ -1762,7 +2325,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "240a83d903efb77253622a511e5a2fbfca1be957b8e3995d3eba7c3061ec5555",
+      "reviewHash": "240da598c1541ca1759b39b1e79b6ec6f13801728a39878907c925d9316dcbc1",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1770,21 +2333,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5078ba68daabdc9fa19d513bcb67a43cbb2f11649a9734065ee4b892559ef908",
-        "revision": 3,
-        "previousReviewHash": "2fde76798fa999754afd66218c80d0cae55c7f1d4c53ec992eb4e5c554962f5b",
+        "revision": 6,
+        "previousReviewHash": "892f55d0f314355f76d591e228c89dfdcb9dc7cb04f011566557b6c9fcc28e42",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
-        "verifiedOn": "2026-12-05",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-26",
+        "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
-        "triage": "WATCH",
-        "status": "watch",
-        "changeKind": "confirmation",
-        "summary": "December12 scoped follow-up: December 28 is now confirmed as the alternative-credit deadline for YourPace Spring1 starting January11,2027, with separately listed application and admission-document deadlines. It is not a universal policy transition. Major-credit ban, grandfathering and exact receiving mappings remain unresolved. Use the new scoped calendar finding rather than relabeling the earlier rumor as fully confirmed. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release. The independently retrieved general CPL page confirms combined CPL30bachelor/15associate limits. This is not a new adoption date or separate ACE-only cap; no exact university award or grandfathering is inferred.",
+        "followUpOn": "2026-12-27",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "newly-discovered-existing-policy",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date.",
         "evidence": [
           {
             "id": "umpi-evaluation",
@@ -1865,20 +2428,84 @@
             "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "spring-2027-combined-cpl",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Award Maximums: Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree."
+          },
+          {
+            "id": "spring-2027-types",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Types of Transfer Credit: Accredited credit is coursework completed at an institution accredited by an agency recognized by the U.S. Department of Education. Alternative credit is credit from all other sources, including ACE-evaluated training, and coursework from unaccredited institutions."
+          },
+          {
+            "id": "spring-2027-overlap",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "All Students: All transfer credit decisions are based on an examination of course learning outcomes to determine transfer credit or course equivalency. Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI). Accredited coursework takes priority. Where accredited credit and alternative credit could fulfill the same requirement, the accredited credit is applied and replaces the alternative credit."
+          },
+          {
+            "id": "spring-2027-first-session",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "New Students: UMPI accepts both accredited and alternative credit before the transcript deadline for the student’s first session or semester. Transcript deadlines generally fall two weeks before the start of each session or semester. Alternative credit must be received by the transcript deadline for the student’s first session or semester. After that deadline, it will not be accepted, unless program-specific requirements published in the University Catalog establish a different standard. Alternative credit applies only to General Education Core (GEC) requirements and general electives. It does not apply directly to the major, with one exception: GEC credit that also satisfies a major requirement."
+          },
+          {
+            "id": "spring-2027-evaluations",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "If your transfer credit report has already been finalized, your transferred courses will not change. Your existing credits remain as evaluated."
+          },
+          {
+            "id": "spring-2027-transition",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Students who began Sophia or Study courses before May 1, 2025, will still be considered under the previous transfer rules. If your transfer evaluation does not reflect this and you believe it should, please contact your assigned Professional Academic Advisor, YourPace Academic Success Coach, or YourPace New Student Enrollment Specialist. PLEASE NOTE: This equivalency ends on Friday, September 26, 2025."
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue171/03430cf0747cef3caaed8f95f2698e2a6df97314864be3a81af47e1663d89999.json",
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
         ],
         "facts": {
           "scope": {
-            "institution": null,
-            "program": null,
-            "level": null,
-            "modality": null,
-            "catalog": null
+            "institution": "University of Maine at Presque Isle",
+            "program": "YourPace",
+            "level": "Bachelor",
+            "modality": "Online",
+            "catalog": "Spring 2027, new students"
           },
           "costs": [],
           "accreditation": [],
@@ -1889,14 +2516,29 @@
             "combinedCplCap": {
               "credits": 30,
               "creditSystem": "semester",
-              "scope": "Published general combined CPL bachelor limit; associate limit15 is separate. Not an ACE-only cap or universal90outsideallowance. Policy adoption/cohortexceptions notestablished.",
+              "scope": "All forms of bachelor’s credit for prior learning combined. Individual course classification remains open.",
               "evidenceIds": [
+                "spring-2027-combined-cpl",
                 "dec12-umpi-cpl-current"
               ]
             },
             "externallyAssessedCap": null,
-            "residency": null,
-            "majorResidency": null,
+            "residency": {
+              "credits": 30,
+              "creditSystem": "semester",
+              "scope": "Published YourPace baccalaureate FAQ; not a source-specific ACE cap.",
+              "evidenceIds": [
+                "dec12-umpi-3"
+              ]
+            },
+            "majorResidency": {
+              "credits": 12,
+              "creditSystem": "semester",
+              "scope": "At least twelve UMPI major credits, at least nine of those upper division.",
+              "evidenceIds": [
+                "dec12-umpi-3"
+              ]
+            },
             "totalCredits": null
           },
           "aceRecommendations": [],
@@ -1904,29 +2546,59 @@
           "assessments": []
         },
         "product": {
-          "status": "blocked",
-          "paths": [],
-          "notes": "Need exact current catalog/equivalency evidence and dated transition terms before changing affected mappings."
+          "status": "drafted",
+          "paths": [
+            "dist/plan-progress.js",
+            "content/school-landing/umpi.json",
+            "content/public-content.json",
+            "content/transfer-maps/umpi.json",
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
+          ],
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
         },
         "release": null,
         "editorial": {
-          "status": "blocked",
-          "proposedUrls": [],
+          "status": "drafted",
+          "proposedUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
           "publishedUrls": [],
-          "existingUrls": [],
-          "title": null,
-          "metaDescription": null,
-          "canonicalUrl": null,
-          "internalLinks": [],
-          "structuredData": null,
-          "sitemap": null,
-          "studentUsefulness": "Avoid unsupported purchases or enrollment assumptions.",
-          "novelty": "Compared with current main and existing source-bound work.",
-          "searchIntent": "Program availability, applicable credit and remaining cost.",
-          "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
-          "urgency": "Source-specific follow-up; no unsupported release.",
-          "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
-          "evidenceIds": [],
+          "existingUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
+          "title": "UMPI YourPace vs UMass Global MyPath: business-degree costs and transfer",
+          "metaDescription": "Compare UMPI YourPace business tuition with historical UMass Global MyPath rates. Check Spring 2027 transfer deadlines before paying for another course.",
+          "canonicalUrl": "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "internalLinks": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/#sl-deadlines",
+            "https://degreesteps.com/start.html?subject=business&level=bachelor&format=online&confirm=0"
+          ],
+          "structuredData": true,
+          "sitemap": true,
+          "studentUsefulness": "A student starting in January could lose the chance to use a course if the transcript arrives in February.",
+          "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
+          "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
+          "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
+          "evidenceIds": [
+            "spring-2027-first-session",
+            "spring-2027-overlap",
+            "spring-2027-transition",
+            "spring-2027-evaluations",
+            "spring-2027-types",
+            "spring-2027-combined-cpl",
+            "dec12-umpi-0",
+            "dec12-umpi-1",
+            "dec12-umpi-2",
+            "dec12-umpi-3"
+          ],
           "metrics": null
         }
       }
@@ -4432,6 +5104,112 @@
       }
     },
     {
+      "claim": "WATCH — Sophia public $99/mo, $299/4 months, $799/year pre-tax https://www.sophia.org/plans-and-pricing/ vs official tutorial still $599 annual https://app.sophia.org/tutorials/account-and-billing ; existing comparison guide already flags discrepancy. No new change established. Study.com prices unchanged. Google GOOG-0007/0008/0009 renewed Dec 1 2026 to Nov 30 2029, 10/7/10 credits, rechecked https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=3fdb1492-e04f-e911-a97b-000d3a363c81 . South College exclusion unchanged https://www.south.edu/academics/transfer-information/ ; CBU 36 residency (30 upper) limits 120-credit degree to 84 applicable, C- minimum https://calbaptist.edu/admissions-aid/online/transfer . Memphis/Saylor, WGU degree-level and Texas public CBE rollout not fully reverified; no claims of changes. Follow up Jan 8.",
+      "section": "Research brief — 2026-12-25 Pacific / P2 / watch and baseline",
+      "kind": "lead",
+      "id": "finding-94d9a7187641cbe1e694113174757aaa814159a873d570e91846884ad887c9e8",
+      "sourceUrls": [
+        "https://app.sophia.org/tutorials/account-and-billing",
+        "https://calbaptist.edu/admissions-aid/online/transfer",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=%28NGStatusCodeOWSTEXT%3D%22Active%22%29&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+        "https://www.sophia.org/plans-and-pricing/",
+        "https://www.south.edu/academics/transfer-information/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "4c556966ddf42ccfd5bdcd13797f4835c17072e249f7d77d9282354c2c4782f1",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-94d9a7187641cbe1e694113174757aaa814159a873d570e91846884ad887c9e8",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-08",
+        "triage": "WATCH",
+        "status": "watch",
+        "changeKind": "unknown",
+        "summary": "Recheck the Sophia annual-plan discrepancy, Google recommendation periods, Study.com tiers, South College exclusions and CBU residency separately. No new effective date or award follows from this combined watch item.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json"
+          ],
+          "notes": "No live primary retrieval. Do not change paid access, replace a historical recommendation or assume Memphis, Texas or WGU degree eligibility."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+            "https://degreesteps.com/credit-sources/google-certificates/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Avoid choosing a provider based on a stale annual price or a general maximum.",
+          "novelty": "Several leads overlap the December 11 intake and its provider checks.",
+          "searchIntent": "Which provider prices and transfer restrictions apply now?",
+          "debtFreeRelevance": "Use the checkout amount and preserve existing student awards.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Keep the existing comparison. Prior Google and South College publication proof is tracked independently in #241.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
       "claim": "PRODUCT — South College explicit exclusion: official general undergraduate policy says no transfer of Sophia or StraighterLine, no experiential or professional certification credit; accredited institution equivalent courses C or better, 75% overall ceiling, final term at South unless authorized; older than seven years may be denied. Current CBE page lists graduate programs, not bachelor's. Newly verified existing policy, effective date unknown. Public school page https://degreesteps.com/schools/south-college/ mixes undergraduate ceiling and graduate CBE; distinguish levels, exclude from ACE bachelor shortlist; do not assume Study.com eligibility. https://www.south.edu/academics/transfer-information/ ; https://www.south.edu/location/cbe-competency-based-education/ . Follow-up Dec 18.",
       "section": "Research brief — 2026-12-11 (Pacific) / P0",
       "kind": "lead",
@@ -4557,6 +5335,316 @@
           "evidenceIds": [
             "dec12-south-0",
             "dec12-south-1"
+          ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "BOTH — UMPI Spring 1 alternative-credit deadline Dec 28, 2026 (three calendar days away), class Jan 11, 2027; Spring 2 deadline Feb 22, start Mar 8. Previously reported, urgency not a new policy. Official https://www.umpi.edu/yourpace/ . General ACE page https://www.umpi.edu/academics/credit-for-prior-learning/ace/ still allows evaluation; public CPL process https://www.umpi.edu/academics/credit-for-prior-learning/how-it-works/ states 30-credit combined PLA ceiling for bachelors, but how this interacts with legacy provider-specific transfers/ACE classification is unresolved. Do not reinterpret as universal ACE cap or claim 90 ACE credits allowed. FAQ https://www.umpi.edu/yourpace/faqs/ distinguishes incoming credits vs 30 institutional credits including 12 major and 9 upper-level major. Community reports conflicting on grandfathering/major restrictions; no authoritative blanket policy found. Revalidate each current equivalency and cohort dates, preserve existing awards; deadline reminder not an assurance of acceptance. Follow up Jan 1.",
+      "section": "Research brief — 2026-12-25 Pacific / P0",
+      "kind": "lead",
+      "id": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
+      "sourceUrls": [
+        "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+        "https://www.umpi.edu/academics/credit-for-prior-learning/how-it-works/",
+        "https://www.umpi.edu/yourpace/",
+        "https://www.umpi.edu/yourpace/faqs/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "dd20ead3cf8af07c5480e1e21fb9a6bd4e2f0042c6f96485544fdc47e638de49",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
+        "revision": 4,
+        "previousReviewHash": "b726e4d9a27be35df70a78c28b95c6a0601eb4ef9d37871fbc64f05fa0aa5e5e",
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-26",
+        "verifiedOn": "2026-12-19",
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2026-12-27",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "newly-discovered-existing-policy",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. Five of the six templates include CLEP. UMPI separately estimates four to six weeks to receive and process an official CLEP transcript after a request. Check whether permission is required and which deadline applies to the exam.",
+        "evidence": [
+          {
+            "id": "dec12-umpi-0",
+            "url": "https://www.umpi.edu/yourpace/",
+            "title": "YourPace at UMPI – Affordable Online Degrees",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "There are six opportunities throughout the year to begin our YourPace online program. Find the start date below that works best for you and apply before the application deadline. Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered. Transcripts can often take 10 or more business days from the request date to be received by UMPI, please plan accordingly. TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-umpi-1",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "title": "UMPI YourPace Business Administration Program",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-umpi-2",
+            "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+            "title": "Earn College Credit at UMPI Through ACE | UMPI",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration. : UMPI will review your submissions and apply credits where applicable. An official ACE transcript must be submitted to the Office of Student Records for PLA consideration. For more information, contact Registrar Lisa Smith at (207) 768-9581 or email",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-umpi-3",
+            "url": "https://www.umpi.edu/yourpace/faqs/",
+            "title": "YourPace FAQs | Flexible Online Degrees at UMPI",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "How many credit hours can I transfer? There is no set limit to the number of credits you can transfer into UMPI. Transfer credits are evaluated to determine how they apply toward your chosen program and degree requirements. However, students must still meet UMPI residency requirements in order to earn a degree: Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above). Two-year degree programs: Students must complete at least 15 credit hours through UMPI. Transfer credit evaluations are generally applied to your academic record regardless of major; however, how those credits apply toward degree requirements may change if you change your major.",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-umpi-4",
+            "url": "https://www.umpi.edu/yourpace/tuition/",
+            "title": "YourPace Tuition & Fees Information",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Academic Year 2026 – 2027 YourPace Undergraduate $1800 Per 8 week session YourPace Graduate $2450 Per 8 week session",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-umpi-cpl-current",
+            "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+            "title": "Credit for Prior Learning (CPL) Options – Academics",
+            "kind": "university",
+            "checkedOn": "2026-12-12",
+            "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "spring-2027-combined-cpl",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Award Maximums: Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree."
+          },
+          {
+            "id": "spring-2027-types",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Types of Transfer Credit: Accredited credit is coursework completed at an institution accredited by an agency recognized by the U.S. Department of Education. Alternative credit is credit from all other sources, including ACE-evaluated training, and coursework from unaccredited institutions."
+          },
+          {
+            "id": "spring-2027-overlap",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "All Students: All transfer credit decisions are based on an examination of course learning outcomes to determine transfer credit or course equivalency. Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI). Accredited coursework takes priority. Where accredited credit and alternative credit could fulfill the same requirement, the accredited credit is applied and replaces the alternative credit."
+          },
+          {
+            "id": "spring-2027-first-session",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "New Students: UMPI accepts both accredited and alternative credit before the transcript deadline for the student’s first session or semester. Transcript deadlines generally fall two weeks before the start of each session or semester. Alternative credit must be received by the transcript deadline for the student’s first session or semester. After that deadline, it will not be accepted, unless program-specific requirements published in the University Catalog establish a different standard. Alternative credit applies only to General Education Core (GEC) requirements and general electives. It does not apply directly to the major, with one exception: GEC credit that also satisfies a major requirement."
+          },
+          {
+            "id": "spring-2027-evaluations",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "If your transfer credit report has already been finalized, your transferred courses will not change. Your existing credits remain as evaluated."
+          },
+          {
+            "id": "spring-2027-transition",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Students who began Sophia or Study courses before May 1, 2025, will still be considered under the previous transfer rules. If your transfer evaluation does not reflect this and you believe it should, please contact your assigned Professional Academic Advisor, YourPace Academic Success Coach, or YourPace New Student Enrollment Specialist. PLEASE NOTE: This equivalency ends on Friday, September 26, 2025."
+          },
+          {
+            "id": "umpi-clep-permission",
+            "kind": "university",
+            "title": "UMPI Testing Services, CLEP permission and official score delivery",
+            "url": "https://www.umpi.edu/offices/testing-services/clep/",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+            "contentHash": "5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d",
+            "checkedOn": "2026-12-19",
+            "quote": "Each CLEP is a 90-minute, computer-based, multiple-choice exam. Acceptance of CLEP exams varies among institution. Advanced permission may be required for CLEP examinations, so be sure to check with your academic advisor or the Office of Student Records before registering for a CLEP."
+          },
+          {
+            "id": "umpi-clep-transcript",
+            "kind": "university",
+            "title": "UMPI Testing Services, CLEP permission and official score delivery",
+            "url": "https://www.umpi.edu/offices/testing-services/clep/",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+            "contentHash": "5f50c1e9eff091a9828aae67be4f055b364b8a16f3a8b552e58ce0a8e8b7d87d",
+            "checkedOn": "2026-12-19",
+            "quote": "If you designate UMPI as the recipient of your official CLEP transcript, it will take approximately 4-6 weeks from the date of request through College Board/CLEP for the UMPI Office of Student Records to receive and process your scores. Please contact the Office of Student Records directly at 207-768-9581 if you need to check on receipt of an official CLEP transcript."
+          }
+        ],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue290/d7db45cb3c782601cfa4bb0d48235a3508e336210b4f9d391e8eab80a695f136.json",
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": "University of Maine at Presque Isle",
+            "program": "YourPace",
+            "level": "Bachelor",
+            "modality": "Online",
+            "catalog": "Spring 2027, new students"
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": {
+              "credits": 30,
+              "creditSystem": "semester",
+              "scope": "All forms of bachelor’s credit for prior learning combined. Individual course classification remains open.",
+              "evidenceIds": [
+                "spring-2027-combined-cpl",
+                "dec12-umpi-cpl-current"
+              ]
+            },
+            "externallyAssessedCap": null,
+            "residency": {
+              "credits": 30,
+              "creditSystem": "semester",
+              "scope": "Published YourPace baccalaureate FAQ; not a source-specific ACE cap.",
+              "evidenceIds": [
+                "dec12-umpi-3"
+              ]
+            },
+            "majorResidency": {
+              "credits": 12,
+              "creditSystem": "semester",
+              "scope": "At least twelve UMPI major credits, at least nine of those upper division.",
+              "evidenceIds": [
+                "dec12-umpi-3"
+              ]
+            },
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "drafted",
+          "paths": [
+            "content/pathway-kits/umpi/programs/ba-business-accounting.json",
+            "content/pathway-kits/umpi/programs/ba-business-leadership.json",
+            "content/pathway-kits/umpi/programs/ba-business-marketing.json",
+            "content/pathway-kits/umpi/programs/ba-business-project-management.json",
+            "content/pathway-kits/umpi/programs/ba-criminal-justice.json",
+            "content/pathway-kits/umpi/programs/ba-psychology.json",
+            "content/public-content.json",
+            "content/school-landing/umpi.json",
+            "content/transfer-maps/umpi.json",
+            "dist/degree-plans/umpi-ba-business-accounting/index.html",
+            "dist/degree-plans/umpi-ba-business-leadership/index.html",
+            "dist/degree-plans/umpi-ba-business-marketing/index.html",
+            "dist/degree-plans/umpi-ba-business-project-management/index.html",
+            "dist/degree-plans/umpi-ba-criminal-justice/index.html",
+            "dist/degree-plans/umpi-ba-psychology/index.html",
+            "dist/plan-progress.js",
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
+          ],
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation."
+        },
+        "release": null,
+        "editorial": {
+          "status": "drafted",
+          "proposedUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
+          "title": "UMPI YourPace vs UMass Global MyPath: business-degree costs and transfer",
+          "metaDescription": "Compare UMPI YourPace business tuition with historical UMass Global MyPath rates. Check Spring 2027 transfer deadlines before paying for another course.",
+          "canonicalUrl": "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "internalLinks": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/#sl-deadlines",
+            "https://degreesteps.com/start.html?subject=business&level=bachelor&format=online&confirm=0"
+          ],
+          "structuredData": true,
+          "sitemap": true,
+          "studentUsefulness": "A student starting in January could lose the chance to use a course if the transcript arrives in February.",
+          "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
+          "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
+          "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap. The school calendar and business comparison now separate the CLEP request window from course transcript delivery. No universal exam cutoff is asserted.",
+          "evidenceIds": [
+            "spring-2027-first-session",
+            "spring-2027-overlap",
+            "spring-2027-transition",
+            "spring-2027-evaluations",
+            "spring-2027-types",
+            "spring-2027-combined-cpl",
+            "dec12-umpi-0",
+            "dec12-umpi-1",
+            "dec12-umpi-2",
+            "dec12-umpi-3",
+            "umpi-clep-permission",
+            "umpi-clep-transcript"
           ],
           "metrics": null
         }
@@ -5675,6 +6763,191 @@
             "dec12-texas-1",
             "dec12-texas-2"
           ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "BOTH — Study.com AI courses previously watchlist now provider course pages verified: Business 115 SDCM-0269 (3 lower-level credits, 3 projects) https://study.com/academy/course/business-115-introduction-to-business-analytics-with-ai.html ; Business 114 SDCM-0268 (3 lower-level credits, 4 projects) https://study.com/academy/course/business-114-business-communication-with-ai.html ; Generative AI 102 SDCM-0267 (3 lower-level, chapter tests/projects) https://study.com/academy/course/responsible-ethical-ai-use.html . First two require desktop/laptop Chrome extension and accounts at two AI tools. Prior ACE window Dec 1 2026–Nov 30 2029; reverify exact versions before activation. $95/$235 monthly plans https://study.com/college/faq.html ; course-specific tier/actual checkout and receiving equivalencies unresolved. Add source course records only if verified, no degree applicability promise. Editorial 'Can AI courses count toward college credit?' explain academic projects, course-specific technology and independent receiving decision; refresh existing guide if overlap. Follow up Jan 8.",
+      "section": "Research brief — 2026-12-25 Pacific / P1",
+      "kind": "lead",
+      "id": "finding-bb482edaf8bf5c2d232627dc2d7228b02b1a0c5ffb07572053b65cde5d1cad6a",
+      "sourceUrls": [
+        "https://study.com/academy/course/business-114-business-communication-with-ai.html",
+        "https://study.com/academy/course/business-115-introduction-to-business-analytics-with-ai.html",
+        "https://study.com/academy/course/responsible-ethical-ai-use.html",
+        "https://study.com/college/faq.html"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "03b04dc5505458cb6b2afe603c0289f027f25a7d4d0519fe149a50ecea33df0b",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-bb482edaf8bf5c2d232627dc2d7228b02b1a0c5ffb07572053b65cde5d1cad6a",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-08",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "The retained December 12 ACE entries identify three version 1 recommendations for three original semester credits each. No receiving awards were established. Provider project counts, technology, plan eligibility and checkout require direct rechecking.",
+        "evidence": [
+          {
+            "id": "dec12-study-0",
+            "url": "https://www.acenet.edu/National-Guide/Pages/default.aspx",
+            "title": "The ACE National Guide",
+            "kind": "provider",
+            "checkedOn": "2026-12-12",
+            "quote": "ACE ID: SDCM-0267 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Generative AI 102: Responsible & Ethical AI Use Study.com, LLC ACE ID: SDCM-0269 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Business 115: Introduction to Business Analytics with AI Study.com, LLC Course ACE ID: SDCM-0268 12/01/2026 to 11/30/2029 Recommended credits: 3 Read More Course Business 114: Business Communication with AI Study.com, LLC",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-study-1",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=f52bbe15-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+            "title": "Course",
+            "kind": "provider",
+            "checkedOn": "2026-12-12",
+            "quote": "ACE ID: SDCM-0269 Version: 1 Organization's ID: Business 115 Organization: Study.com, LLC Location: Online Length: 30 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Business Analytics with Generative AI",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-study-2",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=44b6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1&org=Study.com%2C+LLC",
+            "title": "Course",
+            "kind": "provider",
+            "checkedOn": "2026-12-12",
+            "quote": "ACE ID: SDCM-0268 Version: 1 Organization's ID: Business 114 Organization: Study.com, LLC Location: Online Length: 38 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Level Credits (SH) Subject Lower-Division Baccalaureate 3 Business Communication with Generative AI",
+            "capturePath": null,
+            "contentHash": null
+          },
+          {
+            "id": "dec12-study-3",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Study.com%2c+LLC&cid=1ab6c50f-9fd7-f111-a05d-000d3a361c1f&oid=82099b28-9016-e811-810f-5065f38bf0e1",
+            "title": "Course",
+            "kind": "provider",
+            "checkedOn": "2026-12-12",
+            "quote": "ACE ID: SDCM-0267 Version: 1 Organization's ID: Gen AI 102 Organization: Study.com, LLC Location: Online Length: 30 hours Minimum Passing Score: 70 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 Level Credits (SH) Subject Lower-Division Baccalaureate 3 Responsible and Ethical Use of Generative AI",
+            "capturePath": null,
+            "contentHash": null
+          }
+        ],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue239/3e09e96b9ddacf9c0d0631280037498497c3b80fc21eab7402331809a829e17b.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [
+            {
+              "provider": "Study.com",
+              "aceId": "SDCM-0269",
+              "version": "1",
+              "startsOn": "2026-12-01",
+              "endsOn": "2029-11-30",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "evidenceIds": [
+                "dec12-study-1"
+              ]
+            },
+            {
+              "provider": "Study.com",
+              "aceId": "SDCM-0268",
+              "version": "1",
+              "startsOn": "2026-12-01",
+              "endsOn": "2029-11-30",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "evidenceIds": [
+                "dec12-study-2"
+              ]
+            },
+            {
+              "provider": "Study.com",
+              "aceId": "SDCM-0267",
+              "version": "1",
+              "startsOn": "2026-12-01",
+              "endsOn": "2029-11-30",
+              "sourceCredits": 3,
+              "sourceCreditSystem": "semester",
+              "evidenceIds": [
+                "dec12-study-3"
+              ]
+            }
+          ],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json"
+          ],
+          "notes": "December 2026 through November 2029 is the historical recommendation interval on record. Do not expire earned credit at the end of that window. Fresh provider and ACE retrieval failed."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/credit-sources/study-com/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/credit-sources/study-com/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Check required equipment and coursework before starting a paid month.",
+          "novelty": "The new submission links provider pages for SDCM-0267, 0268 and 0269. It does not replace the existing ACE record or prove transfer.",
+          "searchIntent": "Will my school count a Study.com course about AI?",
+          "debtFreeRelevance": "Confirm the eligible subscription tier and other account costs before paying.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Keep the three distinct course identities. Start with the Study.com page until the editorial and receiving evidence is sufficient.",
+          "evidenceIds": [],
           "metrics": null
         }
       }
@@ -6836,6 +8109,115 @@
       }
     },
     {
+      "claim": "BOTH — ASU official Dec 7 article (newly discovered, not newly announced this week) https://ea.asu.edu/newsroom/what-are-asu-earned-admission-degree-pathways/ and https://ea.asu.edu/courses/degree-pathways/ provide maps across 180+ ASU Online degrees/13 fields. Age 22+ 12 credits/4 courses, under 22 24 credits/8 courses; 2.75 GPA, some engineering 3.0 cumulative; turning 22 reduces admission credit requirement; AP/CLEP/DANTES and coursework taken while in high school do not meet Earned Admission entry requirements, possible degree credit separate; apply and meet program rules. $25 enrollment + $400 posting each = $1,700/4 or $3,400/8 assuming all converted, other application/transcript charges excluded. Official pricing https://ea.asu.edu/how-it-works/pricing/ . Add separate admissions-pathway model vs external transfer credit, ingest exact published degree-specific maps only, no guarantee entire degree is self-paced or 50% transfer. Refresh https://degreesteps.com/credit-sources/asu-ulc/ and https://degreesteps.com/blog/asu-universal-learner-vs-sophia/ ; reader question 'Can I start an ASU degree without traditional admission?' Meta: How ASU Earned Admission degree pathways work, age-based credit requirements and full credit conversion costs. Include high school distinction, engineering exception and course-specific proctoring, internal verified planner links. Follow up Jan 8.",
+      "section": "Research brief — 2026-12-25 Pacific / P1",
+      "kind": "lead",
+      "id": "finding-d0cf7d16ed0f6a35eaf13e9f8e39f12853a2a5e4843112f12bee44222334dc3e",
+      "sourceUrls": [
+        "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/",
+        "https://degreesteps.com/credit-sources/asu-ulc/",
+        "https://ea.asu.edu/courses/degree-pathways/",
+        "https://ea.asu.edu/how-it-works/pricing/",
+        "https://ea.asu.edu/newsroom/what-are-asu-earned-admission-degree-pathways/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "dea224c09f68707993ad2ce3e2baa983df46105cf776030a34239ea9dffd7ee6",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-d0cf7d16ed0f6a35eaf13e9f8e39f12853a2a5e4843112f12bee44222334dc3e",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-08",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "Separate Earned Admission eligibility from later degree credit. The reported age threshold, excluded high-school and exam credit, engineering minimum and map count require a fresh ASU source check.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/public-content.json"
+          ],
+          "notes": "Hold activation until official age 22 boundary, GPA and program-specific map evidence is available. No automatic transfer assignment, no proctoring inference."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/credit-sources/asu-ulc/",
+            "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/credit-sources/asu-ulc/",
+            "https://degreesteps.com/blog/asu-universal-learner-vs-sophia/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Determine how to qualify for entry without paying for credits that will not count toward admission.",
+          "novelty": "Existing Universal Learner coverage addresses credit posting. The new lead is about admission.",
+          "searchIntent": "Can I start an ASU degree without traditional admission?",
+          "debtFreeRelevance": "At the submitted prices, four or eight fully posted courses would cost $1,700 or $3,400. Eligibility and additional fees remain unverified.",
+          "urgency": "Follow up January 8.",
+          "overlapNotes": "Use the existing ASU source and comparison, with no new thin admission page.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
       "claim": "Investigate reported UMPI ACE-to-major restrictions, possible December 28 transition and grandfathering; do not apply rumors retroactively. https://www.umpi.edu/academics/credit-for-prior-learning/ace/ and https://umpi.sophia.org/",
       "section": "P0",
       "kind": "lead",
@@ -6861,7 +8243,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "f11046a0265ae8e3dfb83faf7e4ca8cf3ffdfd56ab208938e9d9d392b4e393df",
+      "reviewHash": "9e4f52b0d5bd93c226e4a9036a2638e370f5dacb5fab6dc63417df2dec6e3c12",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6869,23 +8251,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668",
-        "revision": 5,
-        "previousReviewHash": "eac709c42121d4cf180b44645bb7317db7673f7e1d0695ee0d2dfe3a69cd5d0a",
+        "revision": 8,
+        "previousReviewHash": "63a204112ff4ac8987266b618f06e0b4e5a79bd89f3a51704e20684b69519a0c",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
-        "verifiedOn": null,
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-26",
+        "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
-        "triage": "WATCH",
-        "status": "watch",
-        "changeKind": "unknown",
-        "summary": "December12 scoped follow-up: The reported December28 date is verified only as a specific2027 YourPace Spring1 alternative-credit deadline. The source also lists independent application/documents/registration/tuition dates and other term deadlines. Neither calendar nor ACE evaluation page establishes the claimed blanket ACE-major ban or automatic grandfathering. Existing combined CPL rules and valid historical awards remain untouched. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release. The independently retrieved general CPL page confirms combined CPL30bachelor/15associate limits. This is not a new adoption date or separate ACE-only cap; no exact university award or grandfathering is inferred.",
+        "followUpOn": "2026-12-27",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "newly-discovered-existing-policy",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -7013,94 +8395,182 @@
             "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "spring-2027-combined-cpl",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Award Maximums: Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree."
+          },
+          {
+            "id": "spring-2027-types",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Types of Transfer Credit: Accredited credit is coursework completed at an institution accredited by an agency recognized by the U.S. Department of Education. Alternative credit is credit from all other sources, including ACE-evaluated training, and coursework from unaccredited institutions."
+          },
+          {
+            "id": "spring-2027-overlap",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "All Students: All transfer credit decisions are based on an examination of course learning outcomes to determine transfer credit or course equivalency. Transfer credit is accepted only to the extent that the student can still meet the University’s residency requirements (the minimum coursework students must complete at UMPI). Accredited coursework takes priority. Where accredited credit and alternative credit could fulfill the same requirement, the accredited credit is applied and replaces the alternative credit."
+          },
+          {
+            "id": "spring-2027-first-session",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "New Students: UMPI accepts both accredited and alternative credit before the transcript deadline for the student’s first session or semester. Transcript deadlines generally fall two weeks before the start of each session or semester. Alternative credit must be received by the transcript deadline for the student’s first session or semester. After that deadline, it will not be accepted, unless program-specific requirements published in the University Catalog establish a different standard. Alternative credit applies only to General Education Core (GEC) requirements and general electives. It does not apply directly to the major, with one exception: GEC credit that also satisfies a major requirement."
+          },
+          {
+            "id": "spring-2027-evaluations",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "If your transfer credit report has already been finalized, your transferred courses will not change. Your existing credits remain as evaluated."
+          },
+          {
+            "id": "spring-2027-transition",
+            "kind": "university",
+            "title": "University of Maine at Presque Isle, Spring 2027 catalog, transfer credit and prior learning",
+            "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+            "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+            "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+            "checkedOn": "2026-12-19",
+            "quote": "Students who began Sophia or Study courses before May 1, 2025, will still be considered under the previous transfer rules. If your transfer evaluation does not reflect this and you believe it should, please contact your assigned Professional Academic Advisor, YourPace Academic Success Coach, or YourPace New Student Enrollment Specialist. PLEASE NOTE: This equivalency ends on Friday, September 26, 2025."
           }
         ],
         "receiptPaths": [
+          "content/research-intake/evidence/issue171/03430cf0747cef3caaed8f95f2698e2a6df97314864be3a81af47e1663d89999.json",
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
           "content/research-intake/evidence/issue56/248d40121413b9c015772d7cf633ef212a483b328daeb854fff5531d165e91bd.json",
           "content/research-intake/evidence/issue56/65db57766c83e5e2d9e8a262516ed7daa71c6db11a4b58ccdfe0a79ef552a442.json",
           "content/research-intake/evidence/issue56/7abab939dea429504ad5e5498b8434682c416e6917f43014cb56fc6287195791.json",
           "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
           "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
           "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
-          "content/research-intake/evidence/issue171/03430cf0747cef3caaed8f95f2698e2a6df97314864be3a81af47e1663d89999.json",
-          "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
         ],
         "facts": {
           "scope": {
-            "institution": null,
-            "program": null,
-            "level": null,
-            "modality": null,
-            "catalog": null
+            "institution": "University of Maine at Presque Isle",
+            "program": "YourPace",
+            "level": "Bachelor",
+            "modality": "Online",
+            "catalog": "Spring 2027, new students"
           },
           "costs": [],
           "accreditation": [],
           "transfer": {
-            "overallCap": {
-              "credits": 90,
-              "creditSystem": "semester",
-              "scope": "Conditional arithmetic for a 120-credit degree with at least 30 UMPI credits: at most 90 outside applicable credits. FAQ sets no fixed limit on incoming transfer records; this does not establish 90 ACE credits or an exact degree allocation.",
-              "evidenceIds": [
-                "enriched-umpi-faq",
-                "umpi-faq-residency-exact"
-              ]
-            },
+            "overallCap": null,
             "aceCap": null,
             "nccrsCap": null,
+            "combinedCplCap": {
+              "credits": 30,
+              "creditSystem": "semester",
+              "scope": "All forms of bachelor’s credit for prior learning combined. Individual course classification remains open.",
+              "evidenceIds": [
+                "spring-2027-combined-cpl",
+                "dec12-umpi-cpl-current"
+              ]
+            },
+            "externallyAssessedCap": null,
             "residency": {
               "credits": 30,
               "creditSystem": "semester",
-              "scope": "Published UMPI baccalaureate minimum; not a maximum on university coursework.",
+              "scope": "Published YourPace baccalaureate FAQ; not a source-specific ACE cap.",
               "evidenceIds": [
-                "umpi-faq-residency-exact"
+                "dec12-umpi-3"
               ]
             },
             "majorResidency": {
               "credits": 12,
               "creditSystem": "semester",
-              "scope": "At least 12 major credits through UMPI, including at least 9 of those 12 at 300-level or above. Exact business-program placement remains unverified.",
+              "scope": "At least twelve UMPI major credits, at least nine of those upper division.",
               "evidenceIds": [
-                "umpi-faq-residency-exact"
+                "dec12-umpi-3"
               ]
             },
-            "totalCredits": null,
-            "combinedCplCap": {
-              "credits": 30,
-              "creditSystem": "semester",
-              "scope": "Published general combined CPL bachelor limit; associate limit15 is separate. Not an ACE-only cap or universal90outsideallowance. Policy adoption/cohortexceptions notestablished.",
-              "evidenceIds": [
-                "dec12-umpi-cpl-current"
-              ]
-            }
+            "totalCredits": null
           },
           "aceRecommendations": [],
           "equivalencies": [],
           "assessments": []
         },
         "product": {
-          "status": "not-needed",
-          "paths": [],
-          "notes": "No unsupported academic policy, receiving equivalency or historical student-record change is authorized by this finding."
+          "status": "drafted",
+          "paths": [
+            "dist/plan-progress.js",
+            "content/school-landing/umpi.json",
+            "content/public-content.json",
+            "content/transfer-maps/umpi.json",
+            "dist/planner.js",
+            "dist/course-plan-view.js",
+            "dist/plan-home.js",
+            "dist/student-checklist.js",
+            "dist/portal.js"
+          ],
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
         },
         "editorial": {
-          "status": "blocked",
-          "proposedUrls": [],
+          "status": "drafted",
+          "proposedUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
           "publishedUrls": [],
-          "existingUrls": [],
-          "title": null,
-          "metaDescription": null,
-          "canonicalUrl": null,
-          "internalLinks": [],
-          "structuredData": null,
-          "sitemap": null,
-          "studentUsefulness": "Protect existing students from retroactive changes inferred from rumors.",
-          "novelty": "No independently verified effective-date or grandfathering announcement.",
-          "searchIntent": "Does a new UMPI ACE restriction apply to my degree or catalog?",
-          "debtFreeRelevance": "Compare applicable existing credit and full remaining costs before paying for new learning. No debt-free outcome is promised.",
-          "urgency": "Obtain cohort-specific official confirmation before any policy change.",
-          "overlapNotes": "Use a future dated update in the existing comparison or ACE guide only after official evidence; no rumor article.",
-          "evidenceIds": [],
+          "existingUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+            "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+          ],
+          "title": "UMPI YourPace vs UMass Global MyPath: business-degree costs and transfer",
+          "metaDescription": "Compare UMPI YourPace business tuition with historical UMass Global MyPath rates. Check Spring 2027 transfer deadlines before paying for another course.",
+          "canonicalUrl": "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "internalLinks": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/#sl-deadlines",
+            "https://degreesteps.com/start.html?subject=business&level=bachelor&format=online&confirm=0"
+          ],
+          "structuredData": true,
+          "sitemap": true,
+          "studentUsefulness": "A student starting in January could lose the chance to use a course if the transcript arrives in February.",
+          "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
+          "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
+          "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
+          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
+          "evidenceIds": [
+            "spring-2027-first-session",
+            "spring-2027-overlap",
+            "spring-2027-transition",
+            "spring-2027-evaluations",
+            "spring-2027-types",
+            "spring-2027-combined-cpl",
+            "dec12-umpi-0",
+            "dec12-umpi-1",
+            "dec12-umpi-2",
+            "dec12-umpi-3"
+          ],
           "metrics": null
         }
       }
@@ -8944,6 +10414,117 @@
       }
     },
     {
+      "claim": "BOTH — Saylor new free proctoring pilot, support article updated Dec 15, 2026: https://support.saylor.org/hc/en-us/articles/55788826040212-Using-Saylor-University-s-Exam-Proctoring-Tool lists BUS203 Principles of Marketing and BUS209 Organizational Behavior ACE-credit exams. Still PROCTORED, not non-proctored. Course syllabi https://learn.saylor.org/mod/page/view.php?id=89302 and https://learn.saylor.org/mod/page/view.php?id=86688 acknowledge free tool in select courses; general page https://www.saylor.org/Credit still describes $5 each attempt, so record exception scoped to pilot, verify current exam/ACE window before recommending, no blanket $0 claim. Most other ACE exams $5/attempt; max 3 attempts, 14-day wait, no transcript fee per https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit . Refresh https://degreesteps.com/guides/compare-transfer-credit-sources/ rather than duplicate; disclose exam vs ordinary certificate. Follow up Jan 1.",
+      "section": "Research brief — 2026-12-25 Pacific / P1",
+      "kind": "lead",
+      "id": "finding-e0210dd85ebf4754c3ac2d19029b49460cbef64e4a122fa67e616ac8755ab0bd",
+      "sourceUrls": [
+        "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+        "https://learn.saylor.org/mod/page/view.php?id=86688",
+        "https://learn.saylor.org/mod/page/view.php?id=89302",
+        "https://support.saylor.org/hc/en-us/articles/23597374410900-FAQ-Saylor-Direct-Credit",
+        "https://support.saylor.org/hc/en-us/articles/55788826040212-Using-Saylor-University-s-Exam-Proctoring-Tool",
+        "https://www.saylor.org/Credit"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-290",
+          "revision": "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
+        }
+      ],
+      "reviewHash": "67871e1d65e5840f7dc9a6f9d915d8d4d4263146d9b3f9f177e9f6749a0b95ef",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-e0210dd85ebf4754c3ac2d19029b49460cbef64e4a122fa67e616ac8755ab0bd",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-25",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2027-01-01",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "Reported free proctoring on BUS203 and BUS209 needs confirmation from Saylor support, the exact syllabus, and the active credit-exam version. A free proctoring tool is still proctored.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+          "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": null,
+            "program": null,
+            "level": null,
+            "modality": null,
+            "catalog": null
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "dist/data/credit-sources.json",
+            "content/pathway-kits/providers/saylor.json",
+            "content/public-content.json"
+          ],
+          "notes": "Check Saylor Direct Credit versus ordinary certificates, retake fees and timing, separate ACE windows and each destination. Retain existing costs. The new support page was unreachable."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+            "https://degreesteps.com/credit-sources/saylor/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+            "https://degreesteps.com/credit-sources/saylor/"
+          ],
+          "title": null,
+          "metaDescription": null,
+          "canonicalUrl": null,
+          "internalLinks": [],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Decide whether an exam can be taken without a separate proctor fee.",
+          "novelty": "The reported two-course exception is narrower than provider pricing. Its announcement date remains unknown.",
+          "searchIntent": "Which Saylor exams offer free proctoring?",
+          "debtFreeRelevance": "Keep ordinary per-attempt costs visible until the exact pilot exam is identified.",
+          "urgency": "Recheck pilot availability by January 1.",
+          "overlapNotes": "Refresh the comparison and Saylor entry together only after verifying the exception.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
       "claim": "Improve military and family guidance: JST/CCAF records, eligibility-specific tuition rates and mandatory fees, DANTES-funded first attempts, and separate funding decisions. Do not assume every veteran/dependent receives active-duty tuition or automatically apply discounts to estimates. Replace closed sources and add a benefits task through the existing flow. https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/ https://clep.collegeboard.org/clep-military-benefits",
       "section": "Military learners",
       "kind": "lead",
@@ -10564,5 +12145,5 @@
       }
     }
   ],
-  "revision": "8cfd98cb091b03711bf699368097e671d5f3bd81a79b5712ef8a16f1e156cbe8"
+  "revision": "1c253f0cfff0ef11cd6692a63230783a4eef92e700e3d2e591617f2365189613"
 }
