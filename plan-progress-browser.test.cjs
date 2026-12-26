@@ -52,6 +52,38 @@ async function checkUmpiDeadline(page){
   }
 }
 
+async function checkPrivateUmpiDeadline(page){
+  const Sheet=require('./dist/sheet-state.js'),Journey=require('./dist/journey-engine.js'),Catalog=require('./dist/program-catalog.js');
+  const registry=Catalog.attachRegistry(Catalog.merge(require('./dist/data/pathways.json'),require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
+  const route=registry.pathways.find(row=>row.modelId==='curriculum-umpi-ba-business-leadership');
+  const student=Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,registry),route),null,registry);
+  student.profile={...student.profile,hasPrior:'none',learnerStage:'new',modality:'online'};
+  student.journey.answers={...student.journey.answers,prior:'none'};
+  student.journey.completed=true;
+  const key='degreepath-guide-v3',calendar='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
+  await page.addInitScript(({key,student})=>{
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(student));
+  },{key,student});
+  await page.goto(origin+'/plan.html');
+  await page.locator('#plan-next-action [data-plan-task="check-transfer-deadline"]').click();
+  const task=page.locator('#sheet-home [data-dc-task="check-transfer-deadline"]');
+  await task.waitFor({state:'visible'});
+  assert.match(await task.innerText(),/first session/);
+  assert.equal(await task.locator('a[href="'+calendar+'"]').count(),1);
+  await noOverflow(page);
+  await task.locator('[data-dc-check]').check();
+  await page.locator('#plan-next-action[data-next-action="first-course"]').waitFor();
+  await page.reload();
+  await page.locator('#plan-next-action[data-next-action="first-course"]').waitFor();
+  assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).learning,key),student.learning);
+  await page.goto(origin+'/portal.html?view=school');
+  const rules=page.locator('[aria-label="Published school rules"]');
+  await rules.waitFor({state:'visible'});
+  assert.match(await rules.innerText(),/first session/);
+  await rules.locator('a[href="'+calendar+'"]').click();
+  await page.locator('#sl-deadlines table').waitFor();
+}
+
 async function runAxe(page){
   await page.addScriptTag({content:axe.source});
   const result=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
@@ -63,6 +95,7 @@ async function runAxe(page){
   try{
     for(const width of [1440,390]){
       await withPage(browser,width,checkUmpiDeadline);
+      await withPage(browser,width,checkPrivateUmpiDeadline);
       await withPage(browser,width,async page=>{
         await page.goto(origin+PLAN);
         const panel=page.locator('[data-plan-progress]');
