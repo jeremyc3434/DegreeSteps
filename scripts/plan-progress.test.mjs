@@ -28,7 +28,7 @@ test('progress models cover every published course once and keep WGU/UMPI cutoff
  assert.match(wgu.progress.cutoff,/before WGU evaluates transfer credit for term 1/);
  const umpi=plans.find(plan=>plan.school==='University of Maine at Presque Isle'&&plan.progress.courses.some(course=>course.outside));
  assert(umpi,'published UMPI plan with outside courses');
- assert.match(umpi.progress.cutoff,/UMPI session cutoff/);
+ assert.match(umpi.progress.cutoff,/UMPI must receive alternative credit by the first session/);
 });
 
 test('checking a course lowers remaining credits, cost and time using the same estimate rules',()=>{
@@ -54,7 +54,7 @@ test('checking a course lowers remaining credits, cost and time using the same e
  assert.match(next.next.label,/^Start /);
 });
 
-test('UMPI leadership Step 1 matches the workspace documented first course',async()=>{
+test('UMPI shows the deadline before the first outside course and retains the workspace selection',async()=>{
  const {firstPlanCourse}=await import('./plan-progress-model.mjs');
  const plan=plans.find(item=>item.slug==='umpi-ba-business-leadership');
  const start=firstPlanCourse(plan);
@@ -62,9 +62,51 @@ test('UMPI leadership Step 1 matches the workspace documented first course',asyn
  const html=renderPublicPlan(plan,plans);
  assert.match(html,/data-plan-start-course="English Composition I"/);
  assert.match(html,/Step 1: Do this today/);
- assert.match(html,/Start English Composition I/);
+ assert.match(html,/Review English Composition I/);
+ assert.doesNotMatch(html,/Start English Composition I/);
  assert.doesNotMatch(html,/Start Financial Accounting/);
  assert.match(html,/Catalog &amp; verification details/);
+});
+
+test('UMPI receipt guidance survives course completion without requiring transcripts on MAOL',()=>{
+ const calendar='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
+ const undergrad=plans.filter(p=>p.slug.startsWith('umpi-ba-'));
+ assert.equal(undergrad.length,6);
+ for(const plan of undergrad){
+  const model=plan.progress,html=renderPublicPlan(plan,plans);
+  const outside=model.courses.filter(c=>c.outside);
+  const ids=outside.flatMap(c=>c.ids);
+  const before=JSON.stringify(model);
+  assert.equal(model.calendarHref,calendar);
+  assert.match(html,/plan-step-one-title">Check your deadline before paying/);
+  assert(html.includes('href="'+calendar+'">Find your first session'));
+  assert(html.includes('href="'+calendar+'">Check YourPace session dates'));
+  const first=Progress.remainingSummary(model,[]);
+  assert.match(first.next.label,/^Review /);
+  assert.match(first.cutoff,/unless the program publishes an exception/);
+  const next=Progress.remainingSummary(model,ids);
+  assert.equal(next.next.id,'transcripts');
+  assert.equal(next.next.href,calendar);
+  assert.equal(next.cutoff,model.cutoff);
+  assert.match(next.next.detail,/Confirm receipt/);
+  assert.equal(next.next.detail.includes('4–6 weeks'),outside.some(c=>c.provider==='CLEP'));
+  assert.equal(next.completedCredits,plan.outside);
+  const done=Progress.remainingSummary(model,model.courses.flatMap(c=>c.ids));
+  assert.equal(done.cutoff,null);
+  assert.equal(done.next.id,'done');
+  assert.deepEqual(Progress.remainingSummary(model,[]),first);
+  assert.equal(JSON.stringify(model),before);
+  const unbound=buildPlanProgressModel({...plan,model:{...plan.model,policySourceIds:[]}});
+  assert.equal(unbound.calendarHref,undefined);
+  assert.equal(unbound.cutoff,null);
+ }
+ const graduate=plans.find(p=>p.slug==='umpi-maol-yourpace').progress;
+ assert.equal(graduate.cutoff,null);
+ assert.equal(Progress.remainingSummary(graduate,[]).next.id,'university');
+ assert.equal(Progress.remainingSummary({...graduate,cutoff:'Old reminder'},[]).next.id,'university');
+ const wgu=plans.find(p=>p.slug==='wgu-business-management').progress;
+ assert.equal(wgu.calendarHref,undefined);
+ assert.match(Progress.remainingSummary(wgu,wgu.courses.filter(c=>c.outside).flatMap(c=>c.ids)).next.label,/Send transcripts and start WGU/);
 });
 
 test('public plan pages render the tracker, checkboxes and compact saved-progress details',()=>{

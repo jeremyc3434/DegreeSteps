@@ -28,6 +28,10 @@ async function checkUmpiDeadline(page){
   const calendar='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
   await page.goto(origin+'/degree-plans/umpi-ba-business-leadership/');
   const cue=page.locator('[data-progress-cutoff] a');
+  const next=page.locator('[data-progress-next]');
+  assert.equal(await page.locator('.plan-step-one a[href="'+calendar+'"]').count(),1);
+  assert.match(await page.locator('#plan-step-one-title').innerText(),/deadline before paying/);
+  assert.match(await next.innerText(),/^Review English Composition I/);
   await cue.waitFor({state:'visible'});
   assert.equal(await cue.getAttribute('href'),calendar);
   await noOverflow(page);
@@ -39,7 +43,11 @@ async function checkUmpiDeadline(page){
   });
   await page.reload();
   await cue.waitFor({state:'visible'});
-  assert.match(await page.locator('[data-progress-next]').innerText(),/Send transcripts/);
+  assert.match(await next.innerText(),/Review UMPI’s transcript deadline/);
+  assert.equal(await next.getAttribute('href'),calendar);
+  assert.match(await page.locator('[data-progress-next-detail]').innerText(),/CLEP transcript request/);
+  assert.match(await page.locator('[data-progress-cutoff]').innerText(),/receive alternative credit by the first session/);
+  await noOverflow(page);
   assert.equal(await cue.count(),1);
   await cue.click();
   await page.waitForURL(origin+calendar);
@@ -49,6 +57,7 @@ async function checkUmpiDeadline(page){
   for(const slug of ['umpi-maol-yourpace','wgu-business-management']){
     await page.goto(origin+'/degree-plans/'+slug+'/');
     assert.equal(await page.locator('[data-progress-cutoff] a').count(),0);
+    if(slug==='umpi-maol-yourpace')assert.doesNotMatch(await next.innerText(),/transcript/i);
   }
 }
 
