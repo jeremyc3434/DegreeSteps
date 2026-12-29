@@ -5,14 +5,24 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {checkProductionRelease,PRODUCTION_ORIGIN} from './check-production-release.mjs';
-import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
+import {checkStagingRelease,STAGING_ORIGIN} from './check-staging-release.mjs';
+import {STUDENT_RELEASE_ASSETS,OPTIONAL_EDITORIAL_ROUTES} from './student-release-assets.mjs';
 
 // Independent expected routes keep an accidentally empty or reduced required list from passing.
 const studentReleaseRoutes=[
  '/blog/90-credit-bachelors-programs-nationwide/',
+ '/guides/compare-transfer-credit-sources/',
+ '/blog/plan-subscriptions-before-paying/',
+ '/blog/sophia-study-com-straighterline-which-first/',
  '/credit-sources/',
  '/schools/south-college/',
  '/schools/university-of-maine-at-presque-isle/',
+ '/degree-plans/umpi-ba-business-accounting/',
+ '/degree-plans/umpi-ba-business-leadership/',
+ '/degree-plans/umpi-ba-business-marketing/',
+ '/degree-plans/umpi-ba-business-project-management/',
+ '/degree-plans/umpi-ba-criminal-justice/',
+ '/degree-plans/umpi-ba-psychology/',
  '/schools/east-texas-aandm-university/',
  '/rankings/',
  '/rankings/campus/',
@@ -65,10 +75,13 @@ const studentReleaseRoutes=[
  '/plan-starter-workspace.css',
  '/plan-starter-discovery.js',
  '/plan-home.js',
+ '/plan-progress.js',
+ '/course-plan-view.js',
  '/programs.js',
  '/transfer-capacity.js',
  '/data/plan-starters.json',
  '/data/curricula/tesu-international-business.json',
+ '/data/curricula/umpi-pathway-kit.json',
  '/data/curricula/wgu-pathway-kit.json',
  '/public-design.css',
  '/my-courses.js',
@@ -98,6 +111,24 @@ test('production checks exact built bytes on fixed anonymous GET routes, includi
  const f=await fixture(t);
  for(const [route,body]of [['/blog/asu-universal-learner-vs-sophia/','<h1>ASU versus Sophia</h1>'],['/credit-sources/asu-ulc/','<h1>ASU credit purchase</h1>'],['/guides/ace-nccrs-and-accreditation/','<h1>Accreditation and recommendations</h1>'],['/guides/compare-transfer-credit-sources/','<h1>Compare credit sources</h1>'],['/blog/plan-subscriptions-before-paying/','<h1>Plan subscription costs</h1>'],['/blog/sophia-study-com-straighterline-which-first/','<h1>Choose a course provider</h1>'],['/guides/transfer-credit-after-enrolling/','<h1>Outside courses after enrollment</h1>'],['/guides/earn-college-credit-in-high-school/','<h1>College credit in high school</h1>'],['/guides/military-credit-jst-ccaf/','<h1>Military credit and benefits</h1>'],['/blog/do-old-college-credits-still-count/','<h1>Older college credits</h1>']]){await mkdir(join(f.root,route),{recursive:true});await writeFile(join(f.root,route,'index.html'),body);f.bodies.set(route,body);}
  const results=await checkProductionRelease(f.options);assert.equal(results.length,f.bodies.size);assert.deepEqual(f.calls,[...f.bodies.keys()]);assert(results.every(item=>item.status===200&&item.sha256===item.expectedSha256));assert(!f.calls.some(route=>route.startsWith('/api/')));assert(!JSON.stringify(f.logs).includes('<h1>'));
+});
+test('staging and production verify the same routes exactly once with every optional page present',async t=>{
+ const f=await fixture(t);
+ for(const route of OPTIONAL_EDITORIAL_ROUTES){
+  assert(!f.bodies.has(route),route+' must not be repeated or also required');
+  const body='<h1>'+route+'</h1>';
+  await mkdir(join(f.root,route),{recursive:true});
+  await writeFile(join(f.root,route,'index.html'),body);
+  f.bodies.set(route,body);
+ }
+ const production=await checkProductionRelease(f.options);
+ const staging=await checkStagingRelease({...f.options,fetchImpl:async url=>{
+  const {origin,pathname}=new URL(url);
+  assert.equal(origin,STAGING_ORIGIN);
+  const body=pathname==='/robots.txt'?'User-agent: *\nDisallow: /\n':f.bodies.get(pathname);
+  return new Response(body,{headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
+ }});
+ for(const rows of [staging,production])assert.deepEqual(rows.map(row=>row.route),[...f.bodies.keys()]);
 });
 test('requirements editor and baseline assets reject a stale deployed release',async t=>{
  for(const route of ['/degree-audit.html','/degree-audit.js','/requirements-baselines.js','/data/requirements-baselines.json','/sheet.js']){
@@ -191,7 +222,7 @@ test('only non-mismatch failures keep the short retry budget and the deploy CLI 
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,65);
+ assert.equal(studentReleaseRoutes.length,77);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkProductionRelease(f.options);
  for(const route of studentReleaseRoutes){

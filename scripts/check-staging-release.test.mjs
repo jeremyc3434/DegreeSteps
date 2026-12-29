@@ -9,9 +9,18 @@ import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
 // Independent expected routes keep an accidentally empty or reduced required list from passing.
 const studentReleaseRoutes=[
  '/blog/90-credit-bachelors-programs-nationwide/',
+ '/guides/compare-transfer-credit-sources/',
+ '/blog/plan-subscriptions-before-paying/',
+ '/blog/sophia-study-com-straighterline-which-first/',
  '/credit-sources/',
  '/schools/south-college/',
  '/schools/university-of-maine-at-presque-isle/',
+ '/degree-plans/umpi-ba-business-accounting/',
+ '/degree-plans/umpi-ba-business-leadership/',
+ '/degree-plans/umpi-ba-business-marketing/',
+ '/degree-plans/umpi-ba-business-project-management/',
+ '/degree-plans/umpi-ba-criminal-justice/',
+ '/degree-plans/umpi-ba-psychology/',
  '/schools/east-texas-aandm-university/',
  '/rankings/',
  '/rankings/campus/',
@@ -64,10 +73,13 @@ const studentReleaseRoutes=[
  '/plan-starter-workspace.css',
  '/plan-starter-discovery.js',
  '/plan-home.js',
+ '/plan-progress.js',
+ '/course-plan-view.js',
  '/programs.js',
  '/transfer-capacity.js',
  '/data/plan-starters.json',
  '/data/curricula/tesu-international-business.json',
+ '/data/curricula/umpi-pathway-kit.json',
  '/data/curricula/wgu-pathway-kit.json',
  '/public-design.css',
  '/my-courses.js',
@@ -164,7 +176,7 @@ test('a staging release that is still propagating settles once the new bytes arr
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,65);
+ assert.equal(studentReleaseRoutes.length,77);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkStagingRelease(f.options);
  for(const route of studentReleaseRoutes){
