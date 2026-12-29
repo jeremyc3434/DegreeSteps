@@ -118,7 +118,7 @@
    remainingOutsideCourses:unique(remainingOutside.map(course=>course.provider+'|'+course.code)).length,
    unit,percent:model.total?completedCredits/model.total*100:0,
    next:nextAction(model,nextOutside,nextUniversity,remainingOutside.length),
-   cutoff:remainingOutside.length&&model.cutoff?model.cutoff:null,
+   cutoff:(remainingOutside.length||(model.calendarHref&&nextUniversity.length))?model.cutoff||null:null,
    cost:null,time:null,estimateAvailable:false
   };
   const estimate=model.estimate;
@@ -162,10 +162,16 @@
   if(nextOutside.length){
    const documented=nextOutside.find(course=>course.evidence==='published'&&!course.preapprovalRequired&&!course.selectionRequired);
    const course=documented||nextOutside[0];
-   return{id:'outside',label:'Start '+course.title,detail:course.provider+(course.code?' · '+course.code:''),href:'#course-'+encodeURIComponent(course.ids[0])};
+   return{id:'outside',label:(model.calendarHref?'Review ':'Start ')+course.title,detail:course.provider+(course.code?' · '+course.code:''),href:'#course-'+encodeURIComponent(course.ids[0])};
   }
   if(remainingOutsideCount===0&&nextUniversity.length){
-   if(model.cutoff)return{id:'transcripts',label:'Send transcripts and start '+shortSchool(model.school),detail:'Outside courses in this plan are checked off. The school still decides transfer credit.',href:'#course-'+encodeURIComponent(nextUniversity[0].ids[0])};
+   if(model.calendarHref){
+    const clep=model.courses.some(course=>course.provider==='CLEP');
+    const detail='Checking off a course does not send a transcript. Confirm receipt with UMPI.'+
+     (clep?' Allow about 4–6 weeks from a CLEP transcript request for receipt and processing.':'');
+    return{id:'transcripts',label:'Review UMPI’s transcript deadline',detail,href:model.calendarHref};
+   }
+   if(model.cutoff&&model.courses.some(course=>course.outside))return{id:'transcripts',label:'Send transcripts and start '+shortSchool(model.school),detail:'Outside courses in this plan are checked off. The school still decides transfer credit.',href:'#course-'+encodeURIComponent(nextUniversity[0].ids[0])};
    const course=nextUniversity[0];
    return{id:'university',label:'Start '+course.title,detail:model.school,href:'#course-'+encodeURIComponent(course.ids[0])};
   }
@@ -229,7 +235,17 @@
   if(next){next.textContent=summary.next.label;next.setAttribute('href',summary.next.href);}
   set('[data-progress-next-detail]',summary.next.detail);
   const cutoff=root.querySelector('[data-progress-cutoff]');
-  if(cutoff){cutoff.hidden=!summary.cutoff;cutoff.textContent=summary.cutoff||'';}
+  if(cutoff){
+   // Only plans with a source-bound calendar keep the first-session reminder through transcript handoff.
+   cutoff.hidden=!summary.cutoff;
+   cutoff.textContent=summary.cutoff||'';
+   if(summary.cutoff&&model.calendarHref){
+    const link=cutoff.ownerDocument.createElement('a');
+    link.href=model.calendarHref;
+    link.textContent='Check YourPace session dates';
+    cutoff.append(' ',link);
+   }
+  }
  }
 
  function mount(root){

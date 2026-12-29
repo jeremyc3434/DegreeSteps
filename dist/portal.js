@@ -1046,9 +1046,12 @@
     if(Number.isFinite(coverage.derivedInstitutionMinimum)&&!unknown('residency'))facts.push('University study: at least '+format(coverage.derivedInstitutionMinimum)+' '+units+', including the additional capstone.');
     else if(Number.isFinite(program.institutionMinCredits)&&!unknown('institutionMinCredits')&&!unknown('residency'))facts.push('University study: at least '+format(program.institutionMinCredits)+' '+units+'.');
     if(program.pacePolicy?.transferBeforeInitialTerm===true){const deadline=program.pacePolicy.transcriptDeadline;if(Number.isInteger(deadline?.dayOfMonth)&&deadline.monthsBeforeStart===1)facts.push('Official transcripts are due by day '+deadline.dayOfMonth+' of the month before your start. Finish transfer courses before the first university term.');}
+    const yourPace=window.DegreeCoursePlanView?.yourPaceCalendar?.(program);
+    if(yourPace) facts.push(window.DegreePlanHome?.enrollmentAt?.(state,draft)===true ? yourPace.enrolled : yourPace.notice);
     if(!facts.length)return '';
-    const sourceIds=new Set([...(program.policySourceIds||[]),...(program.residencyPolicy?.sourceIds||[])]),source=(program.sources||[]).find(source=>sourceIds.has(source.id)&&/^https:\/\//.test(source.url||''))||officialSource(draft.pathway);
-    return '<section class="portal-review-card" aria-label="Published school rules"><h2>School rules already in your plan</h2><ul>'+facts.map(fact=>'<li>'+esc(fact)+'</li>').join('')+'</ul>'+(source?'<p class="portal-source-action"><a href="'+esc(source.url)+'" target="_blank" rel="noopener">Read the published school policy ↗</a></p>':'')+'</section>';
+    const calendar=yourPace?'<p class="portal-source-action"><a href="'+esc(yourPace.href)+'">See YourPace deadlines by session</a></p>':'';
+    const sourceIds=new Set([...(program.policySourceIds||[]),...(program.residencyPolicy?.sourceIds||[])]),source=yourPace?.source||(program.sources||[]).find(source=>sourceIds.has(source.id)&&/^https:\/\//.test(source.url||''))||officialSource(draft.pathway);
+    return '<section class="portal-review-card" aria-label="Published school rules"><h2>School rules already in your plan</h2><ul>'+facts.map(fact=>'<li>'+esc(fact)+'</li>').join('')+'</ul>'+calendar+(source?'<p class="portal-source-action"><a href="'+esc(source.url)+'" target="_blank" rel="noopener">Read the published school policy ↗</a></p>':'')+'</section>';
   }
   function reviewPlanBody() {
     const plan = draft.plan, context=courseReviewContext();

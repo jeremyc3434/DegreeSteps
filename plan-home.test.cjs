@@ -407,3 +407,76 @@ test('WGU transfer cutoff precedes new outside coursework and leaves existing pr
  university.scenarios[model.id]={providers:[]};
  assert.equal(Home.nextWin(university,draft(university)).id,'school');
 });
+
+test('six UMPI bachelor plans reuse the session calendar without applying it to other cohorts',()=>{
+  const Checklist=require('./dist/student-checklist.js'),Catalog=require('./dist/program-catalog.js');
+  const registry=Catalog.attachRegistry(Catalog.merge(catalog,require('./dist/data/program-catalog.json')),require('./dist/data/curriculum-registry.json'));
+  const models=require('./dist/data/curricula/umpi-pathway-kit.json').models;
+  const calendar='/schools/university-of-maine-at-presque-isle/#sl-deadlines';
+  const view=require('./dist/course-plan-view.js');
+  const bachelors=models.filter(model=>model.level==='bachelor');
+  assert.equal(bachelors.length,6);
+  assert.equal(view.yourPaceCalendar(models.find(model=>model.level==='master')),null);
+  const badSource=structuredClone(bachelors[0]);
+  badSource.sources.find(source=>source.id==='umpi-catalog-spring-2027-transfer-credit').url='https://example.org/';
+  for(const other of [badSource,{...bachelors[0],policySourceIds:[]},{...bachelors[0],school:'Another college'},{...bachelors[0],learningFormat:'Campus'}]){
+    assert.equal(view.yourPaceCalendar(other),null);
+  }
+  for (const model of bachelors) {
+    const route=registry.pathways.find(row=>row.modelId===model.id);
+    const s=Journey.initialize(Sheet.selectPathway(Sheet.initialize(null,null,registry),route),null,registry);
+    s.profile.hasPrior='none';
+    s.journey.answers={...s.journey.answers,prior:'none'};
+    const draft=state=>Journey.buildDraft(state,registry,[model]);
+    const initial=draft(s);
+    assert.equal(Home.nextWin(s,initial).id,'enrollment');
+    const future=Home.answerEnrollment(s,initial,'no'), plan=draft(future);
+    const before=JSON.stringify(future), checklist=Checklist.build(future,plan);
+    const transfer=checklist.tasks.find(t=>t.id==='check-transfer-deadline');
+    assert.equal(transfer.href,calendar);
+    assert.match(transfer.detail,/receive alternative credit by the first session/);
+    assert.match(transfer.detail,/unless the program publishes an exception/);
+    assert.match(transfer.detail,/CLEP/);
+    assert.equal(transfer.sources[0].url,'https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
+    assert.equal(checklist.tasks.find(t=>t.id==='check-application-deadline').href,calendar);
+    const next=Home.nextWin(future,plan);
+    assert.equal(next.taskId,transfer.id);
+    assert.equal(next.href,'plan.html#sheet-task-panel');
+    assert.equal(JSON.stringify(future),before);
+    const current=Home.answerEnrollment(s,initial,'yes'), enrolled=draft(current);
+    const tasks=Checklist.build(current,enrolled).tasks;
+    assert(!tasks.some(t=>t.id==='check-transfer-deadline'));
+    const approval=Home.nextWin(current,enrolled);
+    assert.equal(approval.taskId,'outside-course-approval');
+    assert.match(approval.detail,/existing evaluation/);
+    assert.doesNotMatch(approval.title,/^Start/);
+    if (model!==bachelors[0]) continue;
+    const elsewhere=structuredClone(s);
+    Object.assign(elsewhere.profile,{learnerStage:'enrolled',planningIntent:'finish-current',currentSchool:'Liberty University'});
+    assert.equal(Home.nextWin(elsewhere,draft(elsewhere)).taskId,transfer.id);
+    const abbreviated=structuredClone(elsewhere);
+    abbreviated.profile.currentSchool='UMPI';
+    assert.equal(Home.nextWin(abbreviated,draft(abbreviated)).id,'enrollment');
+    for(const [answer,taskId] of [['no',transfer.id],['yes','outside-course-approval']]){
+      const resolved=Home.answerEnrollment(abbreviated,draft(abbreviated),answer);
+      assert.equal(Home.nextWin(resolved,draft(resolved)).taskId,taskId);
+    }
+    const change=(state,status)=>{
+      const d=draft(state);
+      return Checklist.apply(state,d,{type:'set-task',taskId:transfer.id,status,planContext:Checklist.build(state,d).planContext});
+    };
+    const done=change(future,'done');
+    assert.deepEqual(done.learning,future.learning);
+    assert.deepEqual(draft(done).plan.totals,plan.plan.totals);
+    assert.equal(Home.nextWin(done,draft(done)).id,'first-course');
+    assert.match(Home.nextWin(done,draft(done)).title,/^Review /);
+    const undone=change(done,'todo');
+    assert.equal(Home.nextWin(undone,draft(undone)).taskId,transfer.id);
+    const row=plan.plan.rows.find(r=>r.option?.provider==='Sophia');
+    const taking=Sheet.recordProgress(future,model,model.requirements.find(r=>r.id===row.requirementId),row.option,'in-progress');
+    const progress=Home.nextWin(taking,draft(taking));
+    assert.equal(progress.id,'taking');
+    assert.match(progress.detail,/first session/);
+    assert.match(progress.href,/courses\.html\?tab=mine&record=/);
+  }
+});

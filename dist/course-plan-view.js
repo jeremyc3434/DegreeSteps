@@ -435,5 +435,21 @@
     const curriculum=curriculumHierarchy(draft,sections(draft,allocations),allocations);
     return {groups,totals,progress:progressLedger(draft),sections:curriculum.sections,curriculumIssues:curriculum.issues};
   }
-  return Object.freeze({build,displayRequirementCode,progress,paceCourses,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
+  // Use one school calendar. Never infer a start date from the current month
+  // or apply an undergraduate transfer policy just because it is in a kit.
+  function yourPaceCalendar(program) {
+    const policy='umpi-catalog-spring-2027-transfer-credit';
+    if (program?.school!=='University of Maine at Presque Isle' || program.level!=='bachelor' ||
+        program.learningFormat!=='YourPace' || !/^curriculum-umpi-ba-/.test(program.id) ||
+        !list(program.policySourceIds).includes(policy) || program.pacePolicy?.transferBeforeInitialTerm) return null;
+    const source=list(program.sources).find(s=>s?.id===policy && s.url==='https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
+    if (!source) return null;
+    return {
+      href:'/schools/university-of-maine-at-presque-isle/#sl-deadlines',
+      source:{title:'UMPI Spring 2027 transfer policy',url:source.url},
+      notice:'For new students, UMPI must receive alternative credit by the first session’s transcript deadline unless the program publishes an exception.',
+      enrolled:'Check your existing evaluation before paying. Under the Spring 2027 rule, a later session does not reopen the first deadline. Ask UMPI which rules apply to your enrollment year.'
+    };
+  }
+  return Object.freeze({yourPaceCalendar,build,displayRequirementCode,progress,paceCourses,visibleRows,reviewKind,reviewLabel,reviewMap,courseLinks:(course,catalog)=>links(course,course?.provider,catalog)});
 }));

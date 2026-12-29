@@ -21,6 +21,7 @@
     // student answer before we can rule out the school's approval step.
     const initials = String(b || '').toLowerCase().match(/\b[a-z]/g)?.join('');
     if (!x || x===y+' u' || x.replace(/ /g,'')===initials) return null;
+    if (x==='umpi' && y==='of maine at presque isle') return null;
     return false;
   }
   function programLevel(draft) {
@@ -191,13 +192,14 @@
     // The live worksheet carries these placements in input, the full draft also has collectionMatch.
     const placements = list(draft.collectionMatch?.placements ?? draft.input?.plannedLearning);
     const cutoff = draft.program?.pacePolicy?.transferBeforeInitialTerm===true;
+    const yourPace = getCourseView?.()?.yourPaceCalendar?.(draft.program);
     const active = placements.filter(placement=>list(plan.rows).some(row=>row.status==='planned' && row.requirementId===placement.requirementId && row.option?.id===placement.optionId));
     const taking = learning.find(record => record.status==='in-progress' && active.some(item=>item.learningId===record.id));
     if (taking) {
       const requirementId=active.find(item=>item.learningId===taking.id).requirementId;
-      const outside=cutoff && list(plan.rows).some(row=>row.requirementId===requirementId && row.option?.provider!=='University');
+      const outside=(cutoff || yourPace) && list(plan.rows).some(row=>row.requirementId===requirementId && row.option?.provider!=='University');
       return {id:'taking',requirementId,title:(outside?'Update ':'Continue ')+taking.title,
-        detail:outside?transferNotice(draft):'Mark it finished when you’re done. Your school still decides if it counts.',
+        detail:outside?(yourPace ? (enrolledAtThisSchool(state,draft) ? yourPace.enrolled : yourPace.notice) : transferNotice(draft)):'Mark it finished when you’re done. Your school still decides if it counts.',
         label:'Update my progress',href:'courses.html?tab=mine&record='+encodeURIComponent(taking.id)};
     }
     // Keep a course already underway in view while unrelated past records wait for evaluation.
@@ -232,6 +234,19 @@
     const needsChoice = row => row.selectionRequired || row.option?.selectionRequired || requirements.get(row.requirementId)?.selectionRequired || reviewKind(row)==='choose';
     const link = row => ({requirementId:row.requirementId,href:'plan.html?course='+encodeURIComponent(row.requirementId)});
     const outside = proposed.filter(row=>!needsChoice(row) && !/gap|excluded/.test(row.placementReason || ''));
+    if (yourPace && outside.length) {
+      const enrolled=enrollmentAt(state,draft);
+      if (enrolled===null) return enrollmentQuestion(planSchool(draft),yourPace.notice);
+      const taskId=enrolled?'outside-course-approval':'check-transfer-deadline';
+      const task=checklistTask(state,draft,taskId);
+      if (task && task.status!=='done') return {
+        id:enrolled?'approval-waiting':'transfer-calendar',taskId,href:'plan.html#sheet-task-panel',
+        title:enrolled?'Check whether UMPI will accept new courses':'Check your first YourPace deadline',
+        detail:enrolled?yourPace.enrolled:'Look up your first session and mark the deadline task done before choosing an outside course.',
+        label:enrolled?'Review approval steps':'Open deadline task'
+      };
+      if (!task) return {id:'transfer-calendar',title:'Check your YourPace deadlines',detail:enrolled?yourPace.enrolled:yourPace.notice,href:yourPace.href,label:'See session dates'};
+    }
     if (cutoff && outside.length) {
       const enrolled=enrollmentAt(state,draft);
       if (enrolled===null) return enrollmentQuestion(planSchool(draft),transferNotice(draft));
@@ -246,6 +261,12 @@
     const documented = FirstCourse
       ? outside.find(row => FirstCourse.documented({...row, status:'planned'}))
       : outside.find(row=>row.option.evidence==='published' && !row.option.preapprovalRequired && !['confirm','conditional'].includes(reviewKind(row)));
+    // A completed reminder is not proof of an award or permission to buy.
+    if (documented && yourPace) return {
+      id:'first-course',...link(documented),title:'Review '+documented.option.title,
+      detail:documented.option.provider+' · '+(enrolledAtThisSchool(state,draft)?'Use UMPI’s written evaluation before registering.':'Check that your official record can arrive on time.'),
+      label:'View this course'
+    };
     if (documented) return {id:'first-course',...link(documented),title:'Start '+documented.option.title,detail:documented.option.provider+' · '+(cutoff?transferNotice(draft):'See how this course fits your degree.'),label:'View this course'};
     if (outside.length) {
       const row=outside[0];

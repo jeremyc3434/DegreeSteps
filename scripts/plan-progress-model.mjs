@@ -1,6 +1,8 @@
 /** Compact public-plan progress payload and the matching course checkbox. */
 import {createRequire} from 'node:module';
-const FirstCourse=createRequire(import.meta.url)('../dist/plan-first-course.js');
+const require=createRequire(import.meta.url);
+const FirstCourse=require('../dist/plan-first-course.js');
+const {yourPaceCalendar}=require('../dist/course-plan-view.js');
 const list=value=>Array.isArray(value)?value:[];
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const finite=value=>typeof value==='number'&&Number.isFinite(value);
@@ -50,7 +52,6 @@ function cutoffFor(plan){
   const when=Number.isInteger(deadline?.dayOfMonth)&&deadline.monthsBeforeStart===1?' Official transcripts are due by day '+deadline.dayOfMonth+' of the month before start.':'';
   return 'Finish remaining outside courses and send transcripts before '+(({'Western Governors University':'WGU'})[school]||school)+' evaluates transfer credit for term 1.'+when;
  }
- if(school==='University of Maine at Presque Isle')return 'Send remaining alternative-credit transcripts before the UMPI session cutoff.';
  return null;
 }
 
@@ -92,9 +93,12 @@ function compactEstimate(plan,rates){
 
 export function buildPlanProgressModel(plan,rates=null){
  const courses=collectCourses(plan);
+ const calendar=courses.some(course=>course.outside)?yourPaceCalendar(plan.model):null;
  return{
   v:1,slug:plan.slug,planId:plan.id,school:plan.school,unit:plan.unit,total:plan.total,
-  cutoff:cutoffFor(plan),courses,estimate:compactEstimate(plan,rates)
+  cutoff:calendar?.notice??cutoffFor(plan),
+  ...(calendar?{calendarHref:calendar.href}:{}),
+  courses,estimate:compactEstimate(plan,rates)
  };
 }
 
@@ -113,6 +117,8 @@ export function planProgressMarkup(model,estimate=null){
  const payload=JSON.stringify(model).replace(/</g,'\\u003c');
  const unit=esc(model.unit||'credits');
  const first=FirstCourse.firstFromCourses(model.courses);
+ const verb=model.calendarHref?'Review ':'Start ';
+ const dates=model.calendarHref?' <a href="'+esc(model.calendarHref)+'">Check YourPace session dates</a>':'';
  const cost=estimate?.available?((estimate.status==='partial-range'?'Known remaining ':'Remaining ')+range(estimate.costs.knownRange,money)):'Remaining cost estimate unavailable';
  const time=estimate?.available?(estimate.timing.totalMonths?'About '+range(estimate.timing.totalMonths,number)+' months left':'About '+range(estimate.timing.outsideMonths,number)+' months outside + '+range(estimate.timing.universityTerms,number)+' '+pluralTerm(estimate.timing.termLabel,estimate.timing.universityTerms)+' left'):'Remaining time estimate unavailable';
  return '<section class="site-container plan-progress" data-plan-progress aria-labelledby="plan-progress-title">'+
@@ -126,8 +132,8 @@ export function planProgressMarkup(model,estimate=null){
   '<div><dt>Estimated remaining cost</dt><dd data-progress-cost>'+esc(cost)+'</dd></div>'+
   '<div><dt>Estimated remaining time</dt><dd data-progress-time>'+esc(time)+'</dd></div>'+
   '</dl>'+
-  '<p class="plan-progress-next"><a data-progress-next href="'+(first?'#course-'+esc(first.ids[0]):'#course-plan')+'">'+(first?'Start '+esc(first.title):'Review the course list')+'</a><small data-progress-next-detail>'+(first?esc(first.outside?first.provider:model.school):'Check off courses in the list below.')+'</small></p>'+
-  '<p class="plan-progress-cutoff" data-progress-cutoff'+(model.cutoff&&model.courses.some(course=>course.outside)?'':' hidden')+'>'+esc(model.cutoff||'')+'</p>'+
+  '<p class="plan-progress-next"><a data-progress-next href="'+(first?'#course-'+esc(first.ids[0]):'#course-plan')+'">'+(first?verb+esc(first.title):'Review the course list')+'</a><small data-progress-next-detail>'+(first?esc(first.outside?first.provider:model.school):'Check off courses in the list below.')+'</small></p>'+
+  '<p class="plan-progress-cutoff" data-progress-cutoff'+(model.cutoff&&model.courses.some(course=>course.outside)?'':' hidden')+'>'+esc(model.cutoff||'')+dates+'</p>'+
   '<p class="plan-progress-status" data-progress-status>Saved on this device</p>'+
   '<div class="plan-progress-handoff" data-progress-handoff hidden>'+
   '<p data-progress-handoff-text></p>'+
