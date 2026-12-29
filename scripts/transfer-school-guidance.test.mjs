@@ -62,7 +62,7 @@ test('YourPace first-session rules agree across the school FAQ, schema and busin
     assert.match(copy,/must receive alternative credit by the transcript deadline for your first session unless your program publishes an exception/);
     assert.match(copy,/general electives/i);
     assert.match(copy,/major only when the same GEC course/);
-    assert.match(copy,/December 28, 2026/);
+    assert.match(copy,/February 22, 2027/);
   }
   assert.match(answers.join(' '),/next session does not reset/);
   assert.match(handoff.paragraphs.join(' '),/preserved finalized evaluations/);
