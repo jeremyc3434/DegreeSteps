@@ -1,0 +1,269 @@
+{
+  "kind": "school-transfer-map",
+  "version": 1,
+  "schoolSlug": "capella-university",
+  "schoolName": "Capella University",
+  "creditSystem": "quarter",
+  "latestCheckedOn": "2026-12-29",
+  "pathwayKitDir": null,
+  "stats": {
+    "publishedPlanCount": 1,
+    "equivalencyCount": 0,
+    "genEdCourseCount": 8,
+    "providers": {}
+  },
+  "policiesByLevel": {
+    "bachelor": {
+      "planCount": 1,
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": 135,
+      "institutionMinCredits": 45,
+      "majorInstitutionFraction": null
+    }
+  },
+  "pricing": [
+    {
+      "model": "subscription",
+      "amount": 2800,
+      "period": "12 weeks",
+      "currency": "USD",
+      "regionalRate": null,
+      "sourceUrl": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "checkedOn": "2026-12-29",
+      "assumptions": null,
+      "levels": [
+        "bachelor"
+      ]
+    }
+  ],
+  "officialUrls": [
+    {
+      "url": "https://capella.sophia.org/",
+      "title": "Sophia partner page: Sophia courses that transfer to Capella University",
+      "checked": "2026-11-23",
+      "roles": [
+        "transfer-equivalency"
+      ]
+    },
+    {
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "checked": null,
+      "roles": []
+    },
+    {
+      "url": "https://wgucollegeofbusiness.sophia.org/",
+      "title": "Sophia WGU business current partnership table and March2026 change notice",
+      "checked": "2026-11-15",
+      "roles": []
+    },
+    {
+      "url": "https://www.capella.edu/admissions-requirements/capella-jumpstart/",
+      "title": "Capella Jumpstart: no-cost Sophia general education courses",
+      "checked": "2026-12-29",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/admissions-requirements/transfers/",
+      "title": "Capella University transferring credits",
+      "checked": "2026-12-29",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/capella-experience/flexpath/",
+      "title": "Capella FlexPath learning format and program list",
+      "checked": "2026-12-29",
+      "roles": [
+        "pace"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+      "title": "Capella University October 2026 University Catalog: BS Business Administration FlexPath and residency",
+      "checked": "2026-12-29",
+      "roles": [
+        "curriculum",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/inc/pdf/credit-for-prior-learning-policy.pdf",
+      "title": "Capella University Credit for Prior Learning Policy Statement",
+      "checked": "2026-12-29",
+      "roles": [
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "title": "Capella University BS in Business, Business Administration: FlexPath cost, credits and transfer maximum",
+      "checked": "2026-12-29",
+      "roles": [
+        "pace",
+        "pricing",
+        "program-identity",
+        "transfer-policy"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/courses/",
+      "title": "Capella University BS Business Administration FlexPath course list",
+      "checked": "2026-12-29",
+      "roles": [
+        "curriculum"
+      ]
+    },
+    {
+      "url": "https://www.capella.edu/tuition-financial-aid/tuition-fees/",
+      "title": "Capella University tuition and fees",
+      "checked": "2026-12-29",
+      "roles": [
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "checked": null,
+      "roles": []
+    }
+  ],
+  "generalEducationTemplates": {
+    "bachelor": [
+      {
+        "code": "BIO-FPX1000",
+        "title": "Human Biology",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "BUS-FPX1050",
+        "title": "Principles of Microeconomics",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "COM-FPX1650",
+        "title": "Presenting in Virtual Spaces",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "ENG-FPX1110",
+        "title": "English Composition and Editing",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "HIS-FPX1150",
+        "title": "U.S. History: How the Past Informs the Present",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "HUM-FPX1350",
+        "title": "Culture, Continuity, and Change",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "MAT-FPX1050",
+        "title": "College Algebra",
+        "credits": 6,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      },
+      {
+        "code": "PSYC-FPX1010",
+        "title": "Introductory Psychology",
+        "credits": 3,
+        "category": "general-education",
+        "upper": false,
+        "institutionalOnly": false,
+        "planCount": 1,
+        "coverageRatio": 1,
+        "sourcePlans": [
+          "curriculum-capella-bs-business-administration-flexpath"
+        ],
+        "verifiedOptions": []
+      }
+    ]
+  },
+  "equivalencies": [],
+  "publishedPlans": [
+    {
+      "modelId": "curriculum-capella-bs-business-administration-flexpath",
+      "routeIds": [
+        "capella-bs-business-administration-flexpath"
+      ],
+      "title": "Bachelor of Science in Business, Business Administration — FlexPath",
+      "level": "bachelor",
+      "totalCredits": 180,
+      "externalMaxCredits": 135,
+      "alternativeMaxCredits": 135,
+      "institutionMinCredits": 45,
+      "catalog": "Capella University October 2026 University Catalog: BS in Business, Business Administration, FlexPath option",
+      "checkedOn": "2026-12-29"
+    }
+  ]
+}

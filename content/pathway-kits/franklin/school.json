@@ -4,7 +4,7 @@
   "id": "franklin",
   "name": "Franklin University",
   "creditSystem": "semester",
-  "checkedOn": "2026-11-23",
+  "checkedOn": "2026-12-29",
   "sources": [
     {
       "id": "franklin-sophia-partner-page",
@@ -67,6 +67,617 @@
       "checked": "2026-11-15",
       "copiedFor": "sophia-partner-import-franklin:provider-identity",
       "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "franklin-bsba-curriculum-2026-12-29",
+      "title": "Franklin University B.S. Business Administration courses and curriculum",
+      "url": "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+      "capture": "content/source-captures/b9a05d60aec3769c.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "program-identity",
+        "pricing"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "b9a05d60aec3769cfc41a81e0ee7dcf3dbc3030645d8ea64b8f5982625842289",
+      "sourceContentHash": "sha256:b9a05d60aec3769cfc41a81e0ee7dcf3dbc3030645d8ea64b8f5982625842289"
+    },
+    {
+      "id": "franklin-bs-it-curriculum-2026-12-29",
+      "title": "Franklin University B.S. Information Technology courses, curriculum and residency",
+      "url": "https://www.franklin.edu/degrees/bachelors/information-technology",
+      "capture": "content/source-captures/4e417671eacd0ee2.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "program-identity",
+        "transfer-policy",
+        "pricing"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "4e417671eacd0ee2919225a51eca116ab7a4d25cf2b5c26b011310b504812c71",
+      "sourceContentHash": "sha256:4e417671eacd0ee2919225a51eca116ab7a4d25cf2b5c26b011310b504812c71"
+    },
+    {
+      "id": "franklin-bs-psych-curriculum-2026-12-29",
+      "title": "Franklin University B.S. Psychology courses, curriculum and residency",
+      "url": "https://www.franklin.edu/degrees/bachelors/psychology",
+      "capture": "content/source-captures/87c2cd07f07ac0f1.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "program-identity",
+        "transfer-policy",
+        "pricing"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "87c2cd07f07ac0f1526c8d1374fc7bf3fcab344d56d58b8abc30832b1b5f817e",
+      "sourceContentHash": "sha256:87c2cd07f07ac0f1526c8d1374fc7bf3fcab344d56d58b8abc30832b1b5f817e"
+    },
+    {
+      "id": "franklin-tuition-fees-2026-27",
+      "title": "Franklin University tuition and fees 2026-2027",
+      "url": "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+      "capture": "content/source-captures/448f735bbe2cf15d.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "448f735bbe2cf15d02c77ddf03e55056ea58b045dee7bbf0ef543d9de3eaf865",
+      "sourceContentHash": "sha256:448f735bbe2cf15d02c77ddf03e55056ea58b045dee7bbf0ef543d9de3eaf865"
+    },
+    {
+      "id": "franklin-transfer-friendly-2026-12-29",
+      "title": "Franklin University transfer-friendly college: bachelor transfer maximum",
+      "url": "https://www.franklin.edu/franklin-experience/transfer-friendly-college",
+      "capture": "content/source-captures/05b1613a30048bf3.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "05b1613a30048bf3531b71823af0cf89385ebfef7619364c7856af6e3ce6f4d8",
+      "sourceContentHash": "sha256:05b1613a30048bf3531b71823af0cf89385ebfef7619364c7856af6e3ce6f4d8"
+    },
+    {
+      "id": "franklin-transfer-credit-information-2026-12-29",
+      "title": "Franklin University transfer credit information, including StraighterLine",
+      "url": "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+      "capture": "content/source-captures/64a4e0b97e65bb5b.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "64a4e0b97e65bb5bc4bcb91d6bdfadb6a6f2f0aa3f340f9ebe2fe3dfbb4087b5",
+      "sourceContentHash": "sha256:64a4e0b97e65bb5bc4bcb91d6bdfadb6a6f2f0aa3f340f9ebe2fe3dfbb4087b5"
+    },
+    {
+      "id": "franklin-testing-credit-2026-12-29",
+      "title": "Franklin University testing credit: CLEP, DSST and FUPE",
+      "url": "https://www.franklin.edu/transferring-credit/types-of-transfer-credit/testing-credit",
+      "capture": "content/source-captures/4aca252a5058a0c6.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "4aca252a5058a0c6448749f87a674db149ef4ba9b0a194944585b391b72be582",
+      "sourceContentHash": "sha256:4aca252a5058a0c6448749f87a674db149ef4ba9b0a194944585b391b72be582"
+    },
+    {
+      "id": "franklin-transfer-credit-policy-2026-12-29",
+      "title": "Franklin University Transfer Credit Policy and Procedures",
+      "url": "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+      "capture": "content/source-captures/0781b9210bf5d287.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "0781b9210bf5d28722eecb6fbe27f5b4c79a5d10eef149be2cd3e17483b3c61f",
+      "sourceContentHash": "sha256:0781b9210bf5d28722eecb6fbe27f5b4c79a5d10eef149be2cd3e17483b3c61f"
+    },
+    {
+      "id": "franklin-certificates-training-nccrs-2026-12-29",
+      "title": "Franklin University prior learning credit: ACE and NCCRS recommendations",
+      "url": "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit",
+      "capture": "content/source-captures/4f25daafd714b63d.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "4f25daafd714b63dbe180336f628da03d29edc19b6c72eb520f112a92c6ffbf5",
+      "sourceContentHash": "sha256:4f25daafd714b63dbe180336f628da03d29edc19b6c72eb520f112a92c6ffbf5"
+    },
+    {
+      "id": "franklin-sophia-straighterline-partnership-2026-12-29",
+      "title": "Franklin University College Credit Plus page: Sophia and StraighterLine partnership",
+      "url": "https://www.franklin.edu/admissions/college-credit-plus",
+      "capture": "content/source-captures/d044c46d8672e2d0.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "d044c46d8672e2d0e09803602059537aabd82904eea3770bf2f162f1855a7f96",
+      "sourceContentHash": "sha256:d044c46d8672e2d0e09803602059537aabd82904eea3770bf2f162f1855a7f96"
+    },
+    {
+      "id": "franklin-course-bio-201-2026-12-29",
+      "title": "Franklin University catalog: BIO 201 Introductory Biology I",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=6",
+      "capture": "content/source-captures/935fcb673a5abe65.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "935fcb673a5abe651fd24141282c6b95878885ec60e67bdf2507307654b812ee",
+      "sourceContentHash": "sha256:935fcb673a5abe651fd24141282c6b95878885ec60e67bdf2507307654b812ee"
+    },
+    {
+      "id": "franklin-course-scie-210-2026-12-29",
+      "title": "Franklin University catalog: SCIE 210 Understanding Science",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=110",
+      "capture": "content/source-captures/61b598eb1793d9c2.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "61b598eb1793d9c2dd95e6116691bb8d2d68e5095a271371e5d04675ed603262",
+      "sourceContentHash": "sha256:61b598eb1793d9c2dd95e6116691bb8d2d68e5095a271371e5d04675ed603262"
+    },
+    {
+      "id": "franklin-course-eng-232-2026-12-29",
+      "title": "Franklin University catalog: ENG 232 Introduction to Literature",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=39",
+      "capture": "content/source-captures/8958e36d90a3ab6b.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "8958e36d90a3ab6b8384e25acf1de7086b93b92063a6d8e7d5db6808d3055045",
+      "sourceContentHash": "sha256:8958e36d90a3ab6b8384e25acf1de7086b93b92063a6d8e7d5db6808d3055045"
+    },
+    {
+      "id": "franklin-course-math-140-2026-12-29",
+      "title": "Franklin University catalog: MATH 140 Introduction to Quantitative Reasoning",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=73",
+      "capture": "content/source-captures/6a799a967f12dcfb.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "6a799a967f12dcfbfcb89be3306886b4bf3c80006753f3cf1ce745d20202d612",
+      "sourceContentHash": "sha256:6a799a967f12dcfbfcb89be3306886b4bf3c80006753f3cf1ce745d20202d612"
+    },
+    {
+      "id": "franklin-course-sosc-205-2026-12-29",
+      "title": "Franklin University catalog: SOSC 205 Issues in Social Sciences",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=113",
+      "capture": "content/source-captures/26b28b89ca886b8a.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "26b28b89ca886b8a2e0b9b94b3e6729400a1f90d6f3adebf2bc9ea4c2583bc68",
+      "sourceContentHash": "sha256:26b28b89ca886b8a2e0b9b94b3e6729400a1f90d6f3adebf2bc9ea4c2583bc68"
+    },
+    {
+      "id": "franklin-course-anth-215-2026-12-29",
+      "title": "Franklin University catalog: ANTH 215 Cultural Anthropology",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=6",
+      "capture": "content/source-captures/935fcb673a5abe65.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "935fcb673a5abe651fd24141282c6b95878885ec60e67bdf2507307654b812ee",
+      "sourceContentHash": "sha256:935fcb673a5abe651fd24141282c6b95878885ec60e67bdf2507307654b812ee"
+    },
+    {
+      "id": "franklin-syllabus-humn-211-2026-12-29",
+      "title": "Franklin University syllabus: HUMN 211 Introduction to Critical Ethics",
+      "url": "https://www.franklin.edu/syllabus/humn211",
+      "capture": "content/source-captures/9a434e3d13995d7d.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "9a434e3d13995d7df8ab3c7ddd9f933eedbb7cbf774e1ab8715163684a4777e7",
+      "sourceContentHash": "sha256:9a434e3d13995d7df8ab3c7ddd9f933eedbb7cbf774e1ab8715163684a4777e7"
+    },
+    {
+      "id": "franklin-course-educ-110-2026-12-29",
+      "title": "Franklin University catalog: EDUC 110 Introduction to Education",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=30",
+      "capture": "content/source-captures/30e55f8d53acc83e.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "30e55f8d53acc83eefbb8f55eb6492b2ee20c6ad47b56089bbe59d89284d731a",
+      "sourceContentHash": "sha256:30e55f8d53acc83eefbb8f55eb6492b2ee20c6ad47b56089bbe59d89284d731a"
+    },
+    {
+      "id": "franklin-course-posc-2026-12-29",
+      "title": "Franklin University catalog: POSC 200, POSC 204, POSC 206 and POSC 405",
+      "url": "https://www.franklin.edu/catalog/course-listing?page=100",
+      "capture": "content/source-captures/5681c72bd8b94047.txt",
+      "kind": "university",
+      "roles": [
+        "course"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "5681c72bd8b940478975ae3ba410cca2dcd1b9c075468fe3de601101150ebc8d",
+      "sourceContentHash": "sha256:5681c72bd8b940478975ae3ba410cca2dcd1b9c075468fe3de601101150ebc8d"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer",
+      "kind": "provider",
+      "title": "Sophia current Operations Management offering and source semester credits",
+      "url": "https://www.sophia.org/online-courses/business/operations-management/",
+      "checkedOn": "2026-11-17",
+      "retrieval": "full-public-course-page-opened",
+      "copiedFor": "slot-placements-apus:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    },
+    {
+      "id": "sophia-soph-0086-current-offer-syllabus",
+      "kind": "provider",
+      "title": "Current syllabus linked by Sophia Operations Management course page",
+      "url": "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+      "checkedOn": "2026-11-17",
+      "retrieval": "Current provider-linked public PDF captured by root and read from local text extraction; independently checked code/ACE ID/3 semester hours.",
+      "sha256": "d3b6aea422fdd0414cd0b93b34fcf8dea4f7786148f8b843c11ade7a8186e55f",
+      "copiedFor": "slot-placements-apus:provider-identity",
+      "copiedFrom": "liberty/school.json"
+    }
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "course-term"
+  },
+  "programOrder": [
+    "bs-business-administration",
+    "bs-information-technology",
+    "bs-psychology"
+  ],
+  "publish": {
+    "path": "content/curricula/franklin-pathway-kit.json",
+    "compiledBy": "pathway-factory"
+  },
+  "routes": [
+    {
+      "id": "franklin-bs-business-administration",
+      "title": "Bachelor of Science in Business Administration",
+      "school": "Franklin University",
+      "schoolId": "franklin",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+      "sourceId": "franklin-bsba-curriculum-2026-12-29",
+      "degreeCredits": 124,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-bs-information-technology",
+      "title": "Bachelor of Science in Information Technology",
+      "school": "Franklin University",
+      "schoolId": "franklin",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "technology",
+      "fields": [
+        "technology"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.franklin.edu/degrees/bachelors/information-technology",
+      "sourceId": "franklin-bs-it-curriculum-2026-12-29",
+      "degreeCredits": 124,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-bs-psychology",
+      "title": "Bachelor of Science in Psychology",
+      "school": "Franklin University",
+      "schoolId": "franklin",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "psychology",
+      "fields": [
+        "psychology"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "course-term",
+      "url": "https://www.franklin.edu/degrees/bachelors/psychology",
+      "sourceId": "franklin-bs-psych-curriculum-2026-12-29",
+      "degreeCredits": 120,
+      "creditUnit": "semester",
+      "status": "listed",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "institutionChoicePools": [
+    {
+      "id": "franklin-university-electives-2026-12-29",
+      "review": {
+        "status": "reviewed",
+        "checkedOn": "2026-12-29",
+        "reviewer": "DegreeSteps Franklin university-elective review"
+      },
+      "scope": {
+        "programs": [
+          "bs-business-administration",
+          "bs-information-technology",
+          "bs-psychology"
+        ],
+        "catalogs": [
+          "Franklin University B.S. Business Administration program page, checked 2026-12-29",
+          "Franklin University B.S. Information Technology program page, checked 2026-12-29",
+          "Franklin University B.S. Psychology program page, checked 2026-12-29"
+        ],
+        "levels": [
+          "bachelor"
+        ],
+        "modalities": [
+          "online"
+        ]
+      },
+      "slotKinds": [
+        "free-elective"
+      ],
+      "requirementIds": [
+        "bsba-university-electives",
+        "it-university-electives",
+        "psych-university-electives"
+      ],
+      "sourceIds": [
+        "franklin-bsba-curriculum-2026-12-29",
+        "franklin-bs-it-curriculum-2026-12-29",
+        "franklin-bs-psych-curriculum-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "franklin-bsba-curriculum-2026-12-29",
+          "text": "Any undergraduate courses offered by the University except developmental education courses."
+        },
+        {
+          "sourceId": "franklin-bs-it-curriculum-2026-12-29",
+          "text": "Any undergraduate courses offered by the University except developmental education courses."
+        },
+        {
+          "sourceId": "franklin-bs-psych-curriculum-2026-12-29",
+          "text": "Any undergraduate courses offered by the University except developmental education courses."
+        }
+      ],
+      "courses": [
+        {
+          "code": "POSC 200",
+          "title": "Principles of Political Science",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-posc-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-posc-2026-12-29",
+              "text": "POSC 200 - Principles of Political Science (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "POSC 204",
+          "title": "American Government",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-posc-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-posc-2026-12-29",
+              "text": "POSC 204 - American Government (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "POSC 206",
+          "title": "State and Local Government",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-posc-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-posc-2026-12-29",
+              "text": "POSC 206 - State and Local Government (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "POSC 405",
+          "title": "Constitutional Law",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": true,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-posc-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-posc-2026-12-29",
+              "text": "POSC 405 - Constitutional Law (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "BIO 101",
+          "title": "General Biology",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-bio-201-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-bio-201-2026-12-29",
+              "text": "BIO 101 - General Biology (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "EDUC 220",
+          "title": "Introduction to Education",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-educ-110-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-educ-110-2026-12-29",
+              "text": "EDUC 220 - Introduction to Education (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "EDUC 221",
+          "title": "Foundations of Literacy: Science of Reading, Explicit Instruction and Child/Adolescent Literature",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-educ-110-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-educ-110-2026-12-29",
+              "text": "EDUC 221 - Foundations of Literacy: Science of Reading, Explicit Instruction and Child/Adolescent Literature (3 Credit Hours)"
+            }
+          ]
+        },
+        {
+          "code": "EDUC 309",
+          "title": "Technology in the Classroom",
+          "credits": 3,
+          "creditSystem": "semester",
+          "upper": false,
+          "provider": "University",
+          "creditOrigin": "institutional",
+          "sourceIds": [
+            "franklin-course-educ-110-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "franklin-course-educ-110-2026-12-29",
+              "text": "EDUC 309 - Technology in the Classroom (3 Credit Hours)"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

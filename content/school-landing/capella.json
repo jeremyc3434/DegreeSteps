@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "school": "Capella University",
+  "shortName": "Capella",
+  "slug": "capella-university",
+  "officialUrl": "https://www.capella.edu/",
+  "seoTitle": "Capella FlexPath tuition, transfer credit and Sophia",
+  "description": "Capella University FlexPath: $2,800 per 12-week session, up to 135 of 180 quarter credits, 45-credit residency, and no-cost Sophia gen eds through Jumpstart.",
+  "verdict": "An HLC-accredited online university. The FlexPath BS in Business Administration is 180 quarter credits, billed at $2,800 per 12-week session, and can take up to 135 transfer credits.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Capella%20University"
+  },
+  "actionNote": "Free to use. Capella decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "capella-bsba",
+      "title": "Capella University BS in Business, Business Administration: FlexPath cost and credits",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "capella-transfer",
+      "title": "Capella University transferring credits",
+      "url": "https://www.capella.edu/admissions-requirements/transfers/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "capella-catalog",
+      "title": "Capella University October 2026 University Catalog",
+      "url": "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "capella-jumpstart",
+      "title": "Capella Jumpstart: no-cost Sophia general education courses",
+      "url": "https://www.capella.edu/admissions-requirements/capella-jumpstart/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "capella-sophia",
+      "title": "Sophia partner page: courses that transfer to Capella University",
+      "url": "https://capella.sophia.org/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "capella-cpl",
+      "title": "Capella University Credit for Prior Learning Policy Statement",
+      "url": "https://www.capella.edu/inc/pdf/credit-for-prior-learning-policy.pdf",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "Higher Learning Commission",
+      "note": "The BS in Business Administration page states that Capella University is accredited by the Higher Learning Commission.",
+      "sourceIds": ["capella-bsba"]
+    },
+    {
+      "label": "FlexPath tuition",
+      "value": "$2,800 per 12-week session",
+      "note": "The program page lists a $125 resource kit beside the session price. Confirm whether that kit is charged once. Application fee is $0.",
+      "sourceIds": ["capella-bsba"]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 135 of 180 quarter credits",
+      "note": "A bachelor’s student can transfer up to 135 quarter credits. FlexPath lists the same limit as 68 program points.",
+      "sourceIds": ["capella-transfer", "capella-bsba"]
+    },
+    {
+      "label": "Residency",
+      "value": "45 quarter credits at Capella",
+      "note": "The October 2026 catalog sets a 45-quarter-credit bachelor’s residency, stated as 22.5 FlexPath program points.",
+      "sourceIds": ["capella-catalog"]
+    }
+  ],
+  "paths": {
+    "intro": "Capella accepts ACE-recommended learning, including Sophia and StraighterLine, plus CLEP and DSST. Finish outside credit before the first FlexPath session.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "Partner page lists Capella matches",
+        "cost": "Jumpstart can cover eligible gen eds at no cost",
+        "condition": "Many Sophia awards are 4.5 quarter credits. Many FlexPath courses are 6 quarter credits. Ask Capella how a shortfall applies.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": ["capella-sophia", "capella-jumpstart"]
+      }
+    ],
+    "notListed": "This page covers the FlexPath BS in Business Administration only. Capella IT and Psychology FlexPath prices were not confirmed for a plan."
+  },
+  "pros": [
+    {
+      "text": "FlexPath tuition is a flat $2,800 per 12-week billing session.",
+      "sourceIds": ["capella-bsba"]
+    },
+    {
+      "text": "A bachelor’s can transfer up to 135 of 180 quarter credits.",
+      "sourceIds": ["capella-transfer"]
+    },
+    {
+      "text": "Capella Jumpstart offers eligible Sophia general-education courses at no cost.",
+      "sourceIds": ["capella-jumpstart"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "You still complete at least 45 quarter credits at Capella.",
+      "sourceIds": ["capella-catalog"]
+    },
+    {
+      "text": "FlexPath admission needs a high school diploma and at least 45 transferable credits.",
+      "sourceIds": ["capella-bsba"]
+    },
+    {
+      "text": "Sophia awards of 4.5 quarter credits may not fill a 6-quarter-credit FlexPath course.",
+      "sourceIds": ["capella-sophia"]
+    }
+  ],
+  "bestFor": [
+    "Students who can study on their own inside 12-week FlexPath sessions.",
+    "Students who can bring transfer credit, including eligible Sophia courses, before the first session."
+  ],
+  "notFor": [
+    "Students who want a weekly class schedule and instructor deadlines.",
+    "Students who need Capella to confirm a 4.5-credit Sophia award against a 6-credit course before they start."
+  ],
+  "requestPlanHref": "/request-plan.html?school=Capella%20University",
+  "faq": [
+    {
+      "question": "How much is Capella FlexPath for the BS in Business Administration?",
+      "answer": "The program page lists $2,800 per 12-week billing session and a $125 resource kit. The number of sessions depends on how quickly you finish courses. That page’s pace examples are estimates, not a guaranteed degree total."
+    },
+    {
+      "question": "How many credits can I transfer to Capella?",
+      "answer": "Capella says a bachelor’s student can transfer up to 135 quarter credits out of the 180 required. Combined transfer, exam, ACE and prior-learning credit cannot exceed 75 percent of the degree. Capella decides which credits apply."
+    }
+  ]
+}

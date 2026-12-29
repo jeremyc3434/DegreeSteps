@@ -1,8 +1,8 @@
 {
   "kind": "school-transfer-map-index",
   "version": 1,
-  "totalSchools": 13,
-  "totalPublishedPlans": 174,
+  "totalSchools": 14,
+  "totalPublishedPlans": 175,
   "totalEquivalencies": 6777,
   "schools": [
     {
@@ -40,6 +40,31 @@
         "Sophia": 21
       },
       "file": "content/transfer-maps/apus.json"
+    },
+    {
+      "schoolSlug": "capella-university",
+      "schoolName": "Capella University",
+      "creditSystem": "quarter",
+      "latestCheckedOn": "2026-12-29",
+      "pathwayKitDir": null,
+      "publishedPlanCount": 1,
+      "equivalencyCount": 0,
+      "genEdCourseCount": 8,
+      "levels": [
+        "bachelor"
+      ],
+      "policiesByLevel": {
+        "bachelor": {
+          "planCount": 1,
+          "totalCredits": 180,
+          "externalMaxCredits": 135,
+          "alternativeMaxCredits": 135,
+          "institutionMinCredits": 45,
+          "majorInstitutionFraction": null
+        }
+      },
+      "providers": {},
+      "file": "content/transfer-maps/capella-university.json"
     },
     {
       "schoolSlug": "columbia-southern",

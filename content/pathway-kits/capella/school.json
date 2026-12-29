@@ -4,7 +4,7 @@
   "id": "capella",
   "name": "Capella University",
   "creditSystem": "quarter",
-  "checkedOn": "2026-11-23",
+  "checkedOn": "2026-12-29",
   "sources": [
     {
       "id": "capella-sophia-partner-page",
@@ -49,6 +49,173 @@
       "checked": "2026-11-15",
       "copiedFor": "sophia-partner-import-capella:provider-identity",
       "copiedFrom": "wgu/school.json"
+    },
+    {
+      "id": "capella-bsba-flexpath-program-2026-12-29",
+      "title": "Capella University BS in Business, Business Administration: FlexPath cost, credits and transfer maximum",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "capture": "content/source-captures/0590157af63c9ade.txt",
+      "kind": "university",
+      "roles": [
+        "program-identity",
+        "pricing",
+        "transfer-policy",
+        "pace"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "0590157af63c9ade982286e7ead1670e90f37dbd7bb77f8b6f433fc1404ad063",
+      "sourceContentHash": "sha256:0590157af63c9ade982286e7ead1670e90f37dbd7bb77f8b6f433fc1404ad063"
+    },
+    {
+      "id": "capella-bsba-flexpath-courses-2026-12-29",
+      "title": "Capella University BS Business Administration FlexPath course list",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/courses/",
+      "capture": "content/source-captures/dfc708f2d6e9d50c.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "dfc708f2d6e9d50c85f3a54de1f95b36a59cbb613880d9eed9ca1fc6e4aa5aea",
+      "sourceContentHash": "sha256:dfc708f2d6e9d50c85f3a54de1f95b36a59cbb613880d9eed9ca1fc6e4aa5aea"
+    },
+    {
+      "id": "capella-october-2026-catalog",
+      "title": "Capella University October 2026 University Catalog: BS Business Administration FlexPath and residency",
+      "url": "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+      "capture": "content/source-captures/b8b76137a4389f62.txt",
+      "kind": "university",
+      "roles": [
+        "curriculum",
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "b8b76137a4389f6278b5c3a9f4fe54da851130aae1d70592027886e7bef80d7b",
+      "sourceContentHash": "sha256:b8b76137a4389f6278b5c3a9f4fe54da851130aae1d70592027886e7bef80d7b"
+    },
+    {
+      "id": "capella-transfers-2026-12-29",
+      "title": "Capella University transferring credits",
+      "url": "https://www.capella.edu/admissions-requirements/transfers/",
+      "capture": "content/source-captures/1e6c8ec8e1974ec1.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "1e6c8ec8e1974ec1ec459579e7d87e9001ef6da4e2c3ecf25a3827c186678962",
+      "sourceContentHash": "sha256:1e6c8ec8e1974ec1ec459579e7d87e9001ef6da4e2c3ecf25a3827c186678962"
+    },
+    {
+      "id": "capella-jumpstart-sophia-2026-12-29",
+      "title": "Capella Jumpstart: no-cost Sophia general education courses",
+      "url": "https://www.capella.edu/admissions-requirements/capella-jumpstart/",
+      "capture": "content/source-captures/0bf36c3ad6ed33af.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "0bf36c3ad6ed33af7b2ade07792d312a8c9350600c5826be216be842c4a17938",
+      "sourceContentHash": "sha256:0bf36c3ad6ed33af7b2ade07792d312a8c9350600c5826be216be842c4a17938"
+    },
+    {
+      "id": "capella-flexpath-overview-2026-12-29",
+      "title": "Capella FlexPath learning format and program list",
+      "url": "https://www.capella.edu/capella-experience/flexpath/",
+      "capture": "content/source-captures/cced55e2321f56b8.txt",
+      "kind": "university",
+      "roles": [
+        "pace"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "cced55e2321f56b80d41189c4b82b9ad359ea404196b14a10be9689d68df36b6",
+      "sourceContentHash": "sha256:cced55e2321f56b80d41189c4b82b9ad359ea404196b14a10be9689d68df36b6"
+    },
+    {
+      "id": "capella-tuition-fees-2026-12-29",
+      "title": "Capella University tuition and fees",
+      "url": "https://www.capella.edu/tuition-financial-aid/tuition-fees/",
+      "capture": "content/source-captures/bb4de0c249e28221.txt",
+      "kind": "university",
+      "roles": [
+        "pricing"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "bb4de0c249e2822112675286db50880e4b83f5fcfd97aad750b21b2cd65dd5c7",
+      "sourceContentHash": "sha256:bb4de0c249e2822112675286db50880e4b83f5fcfd97aad750b21b2cd65dd5c7"
+    },
+    {
+      "id": "capella-credit-for-prior-learning-policy",
+      "title": "Capella University Credit for Prior Learning Policy Statement",
+      "url": "https://www.capella.edu/inc/pdf/credit-for-prior-learning-policy.pdf",
+      "capture": "content/source-captures/2cd942c4265c0586.txt",
+      "kind": "university",
+      "roles": [
+        "transfer-policy"
+      ],
+      "checked": "2026-12-29",
+      "checkedOn": "2026-12-29",
+      "recheckBy": "2027-03-29",
+      "sha256": "2cd942c4265c0586a80f47a878844fab0a32e3c7b17674c328e2eaa3c768c1cb",
+      "sourceContentHash": "sha256:2cd942c4265c0586a80f47a878844fab0a32e3c7b17674c328e2eaa3c768c1cb"
+    }
+  ],
+  "programDefaults": {
+    "format": "Online",
+    "modalities": [
+      "online"
+    ],
+    "paceModel": "competency-subscription",
+    "learningFormat": "FlexPath"
+  },
+  "programOrder": [
+    "bs-business-administration-flexpath"
+  ],
+  "publish": {
+    "path": "content/curricula/capella-pathway-kit.json",
+    "compiledBy": "pathway-factory"
+  },
+  "routes": [
+    {
+      "id": "capella-bs-business-administration-flexpath",
+      "title": "Bachelor of Science in Business, Business Administration — FlexPath",
+      "school": "Capella University",
+      "schoolId": "capella",
+      "level": "bachelor",
+      "modalities": [
+        "online"
+      ],
+      "field": "business",
+      "fields": [
+        "business"
+      ],
+      "goals": [
+        "any-degree",
+        "career-growth",
+        "change-career"
+      ],
+      "paceModel": "competency-subscription",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+      "degreeCredits": 180,
+      "creditUnit": "quarter",
+      "status": "listed",
+      "checkedOn": "2026-12-29"
     }
   ]
 }

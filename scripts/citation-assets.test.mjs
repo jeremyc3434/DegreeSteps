@@ -29,7 +29,7 @@ test('the transfer credit benchmark uses published plans, excludes Lone Star and
   ]);
   const pages=new Set(['/schools/western-governors-university/','/schools/liberty-university/','/schools/purdue-global/']);
   const benchmark=buildTransferCreditBenchmark({publicPlans:plans,transferIndex:index,schoolLandings:landings,schoolPages:pages});
-  assert.equal(benchmark.schoolCount,13);
+  assert.equal(benchmark.schoolCount,14);
   assert.equal(benchmark.publishedPlanCount,plans.length);
   assert.equal(benchmark.publishedPlanCount,index.totalPublishedPlans);
   assert.ok(benchmark.schools.every(school=>!/lone star|unh cps|college of professional studies/i.test(school.school)));

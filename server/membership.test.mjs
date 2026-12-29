@@ -22,7 +22,7 @@ function db(){
 test('verified CLEP frequency selects College Composition Modular and two follow-on exams',async()=>{
   const plans=await loadPublicPlans();
   const selection=selectClepExams(plans);
-  assert.equal(selection.planCount,174);
+  assert.equal(selection.planCount,175);
   assert.equal(selection.first.code,'CLEP-0041');
   assert.equal(selection.first.title,'College Composition Modular');
   assert.equal(selection.first.plans,66);

@@ -1,29 +1,29 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:f046bd78d512c9b1de36a58b011612b959826adb5f33a0c595840b4a0efc9a32",
-  "asOf": "2026-12-19",
+  "revision": "research-priorities-v1:a871b401089223a5033e9d89feb6d3195ee166076bfde1b43121f432c2f92b5b",
+  "asOf": "2026-12-29",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
-    "models": "38a721cc06a526bc3a7852f32417750525e90a0eb1a0df6daa3074ab7856a164",
+    "models": "59fe085151eeec3b321a5a0842be232e82110929a0e409c5d5a7554d8689861e",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "43f2f514f93f2776857e64dccc3ce9dfe57e0f0899ff50a89b06fa316ba9cc65",
-    "providerCoverage": "0bdb3577f031405c083e4ad083494ccf840e8bc3ec811e63118d866cec1712f6",
+    "providerCoverage": "df5acabce6feb9ae98343e21570508301e2c4d38789b181c15de7da6abb14c7f",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "945361e9ad4ba27fce14f3500997a54a7c0cbc2de2fd7944c66cd8bc257e1df6",
-    "registry": "b87a76d578f0e8ced9636aa51e570f06debcc67e067ee3d3999f54feaa05087d",
+    "quality": "d177ff45538575617d3ff5287d672f82f2f83e5e57f12b56159fcb00665e8e65",
+    "registry": "b53a66117d7bc9fd407b11dcda2da046d8a495d0db41e8170923b8af6cdb2005",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
     "umpiPrimaryReview": "c2345e5b07e6db37f4876b2c17180e9a220aff6676f31b5dbebc99c2baaf184c"
   },
-  "academicRegistryRevision": "academic-v1:fabac084df47fdc4c830fd1e09c83d9c193a7fa9f9c0d9102764bfd93ef0956e",
+  "academicRegistryRevision": "academic-v1:7ce53d40b8d9eb61fa9094301eab78c2133e848dfbd6a59e32c67c2e96298666",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
-    "schools": 31,
-    "programs": 1906,
+    "schools": 33,
+    "programs": 1910,
     "directoryPrograms": 1637,
-    "modelPrograms": 305,
-    "availableTemplates": 291,
-    "publicationReady": 174,
+    "modelPrograms": 309,
+    "availableTemplates": 295,
+    "publicationReady": 175,
     "unmappedPrograms": 1585,
     "inventoryCandidates": 95,
     "priorityInventoryDegreeCandidates": 10,
@@ -70,8 +70,8 @@
       "label": "Finish review of existing models",
       "reason": "A degree model exists but has not passed the publication review. Resolve its actual findings rather than start another outline.",
       "order": 3,
-      "schoolCount": 13,
-      "programCount": 114,
+      "schoolCount": 14,
+      "programCount": 117,
       "inventoryCandidateCount": 0
     },
     {
@@ -106,8 +106,8 @@
       "label": "Maintain reviewed, publication-ready models",
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
-      "schoolCount": 2,
-      "programCount": 182,
+      "schoolCount": 3,
+      "programCount": 183,
       "inventoryCandidateCount": 0
     },
     {
@@ -2927,6 +2927,83 @@
       ]
     },
     {
+      "id": "franklin-university",
+      "name": "Franklin University",
+      "sourceStatus": "existing-catalog-or-model",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "course-term"
+      ],
+      "transferEvidence": {
+        "institutional": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "ace": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "nccrs": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "graduate": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        }
+      },
+      "profileTransferSummary": null,
+      "evidenceUrls": [],
+      "programIds": [
+        "franklin-bs-business-administration",
+        "franklin-bs-information-technology",
+        "franklin-bs-psychology"
+      ],
+      "coverage": {
+        "directoryPrograms": 0,
+        "programCount": 3,
+        "models": 3,
+        "availableTemplates": 3,
+        "publicationReady": 0,
+        "unmappedPrograms": 0,
+        "needsResearchPrograms": 3
+      },
+      "groupId": "existing-model-review",
+      "nextActions": [
+        {
+          "id": "resolve-existing-models",
+          "label": "Resolve remaining evidence and publication findings in 3 modeled program entries.",
+          "kind": "resolve-existing-models"
+        }
+      ]
+    },
+    {
       "id": "liberty",
       "name": "Liberty University",
       "sourceStatus": "existing-catalog-or-model",
@@ -5285,6 +5362,81 @@
         "models": 4,
         "availableTemplates": 4,
         "publicationReady": 4,
+        "unmappedPrograms": 0,
+        "needsResearchPrograms": 0
+      },
+      "groupId": "maintain-publication-ready",
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain current source versions and validate changed rules.",
+          "kind": "monitor-sources"
+        }
+      ]
+    },
+    {
+      "id": "capella-university",
+      "name": "Capella University",
+      "sourceStatus": "existing-catalog-or-model",
+      "deliveryModes": [
+        "online"
+      ],
+      "paceModels": [
+        "competency-subscription"
+      ],
+      "transferEvidence": {
+        "institutional": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "ace": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "nccrs": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        },
+        "graduate": {
+          "status": "not-verified",
+          "reportedStatus": "not-verified",
+          "reportedMaximumCredits": null,
+          "maximumCredits": null,
+          "unit": null,
+          "sourceUrl": null,
+          "notes": "",
+          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
+        }
+      },
+      "profileTransferSummary": null,
+      "evidenceUrls": [],
+      "programIds": [
+        "capella-bs-business-administration-flexpath"
+      ],
+      "coverage": {
+        "directoryPrograms": 0,
+        "programCount": 1,
+        "models": 1,
+        "availableTemplates": 1,
+        "publicationReady": 1,
         "unmappedPrograms": 0,
         "needsResearchPrograms": 0
       },
@@ -29834,6 +29986,336 @@
       "coveredByVariantIds": [
         "excelsior-bs-national-security-no-concentration"
       ]
+    },
+    {
+      "id": "franklin-bs-business-administration",
+      "parentId": null,
+      "schoolId": "franklin-university",
+      "title": "Bachelor of Science in Business Administration",
+      "level": "bachelor",
+      "catalog": "Franklin University B.S. Business Administration program page, checked 2026-12-29",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "existing-model-review",
+      "modelId": "curriculum-franklin-bs-business-administration",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "acceleration-not-established",
+        "mapping-evidence"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 124,
+        "unit": "semester",
+        "totalTransferMaximum": 94,
+        "alternativeCreditMaximum": 94,
+        "totalLimitSourceUrls": [
+          "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+          "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+          "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://franklin.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7fae248f-7dd5-ee11-9079-000d3a5cb302&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+        "https://www.franklin.edu/admissions/college-credit-plus",
+        "https://www.franklin.edu/catalog/course-listing?page=100",
+        "https://www.franklin.edu/catalog/course-listing?page=110",
+        "https://www.franklin.edu/catalog/course-listing?page=113",
+        "https://www.franklin.edu/catalog/course-listing?page=30",
+        "https://www.franklin.edu/catalog/course-listing?page=39",
+        "https://www.franklin.edu/catalog/course-listing?page=6",
+        "https://www.franklin.edu/catalog/course-listing?page=73",
+        "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+        "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+        "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+        "https://www.franklin.edu/degrees/bachelors/information-technology",
+        "https://www.franklin.edu/degrees/bachelors/psychology",
+        "https://www.franklin.edu/franklin-experience/transfer-friendly-college",
+        "https://www.franklin.edu/syllabus/humn211",
+        "https://www.franklin.edu/transferring-credit/types-of-transfer-credit/testing-credit",
+        "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit",
+        "https://www.sophia.org/online-courses/business/business-data-analytics/",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+        "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence.",
+          "kind": "resolve-model-findings"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "franklin-bs-information-technology",
+      "parentId": null,
+      "schoolId": "franklin-university",
+      "title": "Bachelor of Science in Information Technology",
+      "level": "bachelor",
+      "catalog": "Franklin University B.S. Information Technology program page, checked 2026-12-29",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "existing-model-review",
+      "modelId": "curriculum-franklin-bs-information-technology",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "acceleration-not-established",
+        "mapping-evidence"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 124,
+        "unit": "semester",
+        "totalTransferMaximum": 94,
+        "alternativeCreditMaximum": 94,
+        "totalLimitSourceUrls": [
+          "https://www.franklin.edu/degrees/bachelors/information-technology"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+          "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+          "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://franklin.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7fae248f-7dd5-ee11-9079-000d3a5cb302&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+        "https://www.franklin.edu/admissions/college-credit-plus",
+        "https://www.franklin.edu/catalog/course-listing?page=100",
+        "https://www.franklin.edu/catalog/course-listing?page=110",
+        "https://www.franklin.edu/catalog/course-listing?page=113",
+        "https://www.franklin.edu/catalog/course-listing?page=30",
+        "https://www.franklin.edu/catalog/course-listing?page=39",
+        "https://www.franklin.edu/catalog/course-listing?page=6",
+        "https://www.franklin.edu/catalog/course-listing?page=73",
+        "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+        "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+        "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+        "https://www.franklin.edu/degrees/bachelors/information-technology",
+        "https://www.franklin.edu/degrees/bachelors/psychology",
+        "https://www.franklin.edu/franklin-experience/transfer-friendly-college",
+        "https://www.franklin.edu/syllabus/humn211",
+        "https://www.franklin.edu/transferring-credit/types-of-transfer-credit/testing-credit",
+        "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit",
+        "https://www.sophia.org/online-courses/business/business-data-analytics/",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+        "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence.",
+          "kind": "resolve-model-findings"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
+      "id": "franklin-bs-psychology",
+      "parentId": null,
+      "schoolId": "franklin-university",
+      "title": "Bachelor of Science in Psychology",
+      "level": "bachelor",
+      "catalog": "Franklin University B.S. Psychology program page, checked 2026-12-29",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "available-proposed-template",
+      "groupId": "existing-model-review",
+      "modelId": "curriculum-franklin-bs-psychology",
+      "availableTemplate": true,
+      "publicationReady": false,
+      "publicationReasonCodes": [
+        "acceleration-not-established",
+        "mapping-evidence"
+      ],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 120,
+        "unit": "semester",
+        "totalTransferMaximum": 90,
+        "alternativeCreditMaximum": 90,
+        "totalLimitSourceUrls": [
+          "https://www.franklin.edu/degrees/bachelors/psychology"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+          "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+          "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit"
+        ]
+      },
+      "evidenceUrls": [
+        "https://cdn2.sophia.org/spcc_courses/256/syllabus_pdf/6773a1d89b78c003184c7a1d6da17705.pdf",
+        "https://cdn2.sophia.org/spcc_courses/263/syllabus_pdf/cc5238219db5a8116938ff45dcec4978.pdf",
+        "https://cdn2.sophia.org/spcc_courses/266/syllabus_pdf/1024f60d257da0d5a876eec56516600b.pdf",
+        "https://cdn2.sophia.org/spcc_courses/267/syllabus_pdf/602ea557335a1b602722effbc692628a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/270/syllabus_pdf/88a60251b597479a35a6ea5a8cc5e005.pdf",
+        "https://cdn2.sophia.org/spcc_courses/273/syllabus_pdf/e47f444981caa9b38d0fa04061ad5ea1.pdf",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/289/syllabus_pdf/65e53b85a6f63e6e17f38692cdca063d.pdf",
+        "https://cdn2.sophia.org/spcc_courses/294/syllabus_pdf/894b07fa5579ca85384628f65e21e136.pdf",
+        "https://cdn2.sophia.org/spcc_courses/295/syllabus_pdf/b885384fd1fca0a56e76b2f0065cde6a.pdf",
+        "https://cdn2.sophia.org/spcc_courses/304/syllabus_pdf/2f6d8ec75f264abcf395d416b21a5bb0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/312/syllabus_pdf/10ada4557389a58f37cbe0bc64ec9dbb.pdf",
+        "https://cdn2.sophia.org/spcc_courses/321/syllabus_pdf/59dc0dc2010795cc5c60abb424d98053.pdf",
+        "https://cdn2.sophia.org/spcc_courses/347/syllabus_pdf/4d60798f81f5bbbfd5d9f3eea0205ac9.pdf",
+        "https://cdn2.sophia.org/spcc_courses/362/syllabus_pdf/2b6d8d5b16810ac0394e4e3882ae9ec0.pdf",
+        "https://cdn2.sophia.org/spcc_courses/371/syllabus_pdf/b3c167afe478bfd26406918cf802904a.pdf",
+        "https://franklin.sophia.org/",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3c12d02f-fa71-f011-bec3-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=447a204a-f9c4-ee11-9079-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=7fae248f-7dd5-ee11-9079-000d3a5cb302&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=897fa92d-849e-ee11-be37-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=90281669-d25b-ee11-be6f-00224805fa3a&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fa4aa190-e3df-ef11-8eea-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1&org=SOPHIA+Learning%2C+LLC",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=fcba050f-f137-f011-8c4e-002248094d08&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=ff2dbbd7-e1be-ef11-b8e9-6045bd043849&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=SOPHIA+Learning%2C+LLC&cid=00952ba0-0a23-f111-8341-000d3a3063b4&oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?k=SOPH-0015",
+        "https://www.acenet.edu/National-Guide/Pages/Organization.aspx?oid=76099b28-9016-e811-810f-5065f38bf0e1",
+        "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+        "https://www.franklin.edu/admissions/college-credit-plus",
+        "https://www.franklin.edu/catalog/course-listing?page=100",
+        "https://www.franklin.edu/catalog/course-listing?page=110",
+        "https://www.franklin.edu/catalog/course-listing?page=113",
+        "https://www.franklin.edu/catalog/course-listing?page=30",
+        "https://www.franklin.edu/catalog/course-listing?page=39",
+        "https://www.franklin.edu/catalog/course-listing?page=6",
+        "https://www.franklin.edu/catalog/course-listing?page=73",
+        "https://www.franklin.edu/current-students/academic-resources/transfer-credit-information",
+        "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+        "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+        "https://www.franklin.edu/degrees/bachelors/information-technology",
+        "https://www.franklin.edu/degrees/bachelors/psychology",
+        "https://www.franklin.edu/franklin-experience/transfer-friendly-college",
+        "https://www.franklin.edu/syllabus/humn211",
+        "https://www.franklin.edu/transferring-credit/types-of-transfer-credit/testing-credit",
+        "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit",
+        "https://www.sophia.org/online-courses/business/business-data-analytics/",
+        "https://www.sophia.org/online-courses/business/human-resource-management/",
+        "https://www.sophia.org/online-courses/business/managerial-accounting/",
+        "https://www.sophia.org/online-courses/business/operations-management/",
+        "https://www.sophia.org/online-courses/business/organizational-behavior/",
+        "https://www.sophia.org/online-courses/business/principles-of-finance/",
+        "https://www.sophia.org/online-courses/business/principles-of-marketing/",
+        "https://www.sophia.org/online-courses/humanities/ancient-greek-philosophers/",
+        "https://www.sophia.org/online-courses/humanities/art-history-i/",
+        "https://www.sophia.org/online-courses/humanities/art-history-ii/",
+        "https://www.sophia.org/online-courses/humanities/critical-thinking/",
+        "https://www.sophia.org/online-courses/science/health-fitness-and-wellness/"
+      ],
+      "nextActions": [
+        {
+          "id": "map-transfer-options",
+          "label": "Map eligible original courses to named requirements; apply source caps, residency, major and upper-level rules.",
+          "kind": "map-transfer-options"
+        },
+        {
+          "id": "resolve-model-findings",
+          "label": "Resolve this model’s recorded publication findings: acceleration-not-established, mapping-evidence.",
+          "kind": "resolve-model-findings"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
     },
     {
       "id": "gcu-bachelor-of-science-in-business-administration",
@@ -90588,6 +91070,61 @@
       "limitsAreNotCoursePlacements": true
     },
     {
+      "id": "capella-bs-business-administration-flexpath",
+      "parentId": null,
+      "schoolId": "capella-university",
+      "title": "Bachelor of Science in Business, Business Administration — FlexPath",
+      "level": "bachelor",
+      "catalog": "Capella University October 2026 University Catalog: BS in Business, Business Administration, FlexPath option",
+      "modalities": [
+        "online"
+      ],
+      "sourceStatus": "existing-degree-model",
+      "coverageStatus": "publication-ready",
+      "groupId": "maintain-publication-ready",
+      "modelId": "curriculum-capella-bs-business-administration-flexpath",
+      "availableTemplate": true,
+      "publicationReady": true,
+      "publicationReasonCodes": [],
+      "programPolicy": {
+        "scope": "Exact degree model only; not a school-wide acceptance claim.",
+        "degreeQuantity": 180,
+        "unit": "quarter",
+        "totalTransferMaximum": 135,
+        "alternativeCreditMaximum": 135,
+        "totalLimitSourceUrls": [
+          "https://www.capella.edu/admissions-requirements/transfers/",
+          "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/"
+        ],
+        "alternativeLimitSourceUrls": [
+          "https://www.capella.edu/admissions-requirements/transfers/",
+          "https://www.capella.edu/inc/pdf/credit-for-prior-learning-policy.pdf"
+        ]
+      },
+      "evidenceUrls": [
+        "https://capella.sophia.org/",
+        "https://cdn2.sophia.org/spcc_courses/283/syllabus_pdf/5845534b35f4ff8e1b521c0dbee6143d.pdf",
+        "https://wgucollegeofbusiness.sophia.org/",
+        "https://www.capella.edu/admissions-requirements/capella-jumpstart/",
+        "https://www.capella.edu/admissions-requirements/transfers/",
+        "https://www.capella.edu/capella-experience/flexpath/",
+        "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+        "https://www.capella.edu/inc/pdf/credit-for-prior-learning-policy.pdf",
+        "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+        "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/courses/",
+        "https://www.capella.edu/tuition-financial-aid/tuition-fees/",
+        "https://www.sophia.org/online-courses/business/operations-management/"
+      ],
+      "nextActions": [
+        {
+          "id": "monitor-sources",
+          "label": "Maintain the reviewed source versions and rerun academic validation after changes.",
+          "kind": "monitor-sources"
+        }
+      ],
+      "limitsAreNotCoursePlacements": true
+    },
+    {
       "id": "columbia-southern-a-s-business-reviewed-2026",
       "parentId": null,
       "schoolId": "columbia-southern-university",
@@ -136766,9 +137303,9 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:ef9b1b6c7bec1582bfe086171863b99d77827d0716c9f338905722aee597dac3",
-    "registryRevision": "academic-v1:fabac084df47fdc4c830fd1e09c83d9c193a7fa9f9c0d9102764bfd93ef0956e",
-    "asOf": "2026-12-28",
+    "revision": "provider-coverage-v1:22820002f592ea24948cc9c91c936e3029d722f55a46c33ab230562f1cb5d85a",
+    "registryRevision": "academic-v1:7ce53d40b8d9eb61fa9094301eab78c2133e848dfbd6a59e32c67c2e96298666",
+    "asOf": "2026-12-29",
     "privateStudentRecordsIncluded": false,
     "runtimeAiCalls": 0,
     "publicationAllowed": false,
@@ -136791,7 +137328,7 @@
       "providersWithInstitutionSourceBoundAwards": 6,
       "providersUsedInReadyBaselines": 12,
       "indexedIdentities": 677,
-      "publicationReadyPlans": 174
+      "publicationReadyPlans": 175
     },
     "providers": [
       {
@@ -137750,17 +138287,17 @@
         "sourceReviewedMappedIdentities": 83,
         "receivingClaims": {
           "institutionSourceBound": 540,
-          "providerPublished": 665,
+          "providerPublished": 689,
           "unresolved": 485,
-          "total": 1690
+          "total": 1714
         },
         "placements": {
           "institutionSourceBound": 2415,
-          "providerPublished": 2865,
+          "providerPublished": 2937,
           "unresolved": 6093,
-          "total": 11373
+          "total": 11445
         },
-        "modelsWithOptions": 240,
+        "modelsWithOptions": 243,
         "modelsEnabledByDefault": 188,
         "publicationReadyAlternativeModels": 130,
         "publicationReadyBaselineModels": 123,
@@ -138311,11 +138848,11 @@
     ],
     "inputFingerprints": {
       "directory": "997f7849c250496ca3be258197eef25e3f80e89b13e86327ba655a82bef3ab94",
-      "courseCatalogs": "1907bb99d1dc5605886116885eb07c338b3a2be17e5eef112461176a5298de24",
-      "models": "e5d8ee535ec1610b4f58afaf26127a3e914df78999511dc9deade40d825a0189",
-      "publication": "125b91424637bdea3aed829f7efe00fd0c1d44cbb8fcc446eef42a57b22f8b07",
-      "baselines": "2cf3c9cb32df3a10689faa0083bcaaed9709f3d7c3ffc7eba40bc19eccbcf9e0",
-      "rates": "fdeae83d8a4af5493a53eef00c3196a58679fd270973efa9500b1639dd7b5718",
+      "courseCatalogs": "9131ddfb60d63814b488235eee1617eb44292d9fc5a2e88fce32801d407c15be",
+      "models": "b8b78856bbff9396d52667265360b776e238702bfeb61b2bb92106d69eb6224d",
+      "publication": "36b376845832c7088048d17a70667102f38cfcec1f242ed9b0463eb44ce9b616",
+      "baselines": "ec2c1d3edacab99aec454e9ea5fd8ba8b268f8f56b0fca606e5b81e9e447c3d6",
+      "rates": "5e522a5f608755cc75d5028ba770ec40c02c3693b412ba53fc4cb3328868f415",
       "assessment": "a8fa43c6dd65d81c7be2557d34d3ab63e4cb0e7e23429377fdd0d59d2ad59d34"
     }
   }
