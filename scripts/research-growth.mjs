@@ -152,7 +152,12 @@ export function parseGrowthSummary(input) {
 }
 
 function likelyIdentifier(text) {
-  let decoded = text; try { decoded = decodeURIComponent(text); } catch { /* Plain search text need not be URL encoded. */ }
+  let decoded = text;
+  if (/%[a-f0-9]{2}/i.test(text)) {
+    try { decoded = decodeURIComponent(text); } catch { return true; }
+    // Withhold mixed and nested encodings instead of echoing an ambiguous value.
+    if (/%[a-f0-9]{2}/i.test(decoded)) return true;
+  }
   return /@|(?:\b(?:email|token|password|session|student[_ -]?id)\s*[:=])|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b|\b[A-Za-z0-9_-]{40,}\b|(?:\+?\d[\d(). -]{8,}\d)/i.test(decoded);
 }
 function publicPage(value) {
@@ -178,8 +183,9 @@ function publicPage(value) {
 function activityReport(activity, period, asOf) {
   if (!activity) return { status: 'unavailable', reason: 'No aggregate activity export was supplied.', contexts: [] };
   if (activity.period.end > asOf) fail('The activity reporting period cannot end after --as-of.');
-  const start = maxDate(period.start, activity.period.start), end = minDate(period.end, activity.period.end, previousDay(asOf));
+  const start = maxDate(period.start, activity.period.start), end = minDate(period.end, previousDay(activity.period.end), previousDay(asOf));
   const warnings = ['These are event counts, not unique students, sessions, organic conversions or a linked funnel.', 'Growth uses UTC days; Search Console dates remain as exported. Calendar overlap does not establish identical time windows or attribution.', 'Opt-outs, browser privacy signals, blocked requests, bot filtering, rate limits and event rollout dates affect counts. No recorded event does not prove no activity.'];
+  warnings.push('The last UTC day of the activity export was still in progress at download and stays excluded on replay.');
   if (start > end) return { status: 'no-complete-overlap', reason: 'No complete activity day overlaps the requested report period.', sourcePeriod: activity.period, contexts: [], warnings };
   const groups = new Map();
   for (const row of activity.rows) {
@@ -222,7 +228,11 @@ export function buildGrowthReport({ exports, activity = null, start, end, export
       const sum = key => report.rows.some(row => row[key] === null) ? null : checkedSum(report.rows.map(row => row[key]));
       const clicks = sum('clicks'), impressions = sum('impressions');
       const position = impressions > 0 && report.rows.every(row => row.impressions === 0 || row.position !== null) ? report.rows.reduce((value, row) => value + (row.position || 0) * row.impressions, 0) / impressions : null;
-      headline = { scope: 'imported-date-rows-only', completePeriod: report.rows.length === (Date.parse(end) - Date.parse(start)) / DAY + 1, clicks, impressions, ctr: clicks !== null && impressions > 0 ? clicks / impressions : null, approximatePosition: Number.isFinite(position) ? position : null };
+      const missingDays = (Date.parse(end) - Date.parse(start)) / DAY + 1 - report.rows.length;
+      summary.insufficientMetricRows = report.rows.filter(row => row.clicks === null || row.impressions === null).length;
+      const metricsComplete = summary.insufficientMetricRows === 0;
+      headline = { scope: 'imported-date-rows-only', missingDays, metricsComplete,
+        completePeriod: missingDays === 0 && metricsComplete && end < exportedOn, clicks, impressions, ctr: clicks !== null && impressions > 0 ? clicks / impressions : null, approximatePosition: Number.isFinite(position) ? position : null };
       continue;
     }
     if (!['page', 'query'].includes(report.dimension)) continue;
@@ -240,8 +250,9 @@ export function buildGrowthReport({ exports, activity = null, start, end, export
     rankings[report.dimension === 'page' ? 'pages' : 'queries'] = candidates.slice(0, limit).map((row, index) => ({ rank: index + 1, ...row }));
   }
   if (!headline) warnings.push('No Date export was supplied, so site-wide search totals are unavailable.');
-  if (headline && !headline.completePeriod) warnings.push('The Date export does not cover every declared day; its headline represents only imported dates.');
-  if (end === asOf) warnings.push('The declared search period includes the as-of date and may contain partial or unavailable reporting.');
+  if (headline?.missingDays) warnings.push('The Date export does not cover every declared day. Totals cover only the dates supplied.');
+  if (headline && !headline.metricsComplete) warnings.push('Some Date rows lack clicks or impressions. Affected totals are unavailable.');
+  if (end === exportedOn) warnings.push('The search period includes the export date. Figures for that day may be partial even when the report is read later.');
   if (!filters) warnings.push('Filter metadata was not supplied. Confirm matching filters in Google before comparing these exports.');
   return { revision: REVISION, asOf, property: PROPERTY, period: { start, end }, exportedOn, searchType, filters: filters ? likelyIdentifier(filters) ? '[withheld: possible identifier]' : boundedText(filters, 1200, 'Filter description') : null, minimumImpressions: minImpressions, sourceReports, headline, rankings, activity: activityReport(activity, { start, end }, asOf), methodology: { score: 'log10(1 + impressions) × (1 − clicks / impressions) × position weight', positionWeights: '1–3: 1; >3–20: 1.25; >20–50: 0.75; >50 or unknown: 0.5', interpretation: 'Editorial triage only. Weights are explicit heuristics, not measured CTR benchmarks, causal effects or predicted gains. Activity does not change search scores.', attribution: 'No query/page join, student identifiers, organic conversion rate or individual journey is constructed.', privacy: 'Raw rows, public plan IDs, event details and local filenames are omitted. No network requests or publication.' }, warnings };
 }
@@ -250,7 +261,7 @@ const md = value => String(value ?? 'unavailable').replaceAll('&', '&amp;').repl
 const percentage = value => value === null ? 'unavailable' : `${(value * 100).toFixed(2)}%`;
 export function renderMarkdown(report) {
   const lines = ['# DegreeSteps content opportunities', '', `As of ${report.asOf}. Search period: ${report.period.start}–${report.period.end}. Exported ${report.exportedOn}. Property: ${report.property}; search type: ${report.searchType}.`, '', `Filters: ${md(report.filters || 'not supplied')}. Minimum impressions: ${report.minimumImpressions}.`, '', '**Private editorial report. Scores prioritize review; they do not predict traffic, student outcomes or conversions.**', '', '## Search evidence', ''];
-  if (report.headline) lines.push(`Imported Date rows: ${report.headline.clicks ?? 'unavailable'} clicks; ${report.headline.impressions ?? 'unavailable'} impressions; CTR ${percentage(report.headline.ctr)}. ${report.headline.completePeriod ? 'All declared dates are present.' : 'Some declared dates are missing.'}`, '');
+  if (report.headline) lines.push(`Imported Date rows: ${report.headline.clicks ?? 'unavailable'} clicks; ${report.headline.impressions ?? 'unavailable'} impressions; CTR ${percentage(report.headline.ctr)}. ${report.headline.missingDays ? 'Missing days in the export: ' + report.headline.missingDays + '.' : 'All declared dates are present.'} ${report.headline.completePeriod ? '' : 'Treat this period as incomplete.'}`, '');
   else lines.push('Site-wide totals are unavailable without a Date export.', '');
   for (const [key, title] of [['pages', 'Pages to review'], ['queries', 'Query topics to investigate']]) {
     lines.push(`## ${title}`, '');
@@ -299,8 +310,8 @@ Inputs:
   --filters TEXT      Shared filter description; use "none" only if verified unfiltered.
   --events FILE       Optional JSON from /api/admin/growth-summary?days=1..90.
                      Supply its aggregate response, never a database or student export.
-  --as-of DATE        Report date; defaults to the current UTC date. Today is excluded
-                     from activity counts because it is not a complete UTC day.
+  --as-of DATE        Report date; defaults to the current UTC date. The last UTC day of
+                     the activity export stays excluded on later report runs.
   --min-impressions N Minimum impressions for ranking (default 20).
   --limit N          Rows per ranking, 1..100 (default 20).
   --format FORMAT    markdown (default) or json.

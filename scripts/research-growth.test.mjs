@@ -173,6 +173,43 @@ test('activity range validates dates and its 90-day contract', () => {
   assert.throws(() => parseGrowthSummary('x'.repeat(8 * 1024 * 1024 + 1)), /8 MiB/);
 });
 
+test('replaying a saved growth report cannot add events from the download day', () => {
+  const activity = parseGrowthSummary(activityJson([eventRow(), eventRow({ day: dates.end, count: 51 })]));
+  const original = build({ activity, exportedOn: dates.end, asOf: dates.end });
+  const replay = build({ activity, exportedOn: dates.end, asOf: '2026-12-28' });
+  assert.deepEqual(replay.activity, original.activity);
+  assert.equal(replay.activity.contexts[0].counts.landing_view, 17);
+  assert.equal(replay.activity.completeRequestedPeriod, false);
+  assert.equal(replay.headline.completePeriod, false);
+  assert.match(renderMarkdown(replay), /includes the export date/);
+  const oneDay = parseGrowthSummary(activityJson([], {period: { start: dates.end, end: dates.end, days: 1 }}));
+  assert.equal(build({ activity: oneDay }).activity.status, 'no-complete-overlap');
+  const earlier = build({ activity, exports: [parse(pages)], end: dates.start });
+  assert.equal(earlier.activity.completeRequestedPeriod, true);
+});
+
+test('all dates present does not make missing search metrics complete', () => {
+  const report = build({ exports: [parse('Date,Clicks,Impressions,Position\n2026-11-25,-,100,-\n2026-11-26,3,90,8')] });
+  assert.equal(report.headline.missingDays, 0);
+  assert.equal(report.headline.metricsComplete, false);
+  assert.equal(report.headline.completePeriod, false);
+  assert.equal(report.sourceReports[0].insufficientMetricRows, 1);
+  assert.equal(report.headline.clicks, null);
+  assert.equal(report.headline.impressions, 190);
+  assert.match(renderMarkdown(report), /lack clicks or impressions/);
+  assert.doesNotMatch(renderMarkdown(report), /does not cover every/);
+});
+
+test('nested and mixed encodings are withheld from filters, pages and queries', () => {
+  const report = build({ filters: 'session%253DsecretValue', exports: [
+    parse('Top queries,Clicks,Impressions\nuser%2540example.test,2,30\nuser%40example.test%,2,30\n50% tuition,3,90'),
+    parse('Top pages,Clicks,Impressions\nhttps://degreesteps.com/guides/user%2540example.test/,2,30')
+  ] });
+  assert.deepEqual(report.sourceReports.map(row => row.withheldRows), [2,1]);
+  assert.equal(report.rankings.queries[0].target, '50% tuition');
+  for (const output of [JSON.stringify(report), renderMarkdown(report)]) assert.doesNotMatch(output, /example\.test|secretValue/);
+});
+
 test('complete UTC activity days are bounded by both periods and exclude as-of date', () => {
   const activity = parseGrowthSummary(activityJson([
     eventRow({ day: '2026-11-24', count: 100 }),
