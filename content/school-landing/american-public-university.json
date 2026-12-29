@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "school": "American Public University",
+  "shortName": "APU",
+  "slug": "american-public-university",
+  "officialUrl": "https://www.apu.apus.edu/",
+  "seoTitle": "APU transfer credit, tuition and degree plans",
+  "description": "American Public University: transfer limits, $360 undergraduate tuition, military rates, and published degree plans.",
+  "verdict": "Open a published APU plan before you pay for another course. APU accepts up to 90 transfer credits toward a bachelor’s degree and up to 45 toward an associate degree.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=American%20Public%20University"
+  },
+  "actionNote": "Free to use. APU decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "apu-accred",
+      "title": "American Public University System accreditation",
+      "url": "https://www.apu.apus.edu/about/accreditation/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "apu-tuition",
+      "title": "APU tuition and fees",
+      "url": "https://www.apu.apus.edu/tuition-and-financing/tuition-and-fees/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "apu-transfer",
+      "title": "APU undergraduate transfer credit guidelines",
+      "url": "https://www.apu.apus.edu/transfer-credit/undergraduate/transfer-credit-guidelines/",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "American Public University System is accredited by the Higher Learning Commission.",
+      "sourceIds": ["apu-accred"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online",
+      "note": "APU lists undergraduate courses by credit hour, with no undergraduate technology fee.",
+      "sourceIds": ["apu-tuition"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$360 per undergraduate credit",
+      "note": "Standard undergraduate rate. APU says a tuition adjustment takes effect February 1, 2027. Confirm the rate for your start date.",
+      "sourceIds": ["apu-tuition"]
+    },
+    {
+      "label": "Military tuition",
+      "value": "$250 per credit",
+      "note": "Preferred Military Rate for eligible service members and military families.",
+      "sourceIds": ["apu-tuition"]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 bachelor’s credits",
+      "note": "Associate degrees accept up to 45 transfer credits. At least 25% of the degree must be completed at APU.",
+      "sourceIds": ["apu-transfer"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Undergraduate ebooks are included, and the undergraduate technology fee is $0.",
+      "sourceIds": ["apu-tuition"]
+    },
+    {
+      "text": "A bachelor’s degree can take up to 90 transfer credits.",
+      "sourceIds": ["apu-transfer"]
+    },
+    {
+      "text": "Eligible military students pay $250 per undergraduate credit.",
+      "sourceIds": ["apu-tuition"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Only 60 of the 90 bachelor’s transfer credits can be non-traditional credit.",
+      "sourceIds": ["apu-transfer"]
+    },
+    {
+      "text": "At least 25% of the degree must be completed at APU.",
+      "sourceIds": ["apu-transfer"]
+    },
+    {
+      "text": "APU has announced a tuition adjustment for February 1, 2027.",
+      "sourceIds": ["apu-tuition"]
+    }
+  ],
+  "bestFor": [
+    "Students who want online courses priced by the credit.",
+    "Military students who qualify for the $250 rate."
+  ],
+  "notFor": [
+    "Students whose credit is mostly non-traditional and above the 60-credit bachelor’s limit.",
+    "Students who want a flat subscription price instead of per-credit tuition."
+  ],
+  "programs": {
+    "intro": "Open a published APU plan for business, criminal justice, cybersecurity, or sports management.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How many transfer credits does APU accept?",
+      "answer": "APU accepts up to 90 transfer credits toward a 120-credit bachelor’s degree, including up to 60 non-traditional credits. An associate degree accepts up to 45 transfer credits, including up to 30 non-traditional credits. At least 25% of the degree must be completed at APU."
+    },
+    {
+      "question": "How much is APU undergraduate tuition?",
+      "answer": "APU lists $360 per undergraduate credit as the standard rate and $250 for eligible military students and families. Undergraduate ebooks are included, and the undergraduate technology fee is $0. APU says tuition changes on February 1, 2027, so confirm the rate for your start."
+    }
+  ]
+}

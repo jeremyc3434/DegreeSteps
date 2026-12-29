@@ -759,7 +759,7 @@ const searchContracts={
   "how-it-works/index.html": "edd7a9f2f104e5fb46c2eec11bb29455b9ee60f5fac3b037f69f012cd05f5a15",
   "index.html": "37002fc34a1f2658a8c2bc71e4255c3c410465a57f8a432eb8729f68f63ba51f",
   "privacy/index.html": "71613ce8b934cf7cf999d2287d08675c59a3a3cde0866216ce8b4b3d7e5620c9",
-  "programs.html": "6fba890a79854643b49e71b6c97c930a0602a9f8d7de5979342e3b54212328fc",
+  "programs.html": "2f1bf6fc87f5bb4db8d2022b2a862964ea03b39c51b529eff49bde1d074b1edc",
   "resources/index.html": "c95e1249b012561d5f5d3d29b088482ff635057576023e775ff65408553446ba",
   "schools/charter-oak-state-college/index.html": "1674e7936ea80405bd5d46b1570bc991e35f8f6bb0cdbb2cfe65d201ed24a6b5",
   // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
@@ -1006,7 +1006,7 @@ test('every guide and article keeps its complete source content, navigable secti
 
 test('existing public search identities and private search boundaries survive the redesign',()=>{
  const sitemap=read('sitemap.xml'),sitemapURLs=[...sitemap.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(match=>decode(match[1]).trim()),robots=read('robots.txt');
- for(const [file,fingerprint]of Object.entries(searchContracts)){const doc=documents.get(file);assert.equal(searchFingerprint(doc),fingerprint,file+' changed its canonical, page title or search description');const robots=metadata(doc,'robots')||'';if(/noindex/i.test(robots))assert(!sitemapURLs.includes(canonical(doc)),file+' is noindex and stays out of the sitemap');else assert(sitemapURLs.includes(canonical(doc)),file+' keeps its discoverable public route');}
+ for(const [file,fingerprint]of Object.entries(searchContracts)){const doc=documents.get(file);assert.equal(searchFingerprint(doc),fingerprint,file+' changed its canonical, page title or search description');const robots=metadata(doc,'robots')||'';if(/noindex/i.test(robots))assert(!sitemapURLs.some(value=>new URL(value).pathname==='/'+file),file+' is noindex and stays out of the sitemap');else assert(sitemapURLs.includes(canonical(doc)),file+' keeps its discoverable public route');}
  for(const file of privatePages){const doc=documents.get(file);assert(/noindex/i.test(metadata(doc,'robots')),file+' stays out of search');assert(!sitemapURLs.some(value=>new URL(value).pathname==='/'+file),file+' cannot enter the public sitemap');if(robotsProtectedPages.includes(file))assert(robots.includes('Disallow: /'+file),file+' keeps its existing robots boundary');}
  for(const [file,doc]of documents)for(const script of doc.html.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/gi)){
   if(!/\btype=["']application\/ld\+json["']/i.test(script[1]))continue;

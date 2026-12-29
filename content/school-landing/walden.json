@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "school": "Walden University",
+  "shortName": "Walden",
+  "slug": "walden-university",
+  "officialUrl": "https://www.waldenu.edu/",
+  "seoTitle": "Walden transfer credit, tuition and degree plans",
+  "description": "Walden University: transfer up to 135 quarter credits, course-based and Tempo tuition, and published bachelor’s plans.",
+  "verdict": "Open a published Walden plan and check whether your program is course-based or Tempo. Walden can accept up to 135 quarter credits toward a bachelor’s degree.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Walden%20University"
+  },
+  "actionNote": "Free to use. Walden decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "walden-accred",
+      "title": "Walden University accreditation",
+      "url": "https://www.waldenu.edu/about/accreditation",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "walden-tuition",
+      "title": "Walden undergraduate tuition",
+      "url": "https://academics.waldenu.edu/handbook/tuition/undergraduate",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "walden-tempo",
+      "title": "Walden Tempo Learning tuition",
+      "url": "https://academics.waldenu.edu/handbook/tuition/tempo",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "walden-fees",
+      "title": "Walden program fees",
+      "url": "https://academics.waldenu.edu/handbook/tuition/technology-fees",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "walden-transfer",
+      "title": "Walden transfer of credit by program",
+      "url": "https://academics.waldenu.edu/handbook/transfer-credit-program",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "walden-bsba",
+      "title": "Walden BS in Business Administration tuition example",
+      "url": "https://www.waldenu.edu/online-bachelors-programs/bs-in-business-administration",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "Walden says it has been accredited by the Higher Learning Commission since 1990.",
+      "sourceIds": ["walden-accred"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online, course-based or Tempo",
+      "note": "Course-based programs charge by quarter credit. Tempo Learning charges a flat rate for each 3-month period.",
+      "sourceIds": ["walden-tuition", "walden-tempo"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$360 per quarter credit",
+      "note": "Course-based undergraduate rate before March 1, 2027, plus a $185 program fee per quarter. The rate becomes $370 and the fee $190 on March 1, 2027.",
+      "sourceIds": ["walden-tuition", "walden-fees"]
+    },
+    {
+      "label": "Tempo tuition",
+      "value": "$2,900 per 3-month period",
+      "note": "BS in Business Administration and BS in Criminal Justice before March 1, 2027, plus a $185 program fee. Early Childhood Studies is $1,650. Public Health Tempo is $2,900.",
+      "sourceIds": ["walden-tempo", "walden-fees"]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 135 quarter credits",
+      "note": "Walden’s undergraduate maximum. Virginia residents must complete at least 55 credits at Walden for a bachelor’s degree.",
+      "sourceIds": ["walden-transfer"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "A bachelor’s program can accept up to 135 quarter credits in transfer.",
+      "sourceIds": ["walden-transfer"]
+    },
+    {
+      "text": "Tempo Learning uses a flat 3-month price, so a faster pace can mean fewer paid periods.",
+      "sourceIds": ["walden-tempo"]
+    },
+    {
+      "text": "The BS in Business Administration is offered in both course-based and Tempo formats.",
+      "sourceIds": ["walden-bsba"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Course-based tuition is charged by quarter credit, plus a program fee each quarter.",
+      "sourceIds": ["walden-tuition", "walden-fees"]
+    },
+    {
+      "text": "Tuition and program fees rise on March 1, 2027.",
+      "sourceIds": ["walden-tuition", "walden-tempo", "walden-fees"]
+    },
+    {
+      "text": "Virginia residents must complete more of the bachelor’s degree at Walden.",
+      "sourceIds": ["walden-transfer"]
+    }
+  ],
+  "bestFor": [
+    "Students with quarter-credit or semester credit that Walden can evaluate.",
+    "Self-paced students comparing a Tempo subscription with course-based tuition."
+  ],
+  "notFor": [
+    "Virginia residents who need to transfer nearly all of a bachelor’s degree.",
+    "Students who want one price that stays the same after March 1, 2027."
+  ],
+  "programs": {
+    "intro": "Open a published Walden plan for business, criminal justice, early childhood studies, or public health.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How many credits can I transfer to Walden?",
+      "answer": "Walden says undergraduate students may transfer a maximum of 135 quarter credits. Students who live in Virginia must complete at least 55 credits at Walden for a bachelor’s degree."
+    },
+    {
+      "question": "How much is Walden undergraduate tuition?",
+      "answer": "Before March 1, 2027, course-based undergraduate tuition is $360 per quarter credit, plus a $185 program fee per quarter. Tempo BS in Business Administration and Criminal Justice are $2,900 per 3-month period, plus the program fee. Early Childhood Studies Tempo is $1,650. Rates rise on March 1, 2027."
+    }
+  ]
+}

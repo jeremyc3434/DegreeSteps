@@ -70,7 +70,7 @@ test('FAQs use reviewed public snapshots and campaign records cannot trigger del
 });
 
 test('provider offer overlays reuse the reviewed normalizer, cannot change trusted hosts, and require review before publication',async t=>{
- const f=fixture(t),offer=structuredClone(base.offers[0]);offer.id='reviewed-owner-offer';offer.title='Reviewed public provider offer';
+ const f=fixture(t),offer=structuredClone(base.offers[0]);offer.id='reviewed-owner-offer';offer.title='Reviewed public provider offer';offer.status='advertised';offer.checkedOn='2026-11-25';offer.reviewUntil='2026-12-09';
  const draft=await f.create('offers',{offer});assert.equal((await(await f.publicCall('/data/student-offers.json')).json()).offers.some(x=>x.id===offer.id),false);
  assert.equal((await f.call('/offers/'+draft.id+'/publish',{method:'POST',body:{expectedRevision:1}})).status,409);
  assert.equal((await f.publish('offers',draft)).status,200);
@@ -124,7 +124,7 @@ test('public insights index lists only published snapshots and sitemap selects b
 });
 
 test('expired published overrides cannot resurrect older active static offers with the same ID',async t=>{
- const f=fixture(t),offer={...structuredClone(base.offers[0]),title:'New terms replace the older public offer',code:'OWNERTERMS',expiresAt:'2026-11-26T00:00:00Z'};
+ const f=fixture(t),offer={...structuredClone(base.offers[0]),status:'advertised',checkedOn:'2026-11-25',reviewUntil:'2026-12-09',title:'New terms replace the older public offer',code:'OWNERTERMS',expiresAt:'2026-11-26T00:00:00Z'};
  const draft=await f.create('offers',{offer});assert.equal((await f.publish('offers',draft)).status,200);
  const request=new Request('https://degreesteps.com/data/student-offers.json'),ctx={...f.context(request.url),now:Date.parse('2026-11-27T12:00:00Z')};
  const response=await publicOwnerContent(request,f.env,ctx),registry=await response.json();assert.equal(registry.offers.find(row=>row.id===offer.id).code,'OWNERTERMS');assert.equal(policy.offersFor('Study.com',{registry,asOf:new Date(ctx.now)}).some(row=>row.id===offer.id),false);

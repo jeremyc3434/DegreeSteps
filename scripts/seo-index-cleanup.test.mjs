@@ -41,7 +41,11 @@ test('the sitemap keeps published hubs and drops thin transfer and plan-less sch
       assert.match(html,/<h1[\s>]/,slug+' stays reachable');
     }
   }
-  assert.equal(indexedSchools,7,'existing school pages for published-plan schools stay indexed');
+  assert.equal(indexedSchools,13,'every school with a published plan has an indexed school page');
+  assert.equal(locSet.has('/programs.html'),false,'legacy plan finder stays out of the sitemap');
+  const programs=await read('programs.html');
+  assert.match(programs,/<meta name="robots" content="noindex, follow">/);
+  assert.match(programs,/<link rel="canonical" href="https:\/\/degreesteps\.com\/degree-plans\/">/);
   assert.ok(noindexSchools>=60,'plan-less school pages are noindexed');
   assert.doesNotMatch(await read('schools/index.html'),/<meta name="robots" content="noindex/);
   assert.doesNotMatch(await read('transfer/index.html'),/<meta name="robots" content="noindex/);
