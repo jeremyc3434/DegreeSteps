@@ -14,11 +14,15 @@ function startingRoute(modelId,dropProviders=[]){
 
 test('Excelsior is priced only from its retained per-credit tuition and itemized per-credit fees',()=>{
  const entry=rates.entries.find(item=>item.id==='excelsior-online-2026-11'),source=rates.sources.find(item=>item.id==='excelsior-undergraduate-tuition');
- assert.deepEqual(entry.modelIds.sort(),excelsior.models.map(model=>model.id).sort());
+ const business=rates.entries.find(item=>item.id==='excelsior-bs-business-2026-12');
+ const businessIds=new Set(['curriculum-excelsior-bs-business-no-concentration','curriculum-excelsior-bs-business-accounting','curriculum-excelsior-bs-business-finance','curriculum-excelsior-bs-business-human-resources-management','curriculum-excelsior-bs-business-marketing']);
+ assert.deepEqual([...entry.modelIds,...business.modelIds].sort(),excelsior.models.map(model=>model.id).sort());
+ assert.deepEqual(business.modelIds.sort(),[...businessIds].sort());
  for(const model of excelsior.models){
-  assert.equal(model.pricing.model,'per-credit');assert.equal(entry.tuition.rate,model.pricing.amount);assert.equal(source.url,model.pricing.sourceUrl);
-  for(const fee of model.pricing.fees)assert(entry.feeBreakdown.some(row=>row.label===fee.label&&row.amount===fee.amount&&row.frequency===(fee.per==='credit'?'per-unit':'one-time')),fee.label);
-  assert.equal(entry.degreeUnits,model.totalCredits);assert.deepEqual(entry.catalogs,[model.catalogYear]);
+  const bound=businessIds.has(model.id)?business:entry;
+  assert.equal(model.pricing.model,'per-credit');assert.equal(bound.tuition.rate,model.pricing.amount);assert.equal(source.url,model.pricing.sourceUrl);
+  for(const fee of model.pricing.fees)assert(bound.feeBreakdown.some(row=>row.label===fee.label&&row.amount===fee.amount&&row.frequency===(fee.per==='credit'?'per-unit':'one-time')),fee.label);
+  assert.equal(bound.degreeUnits,model.totalCredits);assert.deepEqual(bound.catalogs,[model.catalogYear]);
  }
  const bytes=fs.readFileSync(source.reviewBasis.document);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),source.reviewBasis.sha256);
  const capture=bytes.toString('utf8');
@@ -36,7 +40,7 @@ test('the Excelsior starting route gets a planning range that charges tuition an
  assert.deepEqual(result.costs.universityFees,{min:42*68+125,max:42*68+125});
  assert.equal(result.status,'partial-range','StraighterLine has no reviewed price, so the range is labelled partial');
  assert.equal(result.costs.providerBreakdown.find(item=>item.provider==='StraighterLine').cost,null);assert.equal(result.costs.outsideCourses,null);
- assert.equal(result.timing.termLabel,'trimester');assert.equal(result.timing.totalMonths,null,'No invented trimester length');
+ assert.equal(result.timing.termLabel,'trimester');assert.equal(result.timing.universityTermMonths,3.69230769);assert(result.timing.totalMonths&&result.timing.totalMonths.min>0);
  assert.equal(JSON.stringify({program,plan}),before);
  const compact=View.render(result,{compact:true});assert.match(compact,/Known charges so far/);assert.match(compact,/trimesters/);assert.match(compact,/Some selected course prices are not included: StraighterLine/);
  const without=startingRoute('curriculum-excelsior-bs-psychology',['StraighterLine']),full=Estimate.calculate({program:without.program,plan:without.plan,rates});

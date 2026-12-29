@@ -82,14 +82,15 @@ if(import.meta.url===`file://${process.argv[1]}`){
     const providers=[...new Set(model.requirements.flatMap(req=>(req.options||[]).map(option=>option.provider)))].filter(provider=>provider&&provider!=='University');
     const plan=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optionSelections:Object.fromEntries(baseline.rows.map(row=>[row.requirementId,row.optionId])),optimizationNodeBudget:12000});
     if(plan.totals?.external!==baseline.summary.transferCredits)continue;
-    const estimate=Estimate.calculate({program:model,plan,rates}),range=estimate?.costs?.knownRange;
+    const estimate=Estimate.calculate({program:model,plan,rates,asOf:new Date().toISOString().slice(0,10)}),range=estimate?.costs?.knownRange;
     fits[baseline.pathwayId]=buildProgramFit({model,route:catalog.pathways.find(route=>route.id===baseline.pathwayId)||{},estimate,rates,reviews,requirementReviews});
     if(!range||!Number.isFinite(range.min)||!Number.isFinite(range.max)||range.min<=0)continue;
     // Study time from the same estimate: outside months and university terms at the engine's default pace assumptions.
     const timing=estimate.timing;
     if(timing?.outsideMonths&&timing?.universityTerms)timings[baseline.pathwayId]={outsideMonths:{min:timing.outsideMonths.min,max:timing.outsideMonths.max},universityTerms:{min:timing.universityTerms.min,max:timing.universityTerms.max},termLabel:timing.termLabel,termMonths:timing.universityTermMonths??null};
-    if(estimate.status==='planning-range')estimates[baseline.pathwayId]={min:range.min,max:range.max};
-    else if(estimate.status==='partial-range'){const used=[...new Set(plan.rows.map(row=>row.option?.provider).filter(provider=>provider&&provider!=='University'))];estimates[baseline.pathwayId]={min:range.min,max:range.max,partial:true,unpriced:used.filter(provider=>!priced.has(provider))};}
+    const whole=value=>Math.round(value);
+    if(estimate.status==='planning-range')estimates[baseline.pathwayId]={min:whole(range.min),max:whole(range.max)};
+    else if(estimate.status==='partial-range'){const used=[...new Set(plan.rows.map(row=>row.option?.provider).filter(provider=>provider&&provider!=='University'))];estimates[baseline.pathwayId]={min:whole(range.min),max:whole(range.max),partial:true,unpriced:used.filter(provider=>!priced.has(provider))};}
   }
   // The public, read-only plan page for routes that have one (finder "Just preview").
   const {loadPublicPlans}=await import('./public-plan-pages.mjs'),pages=new Map((await loadPublicPlans(resolve(root,'dist'))).map(plan=>[plan.id,plan.path]));
