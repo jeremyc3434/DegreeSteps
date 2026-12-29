@@ -128,17 +128,27 @@ test('online PR audit uses a fixed repo, ignores unrelated work and detects part
  await assert.rejects(fixture(openPull,{total_count:1,workflow_runs:[]}),/Incomplete head checks/);
 });
 
-test('an older run linked in review work is inspected once and remains unverified',()=>{
- const runs=Array.from({length:50},(_,i)=>({id:500-i,html_url:root+'/actions/runs/'+(500-i)}));
- const old={...runs[48],event:'workflow_dispatch',head_branch:'main',conclusion:'success',head_sha:'d'.repeat(40),path:'.github/workflows/deploy.yml'};
+test('a pending review matches both commit and workflow, never a PR body or a partial patch',()=>{
+ const runs=Array.from({length:50},(_,i)=>({id:500-i,html_url:root+'/actions/runs/'+(500-i),head_sha:'d'.repeat(40)}));
+ const old={...runs[48],event:'workflow_dispatch',head_branch:'main',conclusion:'success',path:'.github/workflows/deploy.yml'};
  const job={name:'deploy',run_id:old.id,conclusion:'success',steps:['Production gate','Deploy Worker','Verify the deployed production release'].map(name=>({name,conclusion:'success'}))};
- const entry={pull:{...openPull,body:'[run]('+old.html_url+') '+runs[0].html_url+' '+runs[21].html_url+'9'},
-   files:[{status:'added',filename:'content/research-intake/reviews/'+'a'.repeat(64)+'.json'}],runs:[]};
+ const review=run=>{
+  const release={environment:'production',workflowRunUrl:run.html_url,commitSha:run.head_sha,receiptPaths:['fixture']};
+  const lines=JSON.stringify({kind:'research-review',release},null,2).split('\n');
+  return {status:'added',filename:'content/research-intake/reviews/'+String(run.id).padStart(64,'0')+'.json',
+    patch:'@@ -0,0 +1,'+lines.length+' @@\n+'+lines.join('\n+')};
+ };
+ const entry={pull:{...openPull,body:'[run]('+runs[15].html_url+')'},files:[review(old),review(runs[0])],runs:[]};
  assert.deepEqual(selectReleaseRuns(runs,[entry]),[...runs.slice(0,10),runs[48]]);
- assert.equal(selectReleaseRuns(runs,[{...entry,files:[]}]).length,10);
+ assert.equal(selectReleaseRuns(runs,[{...entry,files:[review({...old,head_sha:head})]}]).length,10);
  const result=auditHandoffs(ledger,{...cfg,releases:[{run:old,jobs:[job]}],pulls:[entry]});
  assert.deepEqual(result.releaseChecks[0].candidatePRs,[91]);
  assert.deepEqual(result.releaseChecks[0].recordedFindingIds,[]);
  assert.equal(result.releaseChecks[0].action,'inspect-for-missing-receipts');
+ assert.deepEqual(result.uncheckedReceiptRuns,[{number:91,run:runs[0].html_url,sha:runs[0].head_sha}]);
  assert.equal(result.publicationAllowed,false);
+ const partial={...entry,files:[{...review(old),patch:'@@ -0,0 +1,8 @@\n+{}'}]};
+ assert.equal(reviewResearchPulls([partial],cfg.asOf)[0].receipts.incomplete,1);
+ assert.equal(selectReleaseRuns(runs,[partial]).length,10);
+ assert.equal(selectReleaseRuns(runs,[{...entry,files:runs.map(review)}]).length,20);
 });

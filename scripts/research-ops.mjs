@@ -50,20 +50,34 @@ async function currentCitations(){
   return citationIndex({articles,providers,schools});
 }
 
-// Match only URLs already returned by GitHub for this repository. Never
-// dereference a URL in PR text or count a mention as a verified release.
-function receiptCandidates(pulls,run){
-  if(!validId(run.id)||run.html_url!==prefix+'/actions/runs/'+run.id)return [];
-  return pulls.filter(({pull,files})=>files.some(file=>file.status==='added'&&
-    /^content\/research-intake\/reviews\/[a-f0-9]{64}\.json$/.test(file.filename))&&
-    String(pull.body||'').split(run.html_url).slice(1).some(tail=>!/^[/\w-]/.test(tail)))
-    .map(({pull})=>pull.number);
+// Only parse complete, newly added review files. Missing or truncated patches
+// need inspection. Never follow links in patches or treat PR text as proof.
+const addedReview=file=>file.status==='added'&&/^content\/research-intake\/reviews\/[a-f0-9]{64}\.json$/.test(file.filename);
+function pendingReceipts(files){
+  const refs=new Map();
+  let incomplete=0;
+  for(const file of files.filter(addedReview)){
+    const [header,...lines]=String(file.patch||'').split('\n');
+    const count=/^@@ -0,0 \+1,(\d+) @@$/.exec(header)?.[1];
+    if(Number(count)!==lines.length||lines.some(l=>!l.startsWith('+'))){incomplete++;continue;}
+    let review;
+    try{review=JSON.parse(lines.map(l=>l.slice(1)).join('\n'));}catch{incomplete++;continue;}
+    if(review?.kind!=='research-review'){incomplete++;continue;}
+    const r=review.release;
+    if(!r&&review.editorial?.status!=='published')continue;
+    const id=Number(String(r?.workflowRunUrl).split('/').at(-1));
+    if(!validId(id)||r.workflowRunUrl!==prefix+'/actions/runs/'+id||r.environment!=='production'||
+       !/^[a-f0-9]{40}$/.test(r.commitSha)||!Array.isArray(r.receiptPaths)||!r.receiptPaths.length){incomplete++;continue;}
+    refs.set(id+'@'+r.commitSha,{run:r.workflowRunUrl,sha:r.commitSha});
+  }
+  return {references:[...refs.values()],incomplete};
 }
 
+const mentionsRun=(refs,run)=>refs.some(ref=>ref.run===run.html_url&&ref.sha===run.head_sha);
 export function selectReleaseRuns(runs,pulls){
-  const older=runs.slice(10).filter(run=>receiptCandidates(pulls,run).length);
-  if(older.length>10)throw Error('Too many linked releases. Audit older receipts separately.');
-  return [...runs.slice(0,10),...older];
+  const refs=pulls.flatMap(({files})=>pendingReceipts(files).references);
+  const older=runs.slice(10).filter(run=>mentionsRun(refs,run));
+  return [...runs.slice(0,10),...older.slice(0,10)];
 }
 
 // An open PR can contain a revision missing from main. File names and references
@@ -85,7 +99,7 @@ export async function collectResearchPulls(get,issueNumbers){
       for(let i=1;i<=30;i++){
         const chunk=await get('/pulls/'+number+'/files?per_page=100&page='+i);
         if(!Array.isArray(chunk))throw Error('Invalid PR file page.');
-        files.push(...chunk.map(f=>({filename:f.filename,status:f.status})));
+        files.push(...chunk.map(f=>({filename:f.filename,status:f.status,...(addedReview(f)?{patch:f.patch}:{})})));
         if(chunk.length<100)break;
       }
       const results=await get('/actions/runs?event=pull_request&head_sha='+sha+'&per_page=100');
@@ -131,7 +145,7 @@ export function reviewResearchPulls(pulls,asOf){
       !checks.length?'locate-checks':checks.some(c=>c.result==='pending')?'monitor-checks':
       pull.draft?'inspect-draft':'review-pr';
     return {number,url:pull.html_url,sha,draft:pull.draft===true,updatedOn,inactiveWeek:updatedOn<=shift(asOf,-7),
-      submissionRevisions:unique(revisions),evidenceIssues:unique(evidenceIssues),checks,action};
+      submissionRevisions:unique(revisions),evidenceIssues:unique(evidenceIssues),receipts:pendingReceipts(files),checks,action};
   }).sort((a,b)=>a.number-b.number);
 }
 
@@ -185,10 +199,13 @@ export function auditHandoffs(ledger, {snapshots, pulls, citations=new Map(), re
       f.review.release?.workflowRunUrl===run.html_url&&f.review.release?.environment==='production'&&
       f.review.release?.receiptPaths?.length).map(f=>f.id);
     return {run:run.html_url,sha:run.head_sha,recordedFindingIds:linked,
-      candidatePRs:pulls===undefined?null:receiptCandidates(pulls,run),
+      candidatePRs:openResearchPulls?.filter(p=>mentionsRun(p.receipts.references,run)).map(p=>p.number)??null,
       action:!complete?'inspect-incomplete-or-staging':linked.length?'compare-url-coverage':'inspect-for-missing-receipts'};
   });
-  return {schemaVersion:1,publicationAllowed:false,asOf,through,days,issuesChecked:ids.size,
+  const uncheckedReceiptRuns=openResearchPulls?.flatMap(p=>p.receipts.references
+    .filter(ref=>!releases.some(({run})=>mentionsRun([ref],run)))
+    .map(ref=>({number:p.number,...ref})))??null;
+  return {schemaVersion:1,publicationAllowed:false,asOf,through,days,issuesChecked:ids.size,uncheckedReceiptRuns,
     missingFridayIssueDates:missingDates,unindexedRevisions:pending,openResearchPulls,
     changedLeads:changed.sort((a,b)=>(a.priority??'Z').localeCompare(b.priority??'Z')),
     releaseChecks,summary:impact.summary,dueFindingIds:impact.findings.filter(f=>f.due).map(f=>f.id),
