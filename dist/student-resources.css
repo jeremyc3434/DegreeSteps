@@ -62,6 +62,11 @@ body.public-page .student-article-start .student-credit-mix { margin-top:18px; }
 body.public-page .student-article-action strong { font-size:1.125rem; }
 body.public-page .student-record-flow { display:flex; gap:18px; flex-wrap:wrap; padding-left:20px; margin:16px 0 0; font-size:.9375rem; color:var(--public-ink); }
 body.public-page .student-record-flow li { padding-right:18px; }
+body.public-page .verification-byline { margin:0 0 18px; }
+body.public-page .credit-source-guide { margin-block:28px; }
+body.public-page .credit-source-guide .public-plan-table { overflow-x:auto; max-width:100%; }
+body.public-page .credit-source-guide table { width:100%; border-collapse:collapse; }
+body.public-page .credit-source-guide th, body.public-page .credit-source-guide td { text-align:left; padding:8px 10px; border-bottom:1px solid #d7deea; vertical-align:top; }
 @media(max-width:760px) {
  body.public-page .student-journey-list > li { grid-template-columns:1fr; gap:22px; padding-block:28px; }
  body.public-page .student-journey-copy p { max-width:none; }

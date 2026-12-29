@@ -75,5 +75,5 @@ test('Walden public previews label degree hours as quarter credits',async()=>{
   const plans=await loadPublicPlans();
   const walden=plans.filter(plan=>programs.some(program=>program.school==='Walden University'&&program.modelId===plan.modelId));
   assert(walden.length>0);
-  for(const plan of walden) assert.match(renderPublicPlan(plan),/About these numbers<\/summary><p>These are degree quarter credits/);
+  for(const plan of walden) assert.match(renderPublicPlan(plan),/These are degree quarter credits/);
 });

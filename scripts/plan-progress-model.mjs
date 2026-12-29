@@ -142,6 +142,6 @@ export function planProgressMarkup(model,estimate=null){
   '<button type="button" data-progress-handoff-undo hidden>Undo</button>'+
   '<button type="button" data-progress-handoff-dismiss>Not now</button>'+
   '</div></div>'+
-  '<details class="public-plan-about"><summary>How progress is saved</summary><p>Checks stay in this browser. If you already saved this same plan to an account, finishing a course updates that saved copy. Emailing the plan does not send these checks.</p></details>'+
+  '<details class="public-plan-about"><summary>How progress is saved</summary><p>Checks for '+esc(model.slug)+' stay in this browser.</p></details>'+
   '</div><script type="application/json" id="plan-progress-data">'+payload+'</script></section>';
 }
