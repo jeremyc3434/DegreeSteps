@@ -265,3 +265,13 @@ test('actual executable reports usage and exits nonzero for invalid arguments', 
   assert.match(invalid.stderr, /research-growth: Unknown option/);
   assert.equal(invalid.stdout, '');
 });
+
+test('editorial clicks are anonymous aggregate events separate from plan starts and saves', () => {
+  const rows = ['editorial_planner_clicked', 'editorial_courses_clicked'].map(event => eventRow({ event }));
+  const result = parseGrowthSummary(activityJson(rows));
+  assert.deepEqual(result.rows.map(r => r.event), rows.map(r => r.event));
+  assert.deepEqual(result.rows.map(r => r.count), [17,17]);
+  for (const extra of [{context:'workspace'}, {planId:'fake-plan'}, {detail:'saved'}]) {
+    assert.throws(() => parseGrowthSummary(activityJson([{...rows[0],...extra}])), /anonymous article/);
+  }
+});
