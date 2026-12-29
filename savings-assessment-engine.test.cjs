@@ -11,7 +11,7 @@ const catalog=require('./dist/data/publication-index.json');
 const plan=id=>data.plans.find(item=>item.id===id);
 
 test('assessment uses only the reviewed public undergraduate routes with their exact receiving units, pages and prices',()=>{
-  assert.equal(data.asOf,library.asOf);
+  assert.equal(data.asOf,[library.asOf,require('./dist/data/plan-estimate-rates.json').checkedOn].sort().at(-1));
   assert.deepEqual(data.subjects,library.subjects);
   const eligible=Object.entries(library.plans).filter(([,entry])=>entry.published&&entry.page&&entry.tier==='reviewed'&&['bachelor','associate'].includes(entry.level));
   assert.deepEqual(data.plans.map(p=>p.id).sort(),eligible.map(([id])=>id).sort());

@@ -56,7 +56,7 @@ function describe(route,entry,rates){
   assert.deepEqual(entry.start,{outside:route.outside,university:route.university,total:route.total});
   assert.equal(fit.creditSystem,route.model.creditSystem);
   assert.equal(fit.modality,route.baseline.modality);
-  const estimate=base?.available?{...base.costs.knownRange,partial:base.status==='partial-range'}:null;
+  const estimate=base?.available?{min:Math.round(base.costs.knownRange.min),max:Math.round(base.costs.knownRange.max),partial:base.status==='partial-range'}:null;
   // Use the very same outside courses and study loads as the price range.
   // Without a reviewed term length the planner reports terms only. Never
   // assume a semester, trimester or quarter has a fixed calendar duration.
@@ -64,8 +64,8 @@ function describe(route,entry,rates){
   const duration=months?{min:Math.ceil(months.min),max:Math.ceil(months.max)}:null;
   if(duration)assert(duration.min>0 && duration.max>=duration.min && Number.isFinite(duration.max),id);
   if(estimate){
-    assert.equal(entry.estimate.min,estimate.min);
-    assert.equal(entry.estimate.max,estimate.max);
+    assert.equal(entry.estimate.min,Math.round(estimate.min));
+    assert.equal(entry.estimate.max,Math.round(estimate.max));
     assert.equal(!!entry.estimate.partial,estimate.partial);
   }
   const requirements=(fit.programRequirements||[]).filter(item=>item.prominent);
@@ -109,7 +109,7 @@ export async function buildAssessment(){
     if(entry?.published!==true||entry.tier!=='reviewed'||!['bachelor','associate'].includes(entry.level))continue;
     plans.push(describe(route,entry,rates));
   }
-  const data={version:1,asOf:library.asOf,subjects:library.subjects,plans};
+  const data={version:1,asOf:[library.asOf,rates.checkedOn].sort().at(-1),subjects:library.subjects,plans};
   assert(plans.length>0);
   assert.equal(Assessment.assess(data).length,plans.length,'Invalid published assessment route');
   return data;

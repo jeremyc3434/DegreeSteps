@@ -192,7 +192,7 @@ for(const [id,outside,university,terms,tuition,fees,tuitionAt12] of [
  assert.equal(result.costs.complete,false);assert(result.costs.missing.some(value=>/tax/i.test(value)));assert(result.costs.missing.some(value=>/course-specific charges/.test(value)));
  assert(result.timing.assumptions.some(value=>/2–4 completed outside courses per month.*planning assumption/.test(value)));
  assert(result.timing.assumptions.some(value=>/12–18 credits per university semester.*planning assumption/.test(value)));
- assert.equal(result.timing.totalMonths,null,'A semester price cannot invent a supported graduation date');
+ assert.equal(result.timing.universityTermMonths,3.92307692);assert(result.timing.totalMonths&&result.timing.totalMonths.min>0);
  assert(result.notes.some(value=>/not a complete cost of attendance or a graduation-date promise/.test(value)));
  const campus=structuredClone(f.program);campus.format='Residential';assert.equal(Estimate.calculate({...f,program:campus}).reasonCode,'degree-rate-mismatch');
  const future=structuredClone(f.program);future.catalogYear='2027-2028';assert.equal(Estimate.calculate({...f,program:future}).reasonCode,'degree-rate-mismatch');
@@ -227,5 +227,5 @@ test('the current History CLI and Geography pathway prices45 university credits 
  assert.equal(fixed.status,'partial-range');assert.deepEqual(fixed.timing.universityTerms,{min:3,max:3});assert.deepEqual(fixed.costs.universityTuition,{min:36*410+9*475,max:36*410+9*475},'The final nine-credit semester uses the published part-time rate');assert.deepEqual(fixed.costs.universityFees,{min:3*349+100,max:3*349+100});
  assert.equal(fixed.costs.outsideCourses,null);assert.equal(fixed.costs.providerBreakdown.find(item=>item.provider===target.provider).cost,null);
  assert(result.sources.some(source=>source.id==='liberty-online-tuition-fees'&&source.url===f.program.pricing.sourceUrl));assert(!result.sources.some(source=>source.id==='liberty-campus-fees'));
- assert.equal(result.timing.totalMonths,null);assert.equal(JSON.stringify(f),before,'Estimating the new route cannot alter source quantities, personal credits or saved selections');
+ assert.equal(result.timing.universityTermMonths,3.92307692);assert(result.timing.totalMonths&&result.timing.totalMonths.min>0);assert.equal(JSON.stringify(f),before,'Estimating the new route cannot alter source quantities, personal credits or saved selections');
 });
