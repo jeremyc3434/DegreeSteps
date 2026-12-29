@@ -32,7 +32,7 @@ const expectedPublishedPlans = async () => {
 test('school transfer maps are deterministic, idempotent, and exclude prohibited schools', async () => {
   const checkRes = await buildSchoolTransferMaps({ rootDir, check: true });
   assert.equal(checkRes.drifted.length, 0, 'content/transfer-maps/ should match freshly extracted output');
-  assert.equal(checkRes.index.totalSchools, 13);
+  assert.equal(checkRes.index.totalSchools, 14);
   const publishedCount = await expectedPublishedPlans();
   assert.ok(publishedCount >= 125, 'Published plan count should not drop below the original 125');
   assert.equal(checkRes.index.totalPublishedPlans, publishedCount);

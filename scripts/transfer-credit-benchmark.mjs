@@ -64,7 +64,7 @@ export function renderTransferCreditBenchmark(benchmark){
     +'<section class="site-container page-intro">'
     +'<p class="page-context">Transfer Credit Benchmark</p>'
     +'<h1>Compare transfer-credit plans at '+benchmark.schoolCount+' schools</h1>'
-    +'<p class="page-lede">This is the full 13-school data table: how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
+    +'<p class="page-lede">This is the full 14-school data table: how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
     +compareViewsNav('benchmark')
     +'<ul class="benchmark-takeaways">'
     +'<li><strong>'+benchmark.publishedPlanCount+'</strong> published plans across <strong>'+benchmark.schoolCount+'</strong> schools.</li>'

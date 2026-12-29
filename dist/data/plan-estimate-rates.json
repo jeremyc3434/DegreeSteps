@@ -2654,6 +2654,22 @@
       "title": "UMPI YourPace: 8-week sessions, six starts a year",
       "url": "https://www.umpi.edu/yourpace/",
       "checkedOn": "2026-12-28"
+    },
+    {
+      "id": "franklin-tuition-fees-2026-27",
+      "title": "Franklin University tuition and fees 2026-2027",
+      "url": "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+      "checkedOn": "2026-12-29",
+      "capture": "content/source-captures/448f735bbe2cf15d.txt",
+      "sha256": "448f735bbe2cf15d02c77ddf03e55056ea58b045dee7bbf0ef543d9de3eaf865"
+    },
+    {
+      "id": "capella-bsba-flexpath-tuition-2026-12-29",
+      "title": "Capella University BS Business Administration FlexPath tuition",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "checkedOn": "2026-12-29",
+      "capture": "content/source-captures/0590157af63c9ade.txt",
+      "sha256": "0590157af63c9ade982286e7ead1670e90f37dbd7bb77f8b6f433fc1404ad063"
     }
   ],
   "providers": [
@@ -9306,6 +9322,202 @@
             "excelsior-undergraduate-tuition"
           ]
         }
+      ]
+    },
+    {
+      "id": "franklin-bsba-2026-27",
+      "modelIds": [
+        "curriculum-franklin-bs-business-administration"
+      ],
+      "school": "Franklin University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 124,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 398
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 90,
+      "feeBreakdown": [
+        {
+          "label": "Initial processing fee",
+          "amount": 25,
+          "frequency": "one-time"
+        },
+        {
+          "label": "Graduation application fee",
+          "amount": 65,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 2,
+        "max": 12,
+        "defaultMin": 4,
+        "defaultMax": 8
+      },
+      "termLabel": "6-week course",
+      "termMonths": 1.3846,
+      "sourceIds": [
+        "franklin-tuition-fees-2026-27"
+      ],
+      "missing": [
+        "Uses the $398 standard rate. The $250 current-service-member rate is not applied.",
+        "The $100 resource fee is charged each semester, not each 6-week course, so it is left out of the per-course estimate.",
+        "E-textbook and proctoring charges vary by course and are not included.",
+        "4–8 credits per 6-week course is a planning assumption. Franklin lists full-time study as 3 courses in a term."
+      ],
+      "institutionMinimumUnits": 30
+    },
+    {
+      "id": "franklin-bs-it-2026-27",
+      "modelIds": [
+        "curriculum-franklin-bs-information-technology"
+      ],
+      "school": "Franklin University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 124,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 398
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 90,
+      "feeBreakdown": [
+        {
+          "label": "Initial processing fee",
+          "amount": 25,
+          "frequency": "one-time"
+        },
+        {
+          "label": "Graduation application fee",
+          "amount": 65,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 2,
+        "max": 12,
+        "defaultMin": 4,
+        "defaultMax": 8
+      },
+      "termLabel": "6-week course",
+      "termMonths": 1.3846,
+      "sourceIds": [
+        "franklin-tuition-fees-2026-27"
+      ],
+      "missing": [
+        "Uses the $398 standard rate. The $250 current-service-member rate is not applied.",
+        "The $100 resource fee is charged each semester, not each 6-week course, so it is left out of the per-course estimate.",
+        "E-textbook and proctoring charges vary by course and are not included.",
+        "4–8 credits per 6-week course is a planning assumption. Franklin lists full-time study as 3 courses in a term."
+      ],
+      "institutionMinimumUnits": 30
+    },
+    {
+      "id": "franklin-bs-psych-2026-27",
+      "modelIds": [
+        "curriculum-franklin-bs-psychology"
+      ],
+      "school": "Franklin University",
+      "modality": "online",
+      "creditSystem": "semester",
+      "degreeUnits": 120,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "per-credit",
+        "rate": 398
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 90,
+      "feeBreakdown": [
+        {
+          "label": "Initial processing fee",
+          "amount": 25,
+          "frequency": "one-time"
+        },
+        {
+          "label": "Graduation application fee",
+          "amount": 65,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 2,
+        "max": 12,
+        "defaultMin": 4,
+        "defaultMax": 8
+      },
+      "termLabel": "6-week course",
+      "termMonths": 1.3846,
+      "sourceIds": [
+        "franklin-tuition-fees-2026-27"
+      ],
+      "missing": [
+        "Uses the $398 standard rate. The $250 current-service-member rate is not applied.",
+        "The $100 resource fee is charged each semester, not each 6-week course, so it is left out of the per-course estimate.",
+        "E-textbook and proctoring charges vary by course and are not included.",
+        "4–8 credits per 6-week course is a planning assumption. Franklin lists full-time study as 3 courses in a term."
+      ],
+      "institutionMinimumUnits": 30
+    },
+    {
+      "id": "capella-bsba-flexpath-2026-27",
+      "modelIds": [
+        "curriculum-capella-bs-business-administration-flexpath"
+      ],
+      "school": "Capella University",
+      "modality": "online",
+      "creditSystem": "quarter",
+      "degreeUnits": 180,
+      "catalogs": [
+        "2026-2027"
+      ],
+      "tuition": {
+        "type": "paid-term",
+        "termRate": 2800,
+        "defaultBeforeTerms": 14,
+        "defaultAfterTerms": 8
+      },
+      "feesPerTerm": 0,
+      "oneTimeFees": 125,
+      "feeBreakdown": [
+        {
+          "label": "Resource kit",
+          "amount": 125,
+          "frequency": "one-time"
+        }
+      ],
+      "pace": {
+        "min": 6,
+        "max": 12,
+        "defaultMin": 6,
+        "defaultMax": 12
+      },
+      "termLabel": "12-week FlexPath billing session",
+      "termMonths": 2.769,
+      "sourceIds": [
+        "capella-bsba-flexpath-tuition-2026-12-29"
+      ],
+      "missing": [
+        "Confirm whether the $125 resource kit is charged once or on another schedule. The program page lists it beside the session price.",
+        "Session count depends on pace. Capella’s fastest-25-percent example is an estimate, not a degree total.",
+        "This estimate uses 6–12 quarter credits per 12-week session. A slower pace can take more sessions than this range shows."
+      ],
+      "institutionMinimumUnits": 45,
+      "notes": [
+        "Capella’s program page lists FlexPath pace examples of 12, 22 and 37 months. Those examples are estimates, not a promised session count.",
+        "The planning default of 14 sessions without transfer and 8 sessions after transfer follows those published slower and typical examples. Your session count depends on pace."
       ]
     }
   ],

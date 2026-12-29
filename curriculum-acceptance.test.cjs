@@ -161,7 +161,8 @@ test('all active source and standalone curricula load once per file and preserve
     ['curriculum-purdue-global-bs-health-care-administration',{external:105,institutional:75}],
     ['curriculum-purdue-global-bs-aviation-management',{external:95,institutional:85}],
     ['curriculum-purdue-global-bs-accounting-and-analytics',{external:90,institutional:90}],
-    ['curriculum-purdue-global-bs-cybersecurity',{external:90,institutional:90}]
+    ['curriculum-purdue-global-bs-cybersecurity',{external:90,institutional:90}],
+    ['curriculum-capella-bs-business-administration-flexpath',{external:0,institutional:180}]
   ]);
   // These exact new baselines have separately published research outcomes;
   // their readiness does not grant another model or an unfinished course an award.
