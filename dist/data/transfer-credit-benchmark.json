@@ -3,8 +3,8 @@
   "version": 1,
   "path": "/transfer-credit-benchmark/",
   "dataPath": "/data/transfer-credit-benchmark.json",
-  "schoolCount": 13,
-  "publishedPlanCount": 174,
+  "schoolCount": 14,
+  "publishedPlanCount": 175,
   "equivalencyCount": 6777,
   "providers": [
     "Brightpoint Community College",
@@ -21,7 +21,7 @@
     "Virginia Western Community College",
     "Wytheville Community College"
   ],
-  "checkedOn": "2026-12-19",
+  "checkedOn": "2026-12-29",
   "excludedSchools": [
     "Lone Star College",
     "University of New Hampshire College of Professional Studies"
@@ -1971,6 +1971,40 @@
           "university": 60,
           "total": 120,
           "unit": "semester credits",
+          "format": "Online"
+        }
+      ]
+    },
+    {
+      "school": "Capella University",
+      "shortName": "Capella",
+      "schoolPath": "/schools/capella-university/",
+      "plansPath": "/programs.html?school=Capella%20University",
+      "publishedPlanCount": 1,
+      "unit": "quarter credits",
+      "outsideMin": 0,
+      "outsideMax": 0,
+      "universityMin": 180,
+      "universityMax": 180,
+      "residency": [
+        45
+      ],
+      "residencyLabel": "45 quarter credits",
+      "transferCeiling": [
+        135
+      ],
+      "transferCeilingLabel": "135 quarter credits",
+      "equivalencyCount": 0,
+      "providers": [],
+      "checkedOn": "2026-12-29",
+      "plans": [
+        {
+          "title": "Bachelor of Science in Business, Business Administration — FlexPath",
+          "path": "/degree-plans/capella-bs-business-administration-flexpath/",
+          "outside": 0,
+          "university": 180,
+          "total": 180,
+          "unit": "quarter credits",
           "format": "Online"
         }
       ]

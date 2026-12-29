@@ -16,8 +16,8 @@ test('the matcher index covers every published plan and excludes Lone Star and U
  assert.equal(MATCHER_PATH,'/credit-matcher/');
  assert.equal(MATCHER_DATA_PATH,'/data/credit-matcher.json');
   assert.equal(packed.publishedPlanCount,plans.length);
- assert.equal(index.publishedPlanCount,174);
- assert.equal(index.plans.length,174);
+ assert.equal(index.publishedPlanCount,175);
+ assert.equal(index.plans.length,175);
  assert.ok(JSON.stringify(packed).length<1500000,'compact matcher index stays lightweight');
  assert.ok(index.plans.every(plan=>!/lone star|unh cps|college of professional studies/i.test(plan.school)));
  assert.equal(index.wguPlanCount,plans.filter(plan=>plan.school==='Western Governors University').length);
@@ -131,7 +131,7 @@ test('the built matcher page and index are published together',async()=>{
    readFile(new URL('../dist/sitemap.xml',import.meta.url),'utf8'),
    readFile(new URL('../dist/llms.txt',import.meta.url),'utf8')
   ]);
-  assert.equal(data.publishedPlanCount,174);
+  assert.equal(data.publishedPlanCount,175);
   assert.ok(JSON.stringify(data).length<1500000);
   assert.match(html,/Match credits you already have/);
   assert.match(html,/rel="canonical" href="https:\/\/degreesteps.com\/credit-matcher\/"/);

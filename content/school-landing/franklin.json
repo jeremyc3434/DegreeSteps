@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "school": "Franklin University",
+  "shortName": "Franklin",
+  "slug": "franklin-university",
+  "officialUrl": "https://www.franklin.edu/",
+  "seoTitle": "Franklin University transfer credit, tuition and residency",
+  "description": "Franklin University: $398 per credit, up to 94 transfer credits on a 124-credit bachelor’s, 30-credit residency, and the Sophia, CLEP, DSST and ACE credit it reviews.",
+  "verdict": "An HLC-accredited online university in Columbus. A 124-credit bachelor’s can take up to 94 transfer credits, and you still finish at least 30 credits at Franklin.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Franklin%20University"
+  },
+  "actionNote": "Free to use. Franklin decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "franklin-bsba",
+      "title": "Franklin University B.S. Business Administration program page",
+      "url": "https://www.franklin.edu/degrees/bachelors/business-administration/business-administration",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-psych",
+      "title": "Franklin University B.S. Psychology program page",
+      "url": "https://www.franklin.edu/degrees/bachelors/psychology",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-tuition",
+      "title": "Franklin University tuition and fees 2026-2027",
+      "url": "https://www.franklin.edu/current-students/financial-services/tuition-fees",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-transfer",
+      "title": "Franklin University transfer-friendly college: bachelor transfer maximum",
+      "url": "https://www.franklin.edu/franklin-experience/transfer-friendly-college",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-policy",
+      "title": "Franklin University Transfer Credit Policy and Procedures",
+      "url": "https://www.franklin.edu/about-us/policy-information/transfer-credit-policy-procedures",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-testing",
+      "title": "Franklin University testing credit: CLEP, DSST and FUPE",
+      "url": "https://www.franklin.edu/transferring-credit/types-of-transfer-credit/testing-credit",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-cpl",
+      "title": "Franklin University prior learning credit: ACE and NCCRS recommendations",
+      "url": "https://www.franklin.edu/transferring-credit/types-transfer-credit/certificates-and-training-credit",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "franklin-sophia",
+      "title": "Sophia partner page: courses that transfer to Franklin University",
+      "url": "https://franklin.sophia.org/",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "Higher Learning Commission",
+      "note": "Franklin’s program pages state that the university is accredited by the Higher Learning Commission.",
+      "sourceIds": ["franklin-bsba"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$398 per credit",
+      "note": "2026-2027 standard undergraduate tuition. Current service members pay $250 per credit. A $100 resource fee is charged each semester.",
+      "sourceIds": ["franklin-tuition"]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 94 of 124 credits",
+      "note": "The Business Administration and Information Technology pages list 94 maximum transfer credits. Psychology is 120 credits and lists 90.",
+      "sourceIds": ["franklin-bsba", "franklin-psych", "franklin-transfer"]
+    },
+    {
+      "label": "Residency",
+      "value": "30 credits at Franklin",
+      "note": "A bachelor’s needs at least 30 semester hours at Franklin. Transfer and exam credit do not reduce that residency.",
+      "sourceIds": ["franklin-policy", "franklin-bsba"]
+    }
+  ],
+  "paths": {
+    "intro": "Franklin reviews college transfer, ACE and NCCRS recommendations, CLEP, DSST and its own FUPE exams. Sophia’s partner page lists course matches; Franklin confirms each award.",
+    "sources": [
+      {
+        "name": "Sophia",
+        "count": "Partner page lists Franklin matches",
+        "cost": "$99 per month membership",
+        "condition": "Many matches award 3 credits. Many Franklin courses are 4 credits. Ask Franklin how a shortfall is filled before you pay.",
+        "href": "/credit-sources/sophia/",
+        "sourceIds": ["franklin-sophia"]
+      },
+      {
+        "name": "CLEP exams",
+        "count": "Accepted using ACE minimums",
+        "cost": "$97 exam fee, plus a $40 administration fee at Franklin",
+        "href": "/credit-sources/clep/",
+        "sourceIds": ["franklin-testing", "franklin-tuition"]
+      }
+    ],
+    "notListed": "Study.com and Saylor are not listed as named Franklin partners on the pages checked for these plans. Ask Franklin before you enroll."
+  },
+  "pros": [
+    {
+      "text": "A 124-credit bachelor’s can take up to 94 transfer credits.",
+      "sourceIds": ["franklin-bsba", "franklin-transfer"]
+    },
+    {
+      "text": "Standard undergraduate tuition is $398 per credit for 2026-2027.",
+      "sourceIds": ["franklin-tuition"]
+    },
+    {
+      "text": "Franklin reviews ACE, NCCRS, CLEP, DSST and FUPE credit.",
+      "sourceIds": ["franklin-cpl", "franklin-testing"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "You still complete at least 30 credits at Franklin.",
+      "sourceIds": ["franklin-policy"]
+    },
+    {
+      "text": "Sophia’s partner page often awards 3 credits for courses Franklin lists at 4 credits.",
+      "sourceIds": ["franklin-sophia", "franklin-bsba"]
+    },
+    {
+      "text": "Psychology accepts up to 90 transfer credits, not 94.",
+      "sourceIds": ["franklin-psych"]
+    }
+  ],
+  "bestFor": [
+    "Students who already have college credit and can finish 30 credits at Franklin.",
+    "Students who want 6-week online courses and a published per-credit price."
+  ],
+  "notFor": [
+    "Students who need a 3-credit outside course to finish a 4-credit Franklin requirement without asking the school.",
+    "Students looking for a flat-rate subscription instead of per-credit tuition."
+  ],
+  "requestPlanHref": "/request-plan.html?school=Franklin%20University",
+  "faq": [
+    {
+      "question": "How many transfer credits does Franklin accept?",
+      "answer": "Franklin’s transfer page says a bachelor’s can transfer up to 94 credits. The Business Administration and Information Technology pages also list 94. The Psychology page lists 90 of 120 credits. Franklin decides which credits apply to your degree."
+    },
+    {
+      "question": "Does Franklin accept Sophia credit?",
+      "answer": "Sophia publishes a Franklin partner page with course matches. Franklin confirms transfer credit when it evaluates the transcript. Many Sophia awards are 3 credits, and many Franklin courses are 4 credits, so ask Franklin how any shortfall is filled."
+    }
+  ]
+}
