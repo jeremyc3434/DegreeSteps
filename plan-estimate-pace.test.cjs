@@ -118,10 +118,10 @@ test('per-credit tuition does not change with pace; per-term fees and time do',(
  assert.match(html,/quarter credits/);assert.doesNotMatch(html,/competency units/);
 });
 
-test('UMPI YourPace bills whole eight-week sessions without inventing calendar months for the headline range',()=>{
+test('UMPI YourPace bills whole eight-week sessions and converts that published session length to calendar months',()=>{
  const result=Estimate.calculate(fixture('curriculum-umpi-maol-yourpace'));
- assert.equal(result.timing.totalMonths,null,'The existing range still makes no calendar-month claim');
- assert.equal(result.paceChoices.termWeeks,8);
+ assert.equal(result.timing.universityTermMonths,1.84615385);assert(result.timing.totalMonths&&result.timing.totalMonths.min>0);
+ assert.equal(result.paceChoices.termMonths,1.84615385);
  for(const item of result.paceChoices.choices.filter(item=>item.realistic)){
   assert.equal(item.university.tuition,item.university.terms*2450);assert(item.university.terms*8<=item.months*52/12+1e-6);
   assert(item.university.unitsPerTerm>=3&&item.university.unitsPerTerm<=36);

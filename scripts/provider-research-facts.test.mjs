@@ -59,7 +59,7 @@ test('WGU offers and ASU timing are informational and do not create receiving-co
  assert.match(asu.pace,/six weeks/);assert.match(asu.pace,/four weeks/);assert.match(asu.pace,/two weeks/);
  assert.equal(wgu.checkedOn,'2026-12-25');
  assert.equal(wgu.assessmentCheckedOn,'2026-11-27');
- for(const entry of [google,asu])assert.equal(entry.checkedOn,'2026-11-27');
+ for(const entry of [google,asu])assert.equal(entry.checkedOn,'2026-12-28');
  assert.equal(catalog.checkedOn,'2026-11-01','Unreviewed provider dates must not be advanced as a batch');
 });
 
