@@ -72,7 +72,7 @@ test('high-impression credit-source pages have rewritten search copy and no "Cur
 test('WGU single courses: the journal post explains the price, the source page covers transcript and transfer checks, and they link each other',()=>{
  const post=read('dist/blog/wgu-single-courses-prices-transfer-and-assessments/index.html'),source=read('dist/credit-sources/wgu-single-courses/index.html');
  assert.notEqual(meta(post).title,meta(source).title);
- assert.match(meta(post).title,/\$25 price/i);assert.match(meta(source).title,/Transfer Checks/);
+ assert.match(meta(post).title,/\$59\b/);assert.doesNotMatch(meta(post).title,/\$25\b/);assert.match(meta(source).title,/Transfer Checks/);
  assert(post.includes('href="/credit-sources/wgu-single-courses/"'));
  assert.match(source,/Read next: <a href="\/blog\/wgu-single-courses-prices-transfer-and-assessments\/">/);
 });

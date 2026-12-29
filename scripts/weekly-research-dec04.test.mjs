@@ -41,9 +41,11 @@ test('Google source guidance covers both ACE periods and keeps the older awards 
  assert.equal(google.mappingStatus,'catalog-only');
  assert.equal(google.checkedOn,'2026-11-27','The scoped ACE review leaves the whole-provider date unchanged.');
  const sitemap=await read('dist/sitemap.xml');
- for(const path of ['/credit-sources/','/credit-sources/google-certificates/']){
-  assert(sitemap.includes('<loc>https://degreesteps.com'+path+'</loc><lastmod>2026-12-12</lastmod>'));
- }
+ // The directory follows the latest review across providers. A price change at
+ // WGU must advance that index without silently re-dating Google's ACE evidence.
+ const latest=[catalog.checkedOn,...catalog.sources.flatMap(source=>[source.checkedOn,source.recommendationReview?.checkedOn])].filter(Boolean).sort().at(-1);
+ assert(sitemap.includes('<loc>https://degreesteps.com/credit-sources/</loc><lastmod>'+latest+'</lastmod>'));
+ assert(sitemap.includes('<loc>https://degreesteps.com/credit-sources/google-certificates/</loc><lastmod>2026-12-12</lastmod>'));
  assert.equal(google.recommendationReview.checkedOn,'2026-12-12');
  assert.equal(google.recommendationReview.followUpOn,'2026-12-18');
  const html=await read('dist/credit-sources/google-certificates/index.html');

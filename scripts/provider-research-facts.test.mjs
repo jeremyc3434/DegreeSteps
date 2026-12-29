@@ -51,10 +51,15 @@ test('malformed periods and executable source URLs cannot enter public research 
 });
 test('WGU offers and ASU timing are informational and do not create receiving-course mappings',()=>{
  const wgu=catalog.sources.find(s=>s.id==='wgu-single-courses'),asu=catalog.sources.find(s=>s.id==='asu-ulc');
- assert(wgu);assert.equal(wgu.mappingStatus,'catalog-only');assert.match(wgu.priceNote,/\$750/);assert.match(wgu.priceNote,/\$99/);assert.match(wgu.priceNote,/\$199/);
+ assert(wgu);assert.equal(wgu.mappingStatus,'catalog-only');assert.match(wgu.priceNote,/\$750/);assert.match(wgu.priceNote,/\$99/);assert.match(wgu.priceNote,/\$59/);assert.match(wgu.priceNote,/\$149\/month/);
+ assert.doesNotMatch(wgu.priceNote,/\$(?:25|49|199)\b/);
+ assert.equal(wgu.evidence.find(row=>row.url===wgu.url).checkedOn,'2026-12-25');
+ assert(wgu.evidence.some(row=>row.url.endsWith('/catalog-december-2026.pdf') && row.checkedOn==='2026-12-25'));
  assert.match(wgu.assessmentNote,/proctored/);assert.match(wgu.creditBasis,/official WGU transcript/i);assert.match(wgu.creditBasis,/not established/);
  assert.match(asu.pace,/six weeks/);assert.match(asu.pace,/four weeks/);assert.match(asu.pace,/two weeks/);
- for(const entry of [wgu,google,asu])assert.equal(entry.checkedOn,'2026-11-27');
+ assert.equal(wgu.checkedOn,'2026-12-25');
+ assert.equal(wgu.assessmentCheckedOn,'2026-11-27');
+ for(const entry of [google,asu])assert.equal(entry.checkedOn,'2026-11-27');
  assert.equal(catalog.checkedOn,'2026-11-01','Unreviewed provider dates must not be advanced as a batch');
 });
 
