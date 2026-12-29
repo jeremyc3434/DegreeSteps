@@ -5,8 +5,10 @@
   // These anonymous counters never include answers, plan IDs, tokens or user details.
   const ASSESSMENT_EVENTS=['assessment_started','assessment_results','assessment_plan_selected','assessment_no_match','assessment_recovered','assessment_unavailable','assessment_exit_form','assessment_exit_results','assessment_courses_opened'];
   const SAVE_EVENTS=['account_plan_saved','email_link_opened','save_requested','save_signin_returned','worksheet_ready','save_auth_started','save_dismissed','save_failed'];
+  // Content-link clicks are separate from starting a plan, saving a course, or using an estimate.
+  const EDITORIAL_EVENTS=['editorial_planner_clicked','editorial_courses_clicked'];
   const MEMBERSHIP_EVENTS=['membership_checkout_started','clep_diagnostic_completed','clep_practice_attempted','clep_qualifying_ready','pla_packet_exported'];
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS,...MEMBERSHIP_EVENTS];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...SAVE_EVENTS,...MEMBERSHIP_EVENTS,...EDITORIAL_EVENTS];
   const CONTEXTS=['home','article','provider','school','degree-plan','workspace','transfer','homeschool','membership'];
   const HOMESCHOOL_EVENTS=['landing_view','finder_used','plan_started','plan_built','course_saved'];
   const PROVIDERS=['Sophia','Study.com','StraighterLine','Saylor','CLEP','DSST','Christian Leaders Institute','other'];
@@ -133,10 +135,11 @@
     const dims=typeof dimensions==='string'?{planId:dimensions}:dimensions&&typeof dimensions==='object'?dimensions:{};
     const {planId,provider,action}=dims;
     if(skip()||!enabled()||!EVENTS.includes(event)||!CONTEXTS.includes(source)||planId!==undefined&&!(typeof planId==='string'&&PLAN.test(planId))||!root.fetch)return false;
-    if((ASSESSMENT_EVENTS.includes(event)||SAVE_EVENTS.includes(event)) &&
+    if((ASSESSMENT_EVENTS.includes(event)||SAVE_EVENTS.includes(event)||EDITORIAL_EVENTS.includes(event)) &&
        (planId!==undefined || Object.keys(dims).length>0 || Array.isArray(dims) ||
         (dimensions!==undefined && (!dimensions || typeof dimensions!=='object'))))return false;
     if(SAVE_EVENTS.includes(event)&&source!=='workspace')return false;
+    if(EDITORIAL_EVENTS.includes(event)&&source!=='article')return false;
     if(source==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(event)||planId!==undefined||provider!==undefined||action!==undefined))return false;
     if(event==='provider_click'?!PROVIDERS.includes(provider):provider!==undefined)return false;
     if(event==='school_email'?!ACTIONS.includes(action):event==='school_inquiry'?!INQUIRY_ACTIONS.includes(action):action!==undefined)return false;
@@ -182,6 +185,26 @@
       }
     });
   }
+  // Observe native content navigation after target handlers. Only the destination
+  // category leaves this page; neither URL, query, plan, nor link text is recorded.
+  function editorialClick(event){
+    if(context()!=='article'||!/^\/(?:guides|blog)\/[^/]/.test(root.location?.pathname||'')||
+       root.document?.visibilityState==='hidden'||event?.defaultPrevented||event?.isTrusted===false||
+       event?.button!==undefined&&event.button!==0)return;
+    const link=event?.target?.closest?.('main a[href]');
+    if(!link||link.hasAttribute?.('download')||
+       link.closest?.('#ds-savings,[data-savings-open],[hidden],[inert],[aria-disabled="true"]'))return;
+    try{
+      const origin=root.location?.origin,href=link.getAttribute('href');
+      if(!origin||typeof href!=='string')return;
+      const destination=new URL(href,origin+root.location.pathname);
+      if(!['http:','https:'].includes(destination.protocol)||destination.origin!==origin||
+         destination.username||destination.password)return;
+      const eventName=['/start.html','/portal.html','/programs.html','/plan.html'].includes(destination.pathname)
+        ?'editorial_planner_clicked':destination.pathname==='/courses.html'?'editorial_courses_clicked':null;
+      if(eventName)track(eventName,'article');
+    }catch{/* Optional measurement never blocks the link or changes its destination. */}
+  }
   function init(){
     controls();
     root.document?.querySelectorAll?.('[data-growth-toggle]').forEach(input=>input.addEventListener('change',()=>setEnabled(input.checked)));
@@ -199,6 +222,7 @@
       if(!link)return;
       const provider=link.getAttribute('data-outbound-provider');track('provider_click',context(),{provider:PROVIDERS.includes(provider)?provider:'other'});
     },true);
+    root.document?.addEventListener?.('click',editorialClick);
   }
   root.addEventListener?.('DegreeSteps:growth',event=>{
     const detail=event?.detail;if(!detail||typeof detail!=='object'||Array.isArray(detail)||Object.keys(detail).some(key=>!['event','context','planId','provider','action'].includes(key)))return;
@@ -208,3 +232,4 @@
   if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',init,{once:true});else init();}
   return Object.freeze({track,context,milestone,nextStepVariant:()=>milestone('variant')||'a',isEnabled:enabled,setEnabled,choiceKey:CHOICE,events:EVENTS,providers:PROVIDERS});
 }));
+

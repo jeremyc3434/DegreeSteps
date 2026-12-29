@@ -199,3 +199,26 @@ test('homepage quiz totals exclude workspace activity and count independent even
  assert.match(empty,/Shortlists shown<\/dt><dd>0<\/dd>/);
  assert.doesNotMatch(await panel(recent()),/Homepage degree quiz/);
 });
+
+test('editorial click panel shows only valid article counters without changing plan or save counts',async()=>{
+ const rows=[
+  row('editorial_planner_clicked','article',4),row('editorial_courses_clicked','article',2),
+  row('editorial_planner_clicked','workspace',91),row('editorial_courses_clicked','home',82),
+  {...row('editorial_planner_clicked','article',50),day:'2026-12-07'},
+  {...row('editorial_courses_clicked','article',40),planId:'private-plan'},
+  {...row('editorial_courses_clicked','article',30),detail:'private-detail'}
+ ];
+ const data=recent(rows);
+ for(const event of ['editorial_planner_clicked','editorial_courses_clicked'])data.events.push({event,count:999});
+ const html=await panel(data);
+ assert.match(html,/Article and guide next steps/);
+ assert.match(html,/Planner links clicked<\/dt><dd>4<\/dd>/);
+ assert.match(html,/Course browser links clicked<\/dt><dd>2<\/dd>/);
+ assert.match(html,/not destination loads, started plans or saved courses/);
+ assert.match(html,/Calculator links keep their separate estimate counters/);
+ assert.doesNotMatch(html,/999|private-plan|private-detail|4 of|%/);
+ assert.doesNotMatch(await panel(recent()),/Article and guide next steps/,'an old API must not imply zero new clicks');
+ const only={...data,events:data.events.filter(item=>item.event.startsWith('editorial_'))};
+ assert.match(await panel(only),/Planner links clicked<\/dt><dd>4<\/dd>/);
+});
+
