@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "kind": "curated-research-packet",
+  "issueNumber": 290,
+  "publicationAllowed": false,
+  "reviewedOn": "2026-12-29",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Hosted release verification only. These deployment receipts establish which files were served. They cannot establish an academic policy, a student's credit or the current offer at checkout.",
+  "pullRequests": [
+    {
+      "number": 292,
+      "url": "https://github.com/jeremyc3434/DegreeSteps/pull/292",
+      "mergedAt": "2026-12-29T02:09:53Z",
+      "mergeCommit": "ce8f1f17d2354edd612b8bbac3313df8feb66859",
+      "commitsTo303": 5
+    },
+    {
+      "number": 294,
+      "url": "https://github.com/jeremyc3434/DegreeSteps/pull/294",
+      "mergedAt": "2026-12-29T10:02:29Z",
+      "mergeCommit": "95e31237886e317e90b996a3a8f74b335e0a3bb6",
+      "commitsTo303": 1
+    },
+    {
+      "number": 301,
+      "url": "https://github.com/jeremyc3434/DegreeSteps/pull/301",
+      "mergedAt": "2026-12-29T04:46:43Z",
+      "mergeCommit": "d810b95b7fe24e139dc29fb6be4deaa29d6de0a4",
+      "commitsTo303": 4
+    },
+    {
+      "number": 303,
+      "url": "https://github.com/jeremyc3434/DegreeSteps/pull/303",
+      "mergedAt": "2026-12-29T10:02:41Z",
+      "mergeCommit": "7e68a6f15ca6263cd714abe8e3e687b3e3f6811a",
+      "commitsTo303": 0
+    }
+  ],
+  "runs": [
+    {
+      "environment": "production",
+      "runId": 52454610221,
+      "runUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52454610221",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "sha": "d810b95b7fe24e139dc29fb6be4deaa29d6de0a4",
+      "actor": "jeremyc3434",
+      "triggeringActor": "jeremyc3434",
+      "conclusion": "success",
+      "job": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52454610221/job/162268658782",
+      "steps": [
+        {
+          "name": "Production gate",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T05:12:51Z"
+        },
+        {
+          "name": "Production configuration check",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T05:15:26Z"
+        },
+        {
+          "name": "Deploy Worker",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T05:18:02Z"
+        },
+        {
+          "name": "Verify the deployed staging release",
+          "conclusion": "skipped",
+          "completedAt": "2026-12-29T05:18:11Z"
+        },
+        {
+          "name": "Verify the deployed production release",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T05:18:26Z"
+        }
+      ],
+      "totalRoutes": 113,
+      "matched": 113,
+      "receipts": [
+        {
+          "observedAt": "2026-12-29T05:18:15.1839727Z",
+          "route": "/schools/university-of-maine-at-presque-isle/",
+          "status": 200,
+          "sha256": "02e5782d6750072d937ff0e3bc2ded96bddc9fb22d6ddc056928938d41a30b15",
+          "expectedSha256": "02e5782d6750072d937ff0e3bc2ded96bddc9fb22d6ddc056928938d41a30b15",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T05:18:24.1357382Z",
+          "route": "/blog/wgu-single-courses-prices-transfer-and-assessments/",
+          "status": 200,
+          "sha256": "d0414704d2b40580629b82a2448836b9fc448a3eccab39e0d1d40d2d621cc5a5",
+          "expectedSha256": "d0414704d2b40580629b82a2448836b9fc448a3eccab39e0d1d40d2d621cc5a5",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T05:18:24.2908928Z",
+          "route": "/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "status": 200,
+          "sha256": "3cfa5a22b9a0d75afd7b600893e929e7000fc1c740c1bf635dab39cd0d7abab1",
+          "expectedSha256": "3cfa5a22b9a0d75afd7b600893e929e7000fc1c740c1bf635dab39cd0d7abab1",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T05:18:24.7308737Z",
+          "route": "/credit-sources/wgu-single-courses/",
+          "status": 200,
+          "sha256": "6d791b9e349a7f503a3cf2dd86e58797efe6aaf13d1ab95ed7e7e78b865c4ac3",
+          "expectedSha256": "6d791b9e349a7f503a3cf2dd86e58797efe6aaf13d1ab95ed7e7e78b865c4ac3",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T05:18:25.3262094Z",
+          "route": "/guides/compare-transfer-credit-sources/",
+          "status": 200,
+          "sha256": "2e2f63038549de400f87689ce6def1b3286919a294c084151b5f0445619093d3",
+          "expectedSha256": "2e2f63038549de400f87689ce6def1b3286919a294c084151b5f0445619093d3",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T05:18:25.4982827Z",
+          "route": "/blog/plan-subscriptions-before-paying/",
+          "status": 200,
+          "sha256": "23f69129c427bef92f23e70fc8fe598c51b6493bf5969313f7b1b282a56f1400",
+          "expectedSha256": "23f69129c427bef92f23e70fc8fe598c51b6493bf5969313f7b1b282a56f1400",
+          "result": "verified"
+        }
+      ]
+    },
+    {
+      "environment": "staging",
+      "runId": 52496866338,
+      "runUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52496866338",
+      "event": "push",
+      "branch": "main",
+      "sha": "7e68a6f15ca6263cd714abe8e3e687b3e3f6811a",
+      "actor": "jeremyc3434",
+      "triggeringActor": "jeremyc3434",
+      "conclusion": "success",
+      "job": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52496866338/job/162410618391",
+      "steps": [
+        {
+          "name": "Production gate",
+          "conclusion": "skipped",
+          "completedAt": "2026-12-29T10:06:45Z"
+        },
+        {
+          "name": "Production configuration check",
+          "conclusion": "skipped",
+          "completedAt": "2026-12-29T10:22:46Z"
+        },
+        {
+          "name": "Deploy Worker",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T10:25:57Z"
+        },
+        {
+          "name": "Verify the deployed staging release",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T10:26:17Z"
+        },
+        {
+          "name": "Verify the deployed production release",
+          "conclusion": "skipped",
+          "completedAt": "2026-12-29T10:26:17Z"
+        }
+      ],
+      "totalRoutes": 110,
+      "matched": 110,
+      "receipts": [
+        {
+          "observedAt": "2026-12-29T10:26:08.6330983Z",
+          "route": "/schools/university-of-maine-at-presque-isle/",
+          "status": 200,
+          "sha256": "43a87551973f8db226425aa591ecc867e6d7746fe1d179dca3971f53d8ef5d8b",
+          "expectedSha256": "43a87551973f8db226425aa591ecc867e6d7746fe1d179dca3971f53d8ef5d8b",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T10:26:16.2779700Z",
+          "route": "/blog/wgu-single-courses-prices-transfer-and-assessments/",
+          "status": 200,
+          "sha256": "73dcb63758dfc8c39a5e82c083a43858c099a3690e7855831534ee97a09a5d7c",
+          "expectedSha256": "73dcb63758dfc8c39a5e82c083a43858c099a3690e7855831534ee97a09a5d7c",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T10:26:16.5031315Z",
+          "route": "/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "status": 200,
+          "sha256": "36f2b23824e67435fb8ab8ce3e2bb58804861f956520f73a78ba47c7f29ef396",
+          "expectedSha256": "36f2b23824e67435fb8ab8ce3e2bb58804861f956520f73a78ba47c7f29ef396",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T10:26:16.7584278Z",
+          "route": "/credit-sources/wgu-single-courses/",
+          "status": 200,
+          "sha256": "d8b9e4964ddae463019c28e0cef6bbede24ca438d4914065067e18ba60f106f5",
+          "expectedSha256": "d8b9e4964ddae463019c28e0cef6bbede24ca438d4914065067e18ba60f106f5",
+          "result": "verified"
+        }
+      ]
+    },
+    {
+      "environment": "production",
+      "runId": 52518866517,
+      "runUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52518866517",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "sha": "7e68a6f15ca6263cd714abe8e3e687b3e3f6811a",
+      "actor": "jeremyc3434",
+      "triggeringActor": "jeremyc3434",
+      "conclusion": "success",
+      "job": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52518866517/job/162482914482",
+      "steps": [
+        {
+          "name": "Production gate",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T12:18:21Z"
+        },
+        {
+          "name": "Production configuration check",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T12:22:32Z"
+        },
+        {
+          "name": "Deploy Worker",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T12:26:35Z"
+        },
+        {
+          "name": "Verify the deployed staging release",
+          "conclusion": "skipped",
+          "completedAt": "2026-12-29T12:26:46Z"
+        },
+        {
+          "name": "Verify the deployed production release",
+          "conclusion": "success",
+          "completedAt": "2026-12-29T12:26:55Z"
+        }
+      ],
+      "totalRoutes": 113,
+      "matched": 113,
+      "receipts": [
+        {
+          "observedAt": "2026-12-29T12:26:49.4893994Z",
+          "route": "/schools/university-of-maine-at-presque-isle/",
+          "status": 200,
+          "sha256": "43a87551973f8db226425aa591ecc867e6d7746fe1d179dca3971f53d8ef5d8b",
+          "expectedSha256": "43a87551973f8db226425aa591ecc867e6d7746fe1d179dca3971f53d8ef5d8b",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T12:26:53.8263284Z",
+          "route": "/blog/wgu-single-courses-prices-transfer-and-assessments/",
+          "status": 200,
+          "sha256": "73dcb63758dfc8c39a5e82c083a43858c099a3690e7855831534ee97a09a5d7c",
+          "expectedSha256": "73dcb63758dfc8c39a5e82c083a43858c099a3690e7855831534ee97a09a5d7c",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T12:26:53.9818061Z",
+          "route": "/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+          "status": 200,
+          "sha256": "36f2b23824e67435fb8ab8ce3e2bb58804861f956520f73a78ba47c7f29ef396",
+          "expectedSha256": "36f2b23824e67435fb8ab8ce3e2bb58804861f956520f73a78ba47c7f29ef396",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T12:26:54.1288441Z",
+          "route": "/credit-sources/wgu-single-courses/",
+          "status": 200,
+          "sha256": "d8b9e4964ddae463019c28e0cef6bbede24ca438d4914065067e18ba60f106f5",
+          "expectedSha256": "d8b9e4964ddae463019c28e0cef6bbede24ca438d4914065067e18ba60f106f5",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T12:26:54.2956395Z",
+          "route": "/guides/compare-transfer-credit-sources/",
+          "status": 200,
+          "sha256": "15c5eb86d83383adafb766a914306e3f0065e9575516ec8c6a0e02d05f1f36d1",
+          "expectedSha256": "15c5eb86d83383adafb766a914306e3f0065e9575516ec8c6a0e02d05f1f36d1",
+          "result": "verified"
+        },
+        {
+          "observedAt": "2026-12-29T12:26:54.4403852Z",
+          "route": "/blog/plan-subscriptions-before-paying/",
+          "status": 200,
+          "sha256": "6f2580efa76af4d7fb77449076e821819ea55c00948aa1d60f231382aa048a65",
+          "expectedSha256": "6f2580efa76af4d7fb77449076e821819ea55c00948aa1d60f231382aa048a65",
+          "result": "verified"
+        }
+      ]
+    }
+  ],
+  "sourceRevisions": {
+    "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8": [
+      "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+    ],
+    "finding-25555de90e773e4b3a9c31eb4920503d3218b715aff3777db5dbc5bbc7a6f0d2": [
+      "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
+      "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
+      "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
+    ],
+    "finding-42990c527e811d24f765c2afe1afa3659a2cba0efb8f85f657e577e211e1aaad": [
+      "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+    ],
+    "finding-5078ba68daabdc9fa19d513bcb67a43cbb2f11649a9734065ee4b892559ef908": [
+      "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
+    ],
+    "finding-6dea1840f1f9c32ff24988fda551350b31e30c32e2ffe5cade86c90370cd378d": [
+      "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
+      "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
+      "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
+    ],
+    "finding-93a66159a879ef98f829afe5c52fe08afc2e602800ae7ad413c451caf06f7ced": [
+      "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
+    ],
+    "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33": [
+      "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+    ],
+    "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668": [
+      "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
+      "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
+      "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
+    ]
+  },
+  "approval": "jeremyc3434 triggered the production workflow manually on main. The production gate and production configuration check passed for the exact commit. No automatic release.",
+  "partialAttempts": [
+    {
+      "pr": 294,
+      "workflow": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52496833512",
+      "result": "The original UMPI staging attempt failed before release. Production evidence comes from the later descendant PR 303."
+    }
+  ],
+  "verifiedRoutes": [
+    {
+      "url": "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "file": "dist/blog/wgu-single-courses-prices-transfer-and-assessments/index.html",
+      "title": "WGU Single Courses at $59 and Monthly Extension Costs",
+      "metaDescription": "See how one extra month takes a $59 WGU course to $158. Compare bundles, renewal fees, catalog rates, exams and transfer checks before you enroll.",
+      "matchedTerms": [
+        "$59",
+        "$158",
+        "$99"
+      ],
+      "sha256": "73dcb63758dfc8c39a5e82c083a43858c099a3690e7855831534ee97a09a5d7c"
+    },
+    {
+      "url": "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "file": "dist/credit-sources/wgu-single-courses/index.html",
+      "title": "WGU Single Courses: Transcript, Credits and Transfer Checks",
+      "metaDescription": "Considering WGU single courses for another college? Check the transcript, credit units, proctored exams and whether your school will accept the course.",
+      "matchedTerms": [
+        "$59",
+        "$99"
+      ],
+      "sha256": "d8b9e4964ddae463019c28e0cef6bbede24ca438d4914065067e18ba60f106f5"
+    },
+    {
+      "url": "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+      "file": "dist/schools/university-of-maine-at-presque-isle/index.html",
+      "title": "UMPI YourPace 2027 transfer deadlines and credit limits",
+      "metaDescription": "See all six 2027 YourPace start dates, separate UMPI deadlines for alternative credit, and how much outside credit can count toward a bachelor’s degree.",
+      "matchedTerms": [
+        "December 28, 2026",
+        "February 22"
+      ],
+      "sha256": "43a87551973f8db226425aa591ecc867e6d7746fe1d179dca3971f53d8ef5d8b"
+    },
+    {
+      "url": "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+      "file": "dist/blog/umpi-yourpace-vs-umass-global-mypath-business/index.html",
+      "title": "UMPI YourPace vs. UMass Global MyPath costs | DegreeSteps",
+      "metaDescription": "Compare UMPI YourPace business tuition with historical UMass Global MyPath rates. Check Spring 2027 transfer deadlines before paying for another course.",
+      "matchedTerms": [
+        "December 28, 2026",
+        "February 22"
+      ],
+      "sha256": "36f2b23824e67435fb8ab8ce3e2bb58804861f956520f73a78ba47c7f29ef396"
+    },
+    {
+      "url": "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "file": "dist/blog/plan-subscriptions-before-paying/index.html",
+      "title": "Plan course subscriptions before you pay | DegreeSteps",
+      "metaDescription": "Avoid overlapping memberships and unused course purchases by planning approved requirements, active study time, grading, and total provider costs first.",
+      "matchedTerms": [
+        "$59",
+        "$158"
+      ],
+      "sha256": "6f2580efa76af4d7fb77449076e821819ea55c00948aa1d60f231382aa048a65"
+    },
+    {
+      "url": "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+      "file": "dist/guides/compare-transfer-credit-sources/index.html",
+      "title": "Sophia, Study.com, StraighterLine or CLEP? | DegreeSteps",
+      "metaDescription": "Choose transfer courses around your degree, budget, pace and assessment preferences. Compare subscription courses, exams and university-issued credit.",
+      "matchedTerms": [
+        "$59",
+        "$99"
+      ],
+      "sha256": "15c5eb86d83383adafb766a914306e3f0065e9575516ec8c6a0e02d05f1f36d1"
+    }
+  ],
+  "method": "Compared exact files from the #303 production commit to hosted GET receipts in the deploy job. Included the earlier WGU production run and the later staging subset for provenance only. No hosted assertion for unlisted degree pages or individual decisions."
+}
