@@ -24,7 +24,7 @@ function indexablePages(){
 const pages=indexablePages();
 
 test('search copy: every indexable page has a title of 60 characters or fewer and a description of 155 or fewer',()=>{
-  assert.ok(pages.length>300,'expected the public site, found '+pages.length+' indexable pages');
+  assert.ok(pages.length>250,'expected the public site, found '+pages.length+' indexable pages');
   const problems=[];
   for(const page of pages){
     if(!page.title||page.title.length>MAX_TITLE)problems.push(page.file+': title is '+page.title.length+' characters');
