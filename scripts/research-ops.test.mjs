@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {digest,REPOSITORY,submissionsFromSnapshot,leadsFromSubmission,emptyReview} from './research-intake.mjs';
-import {auditHandoffs, collect} from './research-ops.mjs';
+import {auditHandoffs, collect, citationIndex} from './research-ops.mjs';
 
 const root='https://github.com/'+REPOSITORY;
 const sample={repository:REPOSITORY,issue:{number:888,comments:0,user:{login:'tester'},title:'Weekly research intake — 2026-12-25 — verify and implement',body:'## P0\n- [ ] BOTH — new price https://example.edu/fee'},comments:[]};
@@ -60,4 +60,17 @@ test('online reads are limited to the configured repo, reject incomplete jobs an
  };
  await assert.rejects(collect({token:'test',fetchImpl}),/Incomplete job/);
  assert.equal(paths.length,3);
+});
+
+test('recheck companion articles, provider and school without collapsing distinct course query strings',()=>{
+ const refs=[{url:'https://example.edu/fee#cost'}];
+ const citations=citationIndex({articles:[
+   {type:'article',slug:'companion',sources:refs},
+   {type:'guide',slug:'cost',sources:refs},
+   {type:'guide',slug:'other',sources:[{url:'https://example.edu/fee?course=other'}]}
+ ],providers:[{id:'source',evidence:refs}],schools:[{file:'content/school-landing/sample.json',data:{slug:'school',sources:refs}}]});
+ const s=structuredClone(sample);s.issue.body+=' revised';
+ const r=auditHandoffs(ledger,{...cfg,snapshots:[s],citations});
+ assert.deepEqual(r.changedLeads[0].citationRoutes,['blog/companion','credit-sources/source','guides/cost','schools/school'].map(slug=>'https://degreesteps.com/'+slug+'/'));
+ assert.equal(r.changedLeads[0].citationPaths.length,3);
 });
