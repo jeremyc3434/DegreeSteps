@@ -227,7 +227,14 @@ export async function checkFreshness({base=root,kitsDir,capturesDir,asOf=todayDa
     const stale=old.filter(o=>o.hash!==newHash);
     if(!stale.length){unchanged.push(t.url);continue;}
     let newCapture=null;
-    if(write){const name=page.sha256.slice(0,16),path=join(capturesDir,name+'.txt');newCapture=rel(path,base);if(!await exists(path))await storeCapture(page,{dir:capturesDir,now});}
+    if(write){
+      // Top-level sidecars feed latest-by-URL builders (including WGU). A
+      // detection must not replace reviewed inputs during this run's build.
+      // Two source URLs can also return identical text with different scopes.
+      const dir=join(capturesDir,'freshness',sha256(t.url).slice(0,16));
+      const stored=await storeCapture(page,{dir,now,base});
+      newCapture=rel(stored.path,base);
+    }
     const who=affected(kits,new Set(stale.map(o=>o.capture)),page.text,base);
     const citedBy=stale.flatMap(o=>t.cited.get(o.capture)?.sources||[]);
     changed.push({url:t.url,oldHash:stale[0].hash,newHash,oldCaptures:stale,newCapture,citedBy,...who});
