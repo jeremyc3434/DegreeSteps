@@ -179,31 +179,37 @@ test('editorial pages contain substantial readable guidance, sources, related re
   }
 });
 
-test('the career library links every degree subject and keeps each profession on its own indexable page', async () => {
+test('the career library links every degree subject and keeps each profession reachable', async () => {
   const {subjects} = JSON.parse(await readFile(resolve(dist,'data/plan-library-index.json'),'utf8'));
   const pageAt = path => pages.find(({url}) => url.pathname === path)?.html;
-  const hub = pageAt('/careers/');
+  const readPage = async path => {
+    const file = path.endsWith('/') ? path.slice(1)+'index.html' : path.slice(1);
+    return readFile(resolve(dist,file),'utf8');
+  };
+  const hub = await readPage('/careers/');
   const pathwayIndex = '/careers/professional-pathways/';
-  const professionalHub = pageAt(pathwayIndex);
+  const professionalHub = await readPage(pathwayIndex);
   assert(hub && professionalHub && hub.includes('href="' + pathwayIndex + '"'), 'Both hubs are crawlable');
+  assert.match(hub, /<meta name="robots" content="noindex,follow">/);
   for (const entry of ['/', '/resources/', '/degree-plans/']) {
     assert(pageAt(entry).includes('href="/careers/"'), entry + ' links to the career hub');
   }
   for (const id of [...new Set([...Object.keys(subjects), 'ai-careers', 'sports-management'])]) {
     const path = '/careers/' + id + '/';
-    const html = pageAt(path);
-    assert(html && hub.includes('href="' + path + '"'), path + ' is linked and indexable');
+    const html = await readPage(path);
+    assert(html && hub.includes('href="' + path + '"'), path + ' is linked and reachable');
+    assert.match(html, /<meta name="robots" content="noindex,follow">/);
     assert.match(html, /id="sources"/);
     assert.match(html, /article-comparison--stacked/);
     assert.match(html, /May 2025/);
     assert.match(html, /2025–35/);
     assert(html.includes('bls.gov/emp/tables/occupational-projections-and-characteristics.htm'));
   }
-  assert(pageAt('/careers/business/').includes('href="/careers/sports-management/"'), 'Business links to the sports management guide');
-  assert(pageAt('/careers/sports-management/').includes('href="/careers/business/"'), 'Sports management links to the business guide');
-  assert(pageAt('/careers/sports-management/').includes('href="/programs.html?q=Sports+Management"'), 'Sports management links to its reviewed plans');
-  const aiGuide = pageAt('/careers/ai-careers/');
-  assert(pageAt('/careers/technology/').includes('href="/careers/ai-careers/"'), 'Technology links to the AI careers guide');
+  assert((await readPage('/careers/business/')).includes('href="/careers/sports-management/"'), 'Business links to the sports management guide');
+  assert((await readPage('/careers/sports-management/')).includes('href="/careers/business/"'), 'Sports management links to the business guide');
+  assert((await readPage('/careers/sports-management/')).includes('href="/programs.html?q=Sports+Management"'), 'Sports management links to its reviewed plans');
+  const aiGuide = await readPage('/careers/ai-careers/');
+  assert((await readPage('/careers/technology/')).includes('href="/careers/ai-careers/"'), 'Technology links to the AI careers guide');
   assert(aiGuide.includes('href="/careers/technology/"'), 'AI careers links to the technology guide');
   assert(aiGuide.includes('href="/programs.html?subject=technology"'), 'AI careers opens the technology plan finder');
   const {planLinks} = JSON.parse(await readFile(resolve(root,'content/careers/ai-careers.json'),'utf8'));
@@ -219,8 +225,9 @@ test('the career library links every degree subject and keeps each profession on
   }
   for (const id of professions) {
     const path = pathwayIndex + id + '/';
-    const html = pageAt(path);
-    assert(html && professionalHub.includes('href="' + path + '"'), path + ' is linked and indexable');
+    const html = await readPage(path);
+    assert(html && professionalHub.includes('href="' + path + '"'), path + ' is linked and reachable');
+    assert.match(html, /<meta name="robots" content="noindex,follow">/);
     assert.match(html, /id="sources"/);
     assert(html.includes('href="' + pathwayIndex + '"'), path + ' links back to the pathway index');
   }

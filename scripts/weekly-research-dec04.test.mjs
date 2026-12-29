@@ -45,7 +45,8 @@ test('Google source guidance covers both ACE periods and keeps the older awards 
  // WGU must advance that index without silently re-dating Google's ACE evidence.
  const latest=[catalog.checkedOn,...catalog.sources.flatMap(source=>[source.checkedOn,source.recommendationReview?.checkedOn])].filter(Boolean).sort().at(-1);
  assert(sitemap.includes('<loc>https://degreesteps.com/credit-sources/</loc><lastmod>'+latest+'</lastmod>'));
- assert(sitemap.includes('<loc>https://degreesteps.com/credit-sources/google-certificates/</loc><lastmod>2026-12-28</lastmod>'));
+ assert.equal(sitemap.includes('<loc>https://degreesteps.com/credit-sources/google-certificates/</loc>'),false,'Google certificates stay reachable and leave the sitemap until a published plan maps them');
+ assert.match(await read('dist/credit-sources/google-certificates/index.html'),/<meta name="robots" content="noindex,follow">/);
  assert.equal(google.recommendationReview.checkedOn,'2026-12-12');
  assert.equal(google.recommendationReview.followUpOn,'2026-12-18');
  const html=await read('dist/credit-sources/google-certificates/index.html');

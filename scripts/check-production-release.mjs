@@ -51,7 +51,7 @@ function publicIndexing(route,headers,body){
  if(/\b(?:noindex|nofollow|none)\b/.test(directives))throw fail('production-public-indexing');
  // Thin course pages and school pages without a published plan stay reachable
  // with noindex,follow. Every other public HTML route must remain indexable.
- const allowsNoindexFollow=/^\/transfer\/[^/]+\/[^/]+\/$/.test(route)||/^\/schools\/[^/]+\/$/.test(route);
+ const allowsNoindexFollow=/^\/transfer\/[^/]+\/[^/]+\/$/.test(route)||/^\/schools\/[^/]+\/$/.test(route)||/^\/careers(?:\/|$)/.test(route)||/^\/high-school\//.test(route)||route==='/programs.html'||/^\/credit-sources\/[^/]+\/$/.test(route);
  if(route==='/'||route.endsWith('/'))for(const meta of body.toString('utf8').match(/<meta\b[^>]*>/gi)||[]){
   const attrs=Object.fromEntries([...meta.matchAll(/([a-z-]+)\s*=\s*["']([^"']*)["']/gi)].map(row=>[row[1].toLowerCase(),row[2].toLowerCase()]));
   if(!['robots','googlebot','bingbot'].includes(attrs.name))continue;

@@ -82,7 +82,7 @@ test('muted text in expanded sections meets 4.5:1 (home route example, plan asse
 
 test('public plan pages keep the heading outline and unique table regions',()=>{
  const html=read('dist/degree-plans/wgu-business-management/index.html');
- assert.match(html,/<h2>Outside courses<\/h2>/);assert.doesNotMatch(html,/<h3>Outside courses<\/h3>/);
+ assert.match(html,/<h2>Every course in /);assert.doesNotMatch(html,/<h3>Outside courses<\/h3>/);
  const psych=read('dist/degree-plans/wgu-psychology/index.html'),labels=[...psych.matchAll(/role="region" aria-label="([^"]+)"/g)].map(m=>m[1]);
  assert(labels.length>1);assert.equal(new Set(labels).size,labels.length,'every course-choice table region has its own name');
  assert.match(read('dist/degree-plans/index.html'),/<select data-plan-sort aria-label="Sort plans">/);
