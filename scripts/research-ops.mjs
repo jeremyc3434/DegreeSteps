@@ -8,7 +8,8 @@ import {day, fetchSnapshot, isIntakeIssue, leadsFromSubmission, REPOSITORY, subm
 import {buildResearchImpact} from './research-impact.mjs';
 
 const prefix='https://github.com/'+REPOSITORY;
-const pacific=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const pacificDate=value=>day(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value)));
+const pacific=()=>pacificDate(Date.now());
 const unique=a=>[...new Set(a)].sort();
 const shift=(date,offset)=>new Date(Date.parse(day(date)+'T00:00:00Z')+offset*86400000).toISOString().slice(0,10);
 const validId=n=>Number.isSafeInteger(n)&&n>0;
@@ -127,7 +128,7 @@ export function reviewResearchPulls(pulls,asOf){
        pull.base?.ref!=='main'||!/^[a-f0-9]{40}$/.test(sha)||!Array.isArray(files)||!Array.isArray(runs))
       throw Error('Unexpected research PR identity.');
     seen.add(number);
-    const updatedOn=day(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(pull.updated_at)));
+    const updatedOn=pacificDate(pull.updated_at);
     const revisions=[],evidenceIssues=[];
     for(const file of files){
       if(!['added','modified','renamed'].includes(file.status))continue;
@@ -150,7 +151,27 @@ export function reviewResearchPulls(pulls,asOf){
   }).sort((a,b)=>a.number-b.number);
 }
 
-export function auditHandoffs(ledger, {snapshots, pulls, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
+// A scheduled check can fail before there is a PR to discover. Track its
+// evidence independently. A successful run still requires human review.
+export function reviewFreshness(runs,through){
+  if(runs===undefined)return null;
+  if(!Array.isArray(runs))throw Error('Missing source check history.');
+  const monday=shift(through,-((new Date(through+'T00:00:00Z').getUTCDay()+6)%7));
+  const recent=runs.map(r=>{
+    if(!validId(r?.id)||r.html_url!==prefix+'/actions/runs/'+r.id||
+       r.path!=='.github/workflows/factory-freshness.yml'||r.event!=='schedule'||
+       r.head_branch!=='main'||!/^[a-f0-9]{40}$/.test(r.head_sha)||
+       !Number.isFinite(Date.parse(r.created_at)))throw Error('Invalid scheduled source check.');
+    return {run:r.html_url,sha:r.head_sha,startedOn:pacificDate(r.created_at),
+      result:r.status!=='completed'?'pending':r.conclusion==='success'?'passed':'needs-attention'};
+  });
+  const latest=recent[0];
+  const missing=!latest||latest.startedOn<monday;
+  return {expectedSince:monday,missing,recent,action:missing?'locate-run':
+    latest.result==='pending'?'monitor-run':latest.result==='passed'?'review-report':'inspect-failure'};
+}
+
+export function auditHandoffs(ledger, {snapshots, pulls, freshnessRuns, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
   day(asOf);day(through);
   if(through>asOf||!Number.isInteger(days)||days<1||days>366||!Array.isArray(snapshots)||!Array.isArray(releases))throw Error('Invalid audit window or input.');
   const impact=buildResearchImpact(ledger,{asOf});
@@ -207,6 +228,7 @@ export function auditHandoffs(ledger, {snapshots, pulls, citations=new Map(), re
     .filter(ref=>!releases.some(({run})=>mentionsRun([ref],run)))
     .map(ref=>({number:p.number,...ref})))??null;
   return {schemaVersion:1,publicationAllowed:false,asOf,through,days,issuesChecked:ids.size,uncheckedReceiptRuns,
+    sourceChecks:reviewFreshness(freshnessRuns,through),
     missingFridayIssueDates:missingDates,unindexedRevisions:pending,openResearchPulls,
     changedLeads:changed.sort((a,b)=>(a.priority??'Z').localeCompare(b.priority??'Z')),
     releaseChecks,summary:impact.summary,dueFindingIds:impact.findings.filter(f=>f.due).map(f=>f.id),
@@ -246,7 +268,9 @@ export async function collect({token=process.env.GITHUB_TOKEN||process.env.GH_TO
     if(!Array.isArray(data.jobs)||data.jobs.length!==data.total_count)throw Error('Incomplete job response.');
     releases.push({run,jobs:data.jobs});
   }
-  return {snapshots,releases,pulls};
+  const {workflow_runs:freshnessRuns}=await get('/actions/workflows/factory-freshness.yml/runs?event=schedule&branch=main&per_page=5');
+  if(!Array.isArray(freshnessRuns))throw Error('Missing source check history.');
+  return {snapshots,releases,pulls,freshnessRuns};
 }
 
 async function main(args){

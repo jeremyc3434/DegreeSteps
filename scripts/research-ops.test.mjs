@@ -77,6 +77,31 @@ test('recheck companion articles, provider and school without collapsing distinc
 });
 
 const head='a'.repeat(40);
+test('surface a failed weekly source check even when it never created a PR',async()=>{
+ const run={id:121,html_url:root+'/actions/runs/121',event:'schedule',path:'.github/workflows/factory-freshness.yml',
+   head_branch:'main',head_sha:head,created_at:'2026-12-22T06:48:22Z',status:'completed',conclusion:'failure'};
+ const data=await collect({token:'test',fetchImpl:async url=>{
+   if(url.includes('/issues?')||url.includes('/pulls?'))return Response.json([]);
+   if(url.includes('/workflows/deploy.yml/'))return Response.json({workflow_runs:[]});
+   assert(url.endsWith('/workflows/factory-freshness.yml/runs?event=schedule&branch=main&per_page=5'));
+   return Response.json({workflow_runs:[run]});
+ }});
+ const report=auditHandoffs(ledger,{...cfg,...data});
+ assert.equal(report.sourceChecks.action,'inspect-failure');
+ assert.equal(report.sourceChecks.expectedSince,'2026-12-21');
+ assert.deepEqual(report.sourceChecks.recent,[{sha:head,run:run.html_url,startedOn:'2026-12-21',result:'needs-attention'}]);
+ assert.deepEqual(report.openResearchPulls,[]);
+ assert.deepEqual(report.releaseChecks,[]);
+ assert.equal(report.publicationAllowed,false);
+ const audit=freshnessRuns=>auditHandoffs(ledger,{...cfg,freshnessRuns}).sourceChecks;
+ assert.equal(audit(undefined),null);
+ assert.equal(audit([]).action,'locate-run');
+ assert.equal(audit([{...run,created_at:'2026-12-21T06:30:00Z'}]).missing,true,'Sunday Pacific');
+ assert.equal(audit([{...run,status:'queued',conclusion:null}]).action,'monitor-run');
+ assert.equal(audit([{...run,conclusion:'success'}]).action,'review-report');
+ assert.throws(()=>audit([{...run,event:'pull_request'}]),/scheduled source check/);
+ assert.throws(()=>audit([{...run,html_url:root+'/actions/runs/122'}]),/scheduled source check/);
+});
 const openPull={number:91,state:'open',html_url:root+'/pull/91',head:{sha:head,ref:'fix'},base:{ref:'main',sha:'b'.repeat(40)},
   title:'Review #291',updated_at:'2026-12-19T02:00:00Z',draft:true,changed_files:2};
 const workflow={id:112,html_url:root+'/actions/runs/112',event:'pull_request',head_sha:head,pull_requests:[{number:91}],status:'completed',conclusion:'success'};
