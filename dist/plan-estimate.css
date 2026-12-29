@@ -3,6 +3,8 @@
 .plan-estimate-heading>span{font-size:.9375rem;font-weight:500}
 .plan-estimate-heading>strong{font-size:clamp(1.6rem,4vw,2rem);font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
 .plan-estimate-basis,.plan-estimate-note{font-size:.875rem;color:var(--ds-muted,#526174);margin:9px 0 0}
+.plan-estimate-callout{font-size:.9375rem;margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--ds-cobalt,#1D4ED8);background:var(--ds-soft-blue,#f5f4f1);overflow-wrap:anywhere}
+.plan-estimate-alternates{margin-top:8px}
 .plan-estimate-times{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 0}
 .plan-estimate-times>div{min-width:0}.plan-estimate-times dt{font-size:.875rem;color:var(--ds-muted,#526174)}
 .plan-estimate-times dd{margin:3px 0 0;font-weight:600;font-variant-numeric:tabular-nums}

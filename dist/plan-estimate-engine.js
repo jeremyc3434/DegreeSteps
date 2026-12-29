@@ -35,6 +35,19 @@
    }
    const price=entry.tuition,keys=price.type==='banded-term'?['termRate','partTimeRate']:price.type==='threshold-credit'?['fullTimeRate','partTimeRate']:price.type==='paid-term'?['termRate']:price.type==='per-credit'?['rate']:null;
    if(!keys||keys.some(key=>!finite(price[key])||price[key]<=0)||price.type==='banded-term'&&(!Number.isInteger(price.bandMin)||!Number.isInteger(price.bandMax)||price.bandMin<1||price.bandMax<price.bandMin||entry.pace.max>price.bandMax)||price.type==='threshold-credit'&&(!Number.isInteger(price.fullTimeMin)||price.fullTimeMin<1))throw Error('A reviewed university rate must have a supported, positive billing basis.');
+   if(entry.scheduledRate!==undefined){
+    const next=entry.scheduledRate,nextPrice=next?.tuition,nextKeys=nextPrice?.type==='paid-term'?['termRate']:nextPrice?.type==='per-credit'?['rate']:null;
+    if(!next||typeof next!=='object'||!validDate(next.effectiveOn)||!text(next.callout)||next.callout.length>400||!nextKeys||nextPrice.type!==price.type||nextKeys.some(key=>!finite(nextPrice[key])||nextPrice[key]<=0)||!finite(next.feesPerTerm)||next.feesPerTerm<0||!Array.isArray(next.feeBreakdown)||!next.sourceIds||!bound(next))throw Error('A scheduled rate needs an effective date, matching tuition, reconciled fees and a source.');
+    const nextFees=next.feeBreakdown;if(!nextFees.length||nextFees.some(fee=>!text(fee.label)||!finite(fee.amount)||fee.amount<0||!['per-term','one-time','per-unit'].includes(fee.frequency))||!near(nextFees.filter(fee=>fee.frequency==='per-term').reduce((sum,fee)=>sum+fee.amount,0),next.feesPerTerm))throw Error('A scheduled rate needs an effective date, matching tuition, reconciled fees and a source.');
+   }
+   if(entry.alternateRates!==undefined){
+    if(!Array.isArray(entry.alternateRates)||!entry.alternateRates.length||entry.alternateRates.length>4)throw Error('An alternate rate needs a label, eligible degrees, tuition, fees and a source.');
+    for(const alt of entry.alternateRates){
+     const altPrice=alt?.tuition,altKeys=altPrice?.type==='paid-term'?['termRate']:null;
+     if(!alt||typeof alt!=='object'||!text(alt.id)||!text(alt.label)||alt.label.length>200||!text(alt.summary)||alt.summary.length>500||!text(alt.caveat)||alt.caveat.length>500||!Array.isArray(alt.modelIds)||!alt.modelIds.length||alt.modelIds.some(id=>!entry.modelIds.includes(id))||!altKeys||altKeys.some(key=>!finite(altPrice[key])||altPrice[key]<=0)||!finite(alt.feesPerTerm)||alt.feesPerTerm<0||!finite(alt.oneTimeFees)||alt.oneTimeFees<0||!Array.isArray(alt.feeBreakdown)||!bound(alt))throw Error('An alternate rate needs a label, eligible degrees, tuition, fees and a source.');
+     const altFees=alt.feeBreakdown;if(!altFees.length||altFees.some(fee=>!text(fee.label)||!finite(fee.amount)||fee.amount<0||!['per-term','one-time','per-unit'].includes(fee.frequency))||!near(altFees.filter(fee=>fee.frequency==='per-term').reduce((sum,fee)=>sum+fee.amount,0),alt.feesPerTerm)||!near(altFees.filter(fee=>fee.frequency==='one-time').reduce((sum,fee)=>sum+fee.amount,0),alt.oneTimeFees))throw Error('An alternate rate needs a label, eligible degrees, tuition, fees and a source.');
+    }
+   }
   }
   for(const provider of rates.providers){
    if(!text(provider.provider)||providers.has(provider.provider)||!['subscription','exam','per-course'].includes(provider.type)||!bound(provider)||provider.type!=='per-course'&&(!finite(provider.amount)||provider.amount<0))throw Error('Every provider price needs one nonnegative sourced price.');
@@ -122,12 +135,18 @@
   const selected=realistic.length?realistic.reduce((best,item)=>Math.abs(item.months-middle)<Math.abs(best.months-middle)-tolerance||near(Math.abs(item.months-middle),Math.abs(best.months-middle))&&item.months>best.months?item:best).months:null;
   return{choices,defaultMonths:selected,defaultBasis:published?'published-time':'estimate-middle',...(published?{publishedTime:published}:{}),termLabel:entry.termLabel,termMonths:length.basis==='months'?termMonths:null,termWeeks:length.basis==='weeks'?length.weeks:null,billing:entry.tuition.type,creditSystem:program.creditSystem,unitMin:entry.pace.min,unitMax:entry.pace.max,outsideCoursesPerMonth:{min:outsideMin,max:outsideMax},subscriptionProviders:providers.filter(item=>item.price?.type==='subscription'&&item.courses>0).map(item=>item.provider)};
  }
+ function planningDate(value){if(validDate(value))return value;return new Date().toISOString().slice(0,10);}
+ function applyScheduledRate(entry,asOf){
+  const next=entry.scheduledRate;if(!next||asOf<next.effectiveOn)return entry;
+  return{...entry,tuition:{...entry.tuition,...next.tuition},feesPerTerm:next.feesPerTerm,feeBreakdown:next.feeBreakdown.map(fee=>({...fee})),sourceIds:unique([...entry.sourceIds,...next.sourceIds])};
+ }
  function calculate(input){
   try{
-   const {program,plan,rates}=input||{},assumptions=input?.assumptions||{};
+   const {program,plan,rates}=input||{},assumptions=input?.assumptions||{},asOf=planningDate(input?.asOf);
    assertRates(rates);
-   const entry=rates.entries.find(item=>item.modelIds.includes(program?.id));
-   if(!entry)return unavailable('A researched cost range is not available for this exact degree yet.','degree-not-priced');
+   const boundEntry=rates.entries.find(item=>item.modelIds.includes(program?.id));
+   if(!boundEntry)return unavailable('A researched cost range is not available for this exact degree yet.','degree-not-priced');
+   const entry=applyScheduledRate(boundEntry,asOf);
    if(!program||!plan||plan.programId!==program.id||entry.school!==program.school||entry.creditSystem!==program.creditSystem||entry.modality!==mode(program.format)||entry.degreeUnits!==program.totalCredits||!entry.catalogs.includes(catalog(program.catalogYear||program.catalog)))return unavailable('The degree edition or format does not match this rate review.','degree-rate-mismatch');
    if(entry.institutionMinimumUnits!==undefined&&Planner.institutionResidencyMinimum(program)!==entry.institutionMinimumUnits)return unavailable('The selected academic-residency scenario does not match this tuition review.','residency-rate-mismatch');
    if(!Planner?.validate||!Cost?.calculate||!Array.isArray(program.requirements)||!Array.isArray(plan.rows)||plan.rows.length!==program.requirements.length)throw Error('The complete course plan needs a fresh degree check.');
@@ -196,7 +215,14 @@
    for(let load=universityMin;load<=universityMax;load++)universityScenarios.push(universityScenario(load));
    const universityTuition=range(universityScenarios.map(item=>item.tuition)),universityFees=range(universityScenarios.map(item=>item.fees)),universityCombined=range(universityScenarios.map(item=>money(item.tuition+item.fees))),universityTerms=range(universityScenarios.map(item=>item.terms));
    const paceChoices=finishPaceChoices({entry,program,providers:providerBreakdown.map(item=>({provider:item.provider,courses:item.courses,price:rates.providers.find(price=>price.provider===item.provider)||null,cost:item.cost})),outsideMin,outsideMax,remainingUniversity,universityScenario,currentMonths:{outside:outsideMonths,terms:universityTerms},sources:new Map(rates.sources.map(source=>[source.id,source]))});
-   missing.push(...list(entry.missing),...list(rates.exclusions));
+   missing.push(...list(boundEntry.missing),...list(rates.exclusions));
+   const schedule=boundEntry.scheduledRate?{effectiveOn:boundEntry.scheduledRate.effectiveOn,callout:boundEntry.scheduledRate.callout,applied:asOf>=boundEntry.scheduledRate.effectiveOn,currentTermRate:boundEntry.tuition.termRate??boundEntry.tuition.rate??null,laterTermRate:boundEntry.scheduledRate.tuition.termRate??boundEntry.scheduledRate.tuition.rate??null,currentFeesPerTerm:boundEntry.feesPerTerm,laterFeesPerTerm:boundEntry.scheduledRate.feesPerTerm}:null;
+   const alternates=list(boundEntry.alternateRates).filter(alt=>alt.modelIds.includes(program.id)).map(alt=>{
+    alt.sourceIds.forEach(id=>sourceIds.add(id));
+    const costs=universityScenarios.map(item=>{const terms=item.terms;return money(terms*alt.tuition.termRate+terms*alt.feesPerTerm+alt.oneTimeFees);});
+    const university=range(costs);
+    return{id:alt.id,label:alt.label,summary:alt.summary,caveat:alt.caveat,universityRange:university,knownRange:add(university,outsideCosts),sourceIds:[...alt.sourceIds]};
+   });
    const assumptionsText=[outsideMin+'–'+outsideMax+' completed outside courses per month is a planning assumption, not a provider promise.',universityMin+'–'+universityMax+' '+(program.creditSystem==='competency-unit'?'competency units':program.creditSystem==='quarter'?'quarter credits':'credits')+' per university '+entry.termLabel+' is a planning assumption.','Outside providers are studied one after another in this scenario; overlapping study can change the elapsed time.','University loads use unit totals. Prerequisites, whole-course scheduling, start dates, breaks and registration availability can add time.','One-time university fees are included once; subtract charges you have already paid.'];
    const notes=['Rates are before financial aid, military benefits, scholarships, discounts and future price changes.','Completed or reported courses are excluded from new course charges; school acceptance of reported credit remains separate.','This is a range of known tuition, required university fees and selected outside-course charges, not a complete cost of attendance or a graduation-date promise.'];
    notes.push(...list(entry.notes));
@@ -208,7 +234,7 @@
     costs:{knownRange:add(universityCombined,outsideCosts),universityTuition,universityFees,outsideCourses:providerBreakdown.some(item=>!item.cost)?null:outsideCosts,providerBreakdown,missing:unique(missing),currency:'USD',complete:false,scope:'known-remaining-course-charges-before-aid'},
     timing:{outsideMonths,universityTerms,termLabel:entry.termLabel,universityTermMonths:entry.termMonths,totalMonths:entry.termMonths===null?null:{min:money(outsideMonths.min+universityTerms.min*entry.termMonths),max:money(outsideMonths.max+universityTerms.max*entry.termMonths)},assumptions:assumptionsText},
     counts:{totalUnits:total,outsideUnits:outside,universityUnits:university,remainingUniversityUnits:remainingUniversity,finishedUnits:finished,remainingOutsideCourses:courses.size,creditSystem:program.creditSystem},
-    ...(paceChoices?{paceChoices}:{}),sources:rates.sources.filter(source=>sourceIds.has(source.id)).map(source=>({...source})),notes,assumptions:{outsideCoursesPerMonthMin:outsideMin,outsideCoursesPerMonthMax:outsideMax,universityUnitsPerTermMin:universityMin,universityUnitsPerTermMax:universityMax}};
+    ...(paceChoices?{paceChoices}:{}),...(schedule?{rateSchedule:schedule}:{}),...(alternates.length?{alternateRates:alternates}:{}),sources:rates.sources.filter(source=>sourceIds.has(source.id)).map(source=>({...source})),notes,assumptions:{outsideCoursesPerMonthMin:outsideMin,outsideCoursesPerMonthMax:outsideMax,universityUnitsPerTermMin:universityMin,universityUnitsPerTermMax:universityMax}};
   }catch(error){return unavailable(error?.message||'The plan estimate could not be calculated.','estimate-needs-review');}
  }
  return Object.freeze({calculate,assertRates});

@@ -29,7 +29,7 @@ for(const id of review.modelIds)test('source-bound remaining-cost range for exac
  assert.equal(result.available,true,result.reason);assert.equal(result.rateEntryId,review.rateEntryId);
  assert.equal(result.rateScope,'Standard out-of-state undergraduate tuition · non-military');
  assert.equal(result.counts.totalUnits,120);assert.equal(result.counts.remainingUniversityUnits,f.plan.rows.filter(r=>r.option.provider==='University').reduce((n,r)=>n+r.credits,0));
- assert.equal(result.costs.complete,false);assert.equal(result.timing.totalMonths,null,'No tuition term duration is invented from an academic calendar');
+ assert.equal(result.costs.complete,false);assert.equal(result.timing.universityTermMonths,2.76923077);assert(result.timing.totalMonths&&result.timing.totalMonths.min>0);
  assert.deepEqual(result.costs.universityFees,{min:148,max:148});assert(result.costs.knownRange.min>0);assert(result.sources.some(s=>s.id==='tesu-tuition-2026-11-25'));
  assert(result.notes.some(n=>/New Jersey\/Pennsylvania/.test(n)));assert(result.notes.some(n=>/Edison Accelerate/.test(n)));assert(result.notes.some(n=>/TECEP and portfolio/.test(n)));
  assert.match(View.render(result),/Standard out-of-state undergraduate tuition · non-military/);assert.match(View.render(result,{compact:true}),/Standard out-of-state/);
