@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
-import {campusSchedule,EXAMPLE,highSchoolGuideSchema,renderHighSchoolGuide} from './high-school-guide.mjs';
+import {campusYearCost,campusSchedule,EXAMPLE,highSchoolGuideSchema,renderHighSchoolGuide} from './high-school-guide.mjs';
 
 const Cost = createRequire(import.meta.url)('../dist/cost-engine.js');
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
@@ -64,4 +64,41 @@ test('guide distinguishes a modeled schedule from a waiver or credit award and k
   assert.ok(page.includes('rel="canonical" href="'+origin+data.path+'"'));
   assert.ok(page.includes('<meta name="robots" content="noindex,follow">'));
   assert.ok(!read('dist/sitemap.xml').includes('<loc>'+origin+data.path+'</loc>'));
+});
+
+test('Liberty freezes tuition through spring 2028 and increases only the annual activity fee', () => {
+  const pricing = data.libertyCampusPricing;
+  assert.deepEqual(pricing.years.map(row=>row.fallYear),[2026,2027]);
+  assert.equal(pricing.verifiedOn,'2026-12-28');
+  for (const [fallYear,activity,total] of [[2026,920,26650],[2027,950,26680]]) {
+    const rate = pricing.years.find(row => row.fallYear === fallYear);
+    assert.equal(rate.tuitionPerSemester,12695);
+    assert.equal(rate.annualActivity,activity);
+    assert.equal(rate.annualHealth,340);
+    for (const loads of [[12,18],[15,15],[18,12]]) {
+      assert.deepEqual(campusYearCost(pricing,fallYear,loads),
+        {tuition:25390,fees:activity+340,application:0,total});
+      assert.deepEqual(campusYearCost(pricing,fallYear,loads,{completionApplication:true}),
+        {tuition:25390,fees:activity+340,application:100,total:total+100});
+    }
+  }
+  for (const loads of [[11,15],[12,19],[15],[15,15,7],[15,12.5]]) {
+    assert.throws(()=>campusYearCost(pricing,2027,loads), /12–18/);
+  }
+  assert.throws(()=>campusYearCost(pricing,2028,[15,15]),/No verified/);
+  assert.equal(campusYearCost(pricing,2026,[15,15]).fees,2*profile.feesPerTerm);
+  assert.equal(campusSchedule(15).total,33470);
+});
+
+test('the guide comparison shows both years and separates the conditional application charge', () => {
+  const html = renderHighSchoolGuide(data).split('id="liberty-campus-fees"')[1].split('Where high school fits')[0];
+  for (const value of ['Fall 2026 and spring 2027','Fall 2027 and spring 2028',
+    '$12,695 per semester','12–18 credits','$30 more','$26,650','$26,680',
+    '$25,390 tuition + $920 activity + $340 health','$25,390 tuition + $950 activity + $340 health',
+    '$100 if Liberty processes','$26,750 for 2026–27','$26,780 for 2027–28','December 28, 2026',
+    'outside courses, housing, meals, books, other fees and financial aid',
+    'https://www.liberty.edu/residential/tuition-and-fees/',
+    'https://www.liberty.edu/student-financial-services/tuition-fees/']) {
+    assert.ok(html.includes(value),value);
+  }
 });
