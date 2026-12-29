@@ -50,10 +50,80 @@ async function currentCitations(){
   return citationIndex({articles,providers,schools});
 }
 
-export function auditHandoffs(ledger, {snapshots, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
+// An open PR can contain a revision missing from main. File names and references
+// are review leads only. Never run head code, read patches into prompts, mark
+// revisions processed or infer publication from a branch.
+export async function collectResearchPulls(get,issueNumbers){
+  const pulls=[],seen=new Set();
+  for(let page=1;page<=10;page++){
+    const batch=await get('/pulls?state=open&base=main&per_page=100&page='+page);
+    if(!Array.isArray(batch))throw Error('Invalid open PR page.');
+    for(const pull of batch){
+      const number=pull.number,sha=pull.head?.sha;
+      if(!validId(number)||seen.has(number)||!/^[a-f0-9]{40}$/.test(sha)||pull.base?.ref!=='main'||pull.state!=='open')throw Error('Open PR list changed or invalid.');
+      seen.add(number);
+      const refs=[...(String(pull.title)+'\n'+String(pull.body)).matchAll(/(?:#|github\.com\/jeremyc3434\/DegreeSteps\/issues\/)(\d+)\b/gi)]
+        .map(m=>Number(m[1])).filter(n=>n===291||issueNumbers.has(n));
+      if(!refs.length&&!/research|intake|record-release|receipt/i.test(pull.head.ref+' '+pull.title))continue;
+      const files=[];
+      for(let i=1;i<=30;i++){
+        const chunk=await get('/pulls/'+number+'/files?per_page=100&page='+i);
+        if(!Array.isArray(chunk))throw Error('Invalid PR file page.');
+        files.push(...chunk.map(f=>({filename:f.filename,status:f.status})));
+        if(chunk.length<100)break;
+      }
+      const results=await get('/actions/runs?event=pull_request&head_sha='+sha+'&per_page=100');
+      const current=await get('/pulls/'+number);
+      if(current.head?.sha!==sha||current.base?.sha!==pull.base.sha||current.state!=='open'||
+         current.changed_files!==files.length||new Set(files.map(f=>f.filename)).size!==files.length)
+        throw Error('Incomplete or changed research PR #'+number+'. Retry the audit.');
+      if(!Array.isArray(results.workflow_runs)||results.workflow_runs.length!==results.total_count)
+        throw Error('Incomplete head checks for PR #'+number+'.');
+      pulls.push({pull:current,files,runs:results.workflow_runs});
+    }
+    if(batch.length<100)return pulls;
+  }
+  throw Error('Open PR history truncated.');
+}
+
+export function reviewResearchPulls(pulls,asOf){
+  if(pulls===undefined)return null; // Offline snapshots may not include PR evidence.
+  if(!Array.isArray(pulls))throw Error('Invalid research PR input.');
+  const seen=new Set();
+  return pulls.map(({pull,files,runs})=>{
+    const number=pull.number,sha=pull.head?.sha;
+    if(!validId(number)||seen.has(number)||pull.html_url!==prefix+'/pull/'+number||pull.state!=='open'||
+       pull.base?.ref!=='main'||!/^[a-f0-9]{40}$/.test(sha)||!Array.isArray(files)||!Array.isArray(runs))
+      throw Error('Unexpected research PR identity.');
+    seen.add(number);
+    const updatedOn=day(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(pull.updated_at)));
+    const revisions=[],evidenceIssues=[];
+    for(const file of files){
+      if(!['added','modified','renamed'].includes(file.status))continue;
+      const match=/^content\/research-intake\/submissions\/([a-f0-9]{64})\.json$/.exec(file.filename);
+      if(match)revisions.push(match[1]);
+      const receipt=/^content\/research-intake\/evidence\/issue([1-9]\d*)\/[a-f0-9]{64}\.json$/.exec(file.filename);
+      if(receipt&&validId(Number(receipt[1])))evidenceIssues.push(Number(receipt[1]));
+    }
+    const checks=[];
+    for(const run of runs){
+      if(run.head_sha!==sha||run.event!=='pull_request'||!run.pull_requests?.some(p=>p.number===number))continue;
+      if(!validId(run.id)||run.html_url!==prefix+'/actions/runs/'+run.id)throw Error('Unexpected PR check URL.');
+      checks.push({run:run.html_url,result:run.status!=='completed'?'pending':run.conclusion==='success'?'passed':'needs-attention'});
+    }
+    const action=checks.some(c=>c.result==='needs-attention')?'inspect-checks':
+      !checks.length?'locate-checks':checks.some(c=>c.result==='pending')?'monitor-checks':
+      pull.draft?'inspect-draft':'review-pr';
+    return {number,url:pull.html_url,sha,draft:pull.draft===true,updatedOn,inactiveWeek:updatedOn<=shift(asOf,-7),
+      submissionRevisions:unique(revisions),evidenceIssues:unique(evidenceIssues),checks,action};
+  }).sort((a,b)=>a.number-b.number);
+}
+
+export function auditHandoffs(ledger, {snapshots, pulls, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
   day(asOf);day(through);
   if(through>asOf||!Number.isInteger(days)||days<1||days>366||!Array.isArray(snapshots)||!Array.isArray(releases))throw Error('Invalid audit window or input.');
   const impact=buildResearchImpact(ledger,{asOf});
+  const openResearchPulls=reviewResearchPulls(pulls,asOf);
   const ids=new Set(), dated=new Set(), pending=[], missingDates=[], changed=[];
   const known=new Set(ledger.findings.flatMap(f=>f.origins.map(o=>o.submissionKey+'@'+o.revision)));
   const sources=new Map(impact.dependencies.sourceUrls.map(row=>[row.target,row.findingIds]));
@@ -71,7 +141,8 @@ export function auditHandoffs(ledger, {snapshots, citations=new Map(), releases=
       if(known.has(record.submissionKey+'@'+record.revision))continue;
       const leads=leadsFromSubmission(record);
       if(!leads.length)continue;
-      pending.push({number,url:record.source.url,revision:record.revision,leads:leads.length});
+      pending.push({number,url:record.source.url,revision:record.revision,leads:leads.length,
+        candidatePRs:openResearchPulls?.filter(p=>p.submissionRevisions.includes(record.revision)).map(p=>p.number)??null});
       for(const lead of leads){
         const affected=unique([...(byId.has(lead.id)?[lead.id]:[]),...lead.sourceUrls.flatMap(url=>sources.get(url)??[])]);
         const rows=affected.map(id=>byId.get(id));
@@ -101,7 +172,7 @@ export function auditHandoffs(ledger, {snapshots, citations=new Map(), releases=
       action:!complete?'inspect-incomplete-or-staging':linked.length?'compare-url-coverage':'inspect-for-missing-receipts'};
   });
   return {schemaVersion:1,publicationAllowed:false,asOf,through,days,issuesChecked:ids.size,
-    missingFridayIssueDates:missingDates,unindexedRevisions:pending,
+    missingFridayIssueDates:missingDates,unindexedRevisions:pending,openResearchPulls,
     changedLeads:changed.sort((a,b)=>(a.priority??'Z').localeCompare(b.priority??'Z')),
     releaseChecks,summary:impact.summary,dueFindingIds:impact.findings.filter(f=>f.due).map(f=>f.id),
     editorialQueue:impact.editorialBacklog.map(({rank,action,key,findingIds})=>({rank,action,key,findingIds}))};
@@ -139,7 +210,8 @@ export async function collect({token=process.env.GITHUB_TOKEN||process.env.GH_TO
     if(!Array.isArray(data.jobs)||data.jobs.length!==data.total_count)throw Error('Incomplete job response.');
     releases.push({run,jobs:data.jobs});
   }
-  return {snapshots,releases};
+  const pulls=await collectResearchPulls(get,new Set(snapshots.map(s=>s.issue.number)));
+  return {snapshots,releases,pulls};
 }
 
 async function main(args){
@@ -154,7 +226,7 @@ async function main(args){
   if(online===Boolean(input))throw Error('Choose --online or --input FILE.');
   const data=online?await collect():JSON.parse(await readFile(input,'utf8'));
   const ledger=JSON.parse(await readFile(new URL('../content/research-intake/findings.json',import.meta.url),'utf8'));
-  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,citations:await currentCitations(),...opts}),null,2));
+  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,pulls:data.pulls,citations:await currentCitations(),...opts}),null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   main(process.argv.slice(2)).catch(err=>{console.error(err.message);process.exitCode=1;});

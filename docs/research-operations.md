@@ -21,6 +21,14 @@ The Pacific schedule was updated December 25, 2026. The account jobs run indepen
 4. Keep the existing ingestion and review CLI authoritative. Independently verify eligible claims, record dated evidence and any unresolved limits, update the product and canonical page together, then run generators, parity checks, source safety, the full build, core and relevant student journeys. Prefer a substantive refresh to a duplicate. Keep parked work dated. Do not create filler work or comment on unchanged intake.
 5. Release review compares exact run, production steps, commit and ledger references. A verified workflow can include unrelated code. Compare actual changed URLs to hosted bytes, approval, retained evidence and source-bound review history. Never assume a partial receipt covers another URL. Use the documented append-only release field and approved deployment gates. Escalate a concrete approval with PR, SHA, tests, staging, scope and risks. Never automatically merge or deploy.
 
+## Check pending work before opening a branch
+
+The online audit lists open main-targeted PRs that reference an intake number or #291, or use research, intake, receipt or record-release in their branch or title. It compares file names and workflow runs against each exact PR head, then checks that the PR and file count stayed stable. It never checks out pending work. If a PR moves or GitHub truncates a result, rerun the audit. PRs without one of these signals still need manual discovery.
+
+Use `openResearchPulls` to find a draft, a failed check, an exact workflow URL or a PR untouched for seven Pacific calendar days. Look at the current checks and branch protections before proceeding. A missing check needs investigation. Even a successful run says nothing about release approval. `evidenceIssues` identifies changed receipt directories only. Compare the actual job, hosted URLs and retained manifest before recording a release.
+
+For an unindexed revision, `candidatePRs` lists PR numbers with a matching submission filename. Inspect those immutable bytes and the current source-bound review before reusing a branch. An edit gets a different revision. The audit leaves every unmerged revision in the work queue. Offline inputs may include `pulls` as an array of GitHub REST objects grouped as `{pull, files, runs}`. An omitted PR snapshot produces null coverage, distinct from an empty list.
+
 ## Editorial and growth inputs
 
 Run `node scripts/research-brief.mjs` for review copy based on the published benchmark or add `--json` for the structured result. A plan's modeled outside share differs from an institution's maximum and from a student's actual award. Review denominators, source date, selection bias and links before publication. Give each page a student question, sourced answer, example and relevant action. Cover programs, schools, course equivalencies, comparisons, strategy and original reports only where the evidence supports them.

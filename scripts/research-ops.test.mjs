@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {digest,REPOSITORY,submissionsFromSnapshot,leadsFromSubmission,emptyReview} from './research-intake.mjs';
-import {auditHandoffs, collect, citationIndex} from './research-ops.mjs';
+import {auditHandoffs, collect, citationIndex, collectResearchPulls, reviewResearchPulls} from './research-ops.mjs';
 
 const root='https://github.com/'+REPOSITORY;
 const sample={repository:REPOSITORY,issue:{number:888,comments:0,user:{login:'tester'},title:'Weekly research intake — 2026-12-25 — verify and implement',body:'## P0\n- [ ] BOTH — new price https://example.edu/fee'},comments:[]};
@@ -73,4 +73,56 @@ test('recheck companion articles, provider and school without collapsing distinc
  const r=auditHandoffs(ledger,{...cfg,snapshots:[s],citations});
  assert.deepEqual(r.changedLeads[0].citationRoutes,['blog/companion','credit-sources/source','guides/cost','schools/school'].map(slug=>'https://degreesteps.com/'+slug+'/'));
  assert.equal(r.changedLeads[0].citationPaths.length,3);
+});
+
+const head='a'.repeat(40);
+const openPull={number:91,state:'open',html_url:root+'/pull/91',head:{sha:head,ref:'fix'},base:{ref:'main',sha:'b'.repeat(40)},
+  title:'Review #291',updated_at:'2026-12-19T02:00:00Z',draft:true,changed_files:2};
+const workflow={id:112,html_url:root+'/actions/runs/112',event:'pull_request',head_sha:head,pull_requests:[{number:91}],status:'completed',conclusion:'success'};
+const files=[{status:'added',filename:'content/research-intake/submissions/'+original.revision+'.json'},
+ {status:'added',filename:'content/research-intake/evidence/issue888/'+'c'.repeat(64)+'.json'}];
+test('open PRs point to exact source revisions without marking them indexed or published',()=>{
+ const blank={...core,findings:[]};
+ const missing={...blank,revision:digest(blank)};
+ const pulls=[{pull:openPull,files,runs:[workflow]}];
+ const audit=auditHandoffs(missing,{...cfg,pulls});
+ assert.deepEqual(audit.unindexedRevisions[0].candidatePRs,[91]);
+ assert.equal(audit.changedLeads.length,1);
+ assert.equal(audit.publicationAllowed,false);
+ assert.equal(audit.openResearchPulls[0].inactiveWeek,true,'Pacific day is Dec 18');
+ assert.deepEqual(audit.openResearchPulls[0].evidenceIssues,[888]);
+ assert.equal(audit.openResearchPulls[0].action,'inspect-draft');
+ assert.equal(audit.openResearchPulls[0].sha,head);
+ assert(!JSON.stringify(audit.openResearchPulls).includes(openPull.title));
+ const s=structuredClone(sample);s.issue.body+=' Edit.';
+ const changed=auditHandoffs(missing,{...cfg,pulls,snapshots:[s]});
+ assert.deepEqual(changed.unindexedRevisions[0].candidatePRs,[]);
+ const removed=structuredClone(pulls);removed[0].files[0].status='removed';
+ assert.deepEqual(auditHandoffs(missing,{...cfg,pulls:removed}).unindexedRevisions[0].candidatePRs,[]);
+ assert.equal(auditHandoffs(missing,cfg).unindexedRevisions[0].candidatePRs,null);
+ assert.equal(auditHandoffs(ledger,cfg).openResearchPulls,null);
+});
+test('only exact head checks for the same pull request are listed, including failures',()=>{
+ const check=(runs,pull=openPull)=>reviewResearchPulls([{pull,files,runs}],cfg.asOf)[0];
+ assert.equal(check([{...workflow,head_sha:'b'.repeat(40)},{...workflow,pull_requests:[{number:92}]},{...workflow,event:'push'}]).action,'locate-checks');
+ assert.equal(check([{...workflow,status:'queued'}]).action,'monitor-checks');
+ assert.equal(check([{...workflow,conclusion:'failure'}]).action,'inspect-checks');
+ assert.equal(check([workflow],{...openPull,draft:false}).action,'review-pr');
+ assert.throws(()=>check([{...workflow,html_url:'https://example.edu'}]),/check URL/);
+ assert.throws(()=>check([],{...openPull,html_url:root+'/pull/92'}),/identity/);
+});
+test('online PR audit uses a fixed repo, ignores unrelated work and detects partial or moving heads',async()=>{
+ const fixture=async(current=openPull,results={total_count:1,workflow_runs:[workflow]})=>{
+  const responses=new Map([
+   ['/pulls?state=open&base=main&per_page=100&page=1',[{...openPull,number:90,title:'Other'},openPull]],
+   ['/pulls/91/files?per_page=100&page=1',files],
+   ['/actions/runs?event=pull_request&head_sha='+head+'&per_page=100',results],
+   ['/pulls/91',current]
+  ]);
+  return collectResearchPulls(async path=>{assert(responses.has(path),path);return responses.get(path);},new Set([888]));
+ };
+ assert.equal((await fixture()).length,1);
+ await assert.rejects(fixture({...openPull,head:{sha:'c'.repeat(40)}}),/changed research PR/);
+ await assert.rejects(fixture({...openPull,changed_files:3}),/Incomplete/);
+ await assert.rejects(fixture(openPull,{total_count:1,workflow_runs:[]}),/Incomplete head checks/);
 });
