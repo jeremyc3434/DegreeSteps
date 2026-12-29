@@ -1,6 +1,16 @@
 /** Critical student-facing assets: both hosted checks require exact release bytes, never optional discovery. */
 export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/blog/',
+ '/degree-plans/liberty-business-residential/',
+ '/degree-plans/liberty-criminal-justice-residential/',
+ '/degree-plans/liberty-psychology-bs-residential/',
+ '/guides/transfer-credit-for-campus-degrees/',
+ '/cost-engine.js',
+ '/plan-estimate-engine.js',
+ '/plan-estimate-view.js',
+ '/data/plan-estimate-rates.json',
+ '/data/curricula/liberty-residential-expansion.json',
+ '/data/liberty-criminal-justice-residential.json',
  '/blog/90-credit-bachelors-programs-nationwide/',
  '/guides/compare-transfer-credit-sources/',
  '/blog/plan-subscriptions-before-paying/',
