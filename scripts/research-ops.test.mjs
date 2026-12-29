@@ -1,4 +1,8 @@
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {digest,REPOSITORY,submissionsFromSnapshot,leadsFromSubmission,emptyReview} from './research-intake.mjs';
 import {auditHandoffs, collect, citationIndex, collectResearchPulls, reviewResearchPulls, selectReleaseRuns} from './research-ops.mjs';
@@ -88,6 +92,16 @@ test('surface a failed weekly source check even when it never created a PR',asyn
  }});
  const report=auditHandoffs(ledger,{...cfg,...data});
  assert.equal(report.sourceChecks.action,'inspect-failure');
+ const dir=await mkdtemp(join(tmpdir(),'research-ops-'));
+ try{
+   const input=join(dir,'snapshot.json');
+   await writeFile(input,JSON.stringify({...data,asOf:'2040-01-01',publicationAllowed:true}));
+   const output=JSON.parse(execFileSync(process.execPath,[join(import.meta.dirname,'research-ops.mjs'),
+     '--input',input,'--as-of',cfg.asOf,'--through',cfg.through],{encoding:'utf8',maxBuffer:4*1024*1024}));
+   assert.deepEqual(output.sourceChecks,report.sourceChecks);
+   assert.equal(output.publicationAllowed,false);
+   assert.equal(output.asOf,cfg.asOf);
+ }finally{await rm(dir,{recursive:true,force:true});}
  assert.equal(report.sourceChecks.expectedSince,'2026-12-21');
  assert.deepEqual(report.sourceChecks.recent,[{sha:head,run:run.html_url,startedOn:'2026-12-21',result:'needs-attention'}]);
  assert.deepEqual(report.openResearchPulls,[]);

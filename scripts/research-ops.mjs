@@ -285,7 +285,8 @@ async function main(args){
   if(online===Boolean(input))throw Error('Choose --online or --input FILE.');
   const data=online?await collect():JSON.parse(await readFile(input,'utf8'));
   const ledger=JSON.parse(await readFile(new URL('../content/research-intake/findings.json',import.meta.url),'utf8'));
-  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,pulls:data.pulls,citations:await currentCitations(),...opts}),null,2));
+  console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,pulls:data.pulls,
+    freshnessRuns:data.freshnessRuns,citations:await currentCitations(),...opts}),null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   main(process.argv.slice(2)).catch(err=>{console.error(err.message);process.exitCode=1;});
