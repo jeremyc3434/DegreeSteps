@@ -147,7 +147,8 @@ test('a changed WGU agreement stays out of the reviewed build inputs until a rev
     const after=(await readdir(captures)).filter(name=>name.endsWith('.json')||name.endsWith('.txt')).sort();
     assert.deepEqual(after,before);
     assert.deepEqual(await Promise.all(after.map(name=>readFile(join(captures,name),'utf8'))),original);
-    const next=await checkFreshness({...opts,write:false});
+    const next=await checkFreshness(opts);
+    assert.deepEqual(next.changed.map(item=>item.newCapture),report.changed.map(item=>item.newCapture));
     assert.equal(next.summary.sources,2);
     assert.equal(next.summary.changed,2,'unreviewed changes do not become a new baseline');
     assert.deepEqual(next.changed.map(item=>item.oldCaptures),report.changed.map(item=>item.oldCaptures));
@@ -211,6 +212,17 @@ test('the freshness check re-fetches every capture politely, reports changed pag
     assert.equal((await readdir(captures)).filter(name=>name.endsWith('.json')).length,5,'no pending sidecar can shadow a reviewed source');
     assert.equal(JSON.parse(await readFile(join(dir,'school.json'),'utf8')).sources[0].capture,rel(stored['https://demo.example/catalog'].path),'kits are never edited');
 
+    const empty=await checkFreshness({base,asOf:'2026-11-24',filter:'demo.example/catalog',delayMs:0,
+      fetchImpl:async url=>page(url,html('  ')),log:()=>{}});
+    assert.equal(empty.summary.changed,0);
+    assert.equal(empty.summary.unchanged,0);
+    assert.equal(empty.summary.missingQuotes,0);
+    assert.deepEqual(empty.unreachable,[{url:'https://demo.example/catalog',status:200,error:'No readable source text'}]);
+    assert.deepEqual(empty.unavailableRouteIds,['demo-bba']);
+    const options={asOf:'2026-11-24',unavailableRouteIds:empty.unavailableRouteIds};
+    assert.deepEqual(planFreshness(empty.changed,options).plans,{});
+    const prior={plans:{'demo-bba':{status:'rechecking',since:'2026-11-21'}}};
+    assert.deepEqual(planFreshness(empty.changed,{...options,previous:prior}).plans,prior.plans);
     const flags=planFreshness(real.changed,{asOf:'2026-11-23',previous:{plans:{'demo-bba':{status:'rechecking',since:'2026-11-16'}}}});
     assert.deepEqual(flags.plans,{'demo-bba':{status:'rechecking',since:'2026-11-16'}},'an earlier detection date is kept');
     assert.deepEqual(planFreshness(real.changed,{asOf:'2026-11-23'}).plans,{'demo-bba':{status:'rechecking',since:'2026-11-23'}});
