@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-9a5240d62e9c040c15a3ac1589f400a6efb14721d7c96af3c15353f2b5f9468c",
+  "revision": 3,
+  "previousReviewHash": "be572020c9b2c74754813985cda2ba44a5b162b1004811f96defe1a520511479",
+  "sourceRevisions": [
+    "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
+  ],
+  "reviewer": "DegreeSteps production verification via Codex",
+  "reviewedOn": "2026-12-13",
+  "verifiedOn": "2026-12-12",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-18",
+  "triage": "BOTH",
+  "status": "implemented",
+  "changeKind": "correction",
+  "summary": "The South College profile now distinguishes undergraduate exclusions for Sophia Learning and StraighterLine from graduate competency-based programs. The undergraduate ceiling of 75% depends on the specific award. The guide does not establish acceptance of Study.com, a graduate transfer allowance or a self-paced bachelor’s program. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+  "evidence": [
+    {
+      "id": "dec12-south-0",
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "title": "Transfer Information - South College",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "Transfer Credit Undergraduate – Credit for transfer work may be given if it was taken at an accredited collegiate institution, if it is equivalent to courses offered at South College, and if it carries a grade of C or better. Any coursework older than seven years, regardless of the institution at which it was taken, may be denied transfer credit due to the material being determined outdated. This also applies to courses taken at South College/Knoxville Business College/South College-Asheville. Accepted time limits for all courses/programs are available via the South College website under the Admissions tab . Transfer credit will not be given for developmental courses such as basic mathematics or English. Other skill courses completed, such as computer courses and medical lab courses, will be reviewed on an individual basis. Students should consult with the registrar staff about questions related to acceptance of transfer credits. The institution reserves the right to request additional information (e.g. course syllabus, faculty credentials) about any courses requested for transfer evaluation. Credits earned at non-accredited or vocational institutions will not be accepted. Students transferring from such institutions may attempt to earn credit through the credit by examination process for those courses in which these examinations are available. South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program. Credit for transfer work may not be awarded until the applicable official transcripts are received by South College. The final term of coursework must be completed at South College unless approved by the Chief Academic Officer. The college reserves the right to reject any or all credits from other institutions regardless of their accreditation status. The college reserves the right to refuse transfer credit for courses if the student’s subsequent grades in required courses in the same subject fall below a 2.0 average. The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution. Please review information in the section of the catalog dedicated to the program. Only those programs allowing transfer credit include the topic in the catalog information.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-south-1",
+      "url": "https://www.south.edu/location/cbe-competency-based-education/",
+      "title": "CBE – Competency-Based Education - South College",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "Through our CBE program offerings, you can pursue varying levels of Master’s, Doctoral, and Post-Doctoral Certificates at a path that suits your lifestyle. No matter your schedule or even where you are located, our subscription-based CBE approach enables you to pursue the path towards your dreams while experiencing the high quality, high-impact education that South College has provided for over 143 years. Learn more about CBE on Episode 1 of the CBE programs are administered via a distance learning format using a faculty model designed for 1:1 faculty/student contact that promotes and involves substantive faculty and student interaction. The faculty engage students through a variety of multimedia resources, discussions, and qualitative and quantitative feedback. Each course requires successful completion of specific formative/summative tasks per competency that must meet or exceed Mastery level in order to progress to the next course. Students accelerate at the pace they choose to work learning through their demonstration of current knowledge and skills already gained from previous education or experience. *(Doctoral degree programs require a dissertation and successful defense of the dissertation.) A Unique Subscription Approach to Higher Education One of the most popular features of our CBE programs is the subscription-based tuition structure which allows for a 6 month “All You Can Master”. This flexible tuition allows for students to go as fast or as slow as lifestyle dictates with a flat subscription fee. The subscription-based structure puts tuition decisions in your hands at your speed.",
+      "capturePath": null,
+      "contentHash": null
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "South College",
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "implemented",
+    "paths": [
+      "content/school-landing/south-college.json",
+      "content/seo/page-copy.json"
+    ],
+    "notes": "The scoped change is live under PR #240. The South College profile now distinguishes undergraduate exclusions for Sophia Learning and StraighterLine from graduate competency-based programs. The undergraduate ceiling of 75% depends on the specific award. The guide does not establish acceptance of Study.com, a graduate transfer allowance or a self-paced bachelor’s program. Existing course history, units and confirmed evaluations remain intact."
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "3628356062531c1544243097749417525ca6afc2",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+    "verifiedOn": "2026-12-13",
+    "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+    "verifiedUrls": [
+      "https://degreesteps.com/schools/south-college/"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+    ]
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/schools/south-college/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/schools/south-college/"
+    ],
+    "existingUrls": [
+      "https://degreesteps.com/schools/south-college/"
+    ],
+    "title": "South College transfer rules and graduate CBE | DegreeSteps",
+    "metaDescription": "South College excludes Sophia and StraighterLine from undergraduate transfer credit. See what can count and how graduate CBE rules differ.",
+    "canonicalUrl": "https://degreesteps.com/schools/south-college/",
+    "internalLinks": [
+      "https://degreesteps.com/schools/",
+      "https://degreesteps.com/doctorates/south-college-dba/",
+      "https://degreesteps.com/portal.html?school=South%20College"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Prevent buying Sophia or StraighterLine for a school that explicitly excludes them and avoid confusing graduate CBE with bachelor study.",
+    "novelty": "Earlier school-insights policy note existed; the newer school landing/FAQ and search copy required matching degree-level boundaries.",
+    "searchIntent": "Does South College accept Sophia or StraighterLine, and which CBE degrees are graduate programs?",
+    "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
+    "urgency": "Correct purchase and program-format expectations before students enroll or buy credits.",
+    "overlapNotes": "Update existing South landing and metadata; retain earlier191publishedinsights evidence, no duplicate guide or graduate transfer allowance.",
+    "evidenceIds": [
+      "dec12-south-0",
+      "dec12-south-1"
+    ],
+    "metrics": null
+  }
+}
