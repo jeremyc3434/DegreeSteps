@@ -771,10 +771,10 @@ const searchContracts={
   "schools/purdue-global/index.html": "b2abc141e5a75c015be80edfd2ca0434f9e2ea0dc9206876be3675ede65cb52c",
   // Search copy refresh (GRO-38): title/description now lead with the page's own cost and transfer facts; canonical unchanged.
   "schools/south-college/index.html": "1d27835bf0bb44ce263537617c8b010944148365d719b44a6a7595d70c42f796",
-  "schools/southern-new-hampshire-university/index.html": "238bc53dcff7fcc77ada9fbf66178dea731f85948aa79374b24d3b3aa935fcdd",
-  "schools/thomas-edison-state-university/index.html": "aa649d6bcbf499454e89d9e37aefc774f053ade338de1f1c8e3e659ddcf75f8c",
+  "schools/southern-new-hampshire-university/index.html": "0ac14fb5de98a162d7b58539ff7c726730ac75c72deccbb8f476ed7c92255f7f",
+  "schools/thomas-edison-state-university/index.html": "a8dfa27c8b087f7424073e5c289542ef00bce31874387fa278b49b237fbb215a",
   "schools/university-of-maine-at-presque-isle/index.html": "c7b9aec8eff12c17dcea8fb894e2720f842ec620ec8b64a7300d04f9af0045ee",
-  "schools/western-governors-university/index.html": "b031d27d5b071ab3f725865c41afffe4b0cabdbc02dae897c065b5aee9968ca6",
+  "schools/western-governors-university/index.html": "bfdae19d463fb71a317d28a21094890434e923d4c3387a50b8233440a1c8813a",
   "terms/index.html": "9cf7f6a3f2ba721abe02b0953d990a84893b1b6aa95a680d85ac80bed311f20d"
 };
 const privatePages=[

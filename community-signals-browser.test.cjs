@@ -72,7 +72,7 @@ async function open(browser, viewport, {votes, posted} = {}) {
         if (name === 'rankings') await page.locator('[data-rankings-ready="true"]').waitFor();
         await fits(page, `${device} ${pathname} load`);
         await axeClean(page, `${device} ${pathname} load`);
-        const details = page.locator('details').first();
+        const details = page.locator('details').filter({visible: true}).first();
         if (await details.count()) {
           await details.locator(':scope > summary').click();
           await fits(page, `${device} ${pathname} details`);
