@@ -50,6 +50,22 @@ async function currentCitations(){
   return citationIndex({articles,providers,schools});
 }
 
+// Match only URLs already returned by GitHub for this repository. Never
+// dereference a URL in PR text or count a mention as a verified release.
+function receiptCandidates(pulls,run){
+  if(!validId(run.id)||run.html_url!==prefix+'/actions/runs/'+run.id)return [];
+  return pulls.filter(({pull,files})=>files.some(file=>file.status==='added'&&
+    /^content\/research-intake\/reviews\/[a-f0-9]{64}\.json$/.test(file.filename))&&
+    String(pull.body||'').split(run.html_url).slice(1).some(tail=>!/^[/\w-]/.test(tail)))
+    .map(({pull})=>pull.number);
+}
+
+export function selectReleaseRuns(runs,pulls){
+  const older=runs.slice(10).filter(run=>receiptCandidates(pulls,run).length);
+  if(older.length>10)throw Error('Too many linked releases. Audit older receipts separately.');
+  return [...runs.slice(0,10),...older];
+}
+
 // An open PR can contain a revision missing from main. File names and references
 // are review leads only. Never run head code, read patches into prompts, mark
 // revisions processed or infer publication from a branch.
@@ -169,6 +185,7 @@ export function auditHandoffs(ledger, {snapshots, pulls, citations=new Map(), re
       f.review.release?.workflowRunUrl===run.html_url&&f.review.release?.environment==='production'&&
       f.review.release?.receiptPaths?.length).map(f=>f.id);
     return {run:run.html_url,sha:run.head_sha,recordedFindingIds:linked,
+      candidatePRs:pulls===undefined?null:receiptCandidates(pulls,run),
       action:!complete?'inspect-incomplete-or-staging':linked.length?'compare-url-coverage':'inspect-for-missing-receipts'};
   });
   return {schemaVersion:1,publicationAllowed:false,asOf,through,days,issuesChecked:ids.size,
@@ -202,15 +219,15 @@ export async function collect({token=process.env.GITHUB_TOKEN||process.env.GH_TO
     if(batch.length<100)break;
     if(page===20)throw Error('Issue history truncated. Refusing partial audit.');
   }
-  const runs=await get('/actions/workflows/deploy.yml/runs?event=workflow_dispatch&branch=main&per_page=10');
+  const runs=await get('/actions/workflows/deploy.yml/runs?event=workflow_dispatch&branch=main&per_page=100');
   if(!Array.isArray(runs.workflow_runs))throw Error('Missing workflow history.');
-  for(const run of runs.workflow_runs){
+  const pulls=await collectResearchPulls(get,new Set(snapshots.map(s=>s.issue.number)));
+  for(const run of selectReleaseRuns(runs.workflow_runs,pulls)){
     if(!validId(run.id))throw Error('Invalid run identifier.');
     const data=await get('/actions/runs/'+run.id+'/jobs?per_page=100');
     if(!Array.isArray(data.jobs)||data.jobs.length!==data.total_count)throw Error('Incomplete job response.');
     releases.push({run,jobs:data.jobs});
   }
-  const pulls=await collectResearchPulls(get,new Set(snapshots.map(s=>s.issue.number)));
   return {snapshots,releases,pulls};
 }
 

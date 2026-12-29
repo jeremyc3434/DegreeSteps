@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {digest,REPOSITORY,submissionsFromSnapshot,leadsFromSubmission,emptyReview} from './research-intake.mjs';
-import {auditHandoffs, collect, citationIndex, collectResearchPulls, reviewResearchPulls} from './research-ops.mjs';
+import {auditHandoffs, collect, citationIndex, collectResearchPulls, reviewResearchPulls, selectReleaseRuns} from './research-ops.mjs';
 
 const root='https://github.com/'+REPOSITORY;
 const sample={repository:REPOSITORY,issue:{number:888,comments:0,user:{login:'tester'},title:'Weekly research intake — 2026-12-25 — verify and implement',body:'## P0\n- [ ] BOTH — new price https://example.edu/fee'},comments:[]};
@@ -55,11 +55,12 @@ test('online reads are limited to the configured repo, reject incomplete jobs an
    assert.equal(init.redirect,'error');assert.ok(url.startsWith('https://api.github.com/repos/'+REPOSITORY+'/'));
    paths.push(url);
    if(url.includes('/issues?'))return Response.json([{number:1,title:'Unrelated'}]);
+   if(url.includes('/pulls?'))return Response.json([]);
    if(url.includes('/workflows/'))return Response.json({workflow_runs:[{id:10}]});
    return Response.json({total_count:2,jobs:[]});
  };
  await assert.rejects(collect({token:'test',fetchImpl}),/Incomplete job/);
- assert.equal(paths.length,3);
+ assert.equal(paths.length,4);
 });
 
 test('recheck companion articles, provider and school without collapsing distinct course query strings',()=>{
@@ -125,4 +126,19 @@ test('online PR audit uses a fixed repo, ignores unrelated work and detects part
  await assert.rejects(fixture({...openPull,head:{sha:'c'.repeat(40)}}),/changed research PR/);
  await assert.rejects(fixture({...openPull,changed_files:3}),/Incomplete/);
  await assert.rejects(fixture(openPull,{total_count:1,workflow_runs:[]}),/Incomplete head checks/);
+});
+
+test('an older run linked in review work is inspected once and remains unverified',()=>{
+ const runs=Array.from({length:50},(_,i)=>({id:500-i,html_url:root+'/actions/runs/'+(500-i)}));
+ const old={...runs[48],event:'workflow_dispatch',head_branch:'main',conclusion:'success',head_sha:'d'.repeat(40),path:'.github/workflows/deploy.yml'};
+ const job={name:'deploy',run_id:old.id,conclusion:'success',steps:['Production gate','Deploy Worker','Verify the deployed production release'].map(name=>({name,conclusion:'success'}))};
+ const entry={pull:{...openPull,body:'[run]('+old.html_url+') '+runs[0].html_url+' '+runs[21].html_url+'9'},
+   files:[{status:'added',filename:'content/research-intake/reviews/'+'a'.repeat(64)+'.json'}],runs:[]};
+ assert.deepEqual(selectReleaseRuns(runs,[entry]),[...runs.slice(0,10),runs[48]]);
+ assert.equal(selectReleaseRuns(runs,[{...entry,files:[]}]).length,10);
+ const result=auditHandoffs(ledger,{...cfg,releases:[{run:old,jobs:[job]}],pulls:[entry]});
+ assert.deepEqual(result.releaseChecks[0].candidatePRs,[91]);
+ assert.deepEqual(result.releaseChecks[0].recordedFindingIds,[]);
+ assert.equal(result.releaseChecks[0].action,'inspect-for-missing-receipts');
+ assert.equal(result.publicationAllowed,false);
 });
