@@ -150,5 +150,8 @@ test('a pending review matches both commit and workflow, never a PR body or a pa
  const partial={...entry,files:[{...review(old),patch:'@@ -0,0 +1,8 @@\n+{}'}]};
  assert.equal(reviewResearchPulls([partial],cfg.asOf)[0].receipts.incomplete,1);
  assert.equal(selectReleaseRuns(runs,[partial]).length,10);
+ const invalid={...entry,files:[review({...old,html_url:{toString:null}}),review({...old,head_sha:[old.head_sha]})]};
+ assert.equal(reviewResearchPulls([invalid],cfg.asOf)[0].receipts.incomplete,2);
+ assert.equal(selectReleaseRuns(runs,[invalid]).length,10);
  assert.equal(selectReleaseRuns(runs,[{...entry,files:runs.map(review)}]).length,20);
 });

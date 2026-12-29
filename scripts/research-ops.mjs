@@ -65,7 +65,8 @@ function pendingReceipts(files){
     if(review?.kind!=='research-review'){incomplete++;continue;}
     const r=review.release;
     if(!r&&review.editorial?.status!=='published')continue;
-    const id=Number(String(r?.workflowRunUrl).split('/').at(-1));
+    if(typeof r?.workflowRunUrl!=='string'||typeof r.commitSha!=='string'){incomplete++;continue;}
+    const id=Number(r.workflowRunUrl.split('/').at(-1));
     if(!validId(id)||r.workflowRunUrl!==prefix+'/actions/runs/'+id||r.environment!=='production'||
        !/^[a-f0-9]{40}$/.test(r.commitSha)||!Array.isArray(r.receiptPaths)||!r.receiptPaths.length){incomplete++;continue;}
     refs.set(id+'@'+r.commitSha,{run:r.workflowRunUrl,sha:r.commitSha});
