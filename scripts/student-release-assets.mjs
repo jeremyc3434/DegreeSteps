@@ -1,5 +1,6 @@
 /** Critical student-facing assets: both hosted checks require exact release bytes, never optional discovery. */
 export const STUDENT_RELEASE_ASSETS=Object.freeze([
+ '/blog/',
  '/blog/90-credit-bachelors-programs-nationwide/',
  '/guides/compare-transfer-credit-sources/',
  '/blog/plan-subscriptions-before-paying/',
@@ -13,6 +14,7 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/degree-plans/umpi-ba-business-project-management/',
  '/degree-plans/umpi-ba-criminal-justice/',
  '/degree-plans/umpi-ba-psychology/',
+ '/degree-plans/umpi-maol-yourpace/',
  '/schools/east-texas-aandm-university/',
  '/rankings/',
  '/rankings/campus/',

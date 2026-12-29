@@ -10,6 +10,7 @@ import {STUDENT_RELEASE_ASSETS,OPTIONAL_EDITORIAL_ROUTES} from './student-releas
 
 // Independent expected routes keep an accidentally empty or reduced required list from passing.
 const studentReleaseRoutes=[
+ '/blog/',
  '/blog/90-credit-bachelors-programs-nationwide/',
  '/guides/compare-transfer-credit-sources/',
  '/blog/plan-subscriptions-before-paying/',
@@ -23,6 +24,7 @@ const studentReleaseRoutes=[
  '/degree-plans/umpi-ba-business-project-management/',
  '/degree-plans/umpi-ba-criminal-justice/',
  '/degree-plans/umpi-ba-psychology/',
+ '/degree-plans/umpi-maol-yourpace/',
  '/schools/east-texas-aandm-university/',
  '/rankings/',
  '/rankings/campus/',
@@ -222,7 +224,7 @@ test('only non-mismatch failures keep the short retry budget and the deploy CLI 
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,77);
+ assert.equal(studentReleaseRoutes.length,79);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkProductionRelease(f.options);
  for(const route of studentReleaseRoutes){
