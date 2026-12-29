@@ -1,5 +1,7 @@
 # Weekly research intake
 
+[Current operating cycle, handoff audit and reporting commands](research-operations.md) (updated December 25, 2026). The November registration below is historical.
+
 The intake ledger is a durable research workspace, separate from published academic facts and student records. Every imported source revision and review decision is retained when its PR is committed and merged. Receiving artifacts last 45 days; neither GitHub nor this workflow guarantees capture of every intermediate remote edit. Importing a GitHub issue, fetching a source, or receiving a comment never verifies a policy, publishes an article, updates a curriculum, or changes an earned award.
 
 ## Existing architecture and ownership
