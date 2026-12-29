@@ -12,8 +12,10 @@ const DegreeGrowthMetrics=(()=>{
     'return_7d','return_30d','fast_plan','trial_next_a','trial_next_b','trial_action_a','trial_action_b'
   ];
   const WORKSPACE_EVENTS=[...SAVE_EVENTS,...ACTIVATION_EVENTS];
+  // Navigation intent only, without any source/destination URL or plan dimension.
+  const EDITORIAL_EVENTS=['editorial_planner_clicked','editorial_courses_clicked'];
   const MEMBERSHIP_EVENTS=['membership_checkout_started','clep_diagnostic_completed','clep_practice_attempted','clep_qualifying_ready','pla_packet_exported'];
-  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...WORKSPACE_EVENTS,...MEMBERSHIP_EVENTS];
+  const EVENTS=['landing_view','plan_previewed','course_saved','plan_started','first_task_completed','finder_used','guided_started','guided_quiz_started','guided_results','plan_built','credits_worth_used','transfer_page_view','provider_click','school_email','share_link_copied','school_inquiry','plan_review_request',...ASSESSMENT_EVENTS,...WORKSPACE_EVENTS,...MEMBERSHIP_EVENTS,...EDITORIAL_EVENTS];
   // Recorded only by the server after a verified account action (email plan alerts); never accepted from browsers.
   const SERVER_EVENTS=['alert_subscribed','alert_unsubscribed','plan_email_requested','plan_email_unsubscribed','membership_paid'],ALL_EVENTS=[...EVENTS,...SERVER_EVENTS];
   const ALERT_UNSUBSCRIBE_METHODS=['settings','link','one-click'];
@@ -84,6 +86,7 @@ const DegreeGrowthMetrics=(()=>{
     if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!KEYS.includes(key))||!EVENTS.includes(value.event)||!CONTEXTS.includes(value.context)||value.planId!==undefined&&(typeof value.planId!=='string'||!PLAN_FORMAT.test(value.planId)))fail(400,'Choose a supported public event.');
     if((ASSESSMENT_EVENTS.includes(value.event)||WORKSPACE_EVENTS.includes(value.event))&&value.planId!==undefined)fail(400,'Choose a supported public event.');
     if(WORKSPACE_EVENTS.includes(value.event)&&value.context!=='workspace')fail(400,'Choose a supported public event.');
+    if(EDITORIAL_EVENTS.includes(value.event)&&(value.context!=='article'||Object.keys(value).some(key=>key!=='event'&&key!=='context')))fail(400,'Choose a supported public event.');
     if(value.context==='homeschool'&&(!HOMESCHOOL_EVENTS.includes(value.event)||value.planId!==undefined||value.provider!==undefined||value.action!==undefined))fail(400,'Choose a supported public event.');
     // Each event has exactly one permitted detail: a provider for provider_click, open/copy for school_email, submitted for school_inquiry, otherwise none.
     if(value.event==='provider_click'?!PROVIDERS.includes(value.provider):value.provider!==undefined)fail(400,'Choose a supported public event.');
@@ -148,3 +151,4 @@ export async function pruneGrowthMetrics(env,context={}){return DegreeGrowthMetr
 export async function recordGrowthEvent(env,value,context={}){return DegreeGrowthMetrics.record(env,value,context);}
 export function isAutomatedGrowthAgent(userAgent){return DegreeGrowthMetrics.automatedAgent(userAgent);}
 export function isAutomatedGrowthRequest(request){return DegreeGrowthMetrics.automatedRequest(request);}
+

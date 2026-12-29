@@ -91,3 +91,20 @@ test('recent diagnostics distinguish plan intent from actual display and expose 
  assert.match(Growth.html(data),/href="\/owner.html#marketing\/activity"/);
  assert.throws(()=>Growth.html({...data,methodology:{privateRecordsIncluded:true}}),/could not be read/);
 });
+
+test('editorial navigation has a separate context-limited panel with explicit click semantics',()=>{
+ const data={...report,rows:[...report.rows,
+  {...row('2026-11-22','editorial_planner_clicked',4),context:'article'},
+  {...row('2026-11-10','editorial_courses_clicked',2),context:'article'},
+  {...row('2026-11-22','editorial_planner_clicked',90),context:'workspace'},
+  {...row('2026-11-22','editorial_courses_clicked',80),context:'article',planId:'private-plan'},
+  {...row('2026-11-22','editorial_courses_clicked',70),context:'article',detail:'private-detail'}
+ ]};
+ const text=Growth.html(data).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+ assert.match(text,/Article and guide next steps/);
+ assert.match(text,/Planner links clicked 4 4 Course browser links clicked 0 2/);
+ assert.match(text,/not destination loads, started plans, saved courses or attributed conversions/);
+ assert.doesNotMatch(text,/private-plan|private-detail/);
+ assert.doesNotMatch(Growth.html(report),/Article and guide next steps/);
+});
+

@@ -6,11 +6,11 @@ const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function fixture({path='/',growthContext,dnt='0',gpc=false,storedChoice,blockedStorage=false,visibility='visible',plans=[],failFetch=false,planIndex=['liberty-business-residential','tesu-bsba-accounting'],userAgent=BROWSER_UA,webdriver=false}={}){
  const calls=[],reads=[],writes=[],handlers=new Map(),observers=[],indexReads=[];
  const toggle={checked:false,disabled:false,addEventListener(name,fn){this.handler=fn;}},status={textContent:''};
- const document={readyState:'complete',visibilityState:visibility,body:{dataset:{growthContext}},querySelectorAll(selector){return selector==='[data-growth-toggle]'?[toggle]:selector==='[data-growth-status]'?[status]:selector==='[data-growth-plan]'?plans:[];},addEventListener(name,fn){handlers.set('document:'+name,fn);}};
+ const document={readyState:'complete',visibilityState:visibility,body:{dataset:{growthContext}},querySelectorAll(selector){return selector==='[data-growth-toggle]'?[toggle]:selector==='[data-growth-status]'?[status]:selector==='[data-growth-plan]'?plans:[];},addEventListener(name,fn){const key='document:'+name,prior=handlers.get(key);handlers.set(key,prior?event=>{prior(event);fn(event);}:fn);}};
  Object.defineProperty(document,'referrer',{get(){throw Error('Referrer must never be read');}});Object.defineProperty(document,'cookie',{get(){throw Error('Cookies must never be read');}});
- const location={pathname:path};Object.defineProperty(location,'search',{get(){throw Error('Private query values must never be read');}});
- const context={document,location,navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,userAgent,webdriver},localStorage:{getItem(key){reads.push(key);if(blockedStorage)throw Error('Unavailable');return key===choice?storedChoice:JSON.stringify({transcript:'PRIVATE STUDENT TRANSCRIPT'});},setItem(key,value){writes.push([key,value]);}},fetch(url,options){if(failFetch)throw Error('Offline');if(url==='/data/plan-library-index.json'){indexReads.push(options);return planIndex?Promise.resolve({ok:true,json:async()=>({plans:Object.fromEntries(planIndex.map(id=>[id,{}]))})}):Promise.reject(Error('Unavailable'));}calls.push({url,options,payload:JSON.parse(options.body)});return Promise.resolve({status:204});},addEventListener(name,fn){handlers.set(name,fn);},IntersectionObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(node){this.node=node;}disconnect(){this.disconnected=true;}}};context.window=context;context.globalThis=context;vm.createContext(context);vm.runInContext(code,context);
- return{api:context.DegreeGrowth,calls,reads,writes,document,handlers,observers,toggle,status,indexReads,dispatch(detail){handlers.get('DegreeSteps:growth')?.({detail});},click(target){handlers.get('document:click')?.({target});}};
+ const location={pathname:path,origin:'https://degreesteps.example'};Object.defineProperty(location,'search',{get(){throw Error('Private query values must never be read');}});
+ const context={document,location,URL,navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,userAgent,webdriver},localStorage:{getItem(key){reads.push(key);if(blockedStorage)throw Error('Unavailable');return key===choice?storedChoice:JSON.stringify({transcript:'PRIVATE STUDENT TRANSCRIPT'});},setItem(key,value){writes.push([key,value]);}},fetch(url,options){if(failFetch)throw Error('Offline');if(url==='/data/plan-library-index.json'){indexReads.push(options);return planIndex?Promise.resolve({ok:true,json:async()=>({plans:Object.fromEntries(planIndex.map(id=>[id,{}]))})}):Promise.reject(Error('Unavailable'));}calls.push({url,options,payload:JSON.parse(options.body)});return Promise.resolve({status:204});},addEventListener(name,fn){handlers.set(name,fn);},IntersectionObserver:class{constructor(callback){this.callback=callback;observers.push(this);}observe(node){this.node=node;}disconnect(){this.disconnected=true;}}};context.window=context;context.globalThis=context;vm.createContext(context);vm.runInContext(code,context);
+ return{api:context.DegreeGrowth,calls,reads,writes,document,handlers,observers,toggle,status,indexReads,dispatch(detail){handlers.get('DegreeSteps:growth')?.({detail});},click(target,options={}){handlers.get('document:click')?.({target,...options});}};
 }
 
 test('public page measurement sends only bounded event facts without identifiers, private storage or query/referrer access',()=>{
@@ -160,7 +160,7 @@ function journey(){
   const context={
    localStorage,sessionStorage,Date:{now:()=>clock.now},Math:{floor:Math.floor,random:()=>opts.random??0.8},
    location:{pathname},navigator:{globalPrivacyControl:opts.gpc,userAgent:opts.userAgent||BROWSER_UA,webdriver:opts.webdriver===true},
-   document:{readyState:'complete',visibilityState:opts.hidden?'hidden':'visible',addEventListener:(k,fn)=>{handlers[k]=fn;}},
+   document:{readyState:'complete',visibilityState:opts.hidden?'hidden':'visible',addEventListener:(k,fn)=>{const prior=handlers[k];handlers[k]=prior?event=>{prior(event);fn(event);}:fn;}},
    addEventListener:(k,fn)=>{handlers[k]=fn;},
    fetch:(url,init)=>{
     events.push({body:JSON.parse(init.body),url,credentials:init.credentials,referrer:init.referrerPolicy});
@@ -298,3 +298,80 @@ test('a second course on the same page can be the first after an account save',(
  assert.deepEqual(facts(),['saved_day','save_to_course','save_to_action']);
  assert.equal(events.filter(r=>r.body.event==='course_saved').length,1);
 });
+
+const editorialEvents=['editorial_planner_clicked','editorial_courses_clicked'];
+function editorialTarget(href,{main=true,download=false,excluded=false}={}){
+ const link={getAttribute:name=>name==='href'?href:null,hasAttribute:name=>name==='download'&&download,
+  closest:selector=>selector==='#ds-savings,[data-savings-open],[hidden],[inert],[aria-disabled="true"]'&&excluded?{}:null};
+ Object.defineProperty(link,'href',{get(){throw Error('The resolved URL must not be read');}});
+ return{closest:selector=>selector==='main a[href]'&&main?link:null};
+}
+test('article next-step clicks count navigation categories without URLs, identities or existing milestones',()=>{
+ const f=fixture({path:'/guides/synthetic-guide/',growthContext:'article'}),initialWrites=f.writes.length;
+ f.click(editorialTarget('/start.html?plan=synthetic-plan&token=synthetic-secret#private'),{isTrusted:true,button:0});
+ f.click(editorialTarget('/portal.html'),{isTrusted:true,button:0});
+ f.click(editorialTarget('/plan.html'),{isTrusted:true,button:0});
+ f.click(editorialTarget('/courses.html?search=synthetic-private-value'),{isTrusted:true,button:0,ctrlKey:true});
+ f.click(editorialTarget('/courses.html'),{isTrusted:true,button:0});
+ assert.deepEqual(f.calls.map(call=>call.payload),[
+  {event:'landing_view',context:'article'},
+  {event:'editorial_planner_clicked',context:'article'},
+  {event:'editorial_courses_clicked',context:'article'}
+ ]);
+ assert.equal(f.writes.length,initialWrites,'clicks introduce no storage');
+ assert.equal(f.indexReads.length,0);
+ assert(f.reads.every(key=>key===choice||key==='degreesteps-steps-v1'));
+ assert(!JSON.stringify(f.calls).includes('synthetic-secret'));
+ assert(!JSON.stringify(f.calls).includes('synthetic-private-value'));
+ assert(f.calls.every(call=>call.options.keepalive&&call.options.credentials==='omit'&&call.options.referrerPolicy==='no-referrer'));
+});
+test('all supported planner routes use the same click event, including native keyboard activation',()=>{
+ for(const href of ['/start.html','/portal.html','/programs.html','/plan.html','https://degreesteps.example/start.html','../../start.html']){
+  const f=fixture({path:'/blog/synthetic-post/'});
+  f.click(editorialTarget(href),{isTrusted:true,button:0,detail:0});
+  assert.deepEqual(f.calls.at(-1).payload,{event:'editorial_planner_clicked',context:'article'},href);
+ }
+});
+test('navigation measurement excludes non-content, external, intercepted, disabled and non-user clicks',()=>{
+ for(const [href,link,event]of[
+  ['/start.html',{main:false},{}],['/courses.html',{download:true},{}],
+  ['/start.html',{excluded:true},{}],['/courses.html',{excluded:true},{}],
+  ['https://outside.example/start.html',{},{}],['https://person:secret@degreesteps.example/start.html',{},{}],
+  ['javascript:alert(1)',{},{}],['/account.html',{},{}],['/my-courses.html',{},{}],
+  ['/import-courses.html',{},{}],['/credit-matcher/',{},{}],['/start.html.extra',{},{}],
+  ['/start.html',{}, {defaultPrevented:true}],['/start.html',{}, {isTrusted:false}],
+  ['/start.html',{}, {button:2}],['/courses.html',{}, {button:1}]
+ ]){
+  const f=fixture({path:'/guides/synthetic/'});
+  f.click(editorialTarget(href,link),{isTrusted:true,button:0,...event});
+  assert.equal(f.calls.length,1,href+JSON.stringify({link,event}));
+ }
+ for(const options of[
+  {path:'/plan.html'},{path:'/schools/synthetic/'},{path:'/research/synthetic/'},
+  {path:'/guides/',growthContext:'home'},{path:'/guides/synthetic/',growthContext:'homeschool'},
+  {path:'/blog/synthetic/',visibility:'hidden'}
+ ]){
+  const f=fixture(options),before=f.calls.length;f.click(editorialTarget('/start.html'),{isTrusted:true,button:0});assert.equal(f.calls.length,before);
+ }
+});
+test('editorial clicks inherit privacy, bot and failure guards without changing destinations',()=>{
+ for(const options of[{dnt:'1'},{gpc:true},{storedChoice:'off'},{blockedStorage:true},{webdriver:true},{userAgent:'Googlebot/2.1'}]){
+  const f=fixture({path:'/blog/synthetic/',...options});f.click(editorialTarget('/courses.html'),{isTrusted:true,button:0});assert.equal(f.calls.length,0);
+ }
+ const f=fixture({path:'/blog/synthetic/',failFetch:true});
+ assert.doesNotThrow(()=>f.click(editorialTarget('/start.html'),{isTrusted:true,button:0,preventDefault(){throw Error('Never cancel navigation');}}));
+ const toggled=fixture({path:'/blog/synthetic/'});toggled.api.setEnabled(false);
+ const before=toggled.calls.length;toggled.click(editorialTarget('/start.html'),{isTrusted:true,button:0});assert.equal(toggled.calls.length,before);
+});
+test('editorial event hooks accept article context only and refuse all dimensions',()=>{
+ for(const event of editorialEvents){
+  const f=fixture({path:'/blog/synthetic/'});
+  for(const dims of [{planId:'liberty-business-residential'},{provider:'Sophia'},{action:'open'},[],null,'synthetic-plan',{url:'/private'}])assert.equal(f.api.track(event,'article',dims),false);
+  for(const context of ['home','workspace','school','homeschool'])assert.equal(f.api.track(event,context),false);
+  assert.equal(f.api.track(event,'article'),true);
+  assert.deepEqual(f.calls.at(-1).payload,{event,context:'article'});
+  f.dispatch({event,context:'article',url:'https://private.example'});
+  assert.equal(f.calls.filter(call=>call.payload.event===event).length,1);
+ }
+});
+
