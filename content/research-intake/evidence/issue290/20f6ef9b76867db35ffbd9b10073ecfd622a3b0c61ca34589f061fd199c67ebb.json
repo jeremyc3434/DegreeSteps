@@ -1,0 +1,50 @@
+{
+  "kind": "DegreeSteps saved-plan integration review",
+  "issue": 290,
+  "reviewedOn": "2026-12-26",
+  "publicationAllowed": false,
+  "scope": "Engineering evidence for the UMPI deadline handoff. No new university retrieval, policy verification, hosted verification or release.",
+  "base": "2c3630a69fbb48e70c54efc6bb4072a87f288736",
+  "productPR": 294,
+  "testedCommit": "323aaa4458fb035d254da685cb3230a9cbc99b6f",
+  "modelArtifact": {
+    "path": "dist/data/curricula/umpi-pathway-kit.json",
+    "sha256": "0d494ca194837e9f6762a02b94dfa847b7dad7b26ffe2f09da0dada2676141e2",
+    "bachelorModelIds": [
+      "curriculum-umpi-ba-business-accounting",
+      "curriculum-umpi-ba-business-leadership",
+      "curriculum-umpi-ba-business-marketing",
+      "curriculum-umpi-ba-business-project-management",
+      "curriculum-umpi-ba-criminal-justice",
+      "curriculum-umpi-ba-psychology"
+    ]
+  },
+  "policy": {
+    "id": "umpi-catalog-spring-2027-transfer-credit",
+    "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+    "capture": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+    "sha256": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10",
+    "checkedOn": "2026-12-19"
+  },
+  "finding": "The signed-in checklist previously asked for an unpublished date despite the existing session calendar. A different current school or the abbreviation UMPI could also leave an unfinishable next action.",
+  "implementation": "The deadline task opens the shared calendar for new students. Enrolled students see an evaluation and approval check. An abbreviated school name prompts a question. The reminder is reversible and does not award credit.",
+  "localChecks": {
+    "command": "node --test --test-isolation=none plan-home.test.cjs student-checklist.test.cjs checklist-acceptance.test.cjs course-plan-view.test.cjs checklist-delete-confirmation.test.cjs",
+    "passed": 103,
+    "failed": 0,
+    "skipped": 0,
+    "independentReview": "Thirty enrollment cases across six plans. Completion and undo left course progress and credit totals unchanged. The graduate program is outside this policy binding."
+  },
+  "releaseChecks": {
+    "proposedPR": 297,
+    "testedCommit": "26a29e2bff948026232cd58e3d915737a6c8c2b0",
+    "previousStagingRun": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/51571064110",
+    "previousProductionRun": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/51575283540",
+    "gap": "The prior runs did not verify individual UMPI bachelor pages, their curriculum JSON, plan progress or course view scripts. Include these in the next authorized release. No deployment performed."
+  },
+  "holds": [
+    "Earlier cohorts and catalog-specific exceptions need individual evaluation.",
+    "No new equivalency, CPL classification or major placement is inferred from an award or a deadline.",
+    "Preserve existing work, the first-session rule and separate application, document and exam timing."
+  ]
+}
