@@ -6,6 +6,16 @@
   "receiptPolicy": "Native connector extraction receipts are preserved intact. Hashes identify retained JSON bytes, not origin HTML. A connector extraction is not an origin HTTP response.",
   "files": [
     {
+      "originalPath": "liberty-residential-pricing-2026-12-28.json",
+      "retainedPath": "content/research-intake/evidence/issue299/30028f0c5588552c6fc79a7b4669b7b59dbfea7205fcbbcc332ce4b01f0c7474.json",
+      "sha256": "30028f0c5588552c6fc79a7b4669b7b59dbfea7205fcbbcc332ce4b01f0c7474",
+      "bytes": 7538,
+      "retainedOn": "2026-12-28",
+      "receiptKind": "curated-research-packet",
+      "originHttpStatus": null,
+      "hashMeaning": "Retained JSON file bytes; not origin HTML."
+    },
+    {
       "originalPath": "dec28-coverage-review.json",
       "retainedPath": "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
       "sha256": "c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9",
