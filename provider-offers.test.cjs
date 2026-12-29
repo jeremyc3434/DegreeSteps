@@ -6,40 +6,44 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 const date='2026-11-25';
 function active(){
   const data=clone(shipped),offer=data.offers[0];
+  data.checkedOn=date;offer.checkedOn=date;offer.reviewUntil='2026-12-09';
   Object.assign(offer,{status:'active',authority:'provider-authorized',code:'FIXTURE10',startsAt:'2026-11-24T00:00:00Z',expiresAt:'2026-12-03T00:00:00Z'});
   Object.assign(offer.terms,{complete:true,discountPeriods:1,customerTypes:['new'],countries:['US'],schools:['tesu'],stackable:false,renewalPrice:{cents:10000,currency:'USD',billingPeriod:'month'},feesVerified:true});
   return data;
 }
 const input=()=>({registry:active(),offerId:'study-college-public',provider:'Study.com',product:'college-saver-pro',applied:true,customerType:'new',country:'US',schoolId:'tesu',billingPeriod:'month',periodPriceCents:10000,periods:3,currency:'USD',asOf:date});
 
-test('shipped offer is an official college-plan link with incomplete terms, not an activated discount',()=>{
-  const data=Offers.normalize(shipped),rows=Offers.offersFor('Study.com',{registry:data,asOf:date});
-  assert.equal(rows.length,1);assert.equal(rows[0].terms.complete,false);assert.equal(rows[0].status,'advertised');
-  assert.equal(rows[0].code,null);assert.equal(rows[0].terms.discountPercent,10);
-  assert.equal(rows[0].offerUrl,'https://study.com/study-promo-and-coupons.html');
+test('shipped Study.com offer stays paused until an official promo can be verified',()=>{
+  const data=Offers.normalize(shipped);
+  assert.equal(shipped.offers[0].status,'paused');
+  assert.equal(shipped.offers[0].reviewUntil>='2026-12-29',true);
+  assert.equal(Offers.offersFor('Study.com',{registry:data,asOf:'2026-12-29'}).length,0);
   assert.equal(Offers.offersFor('Study.com',{registry:data,product:'test-prep',asOf:date}).length,0);
   assert.equal(Offers.offersFor('Sophia',{registry:data,asOf:date}).length,0);
-  const quote=Offers.estimateDiscount({...input(),registry:shipped});
-  assert.equal(quote.available,false);assert.equal(quote.reason,'terms-incomplete');assert.equal(quote.savingsCents,0);assert.equal(quote.changesPlanEstimate,false);
+  assert.equal(Offers.html({provider:'Study.com',registry:shipped,asOf:'2026-12-29'}),'');
+  const quote=Offers.estimateDiscount({...input(),registry:shipped,asOf:'2026-12-29'});
+  assert.equal(quote.available,false);assert.equal(quote.savingsCents,0);assert.equal(quote.changesPlanEstimate,false);
 });
 
 test('rendered offer uses a clear provider CTA, public source URL and explicit estimate limitation',()=>{
-  const html=Offers.html({provider:'Study.com',registry:shipped,asOf:date});
+  const advertised=clone(shipped);advertised.checkedOn=date;advertised.offers[0].checkedOn=date;advertised.offers[0].reviewUntil='2026-12-09';advertised.offers[0].status='advertised';advertised.offers[0].summary='Study.com advertises 10% off College Saver and College Saver Pro.';advertised.offers[0].notes='Eligibility, duration and renewal terms are shown by Study.com. This offer is not included in your plan estimate.';
+  const html=Offers.html({provider:'Study.com',registry:advertised,asOf:date});
   assert.match(html,/View provider offer/);assert.match(html,/10% off College Saver and College Saver Pro/);
   assert.match(html,/not included in your plan estimate/);assert.match(html,/referrerpolicy="no-referrer"/);
   assert.doesNotMatch(html,/exclusive|20%|adkey|sponsored|data-action="apply/i);
-  const compact=Offers.html({provider:'Study.com',compact:true,registry:shipped,asOf:date});
+  const compact=Offers.html({provider:'Study.com',compact:true,registry:advertised,asOf:date});
   assert.match(compact,/provider-offer-inline/);assert.doesNotMatch(compact,/<aside/);
-  assert.equal(Offers.html({provider:'University',registry:shipped,asOf:date}),'');
+  assert.equal(Offers.html({provider:'University',registry:advertised,asOf:date}),'');
 });
 
 test('operational review dates expire the display without inventing a provider expiration',()=>{
-  assert.equal(shipped.offers[0].expiresAt,null);
-  assert.equal(Offers.offersFor('Study.com',{registry:shipped,asOf:'2026-12-09'}).length,1);
-  assert.equal(Offers.offersFor('Study.com',{registry:shipped,asOf:'2026-12-10'}).length,0);
-  assert.equal(Offers.offersFor('Study.com',{registry:shipped,asOf:'2026-11-24'}).length,0);
-  assert.equal(Offers.offersFor('Study.com',{registry:shipped,asOf:'not a date'}).length,0);
-  assert.equal(Offers.offersFor('Study.com',{registry:shipped,asOf:'2026-02-31'}).length,0);
+  const advertised=clone(shipped);advertised.offers[0].status='advertised';advertised.offers[0].checkedOn='2026-11-25';advertised.offers[0].reviewUntil='2026-12-09';advertised.checkedOn='2026-11-25';
+  assert.equal(advertised.offers[0].expiresAt,null);
+  assert.equal(Offers.offersFor('Study.com',{registry:advertised,asOf:'2026-12-09'}).length,1);
+  assert.equal(Offers.offersFor('Study.com',{registry:advertised,asOf:'2026-12-10'}).length,0);
+  assert.equal(Offers.offersFor('Study.com',{registry:advertised,asOf:'2026-11-24'}).length,0);
+  assert.equal(Offers.offersFor('Study.com',{registry:advertised,asOf:'not a date'}).length,0);
+  assert.equal(Offers.offersFor('Study.com',{registry:advertised,asOf:'2026-02-31'}).length,0);
 });
 
 test('active discount needs an explicit application and the exact eligible product',()=>{
@@ -122,7 +126,7 @@ test('commissions, partner parameters and extra financial fields are rejected fr
 });
 
 test('registry data is copied, duplicate IDs fail and display escapes supplied text',()=>{
-  const data=clone(shipped);data.offers[0].title='<img src=x onerror=alert(1)>';
+  const data=clone(shipped);data.checkedOn=date;data.offers[0].checkedOn=date;data.offers[0].reviewUntil='2026-12-09';data.offers[0].status='advertised';data.offers[0].title='<img src=x onerror=alert(1)>';
   const normalized=Offers.normalize(data);normalized.offers[0].productIds.push('test-prep');assert.equal(data.offers[0].productIds.includes('test-prep'),false);
   const html=Offers.html({provider:'Study.com',registry:data,asOf:date});assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img/);
   data.offers.push(clone(data.offers[0]));assert.throws(()=>Offers.normalize(data),/unique IDs/);
@@ -134,7 +138,7 @@ test('offer loading fetches only the public registry without cookies or student 
   const saved=globalThis.fetch,filename=require.resolve('./dist/provider-offers.js');
   try{
     let calls=0;globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'/data/student-offers.json');assert.deepEqual(options,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});return {ok:true,json:async()=>clone(shipped)};};
-    delete require.cache[filename];const Loader=require(filename);await Promise.all([Loader.load(),Loader.load()]);assert.equal(calls,1);assert.equal(Loader.offersFor('Study.com',{asOf:date}).length,1);
+    delete require.cache[filename];const Loader=require(filename);await Promise.all([Loader.load(),Loader.load()]);assert.equal(calls,1);assert.equal(Loader.offersFor('Study.com',{asOf:'2026-12-29'}).length,0);
     globalThis.fetch=async()=>({ok:false});delete require.cache[filename];const Failed=require(filename);assert.deepEqual((await Failed.load()).offers,[]);assert.equal(Failed.html({provider:'Study.com',asOf:date}),'');
     globalThis.fetch=async()=>({ok:true,json:async()=>({version:99})});delete require.cache[filename];const Invalid=require(filename);assert.deepEqual((await Invalid.load()).offers,[]);
   }finally{globalThis.fetch=saved;delete require.cache[filename];}

@@ -9,7 +9,7 @@ const read=name=>JSON.parse(readFileSync(new URL('../'+name,import.meta.url),'ut
 function fixture(){
  const registry=read('dist/data/curriculum-registry.json'),entry=registry.models.find(model=>model.id==='liberty-business-residential'),document=read('dist/'+entry.path),model=(document.models||[document]).find(model=>model.id===entry.id),baseline=Object.values(read('dist/data/baseline-index.json').baselines).find(item=>item.modelId===model.id);
  const providers=[...new Set(model.requirements.flatMap(row=>row.options.map(option=>option.provider)).filter(provider=>provider!=='University'))],plan=Planner.generate(model,{providers,allowConditional:true,priority:'transfer',completed:[],optionSelections:Object.fromEntries(baseline.rows.map(row=>[row.requirementId,row.optionId]))});
- return {model,plan,rates:read('dist/data/plan-estimate-rates.json'),asOf:'2026-11-26',entry,registry};
+ return {model,plan,rates:read('dist/data/plan-estimate-rates.json'),asOf:'2026-12-28',entry,registry};
 }
 test('catalog ranges use the worksheet prices and retain exclusions, sources and assumed pacing',()=>{
  const f=fixture(),before=JSON.stringify(f),result=summarizePlanningEstimate(f);
@@ -28,7 +28,7 @@ test('missing provider charges remain an explicitly partial range, never a cheap
 test('wrong editions, stale or future active price sources, malformed dates and private records fail closed',()=>{
  const f=fixture(),initial=summarizePlanningEstimate(f);
  assert.equal(summarizePlanningEstimate({...f,model:{...f.model,catalog:'2099-2100'}}).available,false);
- for(const changedDate of ['2026-08-01','2026-12-01','2026-99-99']){
+ for(const changedDate of ['2026-08-01','2026-12-29','2026-99-99']){
   const rates=structuredClone(f.rates),source=rates.sources.find(source=>source.id===initial.sources[0].id);source.checkedOn=changedDate;
   assert.equal(summarizePlanningEstimate({...f,rates}).available,false,changedDate);
  }
@@ -43,9 +43,9 @@ test('adding a researched price range does not promote academic publication or t
  assert.deepEqual(after.publicationIndex,before.publicationIndex);assert.deepEqual(after.baselineIndex,before.baselineIndex);
  assert.deepEqual(after.report.programs[0].estimates.cost,before.report.programs[0].estimates.cost);
  assert.equal(after.report.programs[0].estimates.planning.available,true);assert.equal(after.report.summary.estimates.planning.availableRanges,1);
- const newerRates=structuredClone(f.rates);newerRates.checkedOn='2026-11-27';newerRates.sources.find(source=>source.id===after.report.programs[0].estimates.planning.sources[0].id).checkedOn='2026-11-27';
- const priceOnly=compilePathwayArtifacts({...input,planningRates:newerRates,planningAsOf:'2026-11-27'});
- assert.equal(priceOnly.report.asOf,f.asOf);assert.equal(priceOnly.report.summary.estimates.planning.asOf,'2026-11-27');assert.equal(priceOnly.report.programs[0].estimates.planning.available,true);
+ const newerRates=structuredClone(f.rates);newerRates.checkedOn='2026-12-29';newerRates.sources.find(source=>source.id===after.report.programs[0].estimates.planning.sources[0].id).checkedOn='2026-12-29';
+ const priceOnly=compilePathwayArtifacts({...input,planningRates:newerRates,planningAsOf:'2026-12-29'});
+ assert.equal(priceOnly.report.asOf,f.asOf);assert.equal(priceOnly.report.summary.estimates.planning.asOf,'2026-12-29');assert.equal(priceOnly.report.programs[0].estimates.planning.available,true);
  assert.deepEqual(priceOnly.publicationIndex,before.publicationIndex);assert.deepEqual(priceOnly.baselineIndex,before.baselineIndex);
 });
 

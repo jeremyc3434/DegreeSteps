@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "school": "Columbia Southern University",
+  "shortName": "CSU",
+  "slug": "columbia-southern-university",
+  "officialUrl": "https://www.columbiasouthern.edu/",
+  "seoTitle": "CSU transfer credit, tuition and degree plans",
+  "description": "Columbia Southern University: $278 undergraduate tuition, textbooks included, transfer limits, and published degree plans.",
+  "verdict": "Open a published CSU plan and ask CSU to evaluate your transcripts. At least 25% of an associate or bachelor’s degree must be completed at CSU.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=Columbia%20Southern%20University"
+  },
+  "actionNote": "Free to use. CSU decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "csu-tuition",
+      "title": "Columbia Southern University tuition overview and accreditation",
+      "url": "https://www.columbiasouthern.edu/tuition-financing/tuition-overview/",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "csu-transfer",
+      "title": "Columbia Southern University transfer credit policy",
+      "url": "https://www.columbiasouthern.edu/admissions/transfer-credit/transfer-credit-policy",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "SACSCOC",
+      "note": "Columbia Southern University says it is accredited by the Southern Association of Colleges and Schools Commission on Colleges.",
+      "sourceIds": ["csu-tuition"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online",
+      "note": "CSU lists undergraduate tuition by credit hour.",
+      "sourceIds": ["csu-tuition"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$278 per undergraduate credit",
+      "note": "Textbooks and course materials are included. The CSU Learning Partner rate is $250.20.",
+      "sourceIds": ["csu-tuition"]
+    },
+    {
+      "label": "Residency",
+      "value": "At least 25% at CSU",
+      "note": "This applies to associate and bachelor’s degrees. Experiential learning credit cannot exceed 25% of the degree.",
+      "sourceIds": ["csu-transfer"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Undergraduate tuition is $278 per credit, and textbooks are included.",
+      "sourceIds": ["csu-tuition"]
+    },
+    {
+      "text": "CSU evaluates college transcripts, ACE-reviewed training, and exams such as CLEP and DSST.",
+      "sourceIds": ["csu-transfer"]
+    },
+    {
+      "text": "Learning Partner members receive a lower undergraduate rate.",
+      "sourceIds": ["csu-tuition"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "At least 25% of the degree must be completed at CSU.",
+      "sourceIds": ["csu-transfer"]
+    },
+    {
+      "text": "Experiential learning credit cannot exceed 25% of the degree.",
+      "sourceIds": ["csu-transfer"]
+    },
+    {
+      "text": "Capstone courses must be completed at CSU.",
+      "sourceIds": ["csu-transfer"]
+    }
+  ],
+  "bestFor": [
+    "Students who want a lower per-credit price with textbooks included.",
+    "Students with college credit, exams, or ACE-reviewed training to evaluate."
+  ],
+  "notFor": [
+    "Students who need more than 75% of the degree to come from transfer credit.",
+    "Students counting on experiential learning for more than a quarter of the degree."
+  ],
+  "programs": {
+    "intro": "Open a published CSU plan for sport management, business, or information technology.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How much transfer credit does Columbia Southern accept?",
+      "answer": "CSU says at least 25% of an associate or bachelor’s degree must be completed at CSU. Experiential learning credit may not exceed 25% of the degree. CSU still decides which courses fit your program."
+    },
+    {
+      "question": "How much is CSU undergraduate tuition?",
+      "answer": "CSU lists $278 per undergraduate credit hour. Textbooks and course materials are included. The Learning Partner rate is $250.20."
+    }
+  ]
+}

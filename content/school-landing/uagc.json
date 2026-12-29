@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Arizona Global Campus",
+  "shortName": "UAGC",
+  "slug": "university-of-arizona-global-campus",
+  "officialUrl": "https://www.uagc.edu/",
+  "seoTitle": "UAGC transfer credit, tuition and degree plans",
+  "description": "University of Arizona Global Campus: $460 undergraduate tuition, transfer up to 90 credits, 30-credit residency, and the published business plan.",
+  "verdict": "Open the published UAGC business plan, then ask UAGC how your credits apply. A bachelor’s degree is 120 credits, and at least 30 of those credits must be earned at UAGC.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Arizona%20Global%20Campus"
+  },
+  "actionNote": "Free to use. UAGC decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "uagc-accred",
+      "title": "UAGC accreditation",
+      "url": "https://www.uagc.edu/about/accreditation",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uagc-tuition",
+      "title": "UAGC tuition and fees",
+      "url": "https://www.uagc.edu/tuition-financial-aid",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uagc-faq",
+      "title": "UAGC admission FAQ: bachelor’s residency",
+      "url": "https://www.uagc.edu/admission/faq",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uagc-catalog",
+      "title": "UAGC 2026–2027 Academic Catalog: bachelor’s transfer limit",
+      "url": "https://uagcmedia.static.arizona.edu/Catalog/2026-2027_UAGC_Academic_Catalog.pdf",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uagc-transfer",
+      "title": "UAGC transfer notes for community-college credit",
+      "url": "https://www.uagc.edu/military/admission/community-college-transfer",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "WSCUC",
+      "note": "UAGC is accredited by the WASC Senior College and University Commission.",
+      "sourceIds": ["uagc-accred"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online",
+      "note": "UAGC says courses run continuously, and students typically take one course at a time.",
+      "sourceIds": ["uagc-faq"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$460 per undergraduate credit",
+      "note": "Plus a $115 technology fee per course. Digital course materials average $125 per course.",
+      "sourceIds": ["uagc-tuition"]
+    },
+    {
+      "label": "Transfer credit",
+      "value": "Up to 90 credits",
+      "note": "The 2026–2027 catalog allows a maximum of 90 combined traditional and prior-learning credits toward a 120-credit bachelor’s degree.",
+      "sourceIds": ["uagc-catalog", "uagc-faq"]
+    },
+    {
+      "label": "Bachelor’s residency",
+      "value": "30 credits at UAGC",
+      "note": "Also 30 upper-division credits, including 18 credits in the major.",
+      "sourceIds": ["uagc-faq"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "UAGC’s catalog allows up to 90 transfer credits toward a bachelor’s degree.",
+      "sourceIds": ["uagc-catalog"]
+    },
+    {
+      "text": "Courses start almost every week, and students typically take one course at a time.",
+      "sourceIds": ["uagc-faq"]
+    },
+    {
+      "text": "An associate degree with a 2.0 GPA may fulfill general education requirements.",
+      "sourceIds": ["uagc-transfer"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "At least 30 credits must be earned at UAGC.",
+      "sourceIds": ["uagc-faq"]
+    },
+    {
+      "text": "Each course adds a $115 technology fee, and materials average $125.",
+      "sourceIds": ["uagc-tuition"]
+    },
+    {
+      "text": "Lower-division transfer credit does not count toward the 30 upper-division credits.",
+      "sourceIds": ["uagc-transfer"]
+    }
+  ],
+  "bestFor": [
+    "Students with college credit who can finish the last 30 credits at UAGC.",
+    "Students who prefer one online course at a time."
+  ],
+  "notFor": [
+    "Students who want a flat subscription price.",
+    "Students who need transferred lower-division courses to count as upper-division credit."
+  ],
+  "programs": {
+    "intro": "Open the published UAGC Bachelor of Arts in Business Administration plan.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How many credits can I transfer to UAGC?",
+      "answer": "UAGC’s 2026–2027 catalog allows a maximum of 90 combined transfer and prior-learning credits toward a bachelor’s degree. A bachelor’s degree requires 120 credits, and at least 30 credits must be earned at UAGC."
+    },
+    {
+      "question": "How much is UAGC undergraduate tuition?",
+      "answer": "UAGC lists $460 per undergraduate credit, plus a $115 technology fee per course. Digital course materials average $125 per course."
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 {
   "schemaRevision": "research-priorities-v1",
-  "revision": "research-priorities-v1:f8804d844630299a5c4429f8aac82551fe88a09343ac097a74759fd74f81c5c0",
+  "revision": "research-priorities-v1:4a6f590b887ad2a345ee1245ea266224c98a9c448142f8ca30fc3c3f0c622c49",
   "asOf": "2026-12-29",
   "inputFingerprints": {
     "inventory": "5641a61bc3ad2f827256cb7c64f05d9e91e5d46720938a1033ab2eb1800c60b4",
     "models": "59fe085151eeec3b321a5a0842be232e82110929a0e409c5d5a7554d8689861e",
     "pathways": "35a06b9bdbde8accc95b880bd8a8c0e80e9ff68cbca594cd32265183e4563e19",
     "programCatalog": "43f2f514f93f2776857e64dccc3ce9dfe57e0f0899ff50a89b06fa316ba9cc65",
-    "providerCoverage": "17a936483e2c88e9bdb7265e2d29a5260b5c3cb676de13a527311a56926e0253",
+    "providerCoverage": "a3878d42888d9e432163e635c83b38feac7db3f6b95580b0a33b9b1c4087fe70",
     "providerDiscovery": "3071f4db1055a48686b22f38dc16872f870026bb93941c5f8486214298eda90c",
-    "quality": "d177ff45538575617d3ff5287d672f82f2f83e5e57f12b56159fcb00665e8e65",
+    "quality": "009ce54777d10d6a975eac892178ec40e65366066e6cd64a4de5e37cf852690a",
     "registry": "b53a66117d7bc9fd407b11dcda2da046d8a495d0db41e8170923b8af6cdb2005",
     "schoolInsights": "1b4e21c44351385bdde9fdc006f6b17124190cf3387370a06a62a49c56f62ae3",
     "tesuExamReview": "5d9b52d81bbe4375dc9d1ad7acd2e8d1c00bf62e59b79bd4a303cbaf2505fb0e",
@@ -18,7 +18,7 @@
   "academicRegistryRevision": "academic-v1:7ce53d40b8d9eb61fa9094301eab78c2133e848dfbd6a59e32c67c2e96298666",
   "scope": "Cross-school research prioritization from the existing directory, exact model registry, recorded publication checks and sourced policy channels. This static backlog does not publish a degree map, grant student credit, establish popularity or start a research job.",
   "summary": {
-    "schools": 33,
+    "schools": 32,
     "programs": 1910,
     "directoryPrograms": 1637,
     "modelPrograms": 309,
@@ -106,7 +106,7 @@
       "label": "Maintain reviewed, publication-ready models",
       "reason": "The exact model passed the existing publication checks. Continue source monitoring without calling all other programs at its school verified.",
       "order": 7,
-      "schoolCount": 3,
+      "schoolCount": 2,
       "programCount": 183,
       "inventoryCandidateCount": 0
     },
@@ -1927,7 +1927,8 @@
         "online"
       ],
       "paceModels": [
-        "course-term"
+        "course-term",
+        "unknown"
       ],
       "transferEvidence": {
         "institutional": {
@@ -1975,8 +1976,11 @@
       "evidenceUrls": [],
       "programIds": [
         "apus-associate-of-arts-in-business-administration",
+        "apus-associate-of-arts-in-business-administration-reviewed-2026",
         "apus-associate-of-arts-in-criminal-justice",
+        "apus-associate-of-arts-in-criminal-justice-reviewed-2026",
         "apus-associate-of-science-in-cybersecurity",
+        "apus-associate-of-science-in-cybersecurity-reviewed-2026",
         "apus-bachelor-of-arts-in-communication",
         "apus-bachelor-of-arts-in-criminal-justice",
         "apus-bachelor-of-arts-in-emergency-and-disaster-management",
@@ -1996,14 +2000,15 @@
         "apus-bachelor-of-science-in-fire-science-management",
         "apus-bachelor-of-science-in-healthcare-administration",
         "apus-bachelor-of-science-in-information-technology",
-        "apus-bachelor-of-science-in-public-health"
+        "apus-bachelor-of-science-in-public-health",
+        "apus-bachelor-of-science-in-sports-management"
       ],
       "coverage": {
         "directoryPrograms": 0,
-        "programCount": 23,
-        "models": 23,
-        "availableTemplates": 23,
-        "publicationReady": 0,
+        "programCount": 27,
+        "models": 27,
+        "availableTemplates": 27,
+        "publicationReady": 4,
         "unmappedPrograms": 0,
         "needsResearchPrograms": 23
       },
@@ -5293,84 +5298,6 @@
           "id": "map-directory-gaps",
           "label": "Build exact degree maps for 1 directory or curated program entries without models.",
           "kind": "map-directory-gaps"
-        }
-      ]
-    },
-    {
-      "id": "american-public-university",
-      "name": "American Public University",
-      "sourceStatus": "existing-catalog-or-model",
-      "deliveryModes": [
-        "online"
-      ],
-      "paceModels": [
-        "unknown"
-      ],
-      "transferEvidence": {
-        "institutional": {
-          "status": "not-verified",
-          "reportedStatus": "not-verified",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "sourceUrl": null,
-          "notes": "",
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "ace": {
-          "status": "not-verified",
-          "reportedStatus": "not-verified",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "sourceUrl": null,
-          "notes": "",
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "nccrs": {
-          "status": "not-verified",
-          "reportedStatus": "not-verified",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "sourceUrl": null,
-          "notes": "",
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        },
-        "graduate": {
-          "status": "not-verified",
-          "reportedStatus": "not-verified",
-          "reportedMaximumCredits": null,
-          "maximumCredits": null,
-          "unit": null,
-          "sourceUrl": null,
-          "notes": "",
-          "scope": "Reported school-level policy; exact degree, catalog, format and source applicability require review."
-        }
-      },
-      "profileTransferSummary": null,
-      "evidenceUrls": [],
-      "programIds": [
-        "apus-associate-of-arts-in-business-administration-reviewed-2026",
-        "apus-associate-of-arts-in-criminal-justice-reviewed-2026",
-        "apus-associate-of-science-in-cybersecurity-reviewed-2026",
-        "apus-bachelor-of-science-in-sports-management"
-      ],
-      "coverage": {
-        "directoryPrograms": 0,
-        "programCount": 4,
-        "models": 4,
-        "availableTemplates": 4,
-        "publicationReady": 4,
-        "unmappedPrograms": 0,
-        "needsResearchPrograms": 0
-      },
-      "groupId": "maintain-publication-ready",
-      "nextActions": [
-        {
-          "id": "monitor-sources",
-          "label": "Maintain current source versions and validate changed rules.",
-          "kind": "monitor-sources"
         }
       ]
     },
@@ -90534,7 +90461,7 @@
     {
       "id": "apus-associate-of-arts-in-business-administration-reviewed-2026",
       "parentId": null,
-      "schoolId": "american-public-university",
+      "schoolId": "american-public-university-system",
       "title": "Associate of Arts in Business Administration",
       "level": "associate",
       "catalog": "2026-2027",
@@ -90659,7 +90586,7 @@
     {
       "id": "apus-associate-of-arts-in-criminal-justice-reviewed-2026",
       "parentId": null,
-      "schoolId": "american-public-university",
+      "schoolId": "american-public-university-system",
       "title": "Associate of Arts in Criminal Justice",
       "level": "associate",
       "catalog": "2026-2027",
@@ -90784,7 +90711,7 @@
     {
       "id": "apus-associate-of-science-in-cybersecurity-reviewed-2026",
       "parentId": null,
-      "schoolId": "american-public-university",
+      "schoolId": "american-public-university-system",
       "title": "Associate of Science in Cybersecurity",
       "level": "associate",
       "catalog": "2026-2027",
@@ -90909,7 +90836,7 @@
     {
       "id": "apus-bachelor-of-science-in-sports-management",
       "parentId": null,
-      "schoolId": "american-public-university",
+      "schoolId": "american-public-university-system",
       "title": "Bachelor of Science in Sports Management",
       "level": "bachelor",
       "catalog": "2026-2027",
@@ -137303,7 +137230,7 @@
   },
   "providerCoverage": {
     "schemaRevision": "provider-coverage-v1",
-    "revision": "provider-coverage-v1:fbc522c32331165d8949c197f527e576ca242fc07ef5a1edc9a01abeed7a1893",
+    "revision": "provider-coverage-v1:b59c3f6e9339b08a2e0e14a5db9e56f5f4b1ec526915dfdcaebba404a9e293d6",
     "registryRevision": "academic-v1:7ce53d40b8d9eb61fa9094301eab78c2133e848dfbd6a59e32c67c2e96298666",
     "asOf": "2026-12-29",
     "privateStudentRecordsIncluded": false,
@@ -138847,12 +138774,12 @@
       }
     ],
     "inputFingerprints": {
-      "directory": "36c651d0c9ef3f1c084b00b1477a500f5fa4f8c552f30c45e547e47c9bf086c0",
+      "directory": "2002f800c56bf2d9b4b8a68f0562b8af5c1d3517b0ff591b9e8912e19f72208c",
       "courseCatalogs": "9131ddfb60d63814b488235eee1617eb44292d9fc5a2e88fce32801d407c15be",
       "models": "b8b78856bbff9396d52667265360b776e238702bfeb61b2bb92106d69eb6224d",
       "publication": "36b376845832c7088048d17a70667102f38cfcec1f242ed9b0463eb44ce9b616",
       "baselines": "ec2c1d3edacab99aec454e9ea5fd8ba8b268f8f56b0fca606e5b81e9e447c3d6",
-      "rates": "5e522a5f608755cc75d5028ba770ec40c02c3693b412ba53fc4cb3328868f415",
+      "rates": "bc52e9ce4e1a6f2b5d014abc693b1b8f8e744b189d8f1663a57d322f146bbd7f",
       "assessment": "a8fa43c6dd65d81c7be2557d34d3ab63e4cb0e7e23429377fdd0d59d2ad59d34"
     }
   }

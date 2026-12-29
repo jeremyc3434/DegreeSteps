@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Phoenix",
+  "shortName": "Phoenix",
+  "slug": "university-of-phoenix",
+  "officialUrl": "https://www.phoenix.edu/",
+  "seoTitle": "University of Phoenix tuition and degree plans",
+  "description": "University of Phoenix: competency-based master’s tuition, transfer limits for published plans, and the four published degree plans.",
+  "verdict": "Open a published Phoenix master’s plan first. The published competency-based MBA, MIS, and MHA plans are $300 per credit, and those programs do not waive required courses with transfer credit.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Phoenix"
+  },
+  "actionNote": "Free to use. University of Phoenix decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "uopx-accred",
+      "title": "University of Phoenix accreditation",
+      "url": "https://www.phoenix.edu/about/accreditation.html",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uopx-tuition",
+      "title": "University of Phoenix tuition basics",
+      "url": "https://www.phoenix.edu/tuition-financial-aid.html",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uopx-mba",
+      "title": "University of Phoenix competency-based MBA tuition",
+      "url": "https://www.phoenix.edu/online-business-degrees/mba-competency-based-degree.html",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uopx-masters",
+      "title": "University of Phoenix master’s programs and competency-based tuition",
+      "url": "https://www.phoenix.edu/online-masters-degrees.html",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uopx-psych",
+      "title": "University of Phoenix Direct Assessment psychology master’s tuition",
+      "url": "https://www.phoenix.edu/online-psychology-degrees/psych-masters-competency-based-degree.html",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "uopx-catalog",
+      "title": "University of Phoenix online academic catalog: competency-based transfer rule",
+      "url": "https://www.phoenix.edu/content/dam/edu/degrees/doc/academic-catalog/online.pdf",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "HLC",
+      "note": "University of Phoenix says it has been accredited by the Higher Learning Commission since 1978.",
+      "sourceIds": ["uopx-accred"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online master’s programs",
+      "note": "The published DegreeSteps plans are competency-based or Direct Assessment master’s programs.",
+      "sourceIds": ["uopx-mba", "uopx-psych"]
+    },
+    {
+      "label": "Tuition",
+      "value": "$300 per competency-based credit",
+      "note": "Published rate for the competency-based MBA, MIS, and MHA, with no additional fees. The Direct Assessment psychology master’s is $2,749 per 12-week term.",
+      "sourceIds": ["uopx-mba", "uopx-masters", "uopx-psych"]
+    },
+    {
+      "label": "Transfer credit",
+      "value": "Required courses stay at Phoenix",
+      "note": "The catalog says students cannot waive required courses in these competency-based programs with transfer credit.",
+      "sourceIds": ["uopx-catalog"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "Competency-based MBA, MIS, and MHA tuition is $300 per credit, with no additional fees.",
+      "sourceIds": ["uopx-masters"]
+    },
+    {
+      "text": "The competency-based MBA lists a $9,900 program price for 33 credits.",
+      "sourceIds": ["uopx-mba"]
+    },
+    {
+      "text": "Direct Assessment psychology tuition is a flat $2,749 per 12-week term.",
+      "sourceIds": ["uopx-psych"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "Required courses in the published competency-based programs cannot be waived with transfer credit.",
+      "sourceIds": ["uopx-catalog"]
+    },
+    {
+      "text": "Standard master’s courses are $747 per credit plus a $205 resource fee, which is a different price from the competency-based plans.",
+      "sourceIds": ["uopx-tuition"]
+    },
+    {
+      "text": "These master’s programs require a bachelor’s degree and relevant work experience.",
+      "sourceIds": ["uopx-mba", "uopx-psych"]
+    }
+  ],
+  "bestFor": [
+    "Working adults who already have a bachelor’s degree and want a competency-based master’s.",
+    "Students who can keep a steady pace in a 12- or 16-week term."
+  ],
+  "notFor": [
+    "Students looking to finish a bachelor’s degree with transfer credit.",
+    "Students who need transfer credit to replace required master’s courses."
+  ],
+  "programs": {
+    "intro": "Open a published Phoenix master’s plan for the MBA, information systems, health administration, or psychology.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "Can I transfer credit into a Phoenix competency-based master’s?",
+      "answer": "The University of Phoenix catalog says students cannot waive required courses in these competency-based programs with transfer activities. Plan to complete the required courses at Phoenix."
+    },
+    {
+      "question": "How much is a Phoenix competency-based master’s?",
+      "answer": "Phoenix lists $300 per credit for the competency-based MBA, MIS, and MHA. The MBA page lists $9,900 for the 33-credit program. The Direct Assessment psychology master’s is $2,749 per 12-week term. Standard master’s courses are priced separately."
+    }
+  ]
+}

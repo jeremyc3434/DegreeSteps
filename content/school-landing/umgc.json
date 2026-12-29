@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "school": "University of Maryland Global Campus",
+  "shortName": "UMGC",
+  "slug": "university-of-maryland-global-campus",
+  "officialUrl": "https://www.umgc.edu/",
+  "seoTitle": "UMGC transfer credit, tuition and degree plans",
+  "description": "UMGC: transfer up to 90 credits, 2026–27 undergraduate tuition, military rates, and published degree plans.",
+  "verdict": "Open a published UMGC plan, then ask UMGC how your credits apply. A bachelor’s degree needs 120 credits, and you can transfer up to 90.",
+  "primaryAction": {
+    "label": "Build my plan at this school",
+    "href": "/portal.html?school=University%20of%20Maryland%20Global%20Campus"
+  },
+  "actionNote": "Free to use. UMGC decides how your credit applies.",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "umgc-accred",
+      "title": "UMGC official accreditation statement",
+      "url": "https://www.umgc.edu/experience/why-choose-umgc/accreditation",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "umgc-tuition",
+      "title": "UMGC 2026–27 tuition and fees",
+      "url": "https://www.umgc.edu/tuition-financial-assistance/tuition",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "umgc-transfer",
+      "title": "UMGC transfer credit requirements",
+      "url": "https://www.umgc.edu/transfers-and-credits/credit-from-colleges/requirements",
+      "checkedOn": "2026-12-29"
+    },
+    {
+      "id": "umgc-residency",
+      "title": "UMGC bachelor’s degree requirements for 2026–27",
+      "url": "https://www.umgc.edu/online-degrees/bachelors/requirements",
+      "checkedOn": "2026-12-29"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Accreditation",
+      "value": "MSCHE",
+      "note": "Middle States Commission on Higher Education. UMGC says accreditation was reaffirmed on November 20, 2025.",
+      "sourceIds": ["umgc-accred"]
+    },
+    {
+      "label": "Study format",
+      "value": "Online",
+      "note": "UMGC is a University System of Maryland school built for online study.",
+      "sourceIds": ["umgc-accred"]
+    },
+    {
+      "label": "Tuition",
+      "value": "Out-of-state: $499 per credit",
+      "note": "Undergraduate rate for Fall 2026 through Summer 2027, before the $15 per-credit technology fee. Maryland residents pay $337, then $343 in Summer 2027.",
+      "sourceIds": ["umgc-tuition"]
+    },
+    {
+      "label": "Military tuition",
+      "value": "$250 per credit",
+      "note": "Undergraduate military rate for eligible service members, spouses, and dependent children. The technology fee does not apply to undergraduate military students.",
+      "sourceIds": ["umgc-tuition"]
+    },
+    {
+      "label": "Transfer credit cap",
+      "value": "Up to 90 of 120 credits",
+      "note": "Up to 90 credits from a four-year school or combined sources, including exams and military credit. Community-college credit is limited to 70.",
+      "sourceIds": ["umgc-transfer"]
+    },
+    {
+      "label": "Bachelor’s residency",
+      "value": "30 credits at UMGC",
+      "note": "Normally the final 30 credits, including 15 upper-level credits.",
+      "sourceIds": ["umgc-residency"]
+    }
+  ],
+  "pros": [
+    {
+      "text": "You can transfer up to 90 credits toward a 120-credit bachelor’s degree.",
+      "sourceIds": ["umgc-transfer"]
+    },
+    {
+      "text": "Eligible military students pay a lower undergraduate rate, and the technology fee is waived.",
+      "sourceIds": ["umgc-tuition"]
+    },
+    {
+      "text": "Maryland residents pay a lower undergraduate rate than out-of-state students.",
+      "sourceIds": ["umgc-tuition"]
+    }
+  ],
+  "cons": [
+    {
+      "text": "At least 30 credits, including 15 upper-level credits, must be taken at UMGC.",
+      "sourceIds": ["umgc-residency"]
+    },
+    {
+      "text": "Credit from a community college is limited to 70 credits.",
+      "sourceIds": ["umgc-transfer"]
+    },
+    {
+      "text": "A $15 per-credit technology fee is added for most undergraduate students.",
+      "sourceIds": ["umgc-tuition"]
+    }
+  ],
+  "bestFor": [
+    "Students with college, exam, or military credit to transfer.",
+    "Maryland residents and eligible military students who qualify for a lower rate."
+  ],
+  "notFor": [
+    "Students who need more than 70 community-college credits to count.",
+    "Students who want a self-paced subscription instead of scheduled courses."
+  ],
+  "programs": {
+    "intro": "Open a published UMGC bachelor’s plan and see which courses can come from outside credit.",
+    "fromSchoolCards": true
+  },
+  "faq": [
+    {
+      "question": "How many credits can I transfer to UMGC?",
+      "answer": "UMGC says bachelor’s students can transfer up to 90 credits from a four-year school or combined sources, including exams, military credit, and noncollegiate training. Credit from a community college is limited to 70. You still need 30 credits at UMGC."
+    },
+    {
+      "question": "How much is UMGC undergraduate tuition?",
+      "answer": "For Fall 2026 through Spring 2027, UMGC lists $337 per credit for Maryland residents and $499 for out-of-state students. The Maryland rate is $343 in Summer 2027. Eligible military students, spouses, and dependent children pay $250. Most undergraduates also pay a $15 technology fee per credit."
+    }
+  ]
+}
