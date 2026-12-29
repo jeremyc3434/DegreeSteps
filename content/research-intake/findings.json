@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
-  "submissionRevisions": 14,
-  "reviewRevisions": 130,
+  "submissionRevisions": 15,
+  "reviewRevisions": 137,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -445,7 +445,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "d98ab8aec2a8bc627ddf7a7d1799594db808f6edfc419d72fa83fc2eca7789f9",
+      "reviewHash": "8916452fa574788dcd0d4026b064409a304370997d251123cca4e45b4cededb1",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -453,21 +453,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
-        "revision": 1,
-        "previousReviewHash": null,
+        "revision": 2,
+        "previousReviewHash": "d98ab8aec2a8bc627ddf7a7d1799594db808f6edfc419d72fa83fc2eca7789f9",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-28",
         "verifiedOn": null,
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-26",
+        "followUpOn": "2026-12-28",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date.",
+        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date. The December 28 issue #299 repeats the discrepancy. Main still names $25 in the article title and #292 proposes $59. Comparing these repository versions does not verify the current purchase price. The WGU agreement build failure concerns a different question.",
         "evidence": [
           {
             "id": "wgu-course-cost",
@@ -485,7 +485,8 @@
           "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
         ],
         "facts": {
           "scope": {
@@ -518,7 +519,7 @@
             "content/public-content.json",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only."
+          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only. #292 at 4c9c005abb4c442a5596124a618c19285cf0993c remains open. Do not substitute the new offer for tuition or general transfer credit."
         },
         "release": null,
         "editorial": {
@@ -546,7 +547,7 @@
           "novelty": "New price report overlaps the December 5 observation. Keep the old quote dated and require fresh offer evidence.",
           "searchIntent": "How much does a WGU single course cost if I need another month?",
           "debtFreeRelevance": "One standard extension changes the example by $99. Count purchases separately from courses.",
-          "urgency": "Potential underbudgeting on a currently advertised price. Recheck next run.",
+          "urgency": "High. Confirm current individual course, bundle and extension terms, eligibility and exclusions before approving #292. Keep the older amounts historical.",
           "overlapNotes": "Existing correction #292 covers the provider, guide and subscription comparison. Do not create another article.",
           "evidenceIds": [],
           "metrics": null
@@ -1975,6 +1976,122 @@
       }
     },
     {
+      "claim": "BOTH — Liberty residential AY 2027–28 tuition freeze and fee update: official https://www.liberty.edu/residential/tuition-and-fees/ and https://www.liberty.edu/student-financial-services/tuition-fees/ now show both academic years. Full-time 12–18 credits $12,695/semester ($25,390/year) unchanged; part-time $870/credit and summer $475/credit unchanged. Activity fee $920/year (2026–27) → $950/year (2027–28), +$30; health $340/year unchanged. Effective fall 2027, announcement date unverified; newly observed, not asserted new this week. Existing https://degreesteps.com/school.html?school=liberty and https://degreesteps.com/high-school/dual-enrollment/ explicitly use $460 activity + $170 health per semester for 2026–27. Do not overwrite valid current-year figures or historical plans; add scoped future-year rates where supported, verify term fee applicability, $100 completion application unchanged per public rate page. Illustrative two full-time semesters at 2027–28 rates: $25,390 tuition + $950 activity + $340 health + $100 graduation application if due = $26,780 (vs $26,750 in 2026–27); outside coursework, housing, meals, aid, books, other course fees and transcript charges excluded. Refresh existing Liberty school/campus guide and high-school cost example with separate year scenario; no new thin article. Headline/section: “Liberty freezes 2027–28 tuition: what a transfer student actually pays.” Meta: compare published campus tuition, fees and how applicable transfer credits change paid semesters. Exact planner action: select entry term and campus degree, then compare remaining scheduled semesters with applicable credits and fees. Dependencies: residential cost profiles, all three residential plan estimates, school/guide pages, benchmark and metadata. Measure correct term-based cost scenarios and aggregate article-to-planner clicks only when available. Follow-up Dec 29 for source-bound cost review; Jan 1 for status.",
+      "section": "Monday growth and content gap review — 2026-12-28 Pacific / P1 — new actionable gaps",
+      "kind": "lead",
+      "id": "finding-3880e5d7ef9c1ae4f54fe3f29879325dd6dea92796ab3ae7e91bfce44aca496a",
+      "sourceUrls": [
+        "https://degreesteps.com/high-school/dual-enrollment/",
+        "https://degreesteps.com/school.html?school=liberty",
+        "https://www.liberty.edu/residential/tuition-and-fees/",
+        "https://www.liberty.edu/student-financial-services/tuition-fees/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-299",
+          "revision": "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/299"
+        }
+      ],
+      "reviewHash": "761c679bff7492fac30b8f85c233115cd8ba121cae5f4aa2f14a2f3890d19f6b",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-3880e5d7ef9c1ae4f54fe3f29879325dd6dea92796ab3ae7e91bfce44aca496a",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-28",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2026-12-29",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "A changed hash on the financial services page supports rechecking the rate table. It does not verify the proposed $30 annual difference, term applicability or effective date. The currently approved 2026–27 rate model is separate. #300 explains part-time billing and the last semester at those earlier rates. No new price was applied.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": "Liberty University",
+            "program": "Residential undergraduate pricing",
+            "level": "undergraduate",
+            "modality": "campus",
+            "catalog": "2027–28 proposed rate review"
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "content/estimates/plan-estimate-rates.json",
+            "dist/data/plan-estimate-rates.json",
+            "dist/data/cost-comparisons.json",
+            "dist/cost-engine.js",
+            "dist/plan-estimate-engine.js",
+            "scripts/high-school-guide.mjs",
+            "scripts/liberty-campus-cost-example.test.mjs",
+            "dist/degree-plans/liberty-business-residential/index.html",
+            "dist/degree-plans/liberty-criminal-justice-residential/index.html",
+            "dist/degree-plans/liberty-psychology-bs-residential/index.html"
+          ],
+          "notes": "Recheck both fee sources, per-term applicability, entry year, summer and part-time exclusions, one-time completion fee and the school and comparison displays. Separate versions by effective period and course modality. Do not overwrite prior estimates. #300 changes only the explanation for an existing cohort."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/high-school/dual-enrollment/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/high-school/dual-enrollment/",
+            "https://degreesteps.com/schools/liberty-university/"
+          ],
+          "title": "What would your last semester at Liberty cost?",
+          "metaDescription": null,
+          "canonicalUrl": "https://degreesteps.com/high-school/dual-enrollment/",
+          "internalLinks": [
+            "https://degreesteps.com/credits-worth.html",
+            "https://degreesteps.com/degree-plans/"
+          ],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Families need to see how the final load affects their bill before buying more credits.",
+          "novelty": "One term with fewer than 12 credits changes the math. A new fee comparison still needs current evidence.",
+          "searchIntent": "Liberty transfer student campus tuition and mandatory fees by school year",
+          "debtFreeRelevance": "Separate tuition, fees and outside courses from housing and aid. Do not count proposed credit as awarded.",
+          "urgency": "Check the future fee table December 29 before adding a 2027–28 scenario.",
+          "overlapNotes": "Use the existing school, campus comparison and high school guide. #300 is the scoped 2026–27 illustration. Recheck benchmarking and school estimates with any rate change.",
+          "evidenceIds": [],
+          "metrics": null
+        }
+      }
+    },
+    {
       "claim": "WATCH — WGU single-course page https://www.wgu.edu/single-courses.html still advertises most $25, two-course bundles $49, $99 extension, official transcript, some proctored exams; existing https://degreesteps.com/credit-sources/wgu-single-courses/ already has detailed price/assessment caveats. Do not duplicate. 10–20 destination course mapping remains unresolved. WGU Sophia business partner https://wgucollegeofbusiness.sophia.org/ states March2026 old articulation deadline and lower-level/general ed only afterward, verify destination https://partners.wgu.edu/general-transfer-guidelines ; current business tuition effective Oct1 not established from https://www.wgu.edu/financial-aid-tuition/tuition-business-degrees.html . Follow-up Dec18.",
       "section": "P2 baseline and other checks (no new change asserted)",
       "kind": "lead",
@@ -1993,7 +2110,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "fe5242c4888dc0b1cf0caef52125763e52e1ace10bbf5b356bc25166d4bccffd",
+      "reviewHash": "3c20ea94baaf07dd15e7ea5aaf6b3a3b26fb6c31bc10f1b47785e6fe4669860f",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -2001,21 +2118,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-42990c527e811d24f765c2afe1afa3659a2cba0efb8f85f657e577e211e1aaad",
-        "revision": 2,
-        "previousReviewHash": "da419b935eff11d0d46aaa0cf1ffcf76f574f908abd19c3c1cdf280cd331120b",
+        "revision": 3,
+        "previousReviewHash": "fe5242c4888dc0b1cf0caef52125763e52e1ace10bbf5b356bc25166d4bccffd",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-28",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-26",
+        "followUpOn": "2026-12-28",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date.",
+        "summary": "The older WGU offer is historical. #292 reports a higher advertised price, distinct course and two-course bundle purchases, and product-specific extension rates. Direct retrieval was blocked. Do not promote a reported change to a verified transaction or infer an effective date. The December 28 issue #299 repeats the discrepancy. Main still names $25 in the article title and #292 proposes $59. Comparing these repository versions does not verify the current purchase price. The WGU agreement build failure concerns a different question.",
         "evidence": [
           {
             "id": "wgu-course-cost",
@@ -2033,7 +2150,8 @@
           "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
         ],
         "facts": {
           "scope": {
@@ -2066,7 +2184,7 @@
             "content/public-content.json",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only."
+          "notes": "Keep #292 at 4c9c005abb4c442a5596124a618c19285cf0993c for review. Arithmetic under the submitted assumptions is $59, $158 and $257 for zero, one and two ordinary extensions. Check official offer, December catalog, checkout eligibility and special $149 renewal separately. No change to degree rates or receiving equivalencies. The attached prior WGU quote is historical only. #292 at 4c9c005abb4c442a5596124a618c19285cf0993c remains open. Do not substitute the new offer for tuition or general transfer credit."
         },
         "release": null,
         "editorial": {
@@ -2094,7 +2212,7 @@
           "novelty": "New price report overlaps the December 5 observation. Keep the old quote dated and require fresh offer evidence.",
           "searchIntent": "How much does a WGU single course cost if I need another month?",
           "debtFreeRelevance": "One standard extension changes the example by $99. Count purchases separately from courses.",
-          "urgency": "Potential underbudgeting on a currently advertised price. Recheck next run.",
+          "urgency": "High. Confirm current individual course, bundle and extension terms, eligibility and exclusions before approving #292. Keep the older amounts historical.",
           "overlapNotes": "Existing correction #292 covers the provider, guide and subscription comparison. Do not create another article.",
           "evidenceIds": [],
           "metrics": null
@@ -2325,7 +2443,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "240da598c1541ca1759b39b1e79b6ec6f13801728a39878907c925d9316dcbc1",
+      "reviewHash": "9eef45b0f4968e0a4f72c477986eed6638085b2cfcdf82c46ca94d1a121f8f9d",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -2333,21 +2451,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5078ba68daabdc9fa19d513bcb67a43cbb2f11649a9734065ee4b892559ef908",
-        "revision": 6,
-        "previousReviewHash": "892f55d0f314355f76d591e228c89dfdcb9dc7cb04f011566557b6c9fcc28e42",
+        "revision": 7,
+        "previousReviewHash": "240da598c1541ca1759b39b1e79b6ec6f13801728a39878907c925d9316dcbc1",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-26",
+        "reviewedOn": "2026-12-28",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-27",
+        "followUpOn": "2026-12-28",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date.",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. December 28 review matched all eight retained catalog and CLEP quotations and both file hashes. The weekly check flagged the calendar response as changed, then stopped before a review PR. Confirm current dates independently. No new policy or student-specific decision was established.",
         "evidence": [
           {
             "id": "umpi-evaluation",
@@ -2497,7 +2615,8 @@
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
           "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
-          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
         ],
         "facts": {
           "scope": {
@@ -2556,9 +2675,11 @@
             "dist/course-plan-view.js",
             "dist/plan-home.js",
             "dist/student-checklist.js",
-            "dist/portal.js"
+            "dist/portal.js",
+            "scripts/plan-progress-model.mjs",
+            "scripts/public-plan-pages.mjs"
           ],
-          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked #294 at 6ffeaa3f73df03197a439070c9295c9dcd841b19 for the public calendar handoff and #297 for future hosted coverage. Open work only. Preserve cohort-specific restrictions and previously applied credit."
         },
         "release": null,
         "editorial": {
@@ -2585,7 +2706,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "urgency": "December 28 is the retained receipt deadline for new students starting January 11, subject to documented exceptions. Confirm receipt directly in the student record. February 22 belongs to the March 8 start and does not extend the first deadline.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -3124,6 +3245,120 @@
             "dec12-legacy-older-1",
             "dec12-legacy-older-2"
           ],
+          "metrics": null
+        }
+      }
+    },
+    {
+      "claim": "BOTH — residential Interdisciplinary Studies BS candidate / coverage gap (not approved plan). Public finder https://degreesteps.com/degree-plans/ lists 174 plans, 171 online and 3 on campus (1.7% campus; includes multiple degree levels); existing https://degreesteps.com/degree-plans/liberty-interdisciplinary-studies-bs-online/ is online only, 90/120 proposed. Official 2026–27 resident catalog https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/interdisciplinary-studies-bs-resident/ lists 120 total, 30 institutional, 25% major at Liberty, 30 upper-level credits, C minimum for upper-level major, 2.0 GPA, CSER, graduation application, INDS 491 capstone, 45 area credits across 2–3 areas (15 minimum each; at least 9 upper level), 25–28 free electives. Overall 90/120 theoretical ceiling, not ACE capacity. Catalog footnote waives RLGN 105/EVAN 101 at 45 transfer hours and THEO 201/202 additionally at 60; do not turn waivers into awarded hours. Conflict: parent catalog https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/ says 51 major credits including RSCH 201; degree-specific resident page shows 48 major credits. Verify RSCH 201 placement and edition before plan publication. Verify specific residential provider matches via https://www.liberty.edu/residential/undergraduate/transfer-students/ and enrollment approval https://www.liberty.edu/registrar/transferring-courses/resident-undergraduate/ and https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/ . Start with exact ENGL 101 placement and two/three allowable area combinations, not cloned online mapping. Need >=60 actually applicable mapped credits for focus, school accreditation independently rechecked, course assessment, campus term sequencing, provider costs and any separate caps still unresolved. Existing #261 covers online version; #63 contains related returning/enrolled use cases, no residential INDS PR surfaced in targeted search. No new duplicate campus article: refresh https://degreesteps.com/guides/transfer-credit-for-campus-degrees/ after independent mapping. Proposed section “Can I finish an interdisciplinary degree on campus using credits from different subjects?” Outline: choose areas, match prior records, check prerequisites/waivers/residency, verify future-course permission, compare campus terms at published rates. Link existing https://degreesteps.com/credits-worth.html and campus plan finder; CTA add prior credits and select residential exact catalog/areas, show review tasks if mapping missing. Measure number of reviewed residential plans and successful aggregate planner starts (not inferred demand). Follow-up Dec 29 focused verification; Jan 1 report progress.",
+      "section": "Monday growth and content gap review — 2026-12-28 Pacific / P1 — new actionable gaps",
+      "kind": "lead",
+      "id": "finding-60a27465cf3d5cc47c55e566bd1db87a38cb4ed5ab1e3d35d69ebd8478e0d197",
+      "sourceUrls": [
+        "https://catalog.liberty.edu/undergraduate/academic-support/academic-information-policies-resident-program/",
+        "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/",
+        "https://catalog.liberty.edu/undergraduate/colleges-schools/arts-sciences/interdisciplinary-studies-major-ba-bs/interdisciplinary-studies-bs-resident/",
+        "https://degreesteps.com/credits-worth.html",
+        "https://degreesteps.com/degree-plans/",
+        "https://degreesteps.com/degree-plans/liberty-interdisciplinary-studies-bs-online/",
+        "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/",
+        "https://www.liberty.edu/registrar/transferring-courses/resident-undergraduate/",
+        "https://www.liberty.edu/residential/undergraduate/transfer-students/"
+      ],
+      "origins": [
+        {
+          "submissionKey": "jeremyc3434/DegreeSteps:issue-299",
+          "revision": "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646",
+          "url": "https://github.com/jeremyc3434/DegreeSteps/issues/299"
+        }
+      ],
+      "reviewHash": "049ac8a9cf17fb259ebd7cc1707b6a7af7727da9dd037fce5df7be318fd28f80",
+      "reviewCurrent": true,
+      "requiresReverification": false,
+      "review": {
+        "schemaVersion": 1,
+        "kind": "research-review",
+        "publicationAllowed": false,
+        "findingId": "finding-60a27465cf3d5cc47c55e566bd1db87a38cb4ed5ab1e3d35d69ebd8478e0d197",
+        "revision": 1,
+        "previousReviewHash": null,
+        "sourceRevisions": [
+          "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646"
+        ],
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-28",
+        "verifiedOn": null,
+        "announcedOn": null,
+        "effectiveOn": null,
+        "followUpOn": "2026-12-29",
+        "triage": "BOTH",
+        "status": "researching",
+        "changeKind": "unknown",
+        "summary": "The existing online BS cannot authorize a residential plan. Resolve the reported 48 versus 51 major-credit discrepancy and RSCH 201 placement in matching catalog editions. The resident program, accepted course matches and current accreditation have not been independently confirmed.",
+        "evidence": [],
+        "receiptPaths": [
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
+        ],
+        "facts": {
+          "scope": {
+            "institution": "Liberty University",
+            "program": "Interdisciplinary Studies BS",
+            "level": "undergraduate",
+            "modality": "campus",
+            "catalog": "2026–27 candidate"
+          },
+          "costs": [],
+          "accreditation": [],
+          "transfer": {
+            "overallCap": null,
+            "aceCap": null,
+            "nccrsCap": null,
+            "combinedCplCap": null,
+            "externallyAssessedCap": null,
+            "residency": null,
+            "majorResidency": null,
+            "totalCredits": null
+          },
+          "aceRecommendations": [],
+          "equivalencies": [],
+          "assessments": []
+        },
+        "product": {
+          "status": "blocked",
+          "paths": [
+            "content/pathway-kits/liberty/school.json",
+            "content/pathway-kits/liberty/programs/interdisciplinary-studies-bs-online.json",
+            "dist/degree-plans/index.html"
+          ],
+          "notes": "Verify the resident catalog, accreditation, allowed areas, ENGL 101 equivalencies, upper-level, capstone, residency and course sequence. Establish waiver thresholds independently for this degree. A waiver grants no hours. Check preapproval for enrolled students. Never copy online awards or treat a transfer maximum as ACE capacity. No starter, plan or award created."
+        },
+        "release": null,
+        "editorial": {
+          "status": "blocked",
+          "proposedUrls": [
+            "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/"
+          ],
+          "publishedUrls": [],
+          "existingUrls": [
+            "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/",
+            "https://degreesteps.com/schools/liberty-university/"
+          ],
+          "title": "Can credits from different subjects fit one campus degree?",
+          "metaDescription": null,
+          "canonicalUrl": "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/",
+          "internalLinks": [
+            "https://degreesteps.com/credits-worth.html",
+            "https://degreesteps.com/degree-plans/"
+          ],
+          "structuredData": null,
+          "sitemap": null,
+          "studentUsefulness": "Students with mixed prior records need to see which subjects can count toward an area and which courses they must take on campus.",
+          "novelty": "A residential route would add a different modality if substantiated.",
+          "searchIntent": "Liberty residential interdisciplinary studies transfer requirements",
+          "debtFreeRelevance": "Price only the remaining scheduled semesters after applying reviewed credits and prerequisites.",
+          "urgency": "Resolve the catalog discrepancy and accreditation first. Review again December 29.",
+          "overlapNotes": "Reuse the campus transfer guide if verified. Keep the existing online pathway separate.",
+          "evidenceIds": [],
           "metrics": null
         }
       }
@@ -5358,7 +5593,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "dd20ead3cf8af07c5480e1e21fb9a6bd4e2f0042c6f96485544fdc47e638de49",
+      "reviewHash": "55c83f2887bf32fdfc9d077b22beafc20661bbc49be153be1236c025f81a6dd5",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -5366,21 +5601,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
-        "revision": 4,
-        "previousReviewHash": "b726e4d9a27be35df70a78c28b95c6a0601eb4ef9d37871fbc64f05fa0aa5e5e",
+        "revision": 5,
+        "previousReviewHash": "dd20ead3cf8af07c5480e1e21fb9a6bd4e2f0042c6f96485544fdc47e638de49",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-26",
+        "reviewedOn": "2026-12-28",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-27",
+        "followUpOn": "2026-12-28",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. Five of the six templates include CLEP. UMPI separately estimates four to six weeks to receive and process an official CLEP transcript after a request. Check whether permission is required and which deadline applies to the exam.",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. Five of the six templates include CLEP. UMPI separately estimates four to six weeks to receive and process an official CLEP transcript after a request. Check whether permission is required and which deadline applies to the exam. December 28 review matched all eight retained catalog and CLEP quotations and both file hashes. The weekly check flagged the calendar response as changed, then stopped before a review PR. Confirm current dates independently. No new policy or student-specific decision was established.",
         "evidence": [
           {
             "id": "dec12-umpi-0",
@@ -5530,7 +5765,8 @@
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
           "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
           "content/research-intake/evidence/issue290/d7db45cb3c782601cfa4bb0d48235a3508e336210b4f9d391e8eab80a695f136.json",
-          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
         ],
         "facts": {
           "scope": {
@@ -5601,9 +5837,11 @@
             "dist/course-plan-view.js",
             "dist/plan-home.js",
             "dist/student-checklist.js",
-            "dist/portal.js"
+            "dist/portal.js",
+            "scripts/plan-progress-model.mjs",
+            "scripts/public-plan-pages.mjs"
           ],
-          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked six starting models at main. Business shows 21 Sophia and 12 CLEP semester credits per track. Psychology shows 30 Sophia, 6 Study.com and 6 CLEP. Criminal justice shows 30 Sophia and 6 Study.com. Each totals 120 with university credit. No Sophia or Study.com selection fills a direct major-only slot. CLEP scores and all prior learning remain subject to individual evaluation. Checked #294 at 6ffeaa3f73df03197a439070c9295c9dcd841b19 for the public calendar handoff and #297 for future hosted coverage. Open work only. Preserve cohort-specific restrictions and previously applied credit."
         },
         "release": null,
         "editorial": {
@@ -5630,7 +5868,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "urgency": "December 28 is the retained receipt deadline for new students starting January 11, subject to documented exceptions. Confirm receipt directly in the student record. February 22 belongs to the March 8 start and does not extend the first deadline.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap. The school calendar and business comparison now separate the CLEP request window from course transcript delivery. No universal exam cutoff is asserted.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -8243,7 +8481,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "9e4f52b0d5bd93c226e4a9036a2638e370f5dacb5fab6dc63417df2dec6e3c12",
+      "reviewHash": "675b3bbb437944dedd8d810a807e1d6d813e550dfbab039dccbd602c957c766e",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -8251,23 +8489,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668",
-        "revision": 8,
-        "previousReviewHash": "63a204112ff4ac8987266b618f06e0b4e5a79bd89f3a51704e20684b69519a0c",
+        "revision": 9,
+        "previousReviewHash": "9e4f52b0d5bd93c226e4a9036a2638e370f5dacb5fab6dc63417df2dec6e3c12",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-26",
+        "reviewedOn": "2026-12-28",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-27",
+        "followUpOn": "2026-12-28",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date.",
+        "summary": "The retained Spring 2027 UMPI catalog distinguishes a new student’s first-session receipt deadline from the application date. A different standard must be published for the program. General Education Core and general electives are eligible, with major overlap only through the core. Accredited coursework takes priority for the same requirement. The calendar shows Dec 28 for Jan 11 and Feb 22 for Mar 8. Neither deadline establishes a policy adoption date. December 28 review matched all eight retained catalog and CLEP quotations and both file hashes. The weekly check flagged the calendar response as changed, then stopped before a review PR. Confirm current dates independently. No new policy or student-specific decision was established.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -8470,7 +8708,8 @@
           "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
           "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
           "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
-          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json"
+          "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
+          "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
         ],
         "facts": {
           "scope": {
@@ -8529,9 +8768,11 @@
             "dist/course-plan-view.js",
             "dist/plan-home.js",
             "dist/student-checklist.js",
-            "dist/portal.js"
+            "dist/portal.js",
+            "scripts/plan-progress-model.mjs",
+            "scripts/public-plan-pages.mjs"
           ],
-          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft."
+          "notes": "PR #294 at 323aaa4458fb035d254da685cb3230a9cbc99b6f connects saved plans to the first-session calendar. Current students see the evaluation and approval step. Local checks covered all six bachelor plans and a reversible reminder without changing earned credits. PR #297 adds missing release checks. Neither change has a hosted receipt. No change to #270 awards or approved saved work. Do not assume all six plans classify Sophia and Study.com identically under the combined CPL limit. Confirm each award category and cohort before changing solver limits. Fresh HTTP access was blocked. Retained source dates govern the scope of this review. Search copy and the subscription guide now date both MyPath price observations in this draft. Checked #294 at 6ffeaa3f73df03197a439070c9295c9dcd841b19 for the public calendar handoff and #297 for future hosted coverage. Open work only. Preserve cohort-specific restrictions and previously applied credit."
         },
         "editorial": {
           "status": "drafted",
@@ -8557,7 +8798,7 @@
           "novelty": "The official catalog text captured December 19 resolves the earlier inaccessible-page question for new students. The December 12 calendar already described the dates.",
           "searchIntent": "Can I finish Sophia or Study.com after starting UMPI YourPace?",
           "debtFreeRelevance": "Check first-session timing and the requirement before buying another subscription.",
-          "urgency": "UMPI must receive alternative credit for the January 11 start by December 28, 2026 under the new-student rule unless the catalog specifies an exception. Check the calendar and release status on December 27.",
+          "urgency": "December 28 is the retained receipt deadline for new students starting January 11, subject to documented exceptions. Confirm receipt directly in the student record. February 22 belongs to the March 8 start and does not extend the first deadline.",
           "overlapNotes": "Revise the existing school page, business comparison and #294 progress link. The 2025 transition expired September 26, 2025. Finalized evaluations stay intact. Do not infer a current-student waiver or an ACE-only cap.",
           "evidenceIds": [
             "spring-2027-first-session",
@@ -12145,5 +12386,5 @@
       }
     }
   ],
-  "revision": "1c253f0cfff0ef11cd6692a63230783a4eef92e700e3d2e591617f2365189613"
+  "revision": "5385e4cafda75d97ba7ec17598e022a4edf418029e06ed8e3eb31a7cd6fe9fb2"
 }
