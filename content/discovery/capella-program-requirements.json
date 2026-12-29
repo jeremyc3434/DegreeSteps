@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "reviewBatch": "capella-bsba-flexpath-program-requirements-2026-12-29",
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "capella-bsba-flexpath-admission",
+      "kind": "university",
+      "title": "Capella University BS in Business, Business Administration admission requirements",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "checkedOn": "2026-12-29",
+      "capture": "content/source-captures/0590157af63c9ade.txt",
+      "sha256": "0590157af63c9ade982286e7ead1670e90f37dbd7bb77f8b6f433fc1404ad063",
+      "quote": "High school diploma or equivalent and 45 transferable college credits"
+    },
+    {
+      "id": "capella-bsba-flexpath-core-transfer",
+      "kind": "university",
+      "title": "Capella University BS Business Administration FlexPath course list",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/courses/",
+      "checkedOn": "2026-12-29",
+      "capture": "content/source-captures/dfc708f2d6e9d50c.txt",
+      "sha256": "dfc708f2d6e9d50c85f3a54de1f95b36a59cbb613880d9eed9ca1fc6e4aa5aea",
+      "quote": "Cannot be fulfilled by transfer or credit for prior learning."
+    },
+    {
+      "id": "capella-bsba-flexpath-capstone",
+      "kind": "university",
+      "title": "Capella University BS Business Administration FlexPath capstone",
+      "url": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/courses/",
+      "checkedOn": "2026-12-29",
+      "capture": "content/source-captures/dfc708f2d6e9d50c.txt",
+      "sha256": "dfc708f2d6e9d50c85f3a54de1f95b36a59cbb613880d9eed9ca1fc6e4aa5aea",
+      "quote": "Must be taken during the student's final quarter."
+    }
+  ],
+  "reviews": [
+    {
+      "id": "capella-bsba-flexpath-requirements-20261229",
+      "modelIds": ["curriculum-capella-bs-business-administration-flexpath"],
+      "catalogYear": "2026-2027",
+      "modality": "online",
+      "programBindings": [
+        {
+          "modelId": "curriculum-capella-bs-business-administration-flexpath",
+          "degreeUrl": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/"
+        }
+      ],
+      "facts": [
+        {
+          "id": "capella-bsba-flexpath-admission",
+          "kind": "admission",
+          "scope": "program",
+          "label": "FlexPath admission needs 45 transfer credits",
+          "detail": "FlexPath admission needs a high school diploma or equivalent and 45 transferable college credits. Capella recommends a 2.8 GPA, or at least 100 applied transfer credits. Capella decides admission.",
+          "prominent": true,
+          "sourceIds": ["capella-bsba-flexpath-admission"]
+        },
+        {
+          "id": "capella-bsba-flexpath-core-residency",
+          "kind": "assessment",
+          "scope": "course",
+          "type": "university-only",
+          "label": "Introduction to Business Perspectives stays at Capella",
+          "detail": "BUS-FPX2007 cannot be fulfilled by transfer or credit for prior learning. Take it at Capella.",
+          "courseCodes": ["BUS-FPX2007"],
+          "prominent": true,
+          "sourceIds": ["capella-bsba-flexpath-core-transfer"]
+        },
+        {
+          "id": "capella-bsba-flexpath-capstone",
+          "kind": "assessment",
+          "scope": "course",
+          "type": "university-only",
+          "label": "Business capstone stays at Capella",
+          "detail": "The business capstone must be taken in the final quarter and cannot be fulfilled by transfer or credit for prior learning.",
+          "courseCodes": ["BUS-FPX4993"],
+          "prominent": true,
+          "sourceIds": ["capella-bsba-flexpath-capstone"]
+        }
+      ]
+    }
+  ]
+}

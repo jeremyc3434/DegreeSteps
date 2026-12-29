@@ -1,0 +1,1514 @@
+{
+  "kind": "pathway-kit-program",
+  "version": 1,
+  "slug": "bs-business-administration-flexpath",
+  "modelId": "curriculum-capella-bs-business-administration-flexpath",
+  "routeIds": [
+    "capella-bs-business-administration-flexpath"
+  ],
+  "title": "Bachelor of Science in Business, Business Administration — FlexPath",
+  "level": "bachelor",
+  "catalog": "Capella University October 2026 University Catalog: BS in Business, Business Administration, FlexPath option",
+  "catalogUrl": "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+  "totalCredits": 180,
+  "review": {
+    "status": "reviewed",
+    "reviewer": "DegreeSteps Capella FlexPath curriculum review",
+    "reviewedOn": "2026-12-29"
+  },
+  "policies": {
+    "transferMaxCredits": {
+      "value": 135,
+      "creditSystem": "quarter",
+      "sourceIds": [
+        "capella-bsba-flexpath-program-2026-12-29",
+        "capella-transfers-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+          "text": "135 Max transfer credits"
+        },
+        {
+          "sourceId": "capella-transfers-2026-12-29",
+          "text": "A bachelor’s student can transfer in up to 135 quarter credits out of the 180 required to complete the program."
+        }
+      ]
+    },
+    "oneAwardPerSourceCourse": {
+      "value": true,
+      "basis": "Each outside course in this plan counts for one Capella requirement.",
+      "sourceIds": [
+        "capella-transfers-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-transfers-2026-12-29",
+          "text": "Courses without a direct Capella match may be evaluated as electives in programs that include electives."
+        }
+      ]
+    }
+  },
+  "quotes": [
+    {
+      "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+      "text": "180 Total quarter credits"
+    },
+    {
+      "sourceId": "capella-october-2026-catalog",
+      "text": "At least 90 program points, including a minimum of"
+    },
+    {
+      "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+      "text": "2 Capella quarter credits = 1 program point"
+    }
+  ],
+  "modelFields": {
+    "coverage": "complete",
+    "completeExecutablePathway": true,
+    "catalogYear": "2026-2027",
+    "creditSystem": "quarter",
+    "catalogIdentity": {
+      "kind": "reviewed-current-catalog",
+      "label": "Capella University October 2026 University Catalog, BS Business Administration FlexPath",
+      "sourceUrl": "https://www.capella.edu/content/dam/capella/PDF/October_2026_University_Catalog.pdf",
+      "checkedOn": "2026-12-29"
+    },
+    "institutionMinCredits": 45,
+    "externalMaxCredits": 135,
+    "alternativeMaxCredits": 135,
+    "upperMinCredits": 54,
+    "majorMinInstitutionCredits": 0,
+    "policySourceIds": [
+      "capella-bsba-flexpath-program-2026-12-29",
+      "capella-october-2026-catalog",
+      "capella-transfers-2026-12-29",
+      "capella-jumpstart-sophia-2026-12-29",
+      "capella-flexpath-overview-2026-12-29",
+      "capella-tuition-fees-2026-12-29",
+      "capella-credit-for-prior-learning-policy",
+      "capella-bsba-flexpath-courses-2026-12-29"
+    ],
+    "policyEvidence": {
+      "externalMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "capella-transfers-2026-12-29",
+          "capella-bsba-flexpath-program-2026-12-29"
+        ],
+        "quotes": [
+          {
+            "sourceId": "capella-transfers-2026-12-29",
+            "text": "A bachelor’s student can transfer in up to 135 quarter credits out of the 180 required to complete the program."
+          }
+        ],
+        "scope": "Up to 135 of 180 quarter credits. FlexPath lists 68 max transfer points, which is the same 135 quarter credits."
+      },
+      "institutionMinCredits": {
+        "value": 45,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "capella-october-2026-catalog"
+        ],
+        "quotes": [
+          {
+            "sourceId": "capella-october-2026-catalog",
+            "text": "Bachelor’s 45 quarter"
+          },
+          {
+            "sourceId": "capella-october-2026-catalog",
+            "text": "Students enrolled in any bachelor’s degree program in the FlexPath format must complete a minimum of"
+          },
+          {
+            "sourceId": "capella-october-2026-catalog",
+            "text": "22.5 program points at Capella University."
+          }
+        ],
+        "scope": "Bachelor residency is 45 quarter credits. FlexPath states the same minimum as 22.5 program points."
+      },
+      "upperMinCredits": {
+        "value": 54,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "capella-bsba-flexpath-courses-2026-12-29"
+        ],
+        "quotes": [
+          {
+            "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+            "text": "At least 90 program points, including a minimum of 27 program points from the 3000-level and above."
+          }
+        ],
+        "scope": "27 FlexPath program points at the 3000 level and above equal 54 quarter credits."
+      },
+      "alternativeMaxCredits": {
+        "value": 135,
+        "creditSystem": "quarter",
+        "sourceIds": [
+          "capella-credit-for-prior-learning-policy",
+          "capella-transfers-2026-12-29"
+        ],
+        "quotes": [
+          {
+            "sourceId": "capella-credit-for-prior-learning-policy",
+            "text": "The total number of credits awarded toward a Capella bachelor’s degree through the transfer process, national examinations, ACE recommended credits, and prior learning assessment cannot exceed 75 percent of the total degree credit requirements."
+          },
+          {
+            "sourceId": "capella-transfers-2026-12-29",
+            "text": "ACE-recommended learning experiences including those earned through the military, Sophia for College Credit, StraighterLine and many more"
+          }
+        ],
+        "scope": "Combined transfer, exam, ACE and PLA credit cannot exceed 75 percent. Exam credit has a separate 45-quarter-credit maximum."
+      }
+    },
+    "pricing": {
+      "model": "subscription",
+      "amount": 2800,
+      "period": "12 weeks",
+      "currency": "USD",
+      "sourceIds": [
+        "capella-bsba-flexpath-program-2026-12-29"
+      ],
+      "sourceUrl": "https://www.capella.edu/online-business-degrees/bs-business-program/bachelors-business-administration/",
+      "checkedOn": "2026-12-29",
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+          "text": "$2,800 per 12-week billing session"
+        },
+        {
+          "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+          "text": "$125 resource kit"
+        },
+        {
+          "sourceId": "capella-bsba-flexpath-program-2026-12-29",
+          "text": "*This is only an estimate, effective July 13, 2026, and is subject to change."
+        }
+      ],
+      "notes": [
+        "FlexPath tuition for this program is $2,800 per 12-week billing session, plus a $125 resource kit. Session count depends on pace and is not a guaranteed degree total.",
+        "Capella’s fastest-25-percent example is an estimate, not a promise."
+      ],
+      "exclusions": [
+        "Books and supplies beyond the resource kit, if any, are not included."
+      ]
+    },
+    "paceModel": "competency-subscription",
+    "pacePolicy": {
+      "sessionWeeks": 12,
+      "sourceIds": [
+        "capella-bsba-flexpath-program-2026-12-29",
+        "capella-flexpath-overview-2026-12-29"
+      ],
+      "basis": "FlexPath is self-paced inside 12-week billing sessions. You can take up to two courses at a time. No finish date is promised."
+    },
+    "rulesNotes": [
+      "This plan is the FlexPath format. Credit rows use quarter credits: 2 quarter credits equal 1 FlexPath program point.",
+      "Finish any Sophia courses before the first FlexPath session. Capella says FlexPath students must complete Sophia or other transfer work before starting.",
+      "FlexPath admission needs a high school diploma or equivalent and at least 45 applied transfer credits, with a recommended GPA of 2.8, or at least 100 applied transfer credits.",
+      "BUS-FPX2007 and the capstone cannot be earned by transfer or prior learning.",
+      "Sophia’s Capella partner page awards 4.5 quarter credits for many 3-semester courses. Most FlexPath general-education courses in this plan are 6 quarter credits. Ask Capella how a 4.5-credit award applies before you rely on it.",
+      "Capella Jumpstart can cover eligible Sophia general-education courses at no cost after you have a Capella username. Confirm the current course list with Capella.",
+      "At least 45 quarter credits, including 54 upper-level quarter credits across the degree, follow the catalog rules above. Capella decides the final evaluation."
+    ],
+    "unresolved": [
+      {
+        "message": "Ask Capella to evaluate transcripts and Sophia records before the first FlexPath session.",
+        "status": "personal-task",
+        "owner": "student",
+        "sourceIds": [
+          "capella-jumpstart-sophia-2026-12-29",
+          "capella-transfers-2026-12-29"
+        ]
+      },
+      {
+        "message": "Ask Capella how a 4.5-quarter-credit Sophia award applies to a 6-quarter-credit FlexPath course.",
+        "status": "personal-task",
+        "owner": "student",
+        "sourceIds": [
+          "capella-sophia-partner-page",
+          "capella-bsba-flexpath-courses-2026-12-29"
+        ]
+      },
+      {
+        "message": "Ask Capella whether the $125 resource kit is charged once or on another schedule. The program page lists it beside the session price.",
+        "status": "personal-task",
+        "owner": "student",
+        "sourceIds": [
+          "capella-bsba-flexpath-program-2026-12-29"
+        ]
+      }
+    ]
+  },
+  "modelSourceIds": [
+    "capella-bsba-flexpath-program-2026-12-29",
+    "capella-bsba-flexpath-courses-2026-12-29",
+    "capella-october-2026-catalog",
+    "capella-transfers-2026-12-29",
+    "capella-jumpstart-sophia-2026-12-29",
+    "capella-flexpath-overview-2026-12-29",
+    "capella-tuition-fees-2026-12-29",
+    "capella-credit-for-prior-learning-policy",
+    "capella-sophia-partner-page"
+  ],
+  "requirements": [
+    {
+      "id": "eng-fpx1110",
+      "code": "ENG-FPX1110",
+      "title": "English Composition and Editing",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "ENG-FPX1110"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "ENG-FPX1110",
+          "title": "English Composition and Editing",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "ENG-FPX1110"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com-fpx1650",
+      "code": "COM-FPX1650",
+      "title": "Presenting in Virtual Spaces",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "COM-FPX1650"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "COM-FPX1650",
+          "title": "Presenting in Virtual Spaces",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "COM-FPX1650"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hum-fpx1350",
+      "code": "HUM-FPX1350",
+      "title": "Culture, Continuity, and Change",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "HUM-FPX1350"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "HUM-FPX1350",
+          "title": "Culture, Continuity, and Change",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "HUM-FPX1350"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat-fpx1050",
+      "code": "MAT-FPX1050",
+      "title": "College Algebra",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "MAT-FPX1050"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "MAT-FPX1050",
+          "title": "College Algebra",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "MAT-FPX1050"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-fpx1000",
+      "code": "BIO-FPX1000",
+      "title": "Human Biology",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BIO-FPX1000"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BIO-FPX1000",
+          "title": "Human Biology",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BIO-FPX1000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx1050",
+      "code": "BUS-FPX1050",
+      "title": "Principles of Microeconomics",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX1050"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX1050",
+          "title": "Principles of Microeconomics",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX1050"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "his-fpx1150",
+      "code": "HIS-FPX1150",
+      "title": "U.S. History: How the Past Informs the Present",
+      "credits": 6,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "HIS-FPX1150"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "HIS-FPX1150",
+          "title": "U.S. History: How the Past Informs the Present",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "HIS-FPX1150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psyc-fpx1010",
+      "code": "PSYC-FPX1010",
+      "title": "Introductory Psychology",
+      "credits": 3,
+      "category": "general-education",
+      "group": "General education",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "PSYC-FPX1010"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "PSYC-FPX1010",
+          "title": "Introductory Psychology",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "PSYC-FPX1010"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2007",
+      "code": "BUS-FPX2007",
+      "title": "Introduction to Business Perspectives",
+      "credits": 6,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2007"
+        }
+      ],
+      "notes": "Capella says this course cannot be fulfilled by transfer or credit for prior learning. 3 program points = 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2007",
+          "title": "Introduction to Business Perspectives",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2007"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx1011",
+      "code": "BUS-FPX1011",
+      "title": "Management Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX1011"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX1011",
+          "title": "Management Fundamentals",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX1011"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2012",
+      "code": "BUS-FPX2012",
+      "title": "Leadership Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2012"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2012",
+          "title": "Leadership Fundamentals",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2012"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2021",
+      "code": "BUS-FPX2021",
+      "title": "Business Law Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2021"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2021",
+          "title": "Business Law Fundamentals",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2021"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2030",
+      "code": "BUS-FPX2030",
+      "title": "Marketing and Sales Fundamentals",
+      "credits": 6,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2030"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2030",
+          "title": "Marketing and Sales Fundamentals",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2030"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2061",
+      "code": "BUS-FPX2061",
+      "title": "Accounting Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2061"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2061",
+          "title": "Accounting Fundamentals",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2061"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx2062",
+      "code": "BUS-FPX2062",
+      "title": "Finance Fundamentals",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX2062"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX2062",
+          "title": "Finance Fundamentals",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX2062"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx3022",
+      "code": "BUS-FPX3022",
+      "title": "Fundamentals of Supply Chain Management",
+      "credits": 3,
+      "category": "major",
+      "group": "Core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX3022"
+        }
+      ],
+      "notes": "FlexPath lists this course at 1.5 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 3 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX3022",
+          "title": "Fundamentals of Supply Chain Management",
+          "credits": 3,
+          "upper": true,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX3022"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx3040",
+      "code": "BUS-FPX3040",
+      "title": "Fundamentals of Human Resource Management",
+      "credits": 6,
+      "category": "major",
+      "group": "Core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX3040"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX3040",
+          "title": "Fundamentals of Human Resource Management",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX3040"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx3050",
+      "code": "BUS-FPX3050",
+      "title": "Fundamentals of Organizational Communication",
+      "credits": 6,
+      "category": "major",
+      "group": "Core",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX3050"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX3050",
+          "title": "Fundamentals of Organizational Communication",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX3050"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4801",
+      "code": "BUS-FPX4801",
+      "title": "Ethics and Enterprise",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4801 - Ethics and Enterprise (3)"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4801",
+          "title": "Ethics and Enterprise",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4801 - Ethics and Enterprise (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4011",
+      "code": "BUS-FPX4011",
+      "title": "Virtual Team Collaboration",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4011 - Virtual Team Collaboration (3)"
+        }
+      ],
+      "notes": "Proposed upper-division business course for the 15 program points of specialization electives.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4011",
+          "title": "Virtual Team Collaboration",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4011 - Virtual Team Collaboration (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4012",
+      "code": "BUS-FPX4012",
+      "title": "Leadership in Organizations",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4012 - Leadership in Organizations (3)"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4012",
+          "title": "Leadership in Organizations",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4012 - Leadership in Organizations (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4014",
+      "code": "BUS-FPX4014",
+      "title": "Operations Management for Competitive Advantage",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4014 - Operations Management for"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4014",
+          "title": "Operations Management for Competitive Advantage",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4014 - Operations Management for"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4015",
+      "code": "BUS-FPX4015",
+      "title": "Strategic Planning and Implementation",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4015 - Strategic Planning and"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4015",
+          "title": "Strategic Planning and Implementation",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4015 - Strategic Planning and"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4802",
+      "code": "BUS-FPX4802",
+      "title": "Change Management",
+      "credits": 6,
+      "category": "major",
+      "group": "Specialization",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4802 - Change Management (3)"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4802",
+          "title": "Change Management",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4802 - Change Management (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soc-fpx1150",
+      "code": "SOC-FPX1150",
+      "title": "How Society Works: Human Differences, Collaboration, and Problem Solving",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "SOC-FPX1150"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "SOC-FPX1150",
+          "title": "How Society Works: Human Differences, Collaboration, and Problem Solving",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "SOC-FPX1150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phi-fpx3100",
+      "code": "PHI-FPX3100",
+      "title": "Ethical Dilemmas",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "PHI-FPX3100 - Ethical Dilemmas (3)"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "PHI-FPX3100",
+          "title": "Ethical Dilemmas",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "PHI-FPX3100 - Ethical Dilemmas (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio-fpx1100",
+      "code": "BIO-FPX1100",
+      "title": "Nutrition for Everyone",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BIO-FPX1100"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BIO-FPX1100",
+          "title": "Nutrition for Everyone",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BIO-FPX1100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com-fpx1250",
+      "code": "COM-FPX1250",
+      "title": "Workplace Communication",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "COM-FPX1250 - Workplace Communication (3)"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "COM-FPX1250",
+          "title": "Workplace Communication",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "COM-FPX1250 - Workplace Communication (3)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nsc-fpx2000",
+      "code": "NSC-FPX2000",
+      "title": "Weather, Climate, and Society",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "NSC-FPX2000"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "NSC-FPX2000",
+          "title": "Weather, Climate, and Society",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "NSC-FPX2000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eco-fpx1150",
+      "code": "ECO-FPX1150",
+      "title": "Personal Economics: Introduction to Financial Planning",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "ECO-FPX1150"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "ECO-FPX1150",
+          "title": "Personal Economics: Introduction to Financial Planning",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "ECO-FPX1150"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4013",
+      "code": "BUS-FPX4013",
+      "title": "Organizational Structure, Learning, and Performance",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": true,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-october-2026-catalog"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-october-2026-catalog",
+          "text": "BUS-FPX4013 - Organizational Structure,"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4013",
+          "title": "Organizational Structure, Learning, and Performance",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-october-2026-catalog"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-october-2026-catalog",
+              "text": "BUS-FPX4013 - Organizational Structure,"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psyc-fpx2520",
+      "code": "PSYC-FPX2520",
+      "title": "Social Psychology in Action",
+      "credits": 3,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "PSYC-FPX2520"
+        }
+      ],
+      "notes": "Proposed elective. The FlexPath course list includes PSYC-FPX2520.",
+      "institutionOptions": [
+        {
+          "code": "PSYC-FPX2520",
+          "title": "Social Psychology in Action",
+          "credits": 3,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "PSYC-FPX2520"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art-fpx1000",
+      "code": "ART-FPX1000",
+      "title": "Understanding the Art Around Us",
+      "credits": 6,
+      "category": "elective",
+      "group": "Electives",
+      "upper": false,
+      "institutionalOnly": false,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "ART-FPX1000"
+        }
+      ],
+      "notes": "FlexPath lists this course at 3 program points. Capella counts 2 quarter credits as 1 program point, so this row uses 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "ART-FPX1000",
+          "title": "Understanding the Art Around Us",
+          "credits": 6,
+          "upper": false,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "ART-FPX1000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bus-fpx4993",
+      "code": "BUS-FPX4993",
+      "title": "Business Capstone Project",
+      "credits": 6,
+      "category": "capstone",
+      "group": "Capstone",
+      "upper": true,
+      "institutionalOnly": true,
+      "sourceIds": [
+        "capella-bsba-flexpath-courses-2026-12-29"
+      ],
+      "quotes": [
+        {
+          "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+          "text": "BUS-FPX4993"
+        }
+      ],
+      "notes": "Capella says the capstone cannot be fulfilled by transfer or credit for prior learning and is taken in the final quarter. 3 program points = 6 quarter credits.",
+      "institutionOptions": [
+        {
+          "code": "BUS-FPX4993",
+          "title": "Business Capstone Project",
+          "credits": 6,
+          "upper": true,
+          "sourceIds": [
+            "capella-bsba-flexpath-courses-2026-12-29"
+          ],
+          "quotes": [
+            {
+              "sourceId": "capella-bsba-flexpath-courses-2026-12-29",
+              "text": "BUS-FPX4993"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

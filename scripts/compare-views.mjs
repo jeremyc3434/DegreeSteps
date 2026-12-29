@@ -4,7 +4,7 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt
 const VIEWS=[
   ['schools','/schools/','Schools directory','Pick a school'],
   ['rankings','/rankings/','Rankings','Compare top transfer-friendly schools'],
-  ['benchmark','/transfer-credit-benchmark/','Transfer Credit Benchmark','Full 13-school data table']
+  ['benchmark','/transfer-credit-benchmark/','Transfer Credit Benchmark','Full 14-school data table']
 ];
 
 export function compareViewsNav(current){

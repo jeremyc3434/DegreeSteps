@@ -16,8 +16,8 @@ const locSet=new Set(locs);
 test('the sitemap keeps published hubs and drops thin transfer and plan-less school URLs',async()=>{
   assert.equal(locSet.size,locs.length,'sitemap locations are unique');
   const plans=await loadPublicPlans(dist);
-  assert.equal(plans.length,174);
-  assert.equal(locs.filter(path=>/^\/degree-plans\/[^/]+\/$/.test(path)).length,174);
+  assert.equal(plans.length,175);
+  assert.equal(locs.filter(path=>/^\/degree-plans\/[^/]+\/$/.test(path)).length,175);
   for(const path of ['/transfer/','/credit-sources/','/blog/','/guides/','/doctorates/','/rankings/','/membership/','/schools/','/about/',FOUNDER_PATH,'/authors/']){
     assert.ok(locSet.has(path),path+' stays indexable');
   }
@@ -41,7 +41,7 @@ test('the sitemap keeps published hubs and drops thin transfer and plan-less sch
       assert.match(html,/<h1[\s>]/,slug+' stays reachable');
     }
   }
-  assert.equal(indexedSchools,13,'every school with a published plan has an indexed school page');
+  assert.equal(indexedSchools,14,'every school with a published plan has an indexed school page');
   assert.equal(locSet.has('/programs.html'),false,'legacy plan finder stays out of the sitemap');
   const programs=await read('programs.html');
   assert.match(programs,/<meta name="robots" content="noindex, follow">/);
