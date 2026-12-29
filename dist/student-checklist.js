@@ -184,7 +184,10 @@
     let store,ctx,error='';
     try {store=storeFor(state);ctx=context(state,draft);} catch (failure) {error=failure.message;store={version:1,plans:{}};try{ctx=context(state,draft);}catch{ctx={scope:'unselected-goal',signature:'',planContext:'',target:false};}}
     const cutoff=draft.program?.pacePolicy?.transferBeforeInitialTerm===true;
-    const yourPace=CoursePlan?.yourPaceCalendar?.(draft.program);
+    const yourPace=CoursePlan?.yourPaceCalendar?.(draft.program,draft.plan);
+    const priorLearning=yourPace?.priorLearning;
+    const priorNote=priorLearning?' '+priorLearning.notice:'';
+    const paceSources=yourPace?[yourPace.source,...(priorLearning?[priorLearning.source]:[])]:[];
     // Finishing at another school cannot close this program's transfer window.
     const finishingCurrent=enrollmentAnswer(state,draft) ?? (state.profile?.learnerStage==='enrolled' &&
       state.profile.planningIntent==='finish-current' && (!(cutoff || yourPace) || !state.profile.currentSchool));
@@ -216,8 +219,8 @@
       if(deadlineSource) audit.sources=[{title:deadlineSource.title||'Published transfer deadline',url:deadlineSource.url}];
     } else if(finishingCurrent){
       add('current-degree-audit','Review your current degree requirements','Use your current official degree audit to identify what remains. Check that your selected school and program match the degree you are finishing. Enter requirements or import a spreadsheet into a proposed workspace; this does not read a PDF or establish a verified template.','preparation','degree-audit.html','Add my degree requirements');
-      const approval=add('outside-course-approval','Get approval before buying outside courses',yourPace ? yourPace.enrolled : 'Ask your current school to approve the specific outside courses, remaining requirement placements and transcript deadlines in writing before you pay. Admission-time transfer limits alone do not establish permission to add courses after enrollment.','school','portal.html?view=school&action=outside-course-approval','Prepare approval request');
-      if (yourPace) approval.sources=[yourPace.source];
+      const approval=add('outside-course-approval','Get approval before buying outside courses',yourPace ? yourPace.enrolled+priorNote : 'Ask your current school to approve the specific outside courses, remaining requirement placements and transcript deadlines in writing before you pay. Admission-time transfer limits alone do not establish permission to add courses after enrollment.','school','portal.html?view=school&action=outside-course-approval','Prepare approval request');
+      if (yourPace) approval.sources=paceSources;
     }
     const priorRelevant=profile.hasPrior!=='none' || list(state.learning).some(item=>item.status==='earned') || journey.creditsDeferred===true;
     if (priorRelevant) {
@@ -244,8 +247,8 @@
     const calendarSource=pace.startDayOfMonth===1?sourceFor(draft.program,pace.sourceIds):null;
     if (!finishingCurrent && yourPace) {
       add('check-application-deadline','Choose your first YourPace session','Find your start date and check the separate dates for your application and admission documents.','school',yourPace.href,'See session dates');
-      const transfer=add('check-transfer-deadline','Check when UMPI must receive your credits',yourPace.notice+' Set a reminder early enough for delivery. For CLEP, check the separate score processing time.','school',yourPace.href,'See the YourPace calendar');
-      transfer.sources=[yourPace.source];
+      const transfer=add('check-transfer-deadline','Check when UMPI must receive your credits',yourPace.notice+(priorNote ? ' Allow time for CLEP score processing.'+priorNote : ' Set a reminder early enough for delivery. For CLEP, check the separate score processing time.'),'school',yourPace.href,'See the YourPace calendar');
+      transfer.sources=paceSources;
     } else if(!finishingCurrent){
     if(calendarSource){const task=add('check-application-deadline','Plan your start month','University terms start on the 1st of each month. Choose a start month that leaves time to finish your transfer courses and submit official records. Add your own reminder date.','school',calendarSource.url,'View term dates');task.sources=[{title:calendarSource.title||'Published term dates',url:calendarSource.url}];}
     else add('check-application-deadline','Choose your intended start','Set a start date around your transfer coursework, admission and any financial-aid application. DegreeSteps still needs to add the published deadline schedule for this program.','school','portal.html?view=school&action=check-application-deadline','Plan my start');

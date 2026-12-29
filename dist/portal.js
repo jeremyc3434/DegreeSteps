@@ -1046,8 +1046,9 @@
     if(Number.isFinite(coverage.derivedInstitutionMinimum)&&!unknown('residency'))facts.push('University study: at least '+format(coverage.derivedInstitutionMinimum)+' '+units+', including the additional capstone.');
     else if(Number.isFinite(program.institutionMinCredits)&&!unknown('institutionMinCredits')&&!unknown('residency'))facts.push('University study: at least '+format(program.institutionMinCredits)+' '+units+'.');
     if(program.pacePolicy?.transferBeforeInitialTerm===true){const deadline=program.pacePolicy.transcriptDeadline;if(Number.isInteger(deadline?.dayOfMonth)&&deadline.monthsBeforeStart===1)facts.push('Official transcripts are due by day '+deadline.dayOfMonth+' of the month before your start. Finish transfer courses before the first university term.');}
-    const yourPace=window.DegreeCoursePlanView?.yourPaceCalendar?.(program);
+    const yourPace=window.DegreeCoursePlanView?.yourPaceCalendar?.(program,draft.plan);
     if(yourPace) facts.push(window.DegreePlanHome?.enrollmentAt?.(state,draft)===true ? yourPace.enrolled : yourPace.notice);
+    if(yourPace?.priorLearning) facts.push(yourPace.priorLearning.notice);
     if(!facts.length)return '';
     const calendar=yourPace?'<p class="portal-source-action"><a href="'+esc(yourPace.href)+'">See YourPace deadlines by session</a></p>':'';
     const sourceIds=new Set([...(program.policySourceIds||[]),...(program.residencyPolicy?.sourceIds||[])]),source=yourPace?.source||(program.sources||[]).find(source=>sourceIds.has(source.id)&&/^https:\/\//.test(source.url||''))||officialSource(draft.pathway);

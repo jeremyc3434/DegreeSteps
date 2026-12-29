@@ -437,6 +437,19 @@ test('six UMPI bachelor plans reuse the session calendar without applying it to 
     assert.match(transfer.detail,/receive alternative credit by the first session/);
     assert.match(transfer.detail,/unless the program publishes an exception/);
     assert.match(transfer.detail,/CLEP/);
+    assert.match(transfer.detail,/spring 2027 bachelor’s degrees, UMPI caps combined credit for prior learning at 30 credits/);
+    assert.match(transfer.detail,/ask which Sophia or Study.com courses count/);
+    assert.equal(transfer.sources[1].url,'https://www.umpi.edu/academics/credit-for-prior-learning/ace/');
+    assert.equal(model.alternativeMaxCredits,90);
+    const check=rows=>view.yourPaceCalendar(model,{programId:model.id,rows}).priorLearning;
+    assert.equal(view.yourPaceCalendar(model).priorLearning,null);
+    assert.equal(view.yourPaceCalendar(model,{...plan.plan,programId:'other'}).priorLearning,null);
+    for(const provider of ['Sophia Learning','Study.com']){
+      const row={status:'planned',option:{provider}};
+      assert.ok(check([row]));
+      for(const status of ['confirmed','reported']) assert.equal(check([{...row,status}]),null);
+    }
+    assert.equal(check([{status:'planned',option:{provider:'University'}}]),null);
     assert.equal(transfer.sources[0].url,'https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
     assert.equal(checklist.tasks.find(t=>t.id==='check-application-deadline').href,calendar);
     const next=Home.nextWin(future,plan);
@@ -446,6 +459,10 @@ test('six UMPI bachelor plans reuse the session calendar without applying it to 
     const current=Home.answerEnrollment(s,initial,'yes'), enrolled=draft(current);
     const tasks=Checklist.build(current,enrolled).tasks;
     assert(!tasks.some(t=>t.id==='check-transfer-deadline'));
+    const priorTask=tasks.find(t=>t.id==='outside-course-approval');
+    assert.match(priorTask.detail,/existing evaluation/);
+    assert.match(priorTask.detail,/spring 2027 bachelor’s degrees, UMPI caps combined credit for prior learning at 30 credits/);
+    assert.deepEqual(priorTask.sources,transfer.sources);
     const approval=Home.nextWin(current,enrolled);
     assert.equal(approval.taskId,'outside-course-approval');
     assert.match(approval.detail,/existing evaluation/);
