@@ -23,6 +23,30 @@ function topOutsideShare(benchmark){
   return best;
 }
 
+// Keep this editorial example tied to the two reviewed plans. Drop it if the
+// plans cease to be comparable, rather than substituting another major.
+function wguComparison(benchmark){
+  const school=benchmark.schools.find(row=>row.school==='Western Governors University');
+  if(!school)return '';
+  const plans=[
+    '/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/',
+    '/degree-plans/wgu-marketing/'
+  ].map(path=>school.plans.find(plan=>plan.path===path));
+  if(!plans.every(plan=>plan && plan.format==='Online' && plan.unit==='competency units' &&
+    [plan.total,plan.outside,plan.university].every(Number.isFinite) &&
+    plan.total>0 && plan.total===plans[0].total && plan.outside>=0 && plan.university>=0 &&
+    plan.outside+plan.university===plan.total))return '';
+  const [cloud,marketing]=plans;
+  const gap=marketing.outside-cloud.outside;
+  if(gap<=0 || !Number.isFinite(gap))return '';
+  return '<h2>Two online WGU degrees, '+cloud.total+' competency units each</h2>'
+    +'<p>Our Marketing plan uses '+gap+' more '+(gap===1?'unit':'units')+' of outside credit than our cloud engineering plan. Open either plan to see which requirements the courses could fill.</p>'
+    +'<ul class="benchmark-takeaways">'+plans.map(plan=>
+      '<li><a href="'+esc(plan.path)+'">'+esc(plan.title)+'</a> · <strong>'+plan.outside+' outside</strong> and '+plan.university+' at WGU</li>'
+    ).join('')+'</ul>'
+    +(school.checkedOn?'<p class="intro-note">Latest check across WGU plans and transfer maps '+esc(school.checkedOn)+'.</p>':'');
+}
+
 function providerLabel(school){
   return school.providers.length?school.providers.join(', '):'No verified outside-course matches in the published plans';
 }
@@ -60,18 +84,18 @@ export function renderTransferCreditBenchmark(benchmark){
   }).join('');
 
   const top=topOutsideShare(benchmark);
+  const plans=benchmark.schools.flatMap(school=>school.plans);
+  const leaders=top?plans.filter(plan=>plan.total>0 && plan.outside/plan.total===top.share).length:0;
+  const halfway=plans.filter(plan=>plan.total>0 && plan.outside*2>=plan.total).length;
   const body='<article class="benchmark-page">'
     +'<section class="site-container page-intro">'
     +'<p class="page-context">Transfer Credit Benchmark</p>'
     +'<h1>Compare transfer-credit plans at '+benchmark.schoolCount+' schools</h1>'
-    +'<p class="page-lede">This is the full 14-school data table: how many published plans each school has, how much outside credit those plans propose, and how much work must stay at the school.</p>'
+    +'<p class="page-lede">In <strong>'+halfway+' of '+plans.length+'</strong> published plans, outside courses or exams could cover at least half the degree. How much fits depends on your major.</p>'
     +compareViewsNav('benchmark')
-    +'<ul class="benchmark-takeaways">'
-    +'<li><strong>'+benchmark.publishedPlanCount+'</strong> published plans across <strong>'+benchmark.schoolCount+'</strong> schools.</li>'
-    +(top?'<li>The highest outside-credit share in a published plan is <strong>'+top.plan.outside+' of '+top.plan.total+' '+esc(top.plan.unit)+'</strong> in <a href="'+esc(top.plan.path)+'">'+esc(top.school.shortName+' '+top.plan.title)+'</a>.</li>':'')
-    +'<li>Residency still applies. A transfer ceiling is not the same as credit that fits a specific degree.</li>'
-    +'</ul>'
-    +'<p class="intro-note">Checked '+esc(benchmark.checkedOn||'with the current published plans')+'. Your school decides each award. <a href="'+BENCHMARK_DATA_PATH+'">Download the figures</a>.</p>'
+    +wguComparison(benchmark)
+    +'<p class="intro-note">Your school decides each award. Before paying, ask which requirement the course would fill and how many units would count.</p>'
+    +'<p class="intro-note">Latest check across all schools '+esc(benchmark.checkedOn||'unavailable')+'. Individual checks may be older. <a href="'+BENCHMARK_DATA_PATH+'">Download the figures</a>.</p>'
     +'</section>'
     +'<section class="site-container" aria-labelledby="benchmark-table-title">'
     +'<h2 id="benchmark-table-title">School comparison</h2>'
@@ -82,6 +106,8 @@ export function renderTransferCreditBenchmark(benchmark){
     +'</section>'
     +'<section class="site-container benchmark-notes">'
     +'<details><summary>How these figures are counted</summary>'
+    +'<p>We count each published plan once, including plans with no outside credit. We check the halfway mark before rounding and use each plan’s own units. Schools with more plans carry more weight.</p>'
+    +(top?'<p>'+(leaders>1?leaders+' plans tie for the highest share of outside credit. One example is ':'The highest share of outside credit is ')+'<strong>'+top.plan.outside+' of '+top.plan.total+' '+esc(top.plan.unit)+'</strong> in <a href="'+esc(top.plan.path)+'">'+esc(top.school.shortName+' '+top.plan.title)+'</a>.</p>':'')
     +'<p>Plan counts are the publication-ready DegreeSteps routes at each school. Outside-credit ranges are the proposed outside totals in those plans, in each school’s own credit unit. Residency minimums and transfer ceilings come from the same published curriculum models. Provider names come from verified transfer-map matches tied to those plans.</p>'
     +'<p>Quarter credits, semester credits, and WGU competency units are not converted into one another. A higher outside-credit total is not a ranking and not a promise of savings.</p>'
     +'<p>'+esc(WGU_TRANSFER_CAVEAT)+' WGU currently has '+benchmark.schools.find(school=>school.school==='Western Governors University')?.publishedPlanCount+' published plans in this benchmark.</p>'
