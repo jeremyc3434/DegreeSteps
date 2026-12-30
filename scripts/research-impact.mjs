@@ -2,6 +2,7 @@
  * Paths are declared touchpoints, not a claim that every use of a fact has been found.
  * Use research-intake.mjs check separately to audit the underlying source history.
  */
+import {currentPlanSources, planReviewLeads} from './research-plan-dependencies.mjs';
 import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {day, digest, REPOSITORY, INTAKE_PATH} from './research-intake.mjs';
@@ -21,7 +22,7 @@ function evidenceIds(value) {
     /evidenceIds$/i.test(key) && Array.isArray(nested) ? nested : evidenceIds(nested));
 }
 
-function describe(finding, asOf) {
+function describe(finding, asOf, planSources) {
   const {id, section, review, reviewCurrent, requiresReverification} = finding;
   const {product, editorial, facts, release, verifiedOn, followUpOn} = review;
   const current = reviewCurrent === true && requiresReverification === false;
@@ -43,13 +44,15 @@ function describe(finding, asOf) {
   const pending = targets.filter(url => !recorded.includes(url));
   const impact = Object.keys(facts).filter(key => key !== 'scope' &&
     Object.values(facts[key] ?? {}).some(value => value != null)).sort();
+  const sourceUrls = unique([...finding.sourceUrls, ...sources.map(item => item.url)]);
+  const planLeads = planReviewLeads(sourceUrls, planSources);
   return {
     id, section, priority: section?.match(/\bP[012]\b/i)?.[0].toUpperCase() ?? null,
     originUrls: unique(finding.origins.map(origin => origin.url)),
     triage: review.triage, status: review.status, closed, evidenceState, reviewCurrent: current,
     verifiedOn, reviewedOn: review.reviewedOn, effectiveOn: review.effectiveOn,
     followUpOn, due, impact, scope: facts.scope, summary: review.summary || finding.claim,
-    sourceUrls: unique([...finding.sourceUrls, ...sources.map(item => item.url)]),
+    sourceUrls, planLeads, candidatePlanUrls: unique(planLeads.flatMap(match => match.planUrls)),
     primarySourceUrls: unique(primary.map(item => item.url)),
     productStatus: product.status, productPaths: unique(product.paths),
     editorialStatus: editorial.status, canonicalUrl: editorial.canonicalUrl, title: editorial.title,
@@ -144,17 +147,18 @@ function editorialQueue(rows) {
   }).map((row, index) => ({rank: index + 1, ...row}));
 }
 
-export function buildResearchImpact(ledger, {asOf = pacificDay()} = {}) {
+export function buildResearchImpact(ledger, {asOf = pacificDay(), planSources = new Map()} = {}) {
   day(asOf);
   const {revision, ...core} = ledger;
   if (core.schemaVersion !== 1 || core.publicationAllowed !== false || core.repository !== REPOSITORY ||
       !Array.isArray(core.findings) || revision !== digest(core)) throw Error('Invalid or stale research intake index.');
-  const findings = core.findings.map(row => describe(row, asOf)).sort((a, b) => compare(a.id, b.id));
-  const dependencies = Object.fromEntries(['productPaths', 'editorialUrls', 'sourceUrls', 'relatedUrls']
+  const findings = core.findings.map(row => describe(row, asOf, planSources)).sort((a, b) => compare(a.id, b.id));
+  const dependencies = Object.fromEntries(['productPaths', 'editorialUrls', 'sourceUrls', 'relatedUrls', 'candidatePlanUrls']
     .map(field => [field, reverseIndex(findings, field)]));
   const editorialBacklog = editorialQueue(findings);
   const summary = {
     findings: findings.length, dueFindings: findings.filter(row => row.due).length,
+    candidatePlans: dependencies.candidatePlanUrls.length,
     productPaths: dependencies.productPaths.length, editorialUrls: dependencies.editorialUrls.length,
     editorialBacklog: editorialBacklog.length,
     publishedGroupsDue: editorialBacklog.filter(row => row.publishedReviewDue).length
@@ -172,6 +176,7 @@ async function main(args) {
     else throw Error('Usage: node scripts/research-impact.mjs [--json] [--as-of YYYY-MM-DD]');
   }
   const file = new URL('../' + INTAKE_PATH + '/findings.json', import.meta.url);
+  options.planSources = await currentPlanSources();
   const report = buildResearchImpact(JSON.parse(await readFile(file, 'utf8')), options);
   if (json) console.log(JSON.stringify(report, null, 2));
   else {

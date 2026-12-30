@@ -194,3 +194,22 @@ test('a pending review matches both commit and workflow, never a PR body or a pa
  assert.equal(selectReleaseRuns(runs,[invalid]).length,10);
  assert.equal(selectReleaseRuns(runs,[{...entry,files:runs.map(review)}]).length,20);
 });
+
+test('the same source flags new and overdue plan reviews without changing the ledger or release history',()=>{
+ const fixture=structuredClone(core);
+ fixture.findings[0].review.followUpOn=cfg.asOf;
+ const current={...fixture,revision:digest(fixture)};
+ const before=structuredClone(current);
+ const s=structuredClone(sample);
+ s.issue.comments=1;
+ s.comments=[{id:55,user:{login:'tester'},body:'- [ ] Updated fee https://example.edu/fee#campus'}];
+ const match={via:'plan-rate',rateId:'campus',planUrls:['https://degreesteps.com/degree-plans/campus/']};
+ const planSources=new Map([['https://example.edu/fee',[match]]]);
+ const report=auditHandoffs(current,{...cfg,planSources,snapshots:[s]});
+ assert.deepEqual(report.changedLeads[0].planLeads,[match]);
+ assert.deepEqual(report.duePlanReviews,[{finding:lead.id,followUpOn:cfg.asOf,planLeads:[match]}]);
+ assert.equal(report.summary.candidatePlans,1);
+ assert.deepEqual(report.releaseChecks,[]);
+ assert.deepEqual(current,before);
+ assert.deepEqual(auditHandoffs(current,{...cfg,planSources,asOf:'2026-12-24',through:'2026-12-24'}).duePlanReviews,[]);
+});

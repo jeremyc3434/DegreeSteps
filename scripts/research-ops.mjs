@@ -5,6 +5,7 @@
 import {readFile,readdir} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {day, fetchSnapshot, isIntakeIssue, leadsFromSubmission, REPOSITORY, submissionsFromSnapshot} from './research-intake.mjs';
+import {citation, currentPlanSources, planReviewLeads} from './research-plan-dependencies.mjs';
 import {buildResearchImpact} from './research-impact.mjs';
 
 const prefix='https://github.com/'+REPOSITORY;
@@ -16,9 +17,6 @@ const validId=n=>Number.isSafeInteger(n)&&n>0;
 
 // Reader-facing citations can overlap even where the review record lists just one page.
 // Preserve query parameters (course identifiers) and drop only the section fragment.
-function citation(value){
-  try{const url=new URL(value);if(url.protocol!=='https:'||url.username||url.password)return null;url.hash='';return url.href;}catch{return null;}
-}
 export function citationIndex({articles,providers,schools}){
   const index=new Map();
   const list=value=>Array.isArray(value)?value:[];
@@ -171,10 +169,10 @@ export function reviewFreshness(runs,through){
     latest.result==='pending'?'monitor-run':latest.result==='passed'?'review-report':'inspect-failure'};
 }
 
-export function auditHandoffs(ledger, {snapshots, pulls, freshnessRuns, citations=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
+export function auditHandoffs(ledger, {snapshots, pulls, freshnessRuns, citations=new Map(), planSources=new Map(), releases=[], asOf=pacific(), through=shift(asOf,-1), days=28}){
   day(asOf);day(through);
   if(through>asOf||!Number.isInteger(days)||days<1||days>366||!Array.isArray(snapshots)||!Array.isArray(releases))throw Error('Invalid audit window or input.');
-  const impact=buildResearchImpact(ledger,{asOf});
+  const impact=buildResearchImpact(ledger,{asOf,planSources});
   const openResearchPulls=reviewResearchPulls(pulls,asOf);
   const ids=new Set(), dated=new Set(), pending=[], missingDates=[], changed=[];
   const known=new Set(ledger.findings.flatMap(f=>f.origins.map(o=>o.submissionKey+'@'+o.revision)));
@@ -199,7 +197,8 @@ export function auditHandoffs(ledger, {snapshots, pulls, freshnessRuns, citation
         const affected=unique([...(byId.has(lead.id)?[lead.id]:[]),...lead.sourceUrls.flatMap(url=>sources.get(url)??[])]);
         const rows=affected.map(id=>byId.get(id));
         const refs=lead.sourceUrls.flatMap(url=>citations.get(citation(url))??[]);
-        changed.push({citationPaths:unique(refs.map(r=>r.file)),citationRoutes:unique(refs.map(r=>r.route)),issue:number,source:record.source.url,finding:lead.id,
+        changed.push({planLeads:planReviewLeads(lead.sourceUrls,planSources),
+          citationPaths:unique(refs.map(r=>r.file)),citationRoutes:unique(refs.map(r=>r.route)),issue:number,source:record.source.url,finding:lead.id,
           priority:lead.section.match(/\bP[012]\b/i)?.[0]?.toUpperCase()??null,
           reviewCandidates:affected,productPaths:unique(rows.flatMap(r=>r.productPaths)),
           editorialUrls:unique(rows.flatMap(r=>r.editorialUrls))});
@@ -232,6 +231,8 @@ export function auditHandoffs(ledger, {snapshots, pulls, freshnessRuns, citation
     missingFridayIssueDates:missingDates,unindexedRevisions:pending,openResearchPulls,
     changedLeads:changed.sort((a,b)=>(a.priority??'Z').localeCompare(b.priority??'Z')),
     releaseChecks,summary:impact.summary,dueFindingIds:impact.findings.filter(f=>f.due).map(f=>f.id),
+    duePlanReviews:impact.findings.filter(f=>f.due&&f.planLeads.length)
+      .map(({id,followUpOn,planLeads})=>({finding:id,followUpOn,planLeads})),
     editorialQueue:impact.editorialBacklog.map(({rank,action,key,findingIds})=>({rank,action,key,findingIds}))};
 }
 
@@ -286,7 +287,7 @@ async function main(args){
   const data=online?await collect():JSON.parse(await readFile(input,'utf8'));
   const ledger=JSON.parse(await readFile(new URL('../content/research-intake/findings.json',import.meta.url),'utf8'));
   console.log(JSON.stringify(auditHandoffs(ledger,{snapshots:data.snapshots,releases:data.releases,pulls:data.pulls,
-    freshnessRuns:data.freshnessRuns,citations:await currentCitations(),...opts}),null,2));
+    freshnessRuns:data.freshnessRuns,citations:await currentCitations(),planSources:await currentPlanSources(),...opts}),null,2));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   main(process.argv.slice(2)).catch(err=>{console.error(err.message);process.exitCode=1;});

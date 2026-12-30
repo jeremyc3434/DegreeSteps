@@ -129,3 +129,15 @@ test('refuses invalid dates, changed snapshots and publication-enabled intake', 
   assert.throws(() => buildResearchImpact(input, {asOf}), /stale/);
   assert.throws(() => buildResearchImpact({...index([]), publicationAllowed:true}, {asOf}), /Invalid/);
 });
+
+test('plan leads reverse-map scoped evidence without reclassifying a release or including unused evidence',()=>{
+  const a=release(fixture('a')), b=fixture('b');
+  const target='https://degreesteps.com/degree-plans/campus/';
+  const match={via:'plan-rate',rateId:'campus',planUrls:[target]};
+  const planSources=new Map([[source,[match]],['https://unrelated.example/',[{planUrls:['unused']}]]]);
+  const result=buildResearchImpact(index([b,a]),{asOf,planSources});
+  assert.deepEqual(result.dependencies.candidatePlanUrls,[{target,findingIds:['a','b']}]);
+  assert.deepEqual(result.findings[0].recordedProductionUrls,[url]);
+  assert.deepEqual(result.findings[1].recordedProductionUrls,[]);
+  assert.equal(result.publicationAllowed,false);
+});

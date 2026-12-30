@@ -21,6 +21,17 @@ The Pacific schedule was updated December 25, 2026. The account jobs run indepen
 4. Keep the existing ingestion and review CLI authoritative. Independently verify eligible claims, record dated evidence and any unresolved limits, update the product and canonical page together, then run generators, parity checks, source safety, the full build, core and relevant student journeys. Prefer a substantive refresh to a duplicate. Keep parked work dated. Do not create filler work or comment on unchanged intake.
 5. Release review compares exact run, production steps, commit and ledger references. A verified workflow can include unrelated code. Compare actual changed URLs to hosted bytes, approval, retained evidence and source-bound review history. Never assume a partial receipt covers another URL. Use the documented append-only release field and approved deployment gates. Escalate a concrete approval with PR, SHA, tests, staging, scope and risks. Never automatically merge or deploy.
 
+## Trace a change to the plans students see
+
+Run `node scripts/research-impact.mjs --json` and look up the finding’s `planLeads`. For a specific degree, `dependencies.candidatePlanUrls` lists the findings to inspect. The daily audit includes the same leads on new submissions in `changedLeads` and on overdue findings with matches in `duePlanReviews`.
+
+* **Plan rates** follow the source ID to each rate record and its curriculum model IDs. The course index and plan library must agree on revision and model ID. Only a reviewed, published library entry supplies a canonical URL. For example, the Liberty residential rate reaches Psychology through its model ID even though the page uses a different slug. Review `unlistedModelIds` separately.
+* **Program sources** include citations and pricing links on the published route.
+* **Provider sources** identify plans that use the provider in the starting schedule, including providers without a modeled price. Inspect alternate options and special student rates separately.
+* **Course options** follow the catalog URL and use the credit matcher’s provider, code, aliases and listing ID. Check `listingsAtUrl` before interpreting a match. A single university PDF may describe several courses, and other schools can list the same course under different rules.
+
+These lists are review leads only. An empty list can mean a missing source link. Confirm the school, catalog, effective date, unit and applicable requirement before editing a plan. Leave historical evaluations intact. The audit reads public data only and never writes to the planner or ledger.
+
 ## Check pending work before opening a branch
 
 The online audit lists open main-targeted PRs that reference an intake number or #291, or use research, intake, receipt or record-release in their branch or title. It compares file names and workflow runs against each exact PR head, then checks that the PR and file count stayed stable. It never checks out pending work. If a PR moves or GitHub truncates a result, rerun the audit. PRs without one of these signals still need manual discovery.
