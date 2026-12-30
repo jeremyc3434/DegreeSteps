@@ -9,6 +9,10 @@ import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
 // Independent expected routes keep an accidentally empty or reduced required list from passing.
 const studentReleaseRoutes=[
  '/blog/',
+ '/transfer-credit-benchmark/',
+ '/data/transfer-credit-benchmark.json',
+ '/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/',
+ '/degree-plans/wgu-marketing/',
  '/degree-plans/liberty-business-residential/',
  '/degree-plans/liberty-criminal-justice-residential/',
  '/degree-plans/liberty-psychology-bs-residential/',
@@ -188,7 +192,7 @@ test('a staging release that is still propagating settles once the new bytes arr
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,89);
+ assert.equal(studentReleaseRoutes.length,93);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkStagingRelease(f.options);
  for(const route of studentReleaseRoutes){

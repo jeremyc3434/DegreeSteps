@@ -1,6 +1,10 @@
 /** Critical student-facing assets: both hosted checks require exact release bytes, never optional discovery. */
 export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/blog/',
+ '/transfer-credit-benchmark/',
+ '/data/transfer-credit-benchmark.json',
+ '/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/',
+ '/degree-plans/wgu-marketing/',
  '/degree-plans/liberty-business-residential/',
  '/degree-plans/liberty-criminal-justice-residential/',
  '/degree-plans/liberty-psychology-bs-residential/',
