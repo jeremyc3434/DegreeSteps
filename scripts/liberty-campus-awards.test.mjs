@@ -110,8 +110,11 @@ test('the campus guide compares a named match with an elective using the cited e
   for (const id of ['4b580364a237be19','74b175e86640ca96']) {
     const meta = JSON.parse(read('content/source-captures/'+id+'.json'));
     const source = article.sources.find(s => s.url===meta.url);
-    assert.equal(source.checkedOn,meta.fetchedAt.slice(0,10));
+    // The December PDF recheck leaves the November text captures intact.
+    assert.equal(meta.fetchedAt.slice(0,10),'2026-11-25');
+    assert.equal(source.checkedOn,'2026-12-30');
     assert.ok(page.includes('href="'+meta.url+'"'));
+    assert.ok(page.includes(source.title+'</a><small>Checked '+source.checkedOn+'</small>'));
   }
   const url = 'https://degreesteps.com/guides/'+slug+'/';
   assert.ok(page.includes('rel="canonical" href="'+url+'"'));
