@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "issueNumber": 239,
+  "publicationAllowed": false,
+  "checkedOn": "2026-12-30",
+  "method": "Curated public excerpts from HTTPS GETs. SHA-256 covers the downloaded bytes of each response. HTML text excludes scripts, styles, SVG and noscript. PDF text was checked against rendered pages. Excerpts normalize whitespace, Unicode and zero-width spaces. Retrieval dates do not establish announcement or effective dates. The retention manifest separately hashes this JSON.",
+  "limits": "Calendar, undergraduate exclusions and geographic tuition only. No classification, transfer award, fee total or release verification from these pages.",
+  "sources": [
+    {
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "title": "UMPI YourPace Business Administration calendar and tuition",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:17+00:00",
+      "responseBytes": 461036,
+      "responseSha256": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3",
+      "excerpts": {
+        "umpi-dates-20261230": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+        "umpi-prose-20261230": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+        "umpi-price-20261230": "Tuition breakdown: $1,800 per session Flat-Rate Tuition"
+      }
+    },
+    {
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "title": "South College transfer information",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:25+00:00",
+      "responseBytes": 323616,
+      "responseSha256": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474",
+      "excerpts": {
+        "south-cap-20261230": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+        "south-exclusions-20261230": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution."
+      }
+    },
+    {
+      "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+      "title": "East Texas A&M undergraduate competency-based tuition",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:22+00:00",
+      "responseBytes": 112389,
+      "responseSha256": "3a3efdc19b6871af79b29b334941a94fc57458efafe5388ae0a239f3ec98da1b",
+      "excerpts": {
+        "etamu-location-20261230": "Undergraduate Program Costs Earning a degree is more affordable than ever. Our competency-based undergraduate programs offer quality education at an affordable price. These rates include all required course materials. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000"
+      }
+    }
+  ],
+  "unavailable": [
+    {
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "httpStatus": 403,
+      "scope": "No policy or cohort inference from the inaccessible catalog."
+    }
+  ]
+}

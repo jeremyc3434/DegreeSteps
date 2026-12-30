@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 13,
-  "reviewRevisions": 116,
+  "reviewRevisions": 119,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -4267,7 +4267,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "1b66be29c9465a7c440b29e2944f8ea5ee8063224a174b808e68df20edcb32ac",
+      "reviewHash": "5cc040f88ed211e4b6c84dc3eb83e27bf9867532b8dfa085b370e67f6db2519f",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4275,21 +4275,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-93a66159a879ef98f829afe5c52fe08afc2e602800ae7ad413c451caf06f7ced",
-        "revision": 3,
-        "previousReviewHash": "eaa9379c3901901652389c008a677bb9fa2983005b409a58c7dd8e5629838ba2",
+        "revision": 4,
+        "previousReviewHash": "1b66be29c9465a7c440b29e2944f8ea5ee8063224a174b808e68df20edcb32ac",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "confirmation",
-        "summary": "The published UMPI guide lists each of the six 2027 YourPace starts, separating application, admission document and alternative credit deadlines. The combined prior learning limit is 30 credits for a bachelor’s degree and 15 for an associate degree. A deadline does not establish a change to the policy. Individual exceptions and exact course mappings remain open. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "id": "dec12-umpi-0",
@@ -4350,11 +4350,42 @@
             "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -4407,7 +4438,7 @@
             "content/school-landing/umpi.json",
             "scripts/school-landing.mjs"
           ],
-          "notes": "The scoped change is live under PR #240. The published UMPI guide lists each of the six 2027 YourPace starts, separating application, admission document and alternative credit deadlines. The combined prior learning limit is 30 credits for a bachelor’s degree and 15 for an associate degree. A deadline does not establish a change to the policy. Individual exceptions and exact course mappings remain open. Existing course history, units and confirmed evaluations remain intact."
+          "notes": "The #240 calendar remains supported for all six 2027 starts. The #294 follow-up and separate release evidence belong on #296. Do not change provider classifications or past awards."
         },
         "release": {
           "environment": "production",
@@ -4448,7 +4479,7 @@
           "novelty": "Official2027 term table now establishes the scoped December28deadline; major-ban and grandfathering rumors remain unproven.",
           "searchIntent": "UMPI YourPace Spring2027 alternative-credit deadline, start dates and CPL limits.",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Spring1 application deadline has passed; December15documents and December28alternative-credit dates are near, with transcript delivery lead time.",
+          "urgency": "The January alternative credit cutoff has passed. Plan for the earliest applicable March intake deadline.",
           "overlapNotes": "Expand the existing UMPI school guide/calendar and preserve separate published degree mappings.",
           "evidenceIds": [
             "dec12-umpi-0",
@@ -4456,7 +4487,10 @@
             "dec12-umpi-2",
             "dec12-umpi-3",
             "dec12-umpi-4",
-            "dec12-umpi-cpl-current"
+            "dec12-umpi-cpl-current",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         }
@@ -4479,7 +4513,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "1d882fe1c7a6f04a21315823c618405f2722d364acf4fb0d951c448208deac06",
+      "reviewHash": "47877f2a56c702a8dd724b67d616f7340f932964d9bc8c228edeb89daad5dee9",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4487,21 +4521,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9a5240d62e9c040c15a3ac1589f400a6efb14721d7c96af3c15353f2b5f9468c",
-        "revision": 3,
-        "previousReviewHash": "be572020c9b2c74754813985cda2ba44a5b162b1004811f96defe1a520511479",
+        "revision": 4,
+        "previousReviewHash": "1d882fe1c7a6f04a21315823c618405f2722d364acf4fb0d951c448208deac06",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
-        "verifiedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "The South College profile now distinguishes undergraduate exclusions for Sophia Learning and StraighterLine from graduate competency-based programs. The undergraduate ceiling of 75% depends on the specific award. The guide does not establish acceptance of Study.com, a graduate transfer allowance or a self-paced bachelor’s program. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award.",
         "evidence": [
           {
             "id": "dec12-south-0",
@@ -4522,10 +4556,31 @@
             "quote": "Through our CBE program offerings, you can pursue varying levels of Master’s, Doctoral, and Post-Doctoral Certificates at a path that suits your lifestyle. No matter your schedule or even where you are located, our subscription-based CBE approach enables you to pursue the path towards your dreams while experiencing the high quality, high-impact education that South College has provided for over 143 years. Learn more about CBE on Episode 1 of the CBE programs are administered via a distance learning format using a faculty model designed for 1:1 faculty/student contact that promotes and involves substantive faculty and student interaction. The faculty engage students through a variety of multimedia resources, discussions, and qualitative and quantitative feedback. Each course requires successful completion of specific formative/summative tasks per competency that must meet or exceed Mastery level in order to progress to the next course. Students accelerate at the pace they choose to work learning through their demonstration of current knowledge and skills already gained from previous education or experience. *(Doctoral degree programs require a dissertation and successful defense of the dissertation.) A Unique Subscription Approach to Higher Education One of the most popular features of our CBE programs is the subscription-based tuition structure which allows for a 6 month “All You Can Master”. This flexible tuition allows for students to go as fast or as slow as lifestyle dictates with a flat subscription fee. The subscription-based structure puts tuition decisions in your hands at your speed.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "south-cap-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          },
+          {
+            "id": "south-exclusions-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
           }
         ],
         "receiptPaths": [
-          "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json"
+          "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -4557,7 +4612,7 @@
             "content/school-landing/south-college.json",
             "content/seo/page-copy.json"
           ],
-          "notes": "The scoped change is live under PR #240. The South College profile now distinguishes undergraduate exclusions for Sophia Learning and StraighterLine from graduate competency-based programs. The undergraduate ceiling of 75% depends on the specific award. The guide does not establish acceptance of Study.com, a graduate transfer allowance or a self-paced bachelor’s program. Existing course history, units and confirmed evaluations remain intact."
+          "notes": "The published #240 undergraduate exclusion remains accurate. Keep graduate rules separate and leave unconfirmed pathways on hold."
         },
         "release": {
           "environment": "production",
@@ -4602,7 +4657,9 @@
           "overlapNotes": "Update existing South landing and metadata; retain earlier191publishedinsights evidence, no duplicate guide or graduate transfer allowance.",
           "evidenceIds": [
             "dec12-south-0",
-            "dec12-south-1"
+            "dec12-south-1",
+            "south-cap-20261230",
+            "south-exclusions-20261230"
           ],
           "metrics": null
         }
@@ -9608,7 +9665,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "ea7247bf39816013ecc6c0c45837cbb04e9817a09fa17d767e254daefd16868e",
+      "reviewHash": "096436242bff26d6f8b5aae7f94dc562d176bc6ddbd9bc7a9c5b3122a91974b4",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -9616,21 +9673,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-f0bf8b2f93ed3ec4192d50bb36864d342d2f1daaa0ebc287bbf9802444e6b30f",
-        "revision": 3,
-        "previousReviewHash": "2d42a17bb4350c80b4e55278f07a2bf86a57ff903dd5d4b9cbc97d1aa32660d5",
+        "revision": 4,
+        "previousReviewHash": "ea7247bf39816013ecc6c0c45837cbb04e9817a09fa17d767e254daefd16868e",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "The East Texas A&M page explains tuition by region and the separate enrollment fee. The catalog, marketing page and general FAQ group degree requirements differently. The applicable catalog cohort, exact transfer ceiling and individual course equivalents remain unresolved. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "East Texas A&M lists $1,000 per undergraduate CBE term for Texas residents and bordering counties in Oklahoma, Louisiana and Arkansas. Interior counties in those three states pay the in-state rate plus $30 per hour. Other out-of-state students pay $2,000 per term. Required course materials are included. Check separate fees before budgeting. The catalog and general FAQ group requirements differently. Leave the program-specific transfer ceiling and assessment exceptions open.",
         "evidence": [
           {
             "id": "dec12-etamu-0",
@@ -9701,11 +9758,22 @@
             "quote": "Term Structure and Timelines How many terms are there per year? We use six short, 7-week terms per year rather than traditional 16-week semesters: Fall 1 Fall 2 Spring 1 Spring 2 May Mini Summer How do Accelerations work? Each term, you're enrolled in two courses, which you must complete within the 7 weeks. If you finish both courses before the end of Week 5, you're eligible to accelerate — meaning you can add an additional course at no extra tuition cost. You may add as many courses as you like within a single term, one at a time. Each additional course must be added by 5 p.m. on the Friday of Week 5 to ensure you have two full weeks remaining to complete it. To accelerate, simply email your advisor before that deadline.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "etamu-location-20261230",
+            "title": "East Texas A&M undergraduate competency-based tuition",
+            "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+            "quote": "Undergraduate Program Costs Earning a degree is more affordable than ever. Our competency-based undergraduate programs offer quality education at an affordable price. These rates include all required course materials. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3a3efdc19b6871af79b29b334941a94fc57458efafe5388ae0a239f3ec98da1b"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/760b8d9a6aabe4f4d9f9f9a6714313bd03333b1c093529fcf8acd0b64ebec77a.json",
-          "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json"
+          "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -9731,7 +9799,8 @@
               ],
               "evidenceIds": [
                 "dec12-etamu-2",
-                "dec12-etamu-3"
+                "dec12-etamu-3",
+                "etamu-location-20261230"
               ]
             },
             {
@@ -9749,7 +9818,8 @@
               ],
               "evidenceIds": [
                 "dec12-etamu-2",
-                "dec12-etamu-3"
+                "dec12-etamu-3",
+                "etamu-location-20261230"
               ]
             }
           ],
@@ -9774,7 +9844,7 @@
             "content/school-landing/east-texas-aandm.json",
             "content/seo/page-copy.json"
           ],
-          "notes": "The scoped change is live under PR #240. The East Texas A&M page explains tuition by region and the separate enrollment fee. The catalog, marketing page and general FAQ group degree requirements differently. The applicable catalog cohort, exact transfer ceiling and individual course equivalents remain unresolved. Existing course history, units and confirmed evaluations remain intact."
+          "notes": "Retain the regional tuition distinctions on the existing #240 profile. Check course grouping, cohort and fees separately. No new program mapping."
         },
         "release": {
           "environment": "production",
@@ -9824,7 +9894,8 @@
             "dec12-etamu-3",
             "dec12-etamu-4",
             "dec12-etamu-5",
-            "dec12-etamu-pace"
+            "dec12-etamu-pace",
+            "etamu-location-20261230"
           ],
           "metrics": null
         }
@@ -10685,5 +10756,5 @@
       }
     }
   ],
-  "revision": "4ed904a6c6414999b69e1ca4d45745c03f2ef2e972d78882e20d81bb6e8ce27f"
+  "revision": "6449d83d9c23c4e76e15b5a6d5631aeb6a018d545d834d5fa8cf4b02c47b14d7"
 }
