@@ -6,6 +6,16 @@
   "receiptPolicy": "Native connector extraction receipts are preserved intact. Hashes identify retained JSON bytes, not origin HTML. A connector extraction is not an origin HTTP response.",
   "files": [
     {
+      "originalPath": "issue-305-dec30-296.json",
+      "retainedPath": "content/research-intake/evidence/issue305/e503735b55ca3bc1ea3640c55e82d9fddaa6f35d0a3e5e508a563abb788f75b2.json",
+      "sha256": "e503735b55ca3bc1ea3640c55e82d9fddaa6f35d0a3e5e508a563abb788f75b2",
+      "bytes": 3404,
+      "retainedOn": "2026-12-30",
+      "receiptKind": "curated-research-packet",
+      "originHttpStatus": null,
+      "hashMeaning": "Retained JSON file bytes; not origin HTML."
+    },
+    {
       "originalPath": "liberty-dec29-guard-review.json",
       "retainedPath": "content/research-intake/evidence/issue305/ef2c411ec39d801e7c3ab147ed9b582aa15279f66bfce44edb07e1dde7ba0348.json",
       "sha256": "ef2c411ec39d801e7c3ab147ed9b582aa15279f66bfce44edb07e1dde7ba0348",

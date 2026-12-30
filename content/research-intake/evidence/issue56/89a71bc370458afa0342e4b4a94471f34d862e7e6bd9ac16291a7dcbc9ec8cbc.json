@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "issueNumber": 56,
+  "publicationAllowed": false,
+  "checkedOn": "2026-12-30",
+  "method": "Curated public excerpts from HTTPS GETs. SHA-256 covers the downloaded bytes of each response. HTML text excludes scripts, styles, SVG and noscript. PDF text was checked against rendered pages. Excerpts normalize whitespace, Unicode and zero-width spaces. Retrieval dates do not establish announcement or effective dates. The retention manifest separately hashes this JSON.",
+  "limits": "MyPath rates are historical. The amount of Purdue’s resource fee and the alternative Sophia annual offer are outside these excerpts. South distinguishes graduate review from undergraduate rules.",
+  "sources": [
+    {
+      "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+      "title": "UMass Global tuition and MyPath billing periods",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:21+00:00",
+      "responseBytes": 114198,
+      "responseSha256": "8669872b5ddcf5b983251175d509139103d5cd2c320e6297b0ff949d4c8801da",
+      "excerpts": {
+        "umass-dates-20261230": "2025 - 2026 Tuition",
+        "umass-period-20261230": "UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000"
+      }
+    },
+    {
+      "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+      "title": "Purdue Global ExcelTrack BSBA",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:22+00:00",
+      "responseBytes": 645061,
+      "responseSha256": "45600b7b162cafb2611b9732e7325e9d6c568cf08b678b1d8c98fde3948eab81",
+      "excerpts": {
+        "pg-rate-20261230": "$2,500 Tuition Rate per Term",
+        "pg-units-20261230": "180 Total Quarter Credits 1 semester credit hour = 1.5 quarter credit hours",
+        "pg-fees-20261230": "Enrollees will pay a per-term resource fee and associated program fees. Program includes a traditional 6-credit capstone course; however, tuition is charged at the ExcelTrack® rate."
+      }
+    },
+    {
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "title": "South College transfer information",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:25+00:00",
+      "responseBytes": 323616,
+      "responseSha256": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474",
+      "excerpts": {
+        "south-cap-20261230": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+        "south-exclusions-20261230": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution."
+      }
+    },
+    {
+      "url": "https://www.sophia.org/plans-and-pricing/",
+      "title": "Sophia membership plans",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:25+00:00",
+      "responseBytes": 174521,
+      "responseSha256": "38542c3a2a0b3007dd7155513d66749a80002721544923a222c578c1dc5d5470",
+      "excerpts": {
+        "sophia-rates-20261230": "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799"
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "issueNumber": 305,
+  "publicationAllowed": false,
+  "checkedOn": "2026-12-30",
+  "method": "Curated public excerpts from HTTPS GETs. SHA-256 covers the downloaded bytes of each response. HTML text excludes scripts, styles, SVG and noscript. PDF text was checked against rendered pages. Excerpts normalize whitespace, Unicode and zero-width spaces. Retrieval dates do not establish announcement or effective dates. The retention manifest separately hashes this JSON.",
+  "limits": "The ten cited rows match the existing excerpts. Receiving-school guides do not establish ACE version dates or an individual substitution.",
+  "sources": [
+    {
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+      "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:15+00:00",
+      "responseBytes": 166576,
+      "responseSha256": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab",
+      "excerpts": {
+        "SOPH-0091-20261230": "SOPH-0091 BUSI2090 Business Data Analytics 3 BUSI 3XX Business Elective-Upper Level 3",
+        "SOPH-0102-20261230": "SOPH-0102 CS0080 AI Literacy 1 CSIS 1XX Computer Science Info Elec-Lower Level 1",
+        "SOPH-0099-20261230": "SOPH-0099 CS0070 Data Literacy 1 INFT 1XX Info Tech Elective-Lower Level 1",
+        "SOPH-0097-20261230": "SOPH-0097 CS0060 Digital Literacy 1 INFT 1XX Info Tech Elective-Lower Level 1",
+        "SOPH-0015-20261230": "SOPH-0015 ENG1001 English Composition I 3 ENGL 101 Composition and Rhetoric 3",
+        "SOPH-0001-20261230": "SOPH-0001 MATH1001 (formerly CA1001) College Algebra 3 MATH 121 College Algebra 3",
+        "SOPH-0024-20261230": "SOPH-0024 COMM1002 Public Speaking 3 COMS 101 Speech Communication 3",
+        "edition-sophia-20261230": "Liberty University Transfer Equivalency Guide for Sophia Learning updated on November 2026"
+      },
+      "renderedPagesReviewed": 2,
+      "courseRowsReviewed": 87,
+      "scope": "No BUSI 305 award found. Edition month alone does not determine a student’s eligibility."
+    },
+    {
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
+      "title": "Liberty University Transfer Equivalency Guide for Study.com (May 2026)",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:16+00:00",
+      "responseBytes": 225754,
+      "responseSha256": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3",
+      "excerpts": {
+        "SDCM-0077-20261230": "SDCM-0077 Accounting 301 Applied Managerial Accounting 3 ACCT 3XX Accounting Elective-Upper Level 3",
+        "SDCM-0024-20261230": "BUSI 101 (LUO) Introduction to Business SDCM-0024 Business 100 Intro to Business 3 or or 3 BUSI 105 (Res) The Business Experience",
+        "SDCM-0188-20261230": "BIOL 101 Principles of Biology SDCM-0188 Biology 101L Intro to Biology with Lab 4 & & 4 BIOL 103 Principles of Biology Lab",
+        "edition-study-20261230": "Liberty University Transfer Equivalency Guide for Study.com updated on May 2026"
+      },
+      "renderedPagesReviewed": 3,
+      "courseRowsReviewed": 222,
+      "scope": "No BUSI 305 award found. Edition month alone does not determine a student’s eligibility."
+    }
+  ]
+}

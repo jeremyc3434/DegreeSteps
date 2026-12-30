@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "issueNumber": 61,
+  "publicationAllowed": false,
+  "checkedOn": "2026-12-30",
+  "method": "Curated public excerpts from HTTPS GETs. SHA-256 covers the downloaded bytes of each response. HTML text excludes scripts, styles, SVG and noscript. PDF text was checked against rendered pages. Excerpts normalize whitespace, Unicode and zero-width spaces. Retrieval dates do not establish announcement or effective dates. The retention manifest separately hashes this JSON.",
+  "limits": "Optional posting and timing at ASU. Admission, high school credit and applicability to any destination remain separate.",
+  "sources": [
+    {
+      "url": "https://ea.asu.edu/how-it-works/pricing/",
+      "title": "ASU Earned Admission course pricing",
+      "httpStatus": 200,
+      "retrievedAtUtc": "2026-12-30T22:22:21+00:00",
+      "responseBytes": 104129,
+      "responseSha256": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e",
+      "excerpts": {
+        "asu-fees-20261230": "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+        "asu-time-20261230": "After passing your course, you have up to one year to add the credits to your ASU transcript for $400 per course."
+      }
+    }
+  ]
+}

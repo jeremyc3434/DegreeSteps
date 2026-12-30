@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 16,
-  "reviewRevisions": 150,
+  "reviewRevisions": 169,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -269,7 +269,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "52792a0294bb54efb796e589b38e52dfa522f09a7825b4acf98d2ff7e618da4c",
+      "reviewHash": "31a76579569d31c5ad9631ce2a05a3ded4f1161ebb663e47b08f3983673e48ac",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -277,13 +277,13 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-110e2def86a661e0f5603ec3c63c7967a393882147b67b7cdaa3fe7d8db98bb5",
-        "revision": 1,
-        "previousReviewHash": null,
+        "revision": 2,
+        "previousReviewHash": "52792a0294bb54efb796e589b38e52dfa522f09a7825b4acf98d2ff7e618da4c",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": null,
         "announcedOn": null,
         "effectiveOn": null,
@@ -291,7 +291,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "unknown",
-        "summary": "The December 12 CBE FAQ describes 42 core, 42 general elective and 6 upper-level elective credits with a 30-credit applied major. The degree catalog groups 48 professional development electives, while the program overview reports a different split. Do not advertise a complete 90-credit route.",
+        "summary": "East Texas A&M lists $1,000 per undergraduate CBE term for Texas residents and bordering counties in Oklahoma, Louisiana and Arkansas. Interior counties in those three states pay the in-state rate plus $30 per hour. Other out-of-state students pay $2,000 per term. Required course materials are included. Check separate fees before budgeting. The December 12 FAQ, program overview and catalog group requirements differently. The cost page cannot resolve the transfer split, applicable cohort or proctored assessments. Keep this a candidate.",
         "evidence": [
           {
             "id": "dec12-etamu-0",
@@ -362,6 +362,16 @@
             "quote": "Term Structure and Timelines How many terms are there per year? We use six short, 7-week terms per year rather than traditional 16-week semesters: Fall 1 Fall 2 Spring 1 Spring 2 May Mini Summer How do Accelerations work? Each term, you're enrolled in two courses, which you must complete within the 7 weeks. If you finish both courses before the end of Week 5, you're eligible to accelerate — meaning you can add an additional course at no extra tuition cost. You may add as many courses as you like within a single term, one at a time. Each additional course must be added by 5 p.m. on the Friday of Week 5 to ensure you have two full weeks remaining to complete it. To accelerate, simply email your advisor before that deadline.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "etamu-location-20261230",
+            "title": "East Texas A&M undergraduate competency-based tuition",
+            "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+            "quote": "Undergraduate Program Costs Earning a degree is more affordable than ever. Our competency-based undergraduate programs offer quality education at an affordable price. These rates include all required course materials. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3a3efdc19b6871af79b29b334941a94fc57458efafe5388ae0a239f3ec98da1b"
           }
         ],
         "receiptPaths": [
@@ -369,7 +379,8 @@
           "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json",
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -400,7 +411,7 @@
           "paths": [
             "content/school-landing/east-texas-aandm.json"
           ],
-          "notes": "Retain the 2026–27 program candidate. Check the correct cost page, the interior-county per-credit surcharge, exam format and accreditation with the accreditor. No new school awards, course identities or ACE limits."
+          "notes": "Use the regional formula already on the school profile. No approval for an automatic 90-credit pathway or a blanket resident rate."
         },
         "release": null,
         "editorial": {
@@ -422,9 +433,11 @@
           "novelty": "The existing school page already covers transfer categories, the fee, acceleration and the neighboring-state exception. Course-level and proctoring evidence is still needed.",
           "searchIntent": "How many East Texas A&M Organizational Leadership courses would I have left?",
           "debtFreeRelevance": "At two courses per term, ten remaining courses would require five terms. Verify county rates and charges before quoting tuition.",
-          "urgency": "Review January 1. No fresh check of the revised FAQ was possible.",
+          "urgency": "Revisit the program and catalog discrepancy January 1. Verify county eligibility and fees before enrollment.",
           "overlapNotes": "Use the school page first. Hold a second comparison until the discrepancy and assessment exceptions are resolved.",
-          "evidenceIds": [],
+          "evidenceIds": [
+            "etamu-location-20261230"
+          ],
           "metrics": null
         }
       }
@@ -445,7 +458,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "07987b17719a3216bbeab564db12af2a929107959e3f434d367d5f3e3bcb36a2",
+      "reviewHash": "0ec367baba8bc968602ecfad36933e0ee38845db79d0b02d6f52a00b68c073d0",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -453,21 +466,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
-        "revision": 3,
-        "previousReviewHash": "8916452fa574788dcd0d4026b064409a304370997d251123cca4e45b4cededb1",
+        "revision": 4,
+        "previousReviewHash": "07987b17719a3216bbeab564db12af2a929107959e3f434d367d5f3e3bcb36a2",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
-        "verifiedOn": "2026-12-05",
+        "reviewedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
         "announcedOn": null,
         "effectiveOn": null,
         "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "Production #303 serves the #292 single-course correction, also observed in the #301 deployment. The article reports $59 for most singles, $99 for selected two-course bundles and $158 with one standard $99 monthly extension. Publication is verified separately from present checkout terms. Retained $25 and $49 evidence is historical only. No effective date, uniform renewal rule, transcript eligibility or transfer award inferred.",
+        "summary": "WGU advertises $59 for most single courses and $99 for a two-course bundle. One $99 standard extension month brings a $59 course to $158. Basic Skills for Educators lists $99 for two months. IT and Tech Fundamentals lists $99 for three months and $149 for an extension month. Earlier $25 and $49 offers remain historical. Confirm the individual checkout and transcript terms before paying. The #303 receipt covers the existing #292 correction. No new release, price effective date or receiving-school decision follows from this check.",
         "evidence": [
           {
             "id": "wgu-course-cost",
@@ -478,6 +491,46 @@
             "checkedOn": "2026-12-05",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "wgu-offers-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Most WGU courses cost $59 each while course bundles (consisting of two courses) cost $99 each. That includes course access and e-textbooks—no hidden fees.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-extensions-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "If you need more time to complete your course, you can continue working through it with a $99 monthly subscription until you finish. Please note that the IT & Tech Fundamentals course subscription is $149 per month.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-skills-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Basic Skills for Educators Cost: $99 Term Length: 2 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-it-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "IT and Tech Fundamentals Cost: $99 Term Length: 3 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
           }
         ],
         "receiptPaths": [
@@ -487,7 +540,8 @@
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
           "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
           "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
-          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json"
+          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -497,7 +551,109 @@
             "modality": null,
             "catalog": null
           },
-          "costs": [],
+          "costs": [
+            {
+              "amount": 59,
+              "currency": "USD",
+              "unit": "single course",
+              "scope": "Most WGU single courses",
+              "assumptions": "Advertised initial offer. Confirm the selected product.",
+              "includes": [
+                "course access",
+                "e-textbooks"
+              ],
+              "excludes": [
+                "extensions",
+                "exceptions"
+              ],
+              "evidenceIds": [
+                "wgu-offers-20261230"
+              ]
+            },
+            {
+              "amount": 99,
+              "currency": "USD",
+              "unit": "two-course bundle",
+              "scope": "Advertised WGU two-course bundles",
+              "assumptions": "One eligible pair. Confirm listed combinations.",
+              "includes": [
+                "course access",
+                "e-textbooks"
+              ],
+              "excludes": [
+                "extensions"
+              ],
+              "evidenceIds": [
+                "wgu-offers-20261230"
+              ]
+            },
+            {
+              "amount": 99,
+              "currency": "USD",
+              "unit": "extension month",
+              "scope": "Standard single-course extension",
+              "assumptions": "If more time is required after initial access.",
+              "includes": [
+                "one additional month"
+              ],
+              "excludes": [
+                "initial price",
+                "IT and Tech Fundamentals"
+              ],
+              "evidenceIds": [
+                "wgu-extensions-20261230"
+              ]
+            },
+            {
+              "amount": 149,
+              "currency": "USD",
+              "unit": "extension month",
+              "scope": "IT and Tech Fundamentals",
+              "assumptions": "If more time is required after initial access.",
+              "includes": [
+                "one additional month"
+              ],
+              "excludes": [
+                "initial price"
+              ],
+              "evidenceIds": [
+                "wgu-extensions-20261230",
+                "wgu-it-20261230"
+              ]
+            },
+            {
+              "amount": 99,
+              "currency": "USD",
+              "unit": "three-month course",
+              "scope": "IT and Tech Fundamentals",
+              "assumptions": "Initial term only.",
+              "includes": [
+                "three months"
+              ],
+              "excludes": [
+                "extensions"
+              ],
+              "evidenceIds": [
+                "wgu-it-20261230"
+              ]
+            },
+            {
+              "amount": 99,
+              "currency": "USD",
+              "unit": "two-month course",
+              "scope": "Basic Skills for Educators",
+              "assumptions": "Initial term only.",
+              "includes": [
+                "two months"
+              ],
+              "excludes": [
+                "extensions"
+              ],
+              "evidenceIds": [
+                "wgu-skills-20261230"
+              ]
+            }
+          ],
           "accreditation": [],
           "transfer": {
             "overallCap": null,
@@ -520,7 +676,7 @@
             "content/public-content.json",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "The hosted price comparison and provider profile are verified. Confirm current product-specific checkout, bundle and extension terms independently. Exclude these offers from guaranteed degree estimates. Retain historical charges and earned records."
+          "notes": "Keep the existing #292 provider and article correction. Apply the specific product price and extension terms only when eligible. Preserve prior charges and earned credit."
         },
         "release": {
           "environment": "production",
@@ -573,9 +729,13 @@
           "searchIntent": "How much is one WGU course with an extra month?",
           "debtFreeRelevance": "Use actual renewal units and course exceptions.",
           "urgency": "Recheck checkout and catalog eligibility on January 1.",
-          "overlapNotes": "One existing #292 guide, provider profile and related comparisons. The primary evidence IDs support the dated historical comparison only. VerifiedOn preserves that earlier observation. The retained production receipt supports the published wording.",
+          "overlapNotes": "The December 30 offer matches the existing WGU comparison. Keep the earlier catalog and discounted offers dated separately. The release field refers to the previously approved deployment.",
           "evidenceIds": [
-            "wgu-course-cost"
+            "wgu-course-cost",
+            "wgu-offers-20261230",
+            "wgu-extensions-20261230",
+            "wgu-skills-20261230",
+            "wgu-it-20261230"
           ],
           "metrics": null
         }
@@ -604,7 +764,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "5579ec14e4938c94a8b8709f07b2ec039ca6f2d7703fac66549d4c9fc683d6c2",
+      "reviewHash": "32f6255c635cbaa64397e0d035978305a442a47b66dadf4b07264c3b9c6cd5d9",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -612,23 +772,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-16befdf2a89b9423f9abf2a3b754611063fbbeaf3d79fbb5d3f4e5a55209ebb8",
-        "revision": 3,
-        "previousReviewHash": "cace17bcfba608ead2ad947fbfefa4c9ff1d7e45201c5fd06e63d05def24aa61",
+        "revision": 4,
+        "previousReviewHash": "5579ec14e4938c94a8b8709f07b2ec039ca6f2d7703fac66549d4c9fc683d6c2",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": null,
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "WATCH",
         "status": "watch",
         "changeKind": "unknown",
-        "summary": "December12 scoped follow-up: Rechecked South undergraduate exclusions and graduate CBE scope, CBU general online tuition and Memphis alternative-credit residency exclusion. CBU general price remains $541 per unit plus applicable fees. Do not infer CBU exact degree transfer capacity from a price page. UW Flexible Option, National University/RMCAD partnership applicability and other broad original leads were not newly verified; these remain open rather than turned into generic receiving awards. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award. This review covers South only. Check CBU and Memphis residence and program restrictions independently. The other institution and partnership leads in the submission remain open.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -969,6 +1129,26 @@
             "quote": "How much does a single course cost? Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each. That includes course access and e-textbooks—no hidden fees. What if I need more time to finish? Your single course includes access for an initial term (term length varies by course). If you need more time after the initial term, your enrollment transitions to a $99 monthly subscription that you can cancel anytime. How long does it take to finish a course? It depends. The courses are self-paced and competency-based, meaning you can move as quickly as you master the material. Each course has an initial term length (ranging from two to three months), and most students complete their course within that term with regular studying.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "south-cap-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          },
+          {
+            "id": "south-exclusions-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
           }
         ],
         "receiptPaths": [
@@ -985,7 +1165,8 @@
           "content/research-intake/evidence/issue56/d0f24095ef92c6ea2a579b056afb3374003468f43f179ef0f581ecf748c8b7b8.json",
           "content/research-intake/evidence/issue56/f5c131e66a2df9e66ea169e5299c653a1fa9318a6fd788c6a3af44583e900af7.json",
           "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json",
-          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json"
+          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -1056,7 +1237,7 @@
           "novelty": "Several published costs and partnerships were reverified, but source conflicts and degree-specific eligibility remain unresolved. Existing partnership evidence is not a new policy or an executable plan.",
           "searchIntent": "Program-specific transfer capacity, tuition and receiving equivalencies for the named watchlist schools.",
           "debtFreeRelevance": "Compare applicable existing credit and full remaining costs before paying for new learning. No debt-free outcome is promised.",
-          "urgency": "No urgency inferred from an unverified claim.",
+          "urgency": "Flag exclusions before purchase. Verify the remaining program-specific limits on January 1.",
           "overlapNotes": "Existing school resources can receive a dated update after evidence resolves each lead.",
           "evidenceIds": [],
           "metrics": null
@@ -1484,7 +1665,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "e37c677a1423fa889f8271a6b2030868697961644dae26f2ca7d0ca0aea615e8",
+      "reviewHash": "d125e1d2de28ffe996652760bc95bb2ea55452970a5dcf1260801d6aac7a0604",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1492,15 +1673,15 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-25555de90e773e4b3a9c31eb4920503d3218b715aff3777db5dbc5bbc7a6f0d2",
-        "revision": 4,
-        "previousReviewHash": "c5e26d76cbc3e2e5cd137035840fccb0e38e43dd3e494b8f58edfce52fc58798",
+        "revision": 5,
+        "previousReviewHash": "e37c677a1423fa889f8271a6b2030868697961644dae26f2ca7d0ca0aea615e8",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
@@ -1508,7 +1689,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "Production #303 serves the #292 single-course correction, also observed in the #301 deployment. The article reports $59 for most singles, $99 for selected two-course bundles and $158 with one standard $99 monthly extension. Publication is verified separately from present checkout terms. Retained $25 and $49 evidence is historical only. No effective date, uniform renewal rule, transcript eligibility or transfer award inferred.",
+        "summary": "WGU advertises $59 for most single courses and $99 for a two-course bundle. One $99 standard extension month brings a $59 course to $158. Basic Skills for Educators lists $99 for two months. IT and Tech Fundamentals lists $99 for three months and $149 for an extension month. Earlier $25 and $49 offers remain historical. Confirm the individual checkout and transcript terms before paying. The #303 receipt covers the existing #292 correction. No new release, price effective date or receiving-school decision follows from this check.",
         "evidence": [
           {
             "id": "wgu-discount",
@@ -1659,6 +1840,46 @@
             "quote": "How much does a single course cost? Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each. That includes course access and e-textbooks—no hidden fees. What if I need more time to finish? Your single course includes access for an initial term (term length varies by course). If you need more time after the initial term, your enrollment transitions to a $99 monthly subscription that you can cancel anytime. How long does it take to finish a course? It depends. The courses are self-paced and competency-based, meaning you can move as quickly as you master the material. Each course has an initial term length (ranging from two to three months), and most students complete their course within that term with regular studying.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "wgu-offers-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Most WGU courses cost $59 each while course bundles (consisting of two courses) cost $99 each. That includes course access and e-textbooks—no hidden fees.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-extensions-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "If you need more time to complete your course, you can continue working through it with a $99 monthly subscription until you finish. Please note that the IT & Tech Fundamentals course subscription is $149 per month.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-skills-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Basic Skills for Educators Cost: $99 Term Length: 2 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-it-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "IT and Tech Fundamentals Cost: $99 Term Length: 3 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
           }
         ],
         "receiptPaths": [
@@ -1667,7 +1888,8 @@
           "content/research-intake/evidence/issue56/provider-captures/wgu-linked-syllabi.json",
           "content/research-intake/evidence/issue56/providers.json",
           "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
-          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json"
+          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -1741,7 +1963,7 @@
             "scripts/provider-research-facts.mjs",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "The hosted price comparison and provider profile are verified. Confirm current product-specific checkout, bundle and extension terms independently. Exclude these offers from guaranteed degree estimates. Retain historical charges and earned records."
+          "notes": "Keep the existing #292 provider and article correction. Apply the specific product price and extension terms only when eligible. Preserve prior charges and earned credit."
         },
         "editorial": {
           "status": "published",
@@ -1769,7 +1991,7 @@
           "searchIntent": "How much is one WGU course with an extra month?",
           "debtFreeRelevance": "Use actual renewal units and course exceptions.",
           "urgency": "Recheck checkout and catalog eligibility on January 1.",
-          "overlapNotes": "One existing #292 guide, provider profile and related comparisons. The primary evidence IDs support the dated historical comparison only. VerifiedOn preserves that earlier observation. The retained production receipt supports the published wording.",
+          "overlapNotes": "The December 30 offer matches the existing WGU comparison. Keep the earlier catalog and discounted offers dated separately. The release field refers to the previously approved deployment.",
           "evidenceIds": [
             "wgu-discount",
             "wgu-catalog-standard-price",
@@ -1785,7 +2007,11 @@
             "dec12-baseline-9",
             "dec12-baseline-10",
             "dec12-baseline-11",
-            "dec12-baseline-12"
+            "dec12-baseline-12",
+            "wgu-offers-20261230",
+            "wgu-extensions-20261230",
+            "wgu-skills-20261230",
+            "wgu-it-20261230"
           ],
           "metrics": null
         },
@@ -2511,7 +2737,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "0cd4334de6ec3ab140b5f57f9c6249d359685ffcff1bae4c2651adfce6ea8f6d",
+      "reviewHash": "a4d458ece186661320dafe68396074c97455695c8dd2f5f9ec24bb05acf5059a",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -2519,13 +2745,13 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-42990c527e811d24f765c2afe1afa3659a2cba0efb8f85f657e577e211e1aaad",
-        "revision": 4,
-        "previousReviewHash": "3c20ea94baaf07dd15e7ea5aaf6b3a3b26fb6c31bc10f1b47785e6fe4669860f",
+        "revision": 5,
+        "previousReviewHash": "0cd4334de6ec3ab140b5f57f9c6249d359685ffcff1bae4c2651adfce6ea8f6d",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
@@ -2533,7 +2759,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "Production #303 serves the #292 single-course correction, also observed in the #301 deployment. The article reports $59 for most singles, $99 for selected two-course bundles and $158 with one standard $99 monthly extension. Publication is verified separately from present checkout terms. Retained $25 and $49 evidence is historical only. No effective date, uniform renewal rule, transcript eligibility or transfer award inferred.",
+        "summary": "WGU advertises $59 for most single courses and $99 for a two-course bundle. One $99 standard extension month brings a $59 course to $158. Basic Skills for Educators lists $99 for two months. IT and Tech Fundamentals lists $99 for three months and $149 for an extension month. Earlier $25 and $49 offers remain historical. Confirm the individual checkout and transcript terms before paying. The #303 receipt covers the existing #292 correction. No new release, price effective date or receiving-school decision follows from this check.",
         "evidence": [
           {
             "id": "wgu-course-cost",
@@ -2544,6 +2770,46 @@
             "checkedOn": "2026-12-05",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "wgu-offers-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Most WGU courses cost $59 each while course bundles (consisting of two courses) cost $99 each. That includes course access and e-textbooks—no hidden fees.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-extensions-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "If you need more time to complete your course, you can continue working through it with a $99 monthly subscription until you finish. Please note that the IT & Tech Fundamentals course subscription is $149 per month.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-skills-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Basic Skills for Educators Cost: $99 Term Length: 2 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-it-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "IT and Tech Fundamentals Cost: $99 Term Length: 3 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
           }
         ],
         "receiptPaths": [
@@ -2553,7 +2819,8 @@
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
           "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
           "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
-          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json"
+          "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -2586,7 +2853,7 @@
             "content/public-content.json",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "The hosted price comparison and provider profile are verified. Confirm current product-specific checkout, bundle and extension terms independently. Exclude these offers from guaranteed degree estimates. Retain historical charges and earned records."
+          "notes": "Keep the existing #292 provider and article correction. Apply the specific product price and extension terms only when eligible. Preserve prior charges and earned credit."
         },
         "release": {
           "environment": "production",
@@ -2639,9 +2906,13 @@
           "searchIntent": "How much is one WGU course with an extra month?",
           "debtFreeRelevance": "Use actual renewal units and course exceptions.",
           "urgency": "Recheck checkout and catalog eligibility on January 1.",
-          "overlapNotes": "One existing #292 guide, provider profile and related comparisons. The primary evidence IDs support the dated historical comparison only. VerifiedOn preserves that earlier observation. The retained production receipt supports the published wording.",
+          "overlapNotes": "The December 30 offer matches the existing WGU comparison. Keep the earlier catalog and discounted offers dated separately. The release field refers to the previously approved deployment.",
           "evidenceIds": [
-            "wgu-course-cost"
+            "wgu-course-cost",
+            "wgu-offers-20261230",
+            "wgu-extensions-20261230",
+            "wgu-skills-20261230",
+            "wgu-it-20261230"
           ],
           "metrics": null
         }
@@ -3023,7 +3294,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "170084f03b9eb635e972abe5792c9adce9b8abadc1b19575652168efb62c2d77",
+      "reviewHash": "adecfc800351371362d32db5d82f882e728ffa7873ce0aed093064005d9e7492",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -3031,13 +3302,13 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5078ba68daabdc9fa19d513bcb67a43cbb2f11649a9734065ee4b892559ef908",
-        "revision": 8,
-        "previousReviewHash": "9eef45b0f4968e0a4f72c477986eed6638085b2cfcdf82c46ca94d1a121f8f9d",
+        "revision": 9,
+        "previousReviewHash": "170084f03b9eb635e972abe5792c9adce9b8abadc1b19575652168efb62c2d77",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
@@ -3045,7 +3316,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "confirmation",
-        "summary": "The #303 production hashes verify the #294 school calendar and business comparison. December 28 has passed for January 11. February 22 is the alternative-credit receipt deadline for the March 8 start. New-student first-session, catalog exceptions, overlap and CLEP timing remain distinct. The combined 30-credit CPL rule and ACE referral process do not independently resolve provider-by-provider treatment. Preserve evaluated awards and individual cohort questions.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "id": "umpi-evaluation",
@@ -3196,6 +3467,36 @@
             "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration.",
             "capturePath": "content/source-captures/umpi-transfers-2026-12-19/7a5b7d0e76fa897e.txt",
             "contentHash": "7a5b7d0e76fa897e0c6be47876dd4b4587f144a199be9d165369d9d073a10fb7"
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
@@ -3208,7 +3509,8 @@
           "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
           "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
           "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
-          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json"
+          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -3329,7 +3631,10 @@
             "spring-2027-first-session",
             "spring-2027-evaluations",
             "spring-2027-transition",
-            "umpi-ace-review"
+            "umpi-ace-review",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         }
@@ -4040,7 +4345,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "a39e2c91126161e19144a2085b133d904a7ba0b1ea941a48a0fe3004415b18aa",
+      "reviewHash": "a1623276e2a9323b7900b879e0148ebc42632d6d86045a5a51c93e5a2f84d3a0",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4048,15 +4353,15 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-6dea1840f1f9c32ff24988fda551350b31e30c32e2ffe5cade86c90370cd378d",
-        "revision": 6,
-        "previousReviewHash": "ef051e712a75c507ee0639e93c54b1328cc4d3c4006879dec1fc8a1d7b40bf98",
+        "revision": 7,
+        "previousReviewHash": "a39e2c91126161e19144a2085b133d904a7ba0b1ea941a48a0fe3004415b18aa",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
@@ -4064,7 +4369,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "confirmation",
-        "summary": "The #303 production hashes verify the #294 school calendar and business comparison. December 28 has passed for January 11. February 22 is the alternative-credit receipt deadline for the March 8 start. New-student first-session, catalog exceptions, overlap and CLEP timing remain distinct. The combined 30-credit CPL rule and ACE referral process do not independently resolve provider-by-provider treatment. Preserve evaluated awards and individual cohort questions.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -4254,6 +4559,36 @@
             "quote": "If your transfer credit report has already been finalized, your transferred courses will not change. Your existing credits remain as evaluated.",
             "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
             "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10"
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
@@ -4268,7 +4603,8 @@
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
           "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
           "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
-          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json"
+          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -4398,7 +4734,10 @@
             "dec12-umpi-cpl-current",
             "umpi-ace-review",
             "calendar",
-            "cpl"
+            "cpl",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         },
@@ -4445,7 +4784,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "1b0b6ac77a0f0c36fd61ae513046615ee4d49baeed0131473ef21cbbeb3c96d5",
+      "reviewHash": "63e7dba4343118599d57a910390f4acbb998bdb2e1c359a2d3963c8407dec43f",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4453,23 +4792,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-6e496a5e251f3581aadb16cace106375e3b67065fbbd4b80f0e7121f38fab417",
-        "revision": 6,
-        "previousReviewHash": "523fa4bc4fe0e551ff61f1ae893b0a05fbaed1b8f45828c2a86697f5c1514b8e",
+        "revision": 7,
+        "previousReviewHash": "1b0b6ac77a0f0c36fd61ae513046615ee4d49baeed0131473ef21cbbeb3c96d5",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "correction",
-        "summary": "December12 scoped follow-up: MyPath public tuition and degree-requirement catalog remain labeled2025–26. Preserve current-year price uncertainty, source-dated3500/24 weeks and separate undated3400/six-month marketing. New retrieval of the old catalog does not establish exact current ACE cap, program equivalencies or proctoring. No new degree recommendation or current-price promotion. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "The live UMass Global tuition table is labeled 2025–26. MyPath bachelor’s tuition there is $3,500 per 24-week billing period with a 12-unit minimum and $7,000 for 48 weeks. Keep the current price unknown and the separate $3,400 six-month offer unresolved. Current ACE limits, individual equivalencies and assessment conditions require the applicable academic rules. Leave the BBA mapping on hold.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -4690,6 +5029,26 @@
             "quote": "How much does a single course cost? Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each. That includes course access and e-textbooks—no hidden fees. What if I need more time to finish? Your single course includes access for an initial term (term length varies by course). If you need more time after the initial term, your enrollment transitions to a $99 monthly subscription that you can cancel anytime. How long does it take to finish a course? It depends. The courses are self-paced and competency-based, meaning you can move as quickly as you master the material. Each course has an initial term length (ranging from two to three months), and most students complete their course within that term with regular studying.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "umass-dates-20261230",
+            "title": "UMass Global tuition and MyPath billing periods",
+            "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+            "quote": "2025 - 2026 Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "8669872b5ddcf5b983251175d509139103d5cd2c320e6297b0ff949d4c8801da"
+          },
+          {
+            "id": "umass-period-20261230",
+            "title": "UMass Global tuition and MyPath billing periods",
+            "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+            "quote": "UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "8669872b5ddcf5b983251175d509139103d5cd2c320e6297b0ff949d4c8801da"
           }
         ],
         "receiptPaths": [
@@ -4708,7 +5067,8 @@
           "content/research-intake/evidence/issue56/editorial-school-open-receipt.json",
           "content/research-intake/evidence/issue56/f5c131e66a2df9e66ea169e5299c653a1fa9318a6fd788c6a3af44583e900af7.json",
           "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json",
-          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json"
+          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -4817,7 +5177,9 @@
           "evidenceIds": [
             "mypath-legacy-transfer-scope",
             "mypath-table",
-            "umass-accreditation"
+            "umass-accreditation",
+            "umass-dates-20261230",
+            "umass-period-20261230"
           ],
           "metrics": null
         },
@@ -5505,7 +5867,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/63"
         }
       ],
-      "reviewHash": "0e6d56c64fc06d68da26154cf52e69add5f5fc1020fb3a8b187049c5f958afe8",
+      "reviewHash": "4f8bd1f95fd752f0af385588a936d361e7d5c73e7f42549edd5f2ebab1c2d86f",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -5513,21 +5875,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-89d3a4fc32f6eb50c62bb24cf3a5bb213a3ffa11000ade50148cb6d8244eb6ef",
-        "revision": 3,
-        "previousReviewHash": "711c88dfd45c7177133868743bf4259bbc1e103f3fac70cd3896f7ab4edddfc5",
+        "revision": 4,
+        "previousReviewHash": "0e6d56c64fc06d68da26154cf52e69add5f5fc1020fb3a8b187049c5f958afe8",
         "sourceRevisions": [
           "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: The retrieved MyPath requirements page is2025–26. It cannot decide the2024 entrant’s assigned catalog, competency mapping, continuing enrollment status or permission to add new outside coursework. Prior2024–25 source facts and the implemented practical school-approval task remain intact; the individual question is still unresolved. No claim that he can finish after new outside courses is made. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "The live UMass Global tuition table is labeled 2025–26. MyPath bachelor’s tuition there is $3,500 per 24-week billing period with a 12-unit minimum and $7,000 for 48 weeks. Keep the current price unknown and the separate $3,400 six-month offer unresolved. The pricing page cannot resolve the 2024 entrant’s assigned catalog. Separate older unsubmitted credit from new outside work while enrolled. Obtain a written evaluation of remaining competencies, permission and residency before purchase.",
         "evidence": [
           {
             "id": "umass2024-dual-enrollment",
@@ -5718,6 +6080,26 @@
             "quote": "How much does a single course cost? Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each. That includes course access and e-textbooks—no hidden fees. What if I need more time to finish? Your single course includes access for an initial term (term length varies by course). If you need more time after the initial term, your enrollment transitions to a $99 monthly subscription that you can cancel anytime. How long does it take to finish a course? It depends. The courses are self-paced and competency-based, meaning you can move as quickly as you master the material. Each course has an initial term length (ranging from two to three months), and most students complete their course within that term with regular studying.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "umass-dates-20261230",
+            "title": "UMass Global tuition and MyPath billing periods",
+            "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+            "quote": "2025 - 2026 Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "8669872b5ddcf5b983251175d509139103d5cd2c320e6297b0ff949d4c8801da"
+          },
+          {
+            "id": "umass-period-20261230",
+            "title": "UMass Global tuition and MyPath billing periods",
+            "url": "https://www.umassglobal.edu/tuition-and-aid/tuition",
+            "quote": "UMass Global MyPath Programs Degree Cost Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Minimum # of Units Per Billing Period (24 Weeks) Two Billing Periods Per CBE Academic Year Total Cost Per CBE Academic Year (48 Weeks)* Associate Degree $3,500 12 $7,000 Bachelor's Degree $3,500 12 $7,000",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "8669872b5ddcf5b983251175d509139103d5cd2c320e6297b0ff949d4c8801da"
           }
         ],
         "receiptPaths": [
@@ -5782,7 +6164,8 @@
           "content/research-intake/evidence/issue63/c6d28a972a723b8e48ed841340970845b4841781d184149dedd1e9f1ecb4e335.json",
           "content/research-intake/evidence/issue63/073730f98125f9ca271fc7fe0b571b6e423271370d82ea2adf3b8e8c40a3614a.json",
           "content/research-intake/evidence/issue63/32064601df2957caa2fa3d06e78e1eb2bf42db86c1c2d6cfb34f9ccb112a74ed.json",
-          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json"
+          "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -5914,7 +6297,9 @@
             "umass2024-ace-evaluation",
             "umass2024-other-credit-nonresidency",
             "umass2024-ace-exempt-other-credit-cap",
-            "umass2024-residency-minimum"
+            "umass2024-residency-minimum",
+            "umass-dates-20261230",
+            "umass-period-20261230"
           ],
           "metrics": null
         }
@@ -6137,7 +6522,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "4c556966ddf42ccfd5bdcd13797f4835c17072e249f7d77d9282354c2c4782f1",
+      "reviewHash": "d671a71cce830a7baf77677b94b73d5c0ba1efdb2a43115e82d30225bba3ff88",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6145,13 +6530,13 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-94d9a7187641cbe1e694113174757aaa814159a873d570e91846884ad887c9e8",
-        "revision": 1,
-        "previousReviewHash": null,
+        "revision": 2,
+        "previousReviewHash": "4c556966ddf42ccfd5bdcd13797f4835c17072e249f7d77d9282354c2c4782f1",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-25",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": null,
         "announcedOn": null,
         "effectiveOn": null,
@@ -6159,12 +6544,44 @@
         "triage": "WATCH",
         "status": "watch",
         "changeKind": "unknown",
-        "summary": "Recheck the Sophia annual-plan discrepancy, Google recommendation periods, Study.com tiers, South College exclusions and CBU residency separately. No new effective date or award follows from this combined watch item.",
-        "evidence": [],
+        "summary": "Sophia lists auto-renewing memberships at $99 monthly, $299 for four months and $799 annually before tax. The older $599 billing tutorial still needs a separate check. South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award. Keep the Google recommendation periods, Study.com prices and CBU residence requirements on their own review schedules.",
+        "evidence": [
+          {
+            "id": "sophia-rates-20261230",
+            "title": "Sophia membership plans",
+            "url": "https://www.sophia.org/plans-and-pricing/",
+            "quote": "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799",
+            "kind": "provider",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "38542c3a2a0b3007dd7155513d66749a80002721544923a222c578c1dc5d5470"
+          },
+          {
+            "id": "south-cap-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          },
+          {
+            "id": "south-exclusions-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          }
+        ],
         "receiptPaths": [
           "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
           "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
-          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json"
+          "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -6196,7 +6613,7 @@
             "dist/data/credit-sources.json",
             "content/public-content.json"
           ],
-          "notes": "No live primary retrieval. Do not change paid access, replace a historical recommendation or assume Memphis, Texas or WGU degree eligibility."
+          "notes": "Keep the existing price comparison and South College exclusions. Treat the earlier tutorial as conflicting evidence. No changes to paid access, awards or unrelated providers."
         },
         "release": null,
         "editorial": {
@@ -6217,7 +6634,7 @@
           "novelty": "Several leads overlap the December 11 intake and its provider checks.",
           "searchIntent": "Which provider prices and transfer restrictions apply now?",
           "debtFreeRelevance": "Use the checkout amount and preserve existing student awards.",
-          "urgency": "Follow up January 8.",
+          "urgency": "Confirm the annual total at checkout and recheck the tutorial by January 8.",
           "overlapNotes": "Keep the existing comparison. Prior Google and South College publication proof is tracked independently in #241.",
           "evidenceIds": [],
           "metrics": null
@@ -6373,7 +6790,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/290"
         }
       ],
-      "reviewHash": "d28e77c2373065fea822f0c60c4cb2546c7335a17e61de4004590ccc828402b7",
+      "reviewHash": "3699ed74a993e679a1ef899a1fba10f23bd3b0da042454d803af600a99ac93e1",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6381,21 +6798,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9f469699f86204a991e3a268261cb9fbefe182e39f96a4a18f8d6fd526db1c33",
-        "revision": 6,
-        "previousReviewHash": "55c83f2887bf32fdfc9d077b22beafc20661bbc49be153be1236c025f81a6dd5",
+        "revision": 7,
+        "previousReviewHash": "d28e77c2373065fea822f0c60c4cb2546c7335a17e61de4004590ccc828402b7",
         "sourceRevisions": [
           "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
-        "verifiedOn": "2026-12-19",
+        "reviewedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
         "announcedOn": null,
         "effectiveOn": null,
         "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "confirmation",
-        "summary": "The #303 production hashes verify the #294 school calendar and business comparison. December 28 has passed for January 11. February 22 is the alternative-credit receipt deadline for the March 8 start. New-student first-session, catalog exceptions, overlap and CLEP timing remain distinct. The combined 30-credit CPL rule and ACE referral process do not independently resolve provider-by-provider treatment. Preserve evaluated awards and individual cohort questions.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "id": "dec12-umpi-0",
@@ -6546,6 +6963,36 @@
             "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration.",
             "capturePath": "content/source-captures/umpi-transfers-2026-12-19/7a5b7d0e76fa897e.txt",
             "contentHash": "7a5b7d0e76fa897e0c6be47876dd4b4587f144a199be9d165369d9d073a10fb7"
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
@@ -6558,7 +7005,8 @@
           "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
           "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
           "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
-          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json"
+          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -6568,7 +7016,26 @@
             "modality": "Online",
             "catalog": "Spring 2027, new students"
           },
-          "costs": [],
+          "costs": [
+            {
+              "amount": 1800,
+              "currency": "USD",
+              "unit": "eight-week session",
+              "scope": "YourPace Business Administration",
+              "assumptions": "Tuition only. The number of sessions depends on individual progress.",
+              "includes": [
+                "flat-rate tuition"
+              ],
+              "excludes": [
+                "other charges",
+                "external coursework"
+              ],
+              "evidenceIds": [
+                "umpi-price-20261230",
+                "umpi-dates-20261230"
+              ]
+            }
+          ],
           "accreditation": [],
           "transfer": {
             "overallCap": null,
@@ -6691,7 +7158,10 @@
             "spring-2027-first-session",
             "spring-2027-evaluations",
             "spring-2027-transition",
-            "umpi-ace-review"
+            "umpi-ace-review",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         }
@@ -6820,7 +7290,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/61"
         }
       ],
-      "reviewHash": "92310d3929c215e85c9255cd7e1b348ec6169386e4f6ef5a4450c251667ebe36",
+      "reviewHash": "7fd91660204ce940e5d8701b12608105c92969b6400b3506ad4254b9a6a23b2a",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6828,22 +7298,22 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-a7b5e158aad2d2117032374b682166e7d295c1caa1fce347b4b80283d1e6ef65",
-        "revision": 5,
-        "previousReviewHash": "14ff32bb3ac8fb8d8fd88ee15b2426da2079eba0a98220894b29ad7f3ae9afce",
+        "revision": 6,
+        "previousReviewHash": "92310d3929c215e85c9255cd7e1b348ec6169386e4f6ef5a4450c251667ebe36",
         "sourceRevisions": [
           "0adf31759cd4b3794be061af5ca41f60e00bba6f287b162ebbb47077f771a1ac",
           "758eb76ac994c0bcf367697d865f79fb208fb0945837e427ab872c951a4b2c8b"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: Reconfirmed ASU25 USD enrollment plus optional400 USD transcripted-credit purchase,425 USD combined if purchased. Official homeschool guidance distinguishes direct-course enrollment from ASU admission and receiving-degree evaluation. Sophia public pricing remains99/299/799 before tax; the older799/599 source conflict is not silently erased because its tutorial source was not rechecked. Exact transcript-posting timing, ID/proctoring and broader course-level acceptance remain under their earlier scoped evidence, not newly certified by this limited recheck. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "ASU charges $25 to start and an optional $400 to post a passed course to the transcript within one year, for $425 in all if purchased. Sophia lists auto-renewing memberships at $99 monthly, $299 for four months and $799 annually before tax. The older $599 billing tutorial still needs a separate check. This purchase comparison leaves course-specific posting conditions, high school status and the receiving degree decision separate. No new transfer agreement.",
         "evidence": [
           {
             "id": "asu-pricing",
@@ -7384,6 +7854,36 @@
             "quote": "What does it mean to be a transfer student? A transfer student is anyone who has attended another college or university and has completed 12 or more transferable credits post-high school at the time of applying to Arizona State University. If you are completing college courses while in high school, you are considered a first-year student and not a transfer student.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "asu-fees-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "asu-time-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "After passing your course, you have up to one year to add the credits to your ASU transcript for $400 per course.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "sophia-rates-20261230",
+            "title": "Sophia membership plans",
+            "url": "https://www.sophia.org/plans-and-pricing/",
+            "quote": "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799",
+            "kind": "provider",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "38542c3a2a0b3007dd7155513d66749a80002721544923a222c578c1dc5d5470"
           }
         ],
         "receiptPaths": [
@@ -7417,7 +7917,9 @@
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
           "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
-          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json"
+          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json",
+          "content/research-intake/evidence/issue61/f72a667f493fcd56a8962a32b7964089014b399ed30c649fecffb1dd5265a9d2.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -7446,7 +7948,9 @@
               "evidenceIds": [
                 "asu-pricing",
                 "asu-conversion",
-                "asu-transcripts"
+                "asu-transcripts",
+                "asu-fees-20261230",
+                "asu-time-20261230"
               ]
             }
           ],
@@ -7570,7 +8074,10 @@
             "sophia-assessment",
             "sophia-identity",
             "sophia-transcript",
-            "sophia-scope"
+            "sophia-scope",
+            "asu-fees-20261230",
+            "asu-time-20261230",
+            "sophia-rates-20261230"
           ],
           "metrics": null
         }
@@ -8015,7 +8522,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/63"
         }
       ],
-      "reviewHash": "eb04eb8f802e5321e30eb88533e4d022104b4ceb036bd47c30be991ae067013d",
+      "reviewHash": "5cfcd55dec3261abdaa2c663fba9606db6312d64e975e539962a5458159a8682",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -8023,21 +8530,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-bf2d3eafd48ef2d6aaebeeb423e3783df42f98593e6ed92346521b8408fe95a6",
-        "revision": 5,
-        "previousReviewHash": "e9553974c107b9746536e3f004c734729a79f11d455c29c7a30a0d1c31b9fcec",
+        "revision": 6,
+        "previousReviewHash": "eb04eb8f802e5321e30eb88533e4d022104b4ceb036bd47c30be991ae067013d",
         "sourceRevisions": [
           "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: Rechecked ASU ULC direct purchase and first-year classification and Florida dual-enrollment agency/statutory sources. ASU’s12 post-high-school transferable-credit threshold differs from taking courses in high school alone. Florida general3.0 college-credit/2.0 career-certificate GPA statements have a home-education readiness exception under the statute, continued college-GPA requirements and required articulation agreements. Registration/tuition/lab exemptions apply to qualifying Florida dual enrollment, not all purchased or out-of-state courses. No universal scholarship or admissions classification is inferred. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "ASU charges $25 to start and an optional $400 to post a passed course to the transcript within one year, for $425 in all if purchased. A transcript purchase alone gives no assurance of high school credit or a change in admission status. Check the school agreement and state eligibility separately. The earlier Florida requirements and ASU classification keep their earlier evidence dates.",
         "evidence": [
           {
             "id": "asu-hs-access",
@@ -8388,6 +8895,26 @@
             "quote": "Chapter 1007 Section 271 - 2026 Florida Statutes - The Florida Senate Student eligibility requirements for initial enrollment in college credit dual enrollment courses must include a 3.0 unweighted high school grade point average and a demonstrated level of achievement of college-level communication and computation skills as provided under s. 1008.30 (1) or (2). Student eligibility requirements for continued enrollment in college credit dual enrollment courses must include the maintenance of a 3.0 unweighted high school grade point average and the minimum postsecondary grade point average established by the postsecondary institution. Regardless of meeting student eligibility requirements for continued enrollment, a student may lose the opportunity to participate in a dual enrollment course if the student is disruptive to the learning process such that the progress of other students or the efficient administration of the course is hindered. Student eligibility requirements for initial and continued enrollment in career certificate dual enrollment courses must include a 2.0 unweighted high school grade point average. Exceptions to the required grade point averages may be granted on an individual student basis if the educational entities agree and the terms of the agreement are contained within the dual enrollment articulation agreement established under subsection (21). Florida College System institution boards of trustees may establish additional initial student eligibility requirements, which shall be included in the dual enrollment articulation agreement, to ensure student readiness for postsecondary instruction. Additional requirements included in the agreement may not arbitrarily prohibit students who have demonstrated the ability to master advanced courses from participating in dual enrollment courses or limit the number of dual enrollment courses in which a student may enroll based solely upon enrollment by the student at an independent postsecondary institution. The dual enrollment program for a home education student, including, but not limited to, students with disabilities, consists of the enrollment of an eligible home education secondary student in a postsecondary course creditable toward an associate degree, a career certificate, or a baccalaureate degree. To participate in the dual enrollment program, an eligible home education secondary student must: 1. Provide proof of enrollment in a home education program pursuant to s. 1002.41 . 2. Be responsible for his or her own transportation unless provided for in the articulation agreement. 3. Sign a home education articulation agreement pursuant to paragraph (b). The initial and continued eligibility requirements for home education student participation, not to exceed those required of other dually enrolled students. A high school grade point average may not be required for home education students who demonstrate achievement of college-level communication and computation skills as provided under s. 1008.30 (1) or (2); however, home education student eligibility requirements for continued enrollment in dual enrollment courses must include the maintenance of the minimum postsecondary grade point average established by the postsecondary institution. Students who participate in dual enrollment programs are exempt from the payment of registration, tuition, and laboratory fees.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "asu-fees-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "asu-time-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "After passing your course, you have up to one year to add the credits to your ASU transcript for $400 per course.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
           }
         ],
         "receiptPaths": [
@@ -8427,7 +8954,8 @@
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
           "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json",
-          "content/research-intake/evidence/issue239/43c22533421316260db362e47d97ed2ec5eff1005f5c450c5f048a338bade954.json"
+          "content/research-intake/evidence/issue239/43c22533421316260db362e47d97ed2ec5eff1005f5c450c5f048a338bade954.json",
+          "content/research-intake/evidence/issue61/f72a667f493fcd56a8962a32b7964089014b399ed30c649fecffb1dd5265a9d2.json"
         ],
         "facts": {
           "scope": {
@@ -8544,7 +9072,9 @@
             "florida-dual-enrollment",
             "florida-funded-dual-credit",
             "asu-first-year-status",
-            "umpi-enrollment-age"
+            "umpi-enrollment-age",
+            "asu-fees-20261230",
+            "asu-time-20261230"
           ],
           "metrics": null
         }
@@ -8569,7 +9099,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/305"
         }
       ],
-      "reviewHash": "d2326ff8b856cc79abdb8f4b14c12e6e1d7916190e486efca03a92026c884834",
+      "reviewHash": "00fee82645dd8193ec4ba0b04442514145ce655322b374a5e1cc579808eca084",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -8577,21 +9107,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-bfc888cbf5417017edb3b4c7aff44e7a46628d64d4d15b00f7425a80d0a9b5f3",
-        "revision": 1,
-        "previousReviewHash": null,
+        "revision": 2,
+        "previousReviewHash": "d2326ff8b856cc79abdb8f4b14c12e6e1d7916190e486efca03a92026c884834",
         "sourceRevisions": [
           "fefd871ed47f7f382dd55c525dba1da8d985615d18708a3894326d1a67f6729e"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
-        "verifiedOn": "2026-12-07",
+        "reviewedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
         "announcedOn": null,
         "effectiveOn": null,
         "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "confirmation",
-        "summary": "All four of the 29 Liberty plan files on main that include BUSI 305 retain it as a three-semester-credit university course. The November Sophia and May Study.com text editions captured November 25 show upper electives BUSI 3XX and ACCT 3XX. ACE version 1 corroborates the Business Analytics recommendation, not a named Liberty substitution. Preserve existing decisions. Current rendered PDF editions, date of change, cohort, assessment terms and exceptions remain unverified.",
+        "summary": "Reviewed all five rendered pages of Liberty’s November 2026 Sophia and May 2026 Study.com guides. All ten retained rows match. Sophia Business Data Analytics transfers as three semester credits of BUSI 3XX. Study.com Accounting 301 receives ACCT 3XX. Neither guide lists BUSI 305. All four affected Liberty plans keep that requirement at Liberty. The edition dates do not establish a change date. Preserve existing awards and confirm the applicable catalog, ACE period and any student exception.",
         "evidence": [
           {
             "id": "SOPH-0091",
@@ -8702,10 +9232,131 @@
             "quote": "ACE ID:\nSOPH-0091\nVersion:\n1\nOrganization's ID:\nBUSI2090\nOrganization:\nSOPHIA Learning, LLC\nLocation:\nOnline\nLength:\nThe course is self-paced, and many learners complete it in 4-8 weeks.\nMinimum Passing Score:\n70\nACE Credit Recommendation Period:\n5/1/2025 - 4/30/2028\nCredit Recommendation & Competencies\nSection 2 Content\nSection 2 Content Left\nSection 2 Content Right\nLevel\nCredits (SH)\nSubject\nUpper-Division Baccalaureate\n3\nBusiness Analytics",
             "capturePath": "content/source-captures/umgc-ai-transfers-2026-12-07/43085ecbe4a6e7db.txt",
             "contentHash": "43085ecbe4a6e7db5aa219326de6b89d0b673ee92158c2ad88830f615a002617"
+          },
+          {
+            "id": "SOPH-0091-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0091 BUSI2090 Business Data Analytics 3 BUSI 3XX Business Elective-Upper Level 3",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0102-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0102 CS0080 AI Literacy 1 CSIS 1XX Computer Science Info Elec-Lower Level 1",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0099-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0099 CS0070 Data Literacy 1 INFT 1XX Info Tech Elective-Lower Level 1",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0097-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0097 CS0060 Digital Literacy 1 INFT 1XX Info Tech Elective-Lower Level 1",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0015-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0015 ENG1001 English Composition I 3 ENGL 101 Composition and Rhetoric 3",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0001-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0001 MATH1001 (formerly CA1001) College Algebra 3 MATH 121 College Algebra 3",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SOPH-0024-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "SOPH-0024 COMM1002 Public Speaking 3 COMS 101 Speech Communication 3",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "edition-sophia-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Sophia Learning (November 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+            "quote": "Liberty University Transfer Equivalency Guide for Sophia Learning updated on November 2026",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "d8b3df650ce5082effa93423d4a5554ccbfc0ee8b46b5360fb9ed59394bb78ab"
+          },
+          {
+            "id": "SDCM-0077-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Study.com (May 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
+            "quote": "SDCM-0077 Accounting 301 Applied Managerial Accounting 3 ACCT 3XX Accounting Elective-Upper Level 3",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3"
+          },
+          {
+            "id": "SDCM-0024-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Study.com (May 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
+            "quote": "BUSI 101 (LUO) Introduction to Business SDCM-0024 Business 100 Intro to Business 3 or or 3 BUSI 105 (Res) The Business Experience",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3"
+          },
+          {
+            "id": "SDCM-0188-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Study.com (May 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
+            "quote": "BIOL 101 Principles of Biology SDCM-0188 Biology 101L Intro to Biology with Lab 4 & & 4 BIOL 103 Principles of Biology Lab",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3"
+          },
+          {
+            "id": "edition-study-20261230",
+            "title": "Liberty University Transfer Equivalency Guide for Study.com (May 2026)",
+            "url": "https://www.liberty.edu/residential/wp-content/uploads/Study.com-Transfer-Equivalency-Guide-Finalized.pdf",
+            "quote": "Liberty University Transfer Equivalency Guide for Study.com updated on May 2026",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "c716db080bfeeaf528599f2c78b5ba913d7841cbe49d4fce886108a21bbedcb3"
           }
         ],
         "receiptPaths": [
-          "content/research-intake/evidence/issue305/ef2c411ec39d801e7c3ab147ed9b582aa15279f66bfce44edb07e1dde7ba0348.json"
+          "content/research-intake/evidence/issue305/ef2c411ec39d801e7c3ab147ed9b582aa15279f66bfce44edb07e1dde7ba0348.json",
+          "content/research-intake/evidence/issue305/e503735b55ca3bc1ea3640c55e82d9fddaa6f35d0a3e5e508a563abb788f75b2.json"
         ],
         "facts": {
           "scope": {
@@ -8713,7 +9364,7 @@
             "program": "Residential business requirements and transfer guide comparison",
             "level": "undergraduate",
             "modality": "campus",
-            "catalog": "November 2026 Sophia guide and May 2026 Study.com guide, captured November 25. Edition labels only."
+            "catalog": "November 2026 Sophia and May 2026 Study.com editions, rendered and checked December 30. Effective dates remain unknown."
           },
           "costs": [],
           "accreditation": [],
@@ -8756,7 +9407,8 @@
                 "ACE-0091"
               ],
               "receivingEvidenceIds": [
-                "SOPH-0091"
+                "SOPH-0091",
+                "SOPH-0091-20261230"
               ]
             }
           ],
@@ -8769,7 +9421,7 @@
             "content/public-content.json",
             "dist/guides/transfer-credit-for-campus-degrees/index.html"
           ],
-          "notes": "PR #306 guards upper electives, distinct literacy prefixes and units, online BUSI 101 versus residential BUSI 105, four credits total for the biology bundle and four progress models. No stale named replacement identified. Avoid retroactive changes. Re-fetch full PDFs and check every page before changing the actual crosswalk."
+          "notes": "PR #306 guards upper-level electives, the three distinct one-credit literacy awards, BUSI 101 online versus BUSI 105 residential and four credits total for BIOL 101 plus 103. The original PDFs support the current crosswalk. No course substitution or progress edit."
         },
         "release": null,
         "editorial": {
@@ -8794,12 +9446,24 @@
           "novelty": "Compare the exact ENGL 101 match to BUSI 3XX and show why campus format matters.",
           "searchIntent": "Does Sophia Business Data Analytics cover Liberty BUSI 305?",
           "debtFreeRelevance": "Avoid counting elective credit as a saved semester.",
-          "urgency": "Recheck the original rendered editions and provider windows on January 1.",
+          "urgency": "Check provider eligibility windows, cohort exceptions and assessment requirements before a student buys a course. Revisit January 1.",
           "overlapNotes": "Existing transfer-to-campus guide, section four. #306 is pending. No degree or placement added.",
           "evidenceIds": [
             "SOPH-0091",
             "SOPH-0015",
-            "SDCM-0024"
+            "SDCM-0024",
+            "SOPH-0091-20261230",
+            "SOPH-0102-20261230",
+            "SOPH-0099-20261230",
+            "SOPH-0097-20261230",
+            "SOPH-0015-20261230",
+            "SOPH-0001-20261230",
+            "SOPH-0024-20261230",
+            "edition-sophia-20261230",
+            "SDCM-0077-20261230",
+            "SDCM-0024-20261230",
+            "SDCM-0188-20261230",
+            "edition-study-20261230"
           ],
           "metrics": null
         }
@@ -9286,7 +9950,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "54c4438242b387f6b267731add532c4827982b6710f54ceb40b197240e02b569",
+      "reviewHash": "966b9638483ff93f4659ebb248fcd7acf192722726d3f49773f499406f55df31",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -9294,23 +9958,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-cfe1e99f87e47339f0e8c589f537d5bfb002889b0c418709cee85dc968d7d4b2",
-        "revision": 3,
-        "previousReviewHash": "757e60374ebea4226c895c2eaea49380a86a614c58aeff8840ceaf8cdcdfd692",
+        "revision": 4,
+        "previousReviewHash": "54c4438242b387f6b267731add532c4827982b6710f54ceb40b197240e02b569",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": null,
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "WATCH",
         "status": "watch",
         "changeKind": "unknown",
-        "summary": "December12 scoped follow-up: Current ASU source supports an institutional transcript and explicitly destination-specific applicability. It still does not establish a named residential receiving degree with ten-to-twenty exact applicable courses, required traditional grades and verified capacity. Campus starters already added elsewhere must not be promoted to complete transfer maps by this broad lead. Keep receiving-map questions held. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "ASU charges $25 to start and an optional $400 to post a passed course to the transcript within one year, for $425 in all if purchased. Paying for a course and posting it to the ASU transcript cannot establish which ten to twenty courses would fill a residential degree. Keep requirements, seat availability, grade treatment and individual receiving matches open. No change to existing campus starter plans.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -9342,6 +10006,26 @@
             "quote": "What does it mean to be a transfer student? A transfer student is anyone who has attended another college or university and has completed 12 or more transferable credits post-high school at the time of applying to Arizona State University. If you are completing college courses while in high school, you are considered a first-year student and not a transfer student.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "asu-fees-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "asu-time-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "After passing your course, you have up to one year to add the credits to your ASU transcript for $400 per course.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
           }
         ],
         "receiptPaths": [
@@ -9359,7 +10043,8 @@
           "content/research-intake/evidence/issue56/captures/baseline-provider-tool-receipts.json",
           "content/research-intake/evidence/issue56/d0f24095ef92c6ea2a579b056afb3374003468f43f179ef0f581ecf748c8b7b8.json",
           "content/research-intake/evidence/issue56/f5c131e66a2df9e66ea169e5299c653a1fa9318a6fd788c6a3af44583e900af7.json",
-          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json"
+          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json",
+          "content/research-intake/evidence/issue61/f72a667f493fcd56a8962a32b7964089014b399ed30c649fecffb1dd5265a9d2.json"
         ],
         "facts": {
           "scope": {
@@ -9545,7 +10230,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "ffda752daf0490d608c13b9bb4bdb030a3a5a85d005780043315a54ff821ee33",
+      "reviewHash": "c2d0400b36cac42a22439bf697abc43dfc3444065f10e7095c284b4122176605",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -9553,15 +10238,15 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d1049739135f026e6e649c0cf01acab0d58cb56159d292a046ff0eb7cb22d668",
-        "revision": 10,
-        "previousReviewHash": "675b3bbb437944dedd8d810a807e1d6d813e550dfbab039dccbd602c957c766e",
+        "revision": 11,
+        "previousReviewHash": "ffda752daf0490d608c13b9bb4bdb030a3a5a85d005780043315a54ff821ee33",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
         "reviewer": "DegreeSteps research review (Codex)",
-        "reviewedOn": "2026-12-29",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-19",
         "announcedOn": null,
         "effectiveOn": null,
@@ -9569,7 +10254,7 @@
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "confirmation",
-        "summary": "The #303 production hashes verify the #294 school calendar and business comparison. December 28 has passed for January 11. February 22 is the alternative-credit receipt deadline for the March 8 start. New-student first-session, catalog exceptions, overlap and CLEP timing remain distinct. The combined 30-credit CPL rule and ACE referral process do not independently resolve provider-by-provider treatment. Preserve evaluated awards and individual cohort questions.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -9767,6 +10452,36 @@
             "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration.",
             "capturePath": "content/source-captures/umpi-transfers-2026-12-19/7a5b7d0e76fa897e.txt",
             "contentHash": "7a5b7d0e76fa897e0c6be47876dd4b4587f144a199be9d165369d9d073a10fb7"
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
@@ -9785,7 +10500,8 @@
           "content/research-intake/evidence/issue290/20f6ef9b76867db35ffbd9b10073ecfd622a3b0c61ca34589f061fd199c67ebb.json",
           "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
           "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
-          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json"
+          "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
         ],
         "facts": {
           "scope": {
@@ -9891,7 +10607,10 @@
             "spring-2027-first-session",
             "spring-2027-evaluations",
             "spring-2027-transition",
-            "umpi-ace-review"
+            "umpi-ace-review",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         },
@@ -9938,7 +10657,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "e2eb1211e9b5ecd21e3db53a8609cb79245c28fcd5d6e5d64a179e4314180fc0",
+      "reviewHash": "59b40e9920dcd8507fdf79f495ef31f13a4c3d229571a52ce5e5d2e046417228",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -9946,23 +10665,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d45f5a7347db8e46df33859b79d71d3bb7a500c83e01156984c0296eb5d6c0c6",
-        "revision": 5,
-        "previousReviewHash": "e0b12561b711a609f5374e6add5e02a1e9ffd15efd55760555651b7620247244",
+        "revision": 6,
+        "previousReviewHash": "e2eb1211e9b5ecd21e3db53a8609cb79245c28fcd5d6e5d64a179e4314180fc0",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": "2026-07-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "researching",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: ExcelTrack BSBA remains2500 USD tuition plus345 USD undergraduate resource fee per term; a two-term scenario totals5690 USD before other charges and does not promise completion. Official source excludes ExcelTrack from military tuition reductions, VA educational benefits and federal TA as stated on the page; do not generalize other Purdue military rates. Prior-learning policy retains75 percent combined external ceiling, semester-to-quarter factor1.5 and capstone exclusion. Independent-model Professional Studies closure remains July1,2026; keep it separate from ExcelTrack and term-based programs. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "Purdue Global lists $2,500 tuition per ExcelTrack BSBA term plus a resource fee and associated program fees. It requires 180 quarter credits and gives a conversion of 1.5 quarter credits per semester credit hour. The traditional six-credit capstone is billed at the ExcelTrack rate. The prior $345 fee, military exclusions, transfer limits and independent-model closure have separate evidence dates. Recheck those before changing any total or applying a discount.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -10217,6 +10936,36 @@
             "quote": "Effective July 1, 2026, the independent model will no longer be accepting enrollments or reentries.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "pg-rate-20261230",
+            "title": "Purdue Global ExcelTrack BSBA",
+            "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+            "quote": "$2,500 Tuition Rate per Term",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "45600b7b162cafb2611b9732e7325e9d6c568cf08b678b1d8c98fde3948eab81"
+          },
+          {
+            "id": "pg-units-20261230",
+            "title": "Purdue Global ExcelTrack BSBA",
+            "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+            "quote": "180 Total Quarter Credits 1 semester credit hour = 1.5 quarter credit hours",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "45600b7b162cafb2611b9732e7325e9d6c568cf08b678b1d8c98fde3948eab81"
+          },
+          {
+            "id": "pg-fees-20261230",
+            "title": "Purdue Global ExcelTrack BSBA",
+            "url": "https://www.purdueglobal.edu/degree-programs/business/exceltrack-bachelor-business-administration/",
+            "quote": "Enrollees will pay a per-term resource fee and associated program fees. Program includes a traditional 6-credit capstone course; however, tuition is charged at the ExcelTrack® rate.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "45600b7b162cafb2611b9732e7325e9d6c568cf08b678b1d8c98fde3948eab81"
           }
         ],
         "receiptPaths": [
@@ -10235,7 +10984,8 @@
           "content/research-intake/evidence/issue56/f5c131e66a2df9e66ea169e5299c653a1fa9318a6fd788c6a3af44583e900af7.json",
           "content/research-intake/evidence/issue171/b2b50ea82e68f8b0ad9921a3d22834e2eb9bc5616d809eaf565917b6512efc28.json",
           "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
-          "content/research-intake/evidence/issue239/23b3f9ada4b95d1be65d8f8f1963c122b0afd9e4e34f0dbc8c4b1e7bf90de4e2.json"
+          "content/research-intake/evidence/issue239/23b3f9ada4b95d1be65d8f8f1963c122b0afd9e4e34f0dbc8c4b1e7bf90de4e2.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -10254,7 +11004,9 @@
               "assumptions": "Term count is a scenario; no completion speed guaranteed.",
               "evidenceIds": [
                 "enriched-purdue-tuition",
-                "enriched-purdue-exceltrack-terms"
+                "enriched-purdue-exceltrack-terms",
+                "pg-rate-20261230",
+                "pg-fees-20261230"
               ],
               "includes": [
                 "published term tuition"
@@ -10438,7 +11190,10 @@
           "urgency": "Resolve source discrepancies and individual evaluation before enrollment.",
           "overlapNotes": "Existing graduate-acceleration article covers different programs; subscription-planning article now links to this undergraduate decision.",
           "evidenceIds": [
-            "purdue-independent-closure"
+            "purdue-independent-closure",
+            "pg-rate-20261230",
+            "pg-units-20261230",
+            "pg-fees-20261230"
           ],
           "metrics": null
         },
@@ -10893,7 +11648,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "e2a282f9fa10711d8eb35c3682cd414f5caf75e70fe7760cf794be9e53c5a971",
+      "reviewHash": "923ab4a3e6bdd5811808135053c0ca8e32c722ac7d9910f9ab4ecee8ffa23858",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -10901,23 +11656,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d4ed8381ef7ecc91f9c29eb76a6c271dce74d63b84d115ece202add2c11dd15d",
-        "revision": 5,
-        "previousReviewHash": "a644f99ba726c7183bae428346440630ad5e65bb9f705908fc9562d5abb643cc",
+        "revision": 6,
+        "previousReviewHash": "e2a282f9fa10711d8eb35c3682cd414f5caf75e70fe7760cf794be9e53c5a971",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "ready-for-review",
-        "changeKind": "confirmation",
-        "summary": "December12 scoped follow-up: Scoped provider-price check confirms Sophia99 monthly/299 four months/799 annually before tax, ASU25 enrollment+400 optional posting and Saylor5 USD proctoring with14-day retake wait/three-attempt maximum. WGU most25/49 bundles/99 extension remains scoped. Study FAQ returned403, so its current pricing/assessment and exact course exceptions are not newly certified. Original assessment, transcript, historical price and receiving-map evidence is retained without blanket fresh verification. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "changeKind": "correction",
+        "summary": "WGU advertises $59 for most single courses and $99 for a two-course bundle. One $99 standard extension month brings a $59 course to $158. Basic Skills for Educators lists $99 for two months. IT and Tech Fundamentals lists $99 for three months and $149 for an extension month. Earlier $25 and $49 offers remain historical. Confirm the individual checkout and transcript terms before paying. Sophia lists auto-renewing memberships at $99 monthly, $299 for four months and $799 annually before tax. The older $599 billing tutorial still needs a separate check. ASU charges $25 to start and an optional $400 to post a passed course to the transcript within one year, for $425 in all if purchased. The prior Study.com and Saylor checks, assessments and destination awards have separate evidence dates. No new checkout or assessment verification for those providers.",
         "evidence": [
           {
             "id": "sophia-billing-conflict",
@@ -11468,6 +12223,76 @@
             "quote": "What does it mean to be a transfer student? A transfer student is anyone who has attended another college or university and has completed 12 or more transferable credits post-high school at the time of applying to Arizona State University. If you are completing college courses while in high school, you are considered a first-year student and not a transfer student.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "wgu-offers-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Most WGU courses cost $59 each while course bundles (consisting of two courses) cost $99 each. That includes course access and e-textbooks—no hidden fees.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-extensions-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "If you need more time to complete your course, you can continue working through it with a $99 monthly subscription until you finish. Please note that the IT & Tech Fundamentals course subscription is $149 per month.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-skills-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "Basic Skills for Educators Cost: $99 Term Length: 2 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "wgu-it-20261230",
+            "title": "WGU single courses and extensions",
+            "url": "https://www.wgu.edu/single-courses.html",
+            "quote": "IT and Tech Fundamentals Cost: $99 Term Length: 3 months",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+          },
+          {
+            "id": "asu-fees-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "$25 enrollment fee: Reserve your spot in the course and begin coursework. $400 credit conversion fee: Pay only if you’re satisfied with your grade and want to add it to your transcript. Retake your course or choose another if you wish. Total per course: $425",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "asu-time-20261230",
+            "title": "ASU Earned Admission course pricing",
+            "url": "https://ea.asu.edu/how-it-works/pricing/",
+            "quote": "After passing your course, you have up to one year to add the credits to your ASU transcript for $400 per course.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3766086194708f10238eb358062fb19f564019a8876ccf9f15ced9cdb8ce105e"
+          },
+          {
+            "id": "sophia-rates-20261230",
+            "title": "Sophia membership plans",
+            "url": "https://www.sophia.org/plans-and-pricing/",
+            "quote": "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799",
+            "kind": "provider",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "38542c3a2a0b3007dd7155513d66749a80002721544923a222c578c1dc5d5470"
           }
         ],
         "receiptPaths": [
@@ -11495,7 +12320,10 @@
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
           "content/research-intake/evidence/issue239/cca9b17ed155f0c98d298e3d929326ef2240d3c5f2da64f06031fc6b0a0b7d5a.json",
-          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json"
+          "content/research-intake/evidence/issue239/dc7039c828b336fc08d6e12e987346e54043257b797c25fed1e6c0f79ba12c16.json",
+          "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json",
+          "content/research-intake/evidence/issue61/f72a667f493fcd56a8962a32b7964089014b399ed30c649fecffb1dd5265a9d2.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -11520,7 +12348,8 @@
                 "additional renewals"
               ],
               "evidenceIds": [
-                "sophia-pricing"
+                "sophia-pricing",
+                "sophia-rates-20261230"
               ]
             },
             {
@@ -11537,7 +12366,8 @@
                 "additional renewals"
               ],
               "evidenceIds": [
-                "sophia-pricing"
+                "sophia-pricing",
+                "sophia-rates-20261230"
               ]
             },
             {
@@ -11595,7 +12425,9 @@
                 "separate application fees"
               ],
               "evidenceIds": [
-                "asu-price"
+                "asu-price",
+                "asu-fees-20261230",
+                "asu-time-20261230"
               ]
             }
           ],
@@ -11662,7 +12494,7 @@
             "scripts/provider-research-facts.mjs",
             "scripts/provider-research-facts.test.mjs"
           ],
-          "notes": "Refresh only independently checked provider source dates and ASU minimum credit posting times 6/4/2 weeks. Preserve existing accurate Study/Saylor/Sophia assessment baselines and $235 Pro planner scope; retain Sophia annual $799/$599 conflict and unknown ASU ENG101/CAP150 proctor-free status. No external course equivalencies promoted."
+          "notes": "The #292 WGU guide and provider profile already use the corrected offer. Retain historic transactions. Use the existing ASU and Sophia comparisons. Confirm tax, renewal dates, course assessment and destination applicability before purchase."
         },
         "editorial": {
           "status": "published",
@@ -11698,7 +12530,7 @@
           "novelty": "Mostly newly reverified existing baselines, not a new assessment policy. Sophia annual-price conflict persists across two official pages.",
           "searchIntent": "Which college-credit courses avoid proctored finals, and what does each credit product charge?",
           "debtFreeRelevance": "Compare applicable existing credit and full remaining costs before paying for new learning. No debt-free outcome is promised.",
-          "urgency": "Resolve Sophia annual checkout price before buying; recheck product terms after major catalog changes.",
+          "urgency": "Confirm exceptions and Sophia annual billing before purchase. Revisit January 1.",
           "overlapNotes": "Existing source comparison and provider-order article already match this decision; update their evidence and practical details in place.",
           "evidenceIds": [
             "sophia-billing-conflict",
@@ -11709,7 +12541,14 @@
             "study-exams",
             "study-id",
             "saylor-faq",
-            "asu-price"
+            "asu-price",
+            "wgu-offers-20261230",
+            "wgu-extensions-20261230",
+            "wgu-skills-20261230",
+            "wgu-it-20261230",
+            "asu-fees-20261230",
+            "asu-time-20261230",
+            "sophia-rates-20261230"
           ],
           "metrics": null
         },
@@ -12278,7 +13117,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "ae96e87b417b71d11038b4700e89609533dc7f4439d71ec066167f77380896f0",
+      "reviewHash": "b028403e077aa4516dc070ad8ee312e31285873bea2c4cbf120ffb5b9ebd0264",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -12286,21 +13125,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-e4d5bd78a7f0a9a24384750394320837b10e2d0e04336d1c1bb1d0d4d63b3cf5",
-        "revision": 2,
-        "previousReviewHash": "b011f8bceb22f80778c6aa6501bf82a46d246be1448dc2390245820739522124",
+        "revision": 3,
+        "previousReviewHash": "ae96e87b417b71d11038b4700e89609533dc7f4439d71ec066167f77380896f0",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps observed production release reconciliation",
-        "reviewedOn": "2026-12-05",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "PRODUCT",
         "status": "watch",
         "changeKind": "confirmation",
-        "summary": "Rechecked South general transfer, CBU online and Memphis residence rules. Added South’s explicit Sophia/StraighterLine exclusions to the existing school summary without converting its general 75% cap into graduate CBE permission. CBU’s 100-unit headline must remain constrained by 36 residency units (30 upper); Memphis requires 30 of the final60 at Memphis. No new receiving-course maps or inferred graduate/ACE permission. Program-specific gaps remain open. The scoped South exclusions display and JSON are now deployed in production commit 2ac2160bef7759d1f0e6d6461349db5ff0bcc32d and matched the approved hosted verification. Product implementation is limited to that display/data correction. The finding remains on watch: unresolved South graduate CBE, CBU and Memphis program-specific applicability or mapping gaps and the existing follow-up remain open. No new course awards or academic claims are introduced.",
+        "summary": "South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award. This review covers South only. Check CBU and Memphis residence and program restrictions independently. The existing #240 profile covers the undergraduate exclusions.",
         "evidence": [
           {
             "id": "south-exclusion",
@@ -12331,6 +13170,26 @@
             "checkedOn": "2026-12-05",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "south-cap-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          },
+          {
+            "id": "south-exclusions-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
           }
         ],
         "receiptPaths": [
@@ -12341,7 +13200,8 @@
           "content/research-intake/evidence/issue171/3d4cfd0eee4834e0fc1c8f1b0044beafada4e7211980dea8441eeffffc3705ff.json",
           "content/research-intake/evidence/issue171/bed6c3ce07266b573b29d5ad82ac5cc422514dca6fd3e81eb3ede6b81bcf62de.json",
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
-          "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json"
+          "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
+          "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
         ],
         "facts": {
           "scope": {
@@ -12413,7 +13273,7 @@
           "novelty": "Compared with current main and existing source-bound work.",
           "searchIntent": "Program availability, applicable credit and remaining cost.",
           "debtFreeRelevance": "Protect existing credits and compare full remaining costs.",
-          "urgency": "Source-specific follow-up; no unsupported release.",
+          "urgency": "Flag exclusions before purchase. Verify the remaining program-specific limits on January 1.",
           "overlapNotes": "Existing source and article inventory audited; do not duplicate prepared work.",
           "evidenceIds": [],
           "metrics": null
@@ -13482,5 +14342,5 @@
       }
     }
   ],
-  "revision": "66c805fca41977684dd751ce58eb51252d86c53e18eae6ae497f78c9f281aebc"
+  "revision": "96ef1aed34572c57f470f130d1952681cb01f99647053ea9ea490244a48a8c12"
 }

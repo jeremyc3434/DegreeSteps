@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-6dea1840f1f9c32ff24988fda551350b31e30c32e2ffe5cade86c90370cd378d",
+  "revision": 7,
+  "previousReviewHash": "a39e2c91126161e19144a2085b133d904a7ba0b1ea941a48a0fe3004415b18aa",
+  "sourceRevisions": [
+    "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
+    "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
+    "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-30",
+  "verifiedOn": "2026-12-19",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-01",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "confirmation",
+  "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
+  "evidence": [
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "umpi-undergrad-session",
+      "title": "UMPI AY2026–27 YourPace tuition",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "quote": "$1800\n\nPer 8 week session",
+      "kind": "university"
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "umpi-accreditation",
+      "title": "UMPI accreditation",
+      "url": "https://www.umpi.edu/about/accreditation/",
+      "quote": "UMPI is accredited by the New England Commission of Higher Education (NECHE)",
+      "kind": "university"
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "umpi-combined-cpl-limit",
+      "title": "UMPI currently published CPL limit",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "quote": "Students in Bachelor’s degree programs may earn a maximum of 30 credits.",
+      "kind": "university"
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-faq",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQs",
+      "kind": "university",
+      "quote": "There is no set limit to the number of credits you can transfer into UMPI.",
+      "excerptKind": "retained-native-extract",
+      "receiptNote": "Native connector extraction retained; no origin HTTP body hash claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-cpl",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "title": "Credit for Prior Learning (CPL) Options",
+      "kind": "university",
+      "quote": "Students in Bachelor’s degree programs may earn a maximum of 30 credits.",
+      "excerptKind": "observed-extract-not-retained",
+      "receiptNote": "Observed extract was transcribed in the retained curated packet; no full native source response or origin bytes claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-ace",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "Earn College Credit with UMPI’s ACE Program",
+      "kind": "university",
+      "quote": "An official ACE transcript must be submitted to the Office of Student Records for PLA consideration.",
+      "excerptKind": "retained-native-extract",
+      "receiptNote": "Native connector extraction retained; no origin HTTP body hash claimed."
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "umpi-faq-residency-exact",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQ baccalaureate residency",
+      "kind": "university",
+      "quote": "Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above).",
+      "excerptKind": "retained-native-connector-extract"
+    },
+    {
+      "checkedOn": "2026-11-27",
+      "capturePath": null,
+      "contentHash": null,
+      "id": "enriched-umpi-handbook",
+      "url": "https://www.umpi.edu/yourpace/wp-content/uploads/sites/73/2025/11/YourPace-Student-Handbook.pdf",
+      "title": "YourPace Student Handbook",
+      "kind": "university",
+      "quote": "Your final grade for the course is based solely on your performance in the final assessment.",
+      "excerptKind": "observed-native-pdf-extract-not-retained",
+      "receiptNote": "Observed extract was transcribed in the retained curated packet; no full native source response or origin bytes claimed."
+    },
+    {
+      "id": "dec12-umpi-0",
+      "url": "https://www.umpi.edu/yourpace/",
+      "title": "YourPace at UMPI – Affordable Online Degrees",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "There are six opportunities throughout the year to begin our YourPace online program. Find the start date below that works best for you and apply before the application deadline. Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered. Transcripts can often take 10 or more business days from the request date to be received by UMPI, please plan accordingly. TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-1",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "title": "UMPI YourPace Business Administration Program",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-2",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "Earn College Credit at UMPI Through ACE | UMPI",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration. : UMPI will review your submissions and apply credits where applicable. An official ACE transcript must be submitted to the Office of Student Records for PLA consideration. For more information, contact Registrar Lisa Smith at (207) 768-9581 or email",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-3",
+      "url": "https://www.umpi.edu/yourpace/faqs/",
+      "title": "YourPace FAQs | Flexible Online Degrees at UMPI",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "How many credit hours can I transfer? There is no set limit to the number of credits you can transfer into UMPI. Transfer credits are evaluated to determine how they apply toward your chosen program and degree requirements. However, students must still meet UMPI residency requirements in order to earn a degree: Four-year degree programs (baccalaureate): Students must complete at least 30 credit hours through UMPI. At least 12 of these credits must be in the major, and at least 9 of those 12 credits must be at the upper level (300-level or above). Two-year degree programs: Students must complete at least 15 credit hours through UMPI. Transfer credit evaluations are generally applied to your academic record regardless of major; however, how those credits apply toward degree requirements may change if you change your major.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-4",
+      "url": "https://www.umpi.edu/yourpace/tuition/",
+      "title": "YourPace Tuition & Fees Information",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "Academic Year 2026 – 2027 YourPace Undergraduate $1800 Per 8 week session YourPace Graduate $2450 Per 8 week session",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "dec12-umpi-cpl-current",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/",
+      "title": "Credit for Prior Learning (CPL) Options – Academics",
+      "kind": "university",
+      "checkedOn": "2026-12-12",
+      "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "umpi-ace-review",
+      "url": "https://www.umpi.edu/academics/credit-for-prior-learning/ace/",
+      "title": "UMPI credit for prior learning, American Council on Education",
+      "kind": "university",
+      "checkedOn": "2026-12-19",
+      "quote": "UMPI honors the American Council on Education’s recommendations for college credit, meaning you could transfer credits for various training programs, certifications, and military experiences . To begin, submit an official ACE transcript to the UMPI Registrar’s Office for Credit for Prior Learning Assessment (CPL) consideration.",
+      "capturePath": "content/source-captures/umpi-transfers-2026-12-19/7a5b7d0e76fa897e.txt",
+      "contentHash": "7a5b7d0e76fa897e0c6be47876dd4b4587f144a199be9d165369d9d073a10fb7"
+    },
+    {
+      "id": "calendar",
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "title": "UMPI Spring 2027 catalog, transfer and combined CPL",
+      "kind": "university",
+      "checkedOn": "2026-12-19",
+      "quote": "New Students: UMPI accepts both accredited and alternative credit before the transcript deadline for the student’s first session or semester. Transcript deadlines generally fall two weeks before the start of each session or semester. Alternative credit must be received by the transcript deadline for the student’s first session or semester. After that deadline, it will not be accepted, unless program-specific requirements published in the University Catalog establish a different standard. Alternative credit applies only to General Education Core (GEC) requirements and general electives. It does not apply directly to the major, with one exception: GEC credit that also satisfies a major requirement.",
+      "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+      "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10"
+    },
+    {
+      "id": "cpl",
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "title": "UMPI Spring 2027 catalog, transfer and combined CPL",
+      "kind": "university",
+      "checkedOn": "2026-12-19",
+      "quote": "Award Maximums: Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
+      "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+      "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10"
+    },
+    {
+      "id": "evaluation",
+      "url": "https://catalog.umpi.edu/content.php?catoid=13&navoid=677",
+      "title": "UMPI Spring 2027 catalog, transfer and combined CPL",
+      "kind": "university",
+      "checkedOn": "2026-12-19",
+      "quote": "If your transfer credit report has already been finalized, your transferred courses will not change. Your existing credits remain as evaluated.",
+      "capturePath": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+      "contentHash": "59d9c60cab0759f28d3facabbe702ecc344b17047d91efd336c32be6cf858e10"
+    },
+    {
+      "id": "umpi-dates-20261230",
+      "title": "UMPI YourPace Business Administration calendar and tuition",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+    },
+    {
+      "id": "umpi-prose-20261230",
+      "title": "UMPI YourPace Business Administration calendar and tuition",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+    },
+    {
+      "id": "umpi-price-20261230",
+      "title": "UMPI YourPace Business Administration calendar and tuition",
+      "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+      "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue56/248d40121413b9c015772d7cf633ef212a483b328daeb854fff5531d165e91bd.json",
+    "content/research-intake/evidence/issue56/65db57766c83e5e2d9e8a262516ed7daa71c6db11a4b58ccdfe0a79ef552a442.json",
+    "content/research-intake/evidence/issue56/7abab939dea429504ad5e5498b8434682c416e6917f43014cb56fc6287195791.json",
+    "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
+    "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
+    "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
+    "content/research-intake/evidence/issue56/editorial-accreditation-open-receipt.json",
+    "content/research-intake/evidence/issue56/editorial-school-open-receipt.json",
+    "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
+    "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+    "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
+    "content/research-intake/evidence/issue290/e0a09fd2cb649dab38c488d6fd81e530e3aa62a93e8924b8908da2b0395bdb8f.json",
+    "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "University of Maine at Presque Isle",
+      "program": "YourPace undergraduate; business-specific applicability still requires exact degree ledger",
+      "level": "bachelor",
+      "modality": "online YourPace",
+      "catalog": "AY2026–27 tuition"
+    },
+    "costs": [
+      {
+        "amount": 1800,
+        "currency": "USD",
+        "unit": "8-week paid undergraduate session",
+        "scope": "UMPI YourPace AY 2026–27 undergraduate tuition",
+        "assumptions": "Number of sessions is a student scenario, not a completion estimate; graduate and other formats differ.",
+        "includes": [
+          "tuition for one 8-week paid session"
+        ],
+        "excludes": [
+          "additional paid sessions",
+          "unverified incidental charges"
+        ],
+        "evidenceIds": [
+          "umpi-undergrad-session"
+        ]
+      }
+    ],
+    "accreditation": [
+      {
+        "institution": "University of Maine at Presque Isle",
+        "accreditor": "New England Commission of Higher Education (NECHE)",
+        "status": "Institutional accreditation stated by the university; see retained official source.",
+        "evidenceIds": [
+          "umpi-accreditation"
+        ]
+      }
+    ],
+    "transfer": {
+      "overallCap": {
+        "credits": 90,
+        "creditSystem": "semester",
+        "scope": "Conditional arithmetic for a 120-credit degree with at least 30 UMPI credits: at most 90 outside applicable credits. FAQ sets no fixed limit on incoming transfer records; this does not establish 90 ACE credits or an exact degree allocation.",
+        "evidenceIds": [
+          "enriched-umpi-faq",
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "aceCap": null,
+      "nccrsCap": null,
+      "residency": {
+        "credits": 30,
+        "creditSystem": "semester",
+        "scope": "Published UMPI baccalaureate minimum; not a maximum on university coursework.",
+        "evidenceIds": [
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "majorResidency": {
+        "credits": 12,
+        "creditSystem": "semester",
+        "scope": "At least 12 major credits through UMPI, including at least 9 of those 12 at 300-level or above. Exact business-program placement remains unverified.",
+        "evidenceIds": [
+          "umpi-faq-residency-exact"
+        ]
+      },
+      "totalCredits": null,
+      "combinedCplCap": {
+        "credits": 30,
+        "creditSystem": "semester",
+        "scope": "Published general combined CPL bachelor limit; associate limit15 is separate. Not an ACE-only cap or universal90outsideallowance. Policy adoption/cohortexceptions notestablished.",
+        "evidenceIds": [
+          "dec12-umpi-cpl-current"
+        ]
+      }
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": [
+      {
+        "name": "YourPace final assessments",
+        "scope": "Published 2025–26 handbook; current exact business syllabi and universal proctoring status not established",
+        "method": "Milestones prepare for a final assessment; the published handbook says the final assessment alone determines course grade. Recorded/media assignments may occur. No universal exam-free or proctor-free claim.",
+        "proctored": null,
+        "evidenceIds": [
+          "enriched-umpi-handbook",
+          "enriched-umpi-faq"
+        ]
+      }
+    ]
+  },
+  "product": {
+    "status": "implemented",
+    "paths": [],
+    "notes": "Calendar and comparison only. No individual plan URL is certified here. Six bachelor previews scope Sophia and Study.com to GEC or electives. Review the six policy descriptions claiming a blanket exclusion from the CPL maximum. Neither a universal 30-credit provider cap nor an exemption follows from the 90-credit residency ceiling. Leave numerical awards unchanged."
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+    ],
+    "existingUrls": [],
+    "title": "UMPI YourPace vs. UMass Global MyPath costs | DegreeSteps",
+    "metaDescription": "Compare UMPI YourPace business tuition with historical UMass Global MyPath rates. Check Spring 2027 transfer deadlines before paying for another course.",
+    "canonicalUrl": "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/",
+    "internalLinks": [
+      "https://degreesteps.com/schools/university-of-maine-at-presque-isle/#sl-deadlines"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Distinguish the first-session receipt deadline from class and application dates.",
+    "novelty": "Reconcile term guidance with the UMPI business comparison.",
+    "searchIntent": "When must UMPI receive Sophia or Study.com credits?",
+    "debtFreeRelevance": "Avoid paying for an outside course that misses the deadline.",
+    "urgency": "Check provider classification, program exceptions and individual catalog decisions on January 1.",
+    "overlapNotes": "#294 reached production via #303. Preserve earlier tuition, awards and dated transition records. No new school or comparison page.",
+    "evidenceIds": [
+      "dec12-umpi-0",
+      "dec12-umpi-1",
+      "dec12-umpi-2",
+      "dec12-umpi-3",
+      "dec12-umpi-4",
+      "dec12-umpi-cpl-current",
+      "umpi-ace-review",
+      "calendar",
+      "cpl",
+      "umpi-dates-20261230",
+      "umpi-prose-20261230",
+      "umpi-price-20261230"
+    ],
+    "metrics": null
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "7e68a6f15ca6263cd714abe8e3e687b3e3f6811a",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/303",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52518866517",
+    "verifiedOn": "2026-12-29",
+    "approval": "jeremyc3434 triggered the production workflow manually on main. The production gate and production configuration check passed for the exact commit. No automatic release.",
+    "verifiedUrls": [
+      "https://degreesteps.com/schools/university-of-maine-at-presque-isle/",
+      "https://degreesteps.com/blog/umpi-yourpace-vs-umass-global-mypath-business/"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json"
+    ]
+  }
+}
