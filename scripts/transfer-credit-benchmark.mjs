@@ -92,6 +92,7 @@ export function renderTransferCreditBenchmark(benchmark){
     +'<p class="page-context">Transfer Credit Benchmark</p>'
     +'<h1>Compare transfer-credit plans at '+benchmark.schoolCount+' schools</h1>'
     +'<p class="page-lede">In <strong>'+halfway+' of '+plans.length+'</strong> published plans, outside courses or exams could cover at least half the degree. How much fits depends on your major.</p>'
+    +'<p><a href="#benchmark-table-title">See the full '+benchmark.schoolCount+'-school data table</a></p>'
     +compareViewsNav('benchmark')
     +wguComparison(benchmark)
     +'<p class="intro-note">Your school decides each award. Before paying, ask which requirement the course would fill and how many units would count.</p>'
