@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "publicationAllowed": false,
+  "issueNumber": 239,
+  "checkedOn": "2026-12-31",
+  "method": "Curated excerpts from December 30 Pacific HTTPS GETs, checked December 31 Pacific. SHA-256 and byte count describe each downloaded response. Text was extracted without scripts, styles, SVG or noscript blocks and normalized for whitespace and Unicode. The manifest separately hashes the retained JSON.",
+  "scope": "Follow-up on the #240 release. TESU counts courses in the specified business area. The ACE dropdown shows multiple periods. Only the selected version 2 controls each downloaded credit table. The newer links match the December 12 evidence IDs but no new version 3 response was obtained.",
+  "sources": [
+    {
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/degree-requirements/",
+      "title": "Thomas Edison State University • Undergraduate degree requirements",
+      "retrievedAtUtc": "2026-12-31T00:06:39+00:00",
+      "httpStatus": 200,
+      "responseBytes": 52691,
+      "responseSha256": "0fcab6f8f5edfced68a3a3796aee90781c58244c45de4f16ffde1dbd0c98d096",
+      "excerpts": {
+        "tesu-business-20261231": "For Bachelor of Science in Business Administration (BS/BSBA) degree areas of study and undergraduate business certificates, 50 percent of the courses may be older than 10 years from the most current date of application to the University and still apply toward the area of study. The remaining area of study credits must be current, completed within 10 years of the most current date of application to the University. Within the BSBA Professional Business Requirements, the Business Administration Capstone course has a currency limitation of no more than five years old in order to apply toward the Professional Business Requirements requirement. If the course is older than five years, students are required to retake the current version of the course."
+      }
+    },
+    {
+      "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/catalog-currency",
+      "title": "Thomas Edison State University • Catalog currency",
+      "retrievedAtUtc": "2026-12-31T00:06:39+00:00",
+      "httpStatus": 200,
+      "responseBytes": 50743,
+      "responseSha256": "a1656434bbb35a8ecfc120c0cd560a1c7a047eacbd417ffd7fb07a64d92140fb",
+      "excerpts": {
+        "tesu-catalog-20261231": "Students must follow the Thomas Edison State University Undergraduate Catalog that is in effect on the date of enrollment to determine graduation requirements. However, if students change their degree program or allow their enrollment to lapse for more than three years, necessary graduation requirements will be required as listed in the Undergraduate Catalog in effect at the time the official change or re-enrollment is recorded in the Office of the Registrar."
+      }
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "ACE National Guide • GOOG-0009 version 2",
+      "retrievedAtUtc": "2026-12-31T00:06:43+00:00",
+      "httpStatus": 200,
+      "responseBytes": 167085,
+      "responseSha256": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+      "excerpts": {
+        "history-GOOG-0009-20261231": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science"
+      },
+      "versionOptions": [
+        {
+          "period": "12/1/2026 - 11/30/2029",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=53b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": false
+        },
+        {
+          "period": "12/1/2025 - 11/30/2026",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "ACE National Guide • GOOG-0007 version 2",
+      "retrievedAtUtc": "2026-12-31T00:06:44+00:00",
+      "httpStatus": 200,
+      "responseBytes": 167609,
+      "responseSha256": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+      "excerpts": {
+        "history-GOOG-0007-20261231": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals"
+      },
+      "versionOptions": [
+        {
+          "period": "12/1/2026 - 11/30/2029",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=2cb420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": false
+        },
+        {
+          "period": "12/1/2025 - 11/30/2026",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": true
+        }
+      ]
+    },
+    {
+      "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+      "title": "ACE National Guide • GOOG-0008 version 2",
+      "retrievedAtUtc": "2026-12-31T00:06:45+00:00",
+      "httpStatus": 200,
+      "responseBytes": 166785,
+      "responseSha256": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+      "excerpts": {
+        "history-GOOG-0008-20261231": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence"
+      },
+      "versionOptions": [
+        {
+          "period": "12/1/2026 - 11/30/2029",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=44b420cd-74f2-f111-84e9-6045bd05ae93&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": false
+        },
+        {
+          "period": "12/1/2025 - 11/30/2026",
+          "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?org=Google&cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81",
+          "selected": true
+        }
+      ]
+    }
+  ]
+}

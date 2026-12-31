@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 13,
-  "reviewRevisions": 119,
+  "reviewRevisions": 123,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -1947,7 +1947,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/63"
         }
       ],
-      "reviewHash": "469a97603c914a621f69a999d8f2d74617b29b6a8aa4200f58878050b3a22a19",
+      "reviewHash": "3149a79f678facf9775aae01d09e58034cf4785052a9ae7ee2cc26dcb2ee4b68",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1955,21 +1955,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5f6de6f2bfccaeb822aba66f2f271e648d990be68715df98ed8a73c0e13331ae",
-        "revision": 6,
-        "previousReviewHash": "4304b09c39cb58afc6e333d6b03bb898ac703517dc45583a49232bb24c4f62e0",
+        "revision": 7,
+        "previousReviewHash": "469a97603c914a621f69a999d8f2d74617b29b6a8aa4200f58878050b3a22a19",
         "sourceRevisions": [
           "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "The published returning-student guide and planner apply the TESU business age limit by course count in the area of study. The illustration of nine credits applies only to six equal three-credit courses. The separate five-year professional capstone rule remains. No individual award or acceptance of all old credits is assumed. Other schools retain their own evidence dates. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "At TESU, up to half the courses in a BS/BSBA area of study or undergraduate business certificate can be more than ten years old measured from the most recent application. Six courses allow at most three older ones. Nine credits only follows if each is worth three. A BSBA Business Administration Capstone older than five years must be retaken. Enrollment sets the catalog unless the program changes or enrollment lapses for more than three years. Preserve the transcript for individual evaluation. Other schools retain their previous evidence dates.",
         "evidence": [
           {
             "id": "tesu-degree-requirements",
@@ -2310,6 +2310,26 @@
             "quote": "Catalog 2026-2027 Coursework must be similar in content and scope of courses offered at Liberty University by at least 60%. Courses that are not significantly similar to a Liberty University course may transfer as elective credit. Elective credit is coded as 1XX, 2XX, 3XX or 4XX, depending on the level of the course. Credit Hours: Coursework must be at least 2/3rds the number of hours required by Liberty. The 2/3 rule may create a shortage of credit hours (all coursework is met, but a total of 60 or 120 hours is not). Additional credit must be taken to meet the credit hour requirement. Conversion: Liberty University operates on the semester system. Courses completed under a different credit hour system must be converted to the semester system. Age of credit: Liberty offers a lifetime acceptance of credit, with the exception of those courses wherein the University faculty has determined the course content changes significantly over time.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "tesu-business-20261231",
+            "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/degree-requirements/",
+            "title": "Thomas Edison State University • Undergraduate degree requirements",
+            "quote": "For Bachelor of Science in Business Administration (BS/BSBA) degree areas of study and undergraduate business certificates, 50 percent of the courses may be older than 10 years from the most current date of application to the University and still apply toward the area of study. The remaining area of study credits must be current, completed within 10 years of the most current date of application to the University. Within the BSBA Professional Business Requirements, the Business Administration Capstone course has a currency limitation of no more than five years old in order to apply toward the Professional Business Requirements requirement. If the course is older than five years, students are required to retake the current version of the course.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "0fcab6f8f5edfced68a3a3796aee90781c58244c45de4f16ffde1dbd0c98d096",
+            "kind": "university"
+          },
+          {
+            "id": "tesu-catalog-20261231",
+            "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/catalog-currency",
+            "title": "Thomas Edison State University • Catalog currency",
+            "quote": "Students must follow the Thomas Edison State University Undergraduate Catalog that is in effect on the date of enrollment to determine graduation requirements. However, if students change their degree program or allow their enrollment to lapse for more than three years, necessary graduation requirements will be required as listed in the Undergraduate Catalog in effect at the time the official change or re-enrollment is recorded in the Office of the Registrar.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "a1656434bbb35a8ecfc120c0cd560a1c7a047eacbd417ffd7fb07a64d92140fb",
+            "kind": "university"
           }
         ],
         "receiptPaths": [
@@ -2352,7 +2372,8 @@
           "content/research-intake/evidence/issue171/cb7c9741a7eca18ad82a7809ccef1fb8275b5eea9c90d62fe3e72cfe5459a1f9.json",
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
-          "content/research-intake/evidence/issue239/e2c01434db81fc4c92d6bbe7b6b1bf27cb6142df098d3e790dc21f9ea74eefe1.json"
+          "content/research-intake/evidence/issue239/e2c01434db81fc4c92d6bbe7b6b1bf27cb6142df098d3e790dc21f9ea74eefe1.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -2389,7 +2410,7 @@
             "content/public-content.json",
             "tesu-accounting-currency.test.cjs"
           ],
-          "notes": "The scoped change is live under PR #240. The published returning-student guide and planner apply the TESU business age limit by course count in the area of study. The illustration of nine credits applies only to six equal three-credit courses. The separate five-year professional capstone rule remains. No individual award or acceptance of all old credits is assumed. Other schools retain their own evidence dates. Existing course history, units and confirmed evaluations remain intact."
+          "notes": "The existing #240 planner and article use course count. Keep the capstone and catalog checks separate. No individual credit decision or saved progress change."
         },
         "release": {
           "environment": "production",
@@ -2430,7 +2451,7 @@
           "novelty": "Corrects a course-count versus credit-share illustration and adds three missing scoped runtime models.",
           "searchIntent": "Do old college credits still count, and how does TESU business course currency work?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Existing students can encounter an inaccurate review warning when importing older business coursework.",
+          "urgency": "Check the assigned catalog, application date and specific requirements before repeating coursework.",
           "overlapNotes": "Refresh the existing old-credit article and planner guard; preserve the prior published revision and no duplicate guide.",
           "evidenceIds": [
             "tesu-degree-requirements",
@@ -2466,7 +2487,9 @@
             "dec05-returning-11",
             "dec12-legacy-older-0",
             "dec12-legacy-older-1",
-            "dec12-legacy-older-2"
+            "dec12-legacy-older-2",
+            "tesu-business-20261231",
+            "tesu-catalog-20261231"
           ],
           "metrics": null
         }
@@ -6368,7 +6391,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "53333fc4ec78c3e6a88390c60cf81ce04eedb7d7468bc8e6182a17eae5bacf06",
+      "reviewHash": "07056628c7c9550ebab87d5107435ef9c98d889034966e607698eceb53e92c01",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6376,8 +6399,8 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-c4224c6e66e6024360ed98233af8bd1825d7aa9abfe0edbcf7e361e4211d1b46",
-        "revision": 10,
-        "previousReviewHash": "97e990483072c927075e3c5dad2bb0f76c8856d73d241cad32cb8d27df701443",
+        "revision": 11,
+        "previousReviewHash": "53333fc4ec78c3e6a88390c60cf81ce04eedb7d7468bc8e6182a17eae5bacf06",
         "sourceRevisions": [
           "0adf31759cd4b3794be061af5ca41f60e00bba6f287b162ebbb47077f771a1ac",
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
@@ -6385,16 +6408,16 @@
           "758eb76ac994c0bcf367697d865f79fb208fb0945837e427ab872c951a4b2c8b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "google-current-window",
@@ -6585,6 +6608,36 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
@@ -6611,7 +6664,8 @@
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
           "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -6660,7 +6714,8 @@
               "sourceCredits": 10,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0009"
+                "ace-goog-0009",
+                "history-GOOG-0009-20261231"
               ]
             },
             {
@@ -6672,7 +6727,8 @@
               "sourceCredits": 10,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0007"
+                "ace-goog-0007",
+                "history-GOOG-0007-20261231"
               ]
             },
             {
@@ -6684,7 +6740,8 @@
               "sourceCredits": 7,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0008"
+                "ace-goog-0008",
+                "history-GOOG-0008-20261231"
               ]
             },
             {
@@ -6767,7 +6824,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "google-current-window",
@@ -6788,7 +6845,10 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         },
@@ -7814,7 +7874,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "e0a97cfd0fe618dfd60d0efdaaecdcdd70c8c436ba6cdc2aacffb8b38af21db7",
+      "reviewHash": "c322aa8be500f7164ccaa69be3ca77f8c0fbb4baa65e2f3730dc5b711b0e2398",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -7822,21 +7882,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d4c2dc7ebbff1b325455f37f569f8d320fffacf008dac36fcf7e4d5aeb39dc42",
-        "revision": 7,
-        "previousReviewHash": "49aa2ecba57b993a0925ed1f6a8b064f2457eb66dc9e3247aa98d185257f40a3",
+        "revision": 8,
+        "previousReviewHash": "e0a97cfd0fe618dfd60d0efdaaecdcdd70c8c436ba6cdc2aacffb8b38af21db7",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "goog-0009",
@@ -7977,6 +8037,36 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
@@ -7998,7 +8088,8 @@
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
           "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -8051,7 +8142,8 @@
               "evidenceIds": [
                 "goog-0009",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0009-20261231"
               ]
             },
             {
@@ -8065,7 +8157,8 @@
               "evidenceIds": [
                 "goog-0007",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0007-20261231"
               ]
             },
             {
@@ -8079,7 +8172,8 @@
               "evidenceIds": [
                 "goog-0008",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0008-20261231"
               ]
             },
             {
@@ -8179,7 +8273,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "goog-0009",
@@ -8195,7 +8289,10 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         }
@@ -10493,7 +10590,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "67bd957b59a497290d5fb253f80bf7edf7f3c4427cdfcaf72c35608a36eb51b8",
+      "reviewHash": "416218a3cebe5ab2d2b186b5088477b3425201fb974078c74429b0ea7e6a500d",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -10501,21 +10598,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0",
-        "revision": 3,
-        "previousReviewHash": "324e90d9a2f7a360e33bf748487558a2a2d4b7d685f763e3822304aa76077c96",
+        "revision": 4,
+        "previousReviewHash": "67bd957b59a497290d5fb253f80bf7edf7f3c4427cdfcaf72c35608a36eb51b8",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps production verification via Codex",
-        "reviewedOn": "2026-12-13",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "correction",
-        "summary": "ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. PR #240 was released on December 13, 2026. The hosted checks confirmed the updated pages and supporting assets. The source verification date and follow-up remain unchanged.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "dec12-google-0",
@@ -10596,11 +10693,42 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -10739,7 +10867,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "dec12-google-0",
@@ -10749,12 +10877,15 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         }
       }
     }
   ],
-  "revision": "6449d83d9c23c4e76e15b5a6d5631aeb6a018d545d834d5fa8cf4b02c47b14d7"
+  "revision": "4d8049bada9b86d6996e0eb45e3b5ca4167001d82e71f43bdad435153c832f4f"
 }
