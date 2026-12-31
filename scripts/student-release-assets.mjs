@@ -1,6 +1,13 @@
-/** Critical student-facing assets: both hosted checks require exact release bytes, never optional discovery. */
+/** Critical release assets: both hosted checks require exact release bytes, never optional discovery. */
 export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/blog/',
+ '/blog/wgu-single-courses-prices-transfer-and-assessments/',
+ '/credit-sources/wgu-single-courses/',
+ '/blog/umpi-yourpace-vs-umass-global-mypath-business/',
+ '/high-school/dual-enrollment/',
+ '/credit-sources/google-certificates/',
+ '/guides/ace-nccrs-and-accreditation/',
+ '/blog/do-old-college-credits-still-count/',
  '/transfer-credit-benchmark/',
  '/data/transfer-credit-benchmark.json',
  '/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/',
@@ -54,6 +61,7 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
  '/savings-assessment-engine.js',
  '/data/savings-assessment.json',
  '/welcome-settings.js',
+ '/admin-growth.js',
  '/growth-metrics.js',
  '/growth-dashboard.js',
  '/growth-dashboard.css',
@@ -98,7 +106,6 @@ export const STUDENT_RELEASE_ASSETS=Object.freeze([
 // Both hosts check these editorial pages when the build includes them.
 export const OPTIONAL_EDITORIAL_ROUTES=Object.freeze([
  '/homeschool/',
- '/high-school/dual-enrollment/',
  '/high-school/homeschool-dual-enrollment/',
  '/high-school/homeschool-dual-enrollment/application-checklist/',
  '/high-school/homeschool-dual-enrollment/course-examples/',
@@ -108,17 +115,11 @@ export const OPTIONAL_EDITORIAL_ROUTES=Object.freeze([
  '/high-school/homeschool-dual-enrollment/ohio/',
  '/high-school/homeschool-dual-enrollment/transcript-worksheet/',
  '/blog/maine-90-credit-applied-bachelors-degrees/',
- '/blog/wgu-single-courses-prices-transfer-and-assessments/',
  '/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/',
- '/blog/umpi-yourpace-vs-umass-global-mypath-business/',
  '/blog/asu-universal-learner-vs-sophia/',
- '/credit-sources/google-certificates/',
- '/credit-sources/wgu-single-courses/',
  '/credit-sources/christian-leaders/',
  '/credit-sources/asu-ulc/',
- '/guides/ace-nccrs-and-accreditation/',
  '/guides/transfer-credit-after-enrolling/',
  '/guides/earn-college-credit-in-high-school/',
- '/guides/military-credit-jst-ccaf/',
- '/blog/do-old-college-credits-still-count/'
+ '/guides/military-credit-jst-ccaf/'
 ]);

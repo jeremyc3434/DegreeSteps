@@ -11,6 +11,13 @@ import {STUDENT_RELEASE_ASSETS,OPTIONAL_EDITORIAL_ROUTES} from './student-releas
 // Independent expected routes keep an accidentally empty or reduced required list from passing.
 const studentReleaseRoutes=[
  '/blog/',
+ '/blog/wgu-single-courses-prices-transfer-and-assessments/',
+ '/credit-sources/wgu-single-courses/',
+ '/blog/umpi-yourpace-vs-umass-global-mypath-business/',
+ '/high-school/dual-enrollment/',
+ '/credit-sources/google-certificates/',
+ '/guides/ace-nccrs-and-accreditation/',
+ '/blog/do-old-college-credits-still-count/',
  '/transfer-credit-benchmark/',
  '/data/transfer-credit-benchmark.json',
  '/degree-plans/wgu-cloud-and-network-engineering-b-s-amazon-web-services/',
@@ -64,6 +71,7 @@ const studentReleaseRoutes=[
  '/savings-assessment-engine.js',
  '/data/savings-assessment.json',
  '/welcome-settings.js',
+ '/admin-growth.js',
  '/growth-metrics.js',
  '/growth-dashboard.js',
  '/growth-dashboard.css',
@@ -238,7 +246,7 @@ test('only non-mismatch failures keep the short retry budget and the deploy CLI 
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,93);
+ assert.equal(studentReleaseRoutes.length,101);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkProductionRelease(f.options);
  for(const route of studentReleaseRoutes){
