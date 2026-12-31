@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 16,
-  "reviewRevisions": 169,
+  "reviewRevisions": 173,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -5628,7 +5628,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "a1c7f4951644414c027d193cf62b0a3bf20b005de6a96cc8afdfc4858ef56458",
+      "reviewHash": "1069c8cfc1a5d69c31aac12725640bfdf79dd6a13868d866257405deb2e14968",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -5636,23 +5636,23 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-73416f60a5ad8a8b0c1f9216cf2eace2ef777916ccf204afe9b24b15c289e4e0",
-        "revision": 3,
-        "previousReviewHash": "a37179c602009f03e1d58b54b0d69e08f7deeed0776f63447b7f667b5a2900d2",
+        "revision": 4,
+        "previousReviewHash": "a1c7f4951644414c027d193cf62b0a3bf20b005de6a96cc8afdfc4858ef56458",
         "sourceRevisions": [
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
           "725f74f03cbe01aa3c94f8d46969d0e069f6e54fa3cf1df39a1b8ab4ea08603b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "Codex actual approved production release verification",
-        "reviewedOn": "2026-11-27",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-11-27",
         "announcedOn": "2025-07-14",
         "effectiveOn": null,
-        "followUpOn": "2026-12-27",
+        "followUpOn": "2027-01-08",
         "triage": "CONTENT",
         "status": "implemented",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "Exactly three applied 90-credit degrees were approved in November 2025 and are active Fall 2026: UMA Public Administration, UMFK Business Management and UMPI Psychology. At least 30 credits must be through the conferring campus;60/90 outside capacity is arithmetic, not a promise of 60 ACE credits. Adult-completer and two-year-gap conditions vary by program; UMA has distinct alternatives. Some employers/graduate programs may reject fewer than 120 credits; licensure and graduate admission are not guaranteed. UMA continuation is 121 credits. The article is ready for review; no executable course map or newly eligible degree recommendation is published. Product/editorial publication observed through the approved production run; exact URLs and bytes are retained. Existing unresolved degree mapping or current-policy research is not closed by this release.",
+        "summary": "The University of Maine System update distinguishes five July 2025 board approvals from three November 2025 NECHE approvals active in fall 2026. They are Applied Public Administration at Augusta, Applied Business Management at Fort Kent and Applied Psychology at Presque Isle. At least 30 credits must come from the degree-granting campus. That leaves at most 60 of 90 credits from elsewhere, with no promise of ACE credit. The general pilot targets returning adults with prior credit and a two-year break. Retain campus-specific eligibility exceptions and verify the destination’s requirements separately.",
         "evidence": [
           {
             "checkedOn": "2026-11-27",
@@ -5721,6 +5721,26 @@
             "quote": "It has been at least two years since earning the most recent credits",
             "excerptKind": "observed-extract-not-retained",
             "receiptNote": "Observed extract was transcribed in the retained curated packet; no full native source response or origin bytes claimed."
+          },
+          {
+            "id": "maine-approvals-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "July 14, 2025 Update: Three of the five 90-credit programs approved by the University of Maine System Board of Trustees in July 2025 were subsequently approved by the System’s accreditor, the New England Commission of Higher Education (NECHE), in November 2025. These programs are active for Fall 2026: Applied Public Administration at the University of Maine at Augusta; Applied Business Management at the University of Maine at Fort Kent; and Applied Psychology at the University of Maine at Presque Isle.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
+          },
+          {
+            "id": "maine-minimum-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "System Trustees also limited enrollment to adult degree completers — defined by the Board (External Site) as students with prior college credit who will join the program after being away from postsecondary education for at least two years. While participants can receive credit for prior learning and work experience, they must earn at least 30 credits through the UMS university that will confer their degree.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
           }
         ],
         "receiptPaths": [
@@ -5730,7 +5750,8 @@
           "content/research-intake/evidence/issue56/86ce03fcfebe30d26a1fbca58bba15e117b3ef8916205d2902c52801df8e0244.json",
           "content/research-intake/evidence/issue56/8f40fa063bc127c9300b40fa593a1a2473941a1e2710175c4c6be150253b178f.json",
           "content/research-intake/evidence/issue56/c6ab38efc17c88c9cbe6b6753d905b7f6251bbf693c6be547667bc5db3ca67f9.json",
-          "content/research-intake/evidence/issue56/editorial-school-supplement-receipt.json"
+          "content/research-intake/evidence/issue56/editorial-school-supplement-receipt.json",
+          "content/research-intake/evidence/issue56/30502de54f4bb69d73e591142d43b5dd9faaded76693c0b4ed7a6df07e1a0c39.json"
         ],
         "facts": {
           "scope": {
@@ -5748,7 +5769,9 @@
               "creditSystem": "semester",
               "scope": "Computed upper outside-credit ceiling:90 total minus 30 conferring-campus credits =60(66.7%). This is not an independently verified ACE allowance or applicable course ledger.",
               "evidenceIds": [
-                "enriched-maine-90-announcement"
+                "enriched-maine-90-announcement",
+                "maine-approvals-20261231",
+                "maine-minimum-20261231"
               ]
             },
             "aceCap": null,
@@ -5759,7 +5782,8 @@
               "scope": "At least 30 credits at the conferring UMS campus under the applied-degree pilot framework.",
               "evidenceIds": [
                 "enriched-maine-90-announcement",
-                "enriched-umfk-applied-business"
+                "enriched-umfk-applied-business",
+                "maine-minimum-20261231"
               ]
             },
             "majorResidency": null,
@@ -5768,7 +5792,8 @@
               "creditSystem": "semester",
               "scope": "Three specifically approved applied bachelor pilots; program/campus and adult-completer eligibility still control.",
               "evidenceIds": [
-                "enriched-maine-90-announcement"
+                "enriched-maine-90-announcement",
+                "maine-approvals-20261231"
               ]
             }
           },
@@ -5806,11 +5831,13 @@
           "novelty": "Current pages confirm three active programs; an earlier broader proposal is not treated as five available degrees.",
           "searchIntent": "Which Maine 90-credit bachelor’s degrees are available and will they qualify for graduate school?",
           "debtFreeRelevance": "Compare applicable existing credit and full remaining costs before paying for new learning. No debt-free outcome is promised.",
-          "urgency": "Resolve source discrepancies and individual evaluation before enrollment.",
+          "urgency": "Confirm the specific pilot’s admission criteria and acceptance by a future graduate program or licensing board before committing.",
           "overlapNotes": "Existing percentage-transfer and adult-credit articles do not explain these distinctive awards.",
           "evidenceIds": [
             "maine-active-three",
-            "maine-residency"
+            "maine-residency",
+            "maine-approvals-20261231",
+            "maine-minimum-20261231"
           ],
           "metrics": null
         },
@@ -8098,7 +8125,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "a25377ee9a7d31bb9d29347c661daaee278d45c0f2f0cf9047e7ebae4163d378",
+      "reviewHash": "307727ce6bd54230824dbfe8b31407489537dd021a880ebf589a117a5e2ebb26",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -8106,21 +8133,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-b20f28458702eb6e1565f9532ae73a462e6fd9e85ec71aad5ece0a5ec902b039",
-        "revision": 2,
-        "previousReviewHash": "b57901f50629f06386c7b57b757519bafd1a7546076e19a6d2263eca0a6cbe04",
+        "revision": 3,
+        "previousReviewHash": "a25377ee9a7d31bb9d29347c661daaee278d45c0f2f0cf9047e7ebae4163d378",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "WATCH",
         "status": "watch",
         "changeKind": "confirmation",
-        "summary": "NEA reporting was published November 12 and updated December 10, 2026. It raises graduate-admission and licensure concerns about 90-credit degrees but is neither a destination admissions policy nor a licensing authority. Existing national/Maine guides already warn about destination-specific requirements. No universal exclusion, new program or material public correction is supported by this reporting alone. Retain watch for primary graduate/licensing criteria instead of manufacturing another article.",
+        "summary": "Maine’s system update supports three approved 90-credit pilots. It cannot settle admission to a specific graduate program or eligibility for a license. The existing guides already flag this distinction. Keep the national warning on watch until a relevant receiving program or board documents its rule.",
         "evidence": [
           {
             "id": "dec12-short-0",
@@ -8131,10 +8158,31 @@
             "quote": "Union Members Sound Alarm on Three-Year College Degrees New 90-credit degrees are popping up across the country, but they shortchange students, say faculty and staff. By: Mary Ellen Flannery Published: November 12, 2026 Last Updated: December 10, 2026 Given a choice, employers will surely prefer graduates with broader education, say academic advisors—and these new 3-year degrees will likely prohibit graduate school and professional licenses. Puts graduate school off the table. Many graduate programs will not accept students who lack the standard 120 credits. Puts professional licensing at risk. Many professions have minimum credit requirements for licensure.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "maine-approvals-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "July 14, 2025 Update: Three of the five 90-credit programs approved by the University of Maine System Board of Trustees in July 2025 were subsequently approved by the System’s accreditor, the New England Commission of Higher Education (NECHE), in November 2025. These programs are active for Fall 2026: Applied Public Administration at the University of Maine at Augusta; Applied Business Management at the University of Maine at Fort Kent; and Applied Psychology at the University of Maine at Presque Isle.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
+          },
+          {
+            "id": "maine-minimum-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "System Trustees also limited enrollment to adult degree completers — defined by the Board (External Site) as students with prior college credit who will join the program after being away from postsecondary education for at least two years. While participants can receive credit for prior learning and work experience, they must earn at least 30 credits through the UMS university that will confer their degree.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
           }
         ],
         "receiptPaths": [
-          "content/research-intake/evidence/issue239/0a2e758f2436c3bda483b2a51f317979e9743c7fa3d12eb33be4ab58f69c2134.json"
+          "content/research-intake/evidence/issue239/0a2e758f2436c3bda483b2a51f317979e9743c7fa3d12eb33be4ab58f69c2134.json",
+          "content/research-intake/evidence/issue56/30502de54f4bb69d73e591142d43b5dd9faaded76693c0b4ed7a6df07e1a0c39.json"
         ],
         "facts": {
           "scope": {
@@ -8163,7 +8211,7 @@
         "product": {
           "status": "blocked",
           "paths": [],
-          "notes": "NEA reporting was published November 12 and updated December 10, 2026. It raises graduate-admission and licensure concerns about 90-credit degrees but is neither a destination admissions policy nor a licensing authority. Existing national/Maine guides already warn about destination-specific requirements. No universal exclusion, new program or material public correction is supported by this reporting alone. Retain watch for primary graduate/licensing criteria instead of manufacturing another article."
+          "notes": "Keep published caveats. Do not infer general acceptance or rejection from reporting on the pilot."
         },
         "release": null,
         "editorial": {
@@ -8181,7 +8229,7 @@
           "novelty": "Newly updated reporting raises concerns but adds no destination admissions or licensing rule.",
           "searchIntent": "Can a90-credit bachelors degree qualify for graduate school or professional licensure?",
           "debtFreeRelevance": "Preserve earned credit and compare actual scoped charges before spending.",
-          "urgency": "Do not generalize eligibility while students evaluate a specific degree and next credential.",
+          "urgency": "Check the intended graduate program or licensing board before choosing a shortened degree.",
           "overlapNotes": "Existing Maine/national guides already explain destination-specific limitations; no duplicate alarm article or blanket exclusion.",
           "evidenceIds": [
             "dec12-short-0"
@@ -12716,7 +12764,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/63"
         }
       ],
-      "reviewHash": "a05629d1c3b9833a017f0c7956dbd07994285f029c61e9ae8d3adaf0e7870907",
+      "reviewHash": "d673deca3779e9fc9cce172ea96b02d00bf95b78eb6c8e6e7b38dd7775293363",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -12724,21 +12772,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-e0b0f605d053cc32da6f553a8fc0a5b8a4a2c244e768d581c0e6532c974fd881",
-        "revision": 4,
-        "previousReviewHash": "27100cd989d7974bf743ae792f0c489c6a5f2baf3e260934d683868b03be046b",
+        "revision": 5,
+        "previousReviewHash": "a05629d1c3b9833a017f0c7956dbd07994285f029c61e9ae8d3adaf0e7870907",
         "sourceRevisions": [
           "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-11-27",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
         "status": "implemented",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: Reconfirmed VA service-transcript routing and receiving-school discretion; DANTES funding once per eligible CLEP subject, funded-center administration waivers and self-paid retakes after three months. Liberty verified online military undergraduate2026–27 tuition250 USD/credit is eligibility/program-specific and not retroactive. TESU qualifying non-nursing military undergraduate250 USD/credit is effective August2026, with listed fees and materials extra; veteran application-fee waiver does not establish veteran rate eligibility. WGU/MyPath rates, DSST, AU-ABC and CLEP remote-proctor scope were not newly reverified by these four pages. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "VA directs Army, Navy, Marine Corps and Coast Guard learners to JST, and Air Force and Space Force learners to Parchment. Schools decide how the records apply. DANTES funds one eligible CLEP attempt per subject. DANTES-funded centers and on-base military centers waive the administration fee for funded candidates. Retaking a previously funded exam requires a three-month wait and self-payment, including any center fee. Prior individual tuition and discount checks retain their own dates.",
         "evidence": [
           {
             "id": "military-original-records",
@@ -12899,6 +12947,36 @@
             "quote": "For non-nursing undergraduate degree programs only. Military Tuition: $250 per credit TECEP Exams Lower Level TECEP Exams (100-200): $54 per credit Upper Level TECEP Exams (300-400): $81 per credit Application fee*: $50 Graduation Audit Fee: $98 * (currently waived for military and veteran students) The Military Tuition rate is offered to Active Duty, Air/Army National Guard, and Reserve Servicemembers, their spouses and dependents, and Department of Defense Civil Service employees. Tuition is paid at the time of course registration. Text and materials are extra and cost varies per course. Students can order textbooks and course materials directly from: All tuition and fees listed here were approved on June 12, 2026, by the Board of Trustees of TESU and are effective August 2026 term. Tuition and fees are subject to change.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "va-route-20261231",
+            "url": "https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/",
+            "title": "Department of Veterans Affairs • Requesting college credit for service",
+            "quote": "As an active-duty service member, Veteran, or member of the National Guard or Reserve, you’ll need to request your transcript from your branch of service and share it with schools. Each school then decides how many credits they’ll accept. Follow these instructions to request your transcript: For the Army, Navy, Marines, or Coast Guard, submit a request on the Joint Services Transcript (JST) website. Submit an official transcript request on the JST website For the Air Force or Space Force, submit a request on the Parchment website.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "09e119e33d62ba7ffebe63cc10674d676c7193b7abcab19fb66bf1f753631e86",
+            "kind": "government"
+          },
+          {
+            "id": "clep-initial-20261231",
+            "url": "https://clep.collegeboard.org/clep-military-benefits",
+            "title": "College Board • CLEP military benefits",
+            "quote": "Funded exam fees: Eligible first-time test takers will have their exam fee funded by DANTES. Administration fees waived: DANTES-funded test centers and all on-base military test centers will also waive the administration fee for DANTES-funded test takers.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d681d76ba6844831b91baa01c61c7aed8a1588061e533714552275818b556360",
+            "kind": "provider"
+          },
+          {
+            "id": "clep-retake-20261231",
+            "url": "https://clep.collegeboard.org/clep-military-benefits",
+            "title": "College Board • CLEP military benefits",
+            "quote": "What is the military retest policy? If you want to retake an exam previously funded by DANTES, you must wait three months and self-pay the exam fee and any administrative fees required by the test center. DANTES will only provide funding once for each CLEP exam subject.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d681d76ba6844831b91baa01c61c7aed8a1588061e533714552275818b556360",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
@@ -12937,7 +13015,8 @@
           "content/research-intake/evidence/issue171/cb7c9741a7eca18ad82a7809ccef1fb8275b5eea9c90d62fe3e72cfe5459a1f9.json",
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
-          "content/research-intake/evidence/issue239/5e27593b49bbe25a63732a32dbd15da8da23d3922dadb724762a3e8e52c5b1e5.json"
+          "content/research-intake/evidence/issue239/5e27593b49bbe25a63732a32dbd15da8da23d3922dadb724762a3e8e52c5b1e5.json",
+          "content/research-intake/evidence/issue63/abfe5e09bc022de2b5ac27f86f30de4171b1cf819dc72250b35df211dfb4140b.json"
         ],
         "facts": {
           "scope": {
@@ -13080,7 +13159,7 @@
           "novelty": "Verified scenario-specific product flow and substantive new or refreshed resource, not a generic school list.",
           "searchIntent": "Military college credit: start with JST, CCAF, and the right questions",
           "debtFreeRelevance": "Evaluate useful existing learning and applicable funding before paying for replacement or unapproved courses; no debt-free outcome is promised.",
-          "urgency": "Prevent unnecessary purchases, discarded old credit, mistaken high-school awards or unverified tuition assumptions.",
+          "urgency": "Confirm the specific test center, eligibility and school award before scheduling. Recheck tuition reductions independently.",
           "overlapNotes": "Refresh the existing canonical guide/article and preserve its title and description.",
           "evidenceIds": [
             "military-original-records",
@@ -13091,7 +13170,10 @@
             "clep-dantes-funding",
             "clep-remote-proctor-fee",
             "dsst-dantes-eligibility",
-            "au-abc-discovery"
+            "au-abc-discovery",
+            "va-route-20261231",
+            "clep-initial-20261231",
+            "clep-retake-20261231"
           ],
           "metrics": null
         }
@@ -13805,7 +13887,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "a629791e9b987c751111fd05dddee05fba773b66220eeb1b05cca3a66cfb2c42",
+      "reviewHash": "a17774e18d447e7548da54220b2d7c67943fddab52bcb4c287e368c0503785e3",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -13813,21 +13895,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-fd6b0eab05b852740e41a30578ff6cd5ecc6bbb1127d6ac74c7af4725d5b527b",
-        "revision": 3,
-        "previousReviewHash": "3156bf1b0234947950fe0239a5b33990506dfd8d32fdd1547053088b29d4faa7",
+        "revision": 4,
+        "previousReviewHash": "a629791e9b987c751111fd05dddee05fba773b66220eeb1b05cca3a66cfb2c42",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-05",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "CONTENT",
         "status": "implemented",
         "changeKind": "newly-discovered-existing-policy",
-        "summary": "December12 scoped follow-up: New NEA reporting raises concerns but cannot determine any individual graduate school or license requirement. Existing national/Maine guide caveats remain appropriate; no additional universal exclusion or new program is supported. Current named-program admissions/accreditation and destination licensing rules were not exhaustively reverified; keep that limitation explicit rather than advancing whole-market verification from an opinion/reporting article. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release.",
+        "summary": "The updated Maine announcement confirms three fall 2026 pilots with a minimum of 30 credits from the conferring university. Keep the existing national comparison and Maine guide distinct. No national conclusion on admissions, licensure or outside-credit awards follows. Other institutions retain their own evidence dates.",
         "evidence": [
           {
             "id": "creighton-leadership",
@@ -13968,6 +14050,26 @@
             "quote": "Union Members Sound Alarm on Three-Year College Degrees New 90-credit degrees are popping up across the country, but they shortchange students, say faculty and staff. By: Mary Ellen Flannery Published: November 12, 2026 Last Updated: December 10, 2026 Given a choice, employers will surely prefer graduates with broader education, say academic advisors—and these new 3-year degrees will likely prohibit graduate school and professional licenses. Puts graduate school off the table. Many graduate programs will not accept students who lack the standard 120 credits. Puts professional licensing at risk. Many professions have minimum credit requirements for licensure.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "maine-approvals-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "July 14, 2025 Update: Three of the five 90-credit programs approved by the University of Maine System Board of Trustees in July 2025 were subsequently approved by the System’s accreditor, the New England Commission of Higher Education (NECHE), in November 2025. These programs are active for Fall 2026: Applied Public Administration at the University of Maine at Augusta; Applied Business Management at the University of Maine at Fort Kent; and Applied Psychology at the University of Maine at Presque Isle.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
+          },
+          {
+            "id": "maine-minimum-20261231",
+            "url": "https://www.maine.edu/blog/2025/07/14/university-of-maine-system-to-lead-state-in-accelerating-adult-degree-completion-with-new-applied-90-credit-bachelors-programs/",
+            "title": "University of Maine System • Applied 90-credit pilots and accreditation update",
+            "quote": "System Trustees also limited enrollment to adult degree completers — defined by the Board (External Site) as students with prior college credit who will join the program after being away from postsecondary education for at least two years. While participants can receive credit for prior learning and work experience, they must earn at least 30 credits through the UMS university that will confer their degree.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "7084ab65332e45356413874b05918c3774d2252d88a4b037f179a07234b47177",
+            "kind": "university"
           }
         ],
         "receiptPaths": [
@@ -13987,7 +14089,8 @@
           "content/research-intake/evidence/issue171/bed6c3ce07266b573b29d5ad82ac5cc422514dca6fd3e81eb3ede6b81bcf62de.json",
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
           "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
-          "content/research-intake/evidence/issue239/0a2e758f2436c3bda483b2a51f317979e9743c7fa3d12eb33be4ab58f69c2134.json"
+          "content/research-intake/evidence/issue239/0a2e758f2436c3bda483b2a51f317979e9743c7fa3d12eb33be4ab58f69c2134.json",
+          "content/research-intake/evidence/issue56/30502de54f4bb69d73e591142d43b5dd9faaded76693c0b4ed7a6df07e1a0c39.json"
         ],
         "facts": {
           "scope": {
@@ -14065,7 +14168,7 @@
           "novelty": "Distinct nationwide current-versus-planned comparison beyond the existing Maine guide.",
           "searchIntent": "Which 90-credit bachelor’s programs can I enter, and would one leave less work?",
           "debtFreeRelevance": "Compare applicable credit and remaining spending; no guaranteed savings or completion date.",
-          "urgency": "Date-sensitive current eligibility; review again December 11.",
+          "urgency": "Revisit the named campus and destination requirements on January 8. Check program-specific rules before paying.",
           "overlapNotes": "Existing articles and source profiles were audited. Preserve their URLs; the national article has a distinct availability and eligibility comparison.",
           "evidenceIds": [
             "creighton-leadership",
@@ -14080,7 +14183,9 @@
             "phoenix-it-track",
             "phoenix-hlc-tracks",
             "uni-baps-pending",
-            "uni-regents-announcement"
+            "uni-regents-announcement",
+            "maine-approvals-20261231",
+            "maine-minimum-20261231"
           ],
           "metrics": null
         }
@@ -14342,5 +14447,5 @@
       }
     }
   ],
-  "revision": "96ef1aed34572c57f470f130d1952681cb01f99647053ea9ea490244a48a8c12"
+  "revision": "3f8898fce07c174cc3911a4ec7ca8ac946f8620714d3a4effe13bc61bf162500"
 }
