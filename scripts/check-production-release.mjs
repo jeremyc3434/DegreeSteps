@@ -3,40 +3,11 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {STUDENT_RELEASE_ASSETS} from './student-release-assets.mjs';
+import {STUDENT_RELEASE_ASSETS,OPTIONAL_EDITORIAL_ROUTES as optional} from './student-release-assets.mjs';
 
 export const PRODUCTION_ORIGIN='https://degreesteps.com';
 const PUBLIC_ORIGIN='https://degreesteps.com',MAX_LOCAL_BYTES=16*1024*1024;
 const required=[['/robots.txt','robots.txt'],['/','index.html'],['/brand.css','brand.css'],['/data/credit-sources.json','data/credit-sources.json'],['/data/program-catalog.json','data/program-catalog.json'],['/courses.html','courses.html'],['/courses.js','courses.js'],['/data/course-catalog.json','data/course-catalog.json'],['/portal.html','portal.html'],['/portal.js','portal.js'],['/guide-engine.js','guide-engine.js'],['/sheet-state.js','sheet-state.js'],['/student-checklist.js','student-checklist.js'],['/journey-engine.js','journey-engine.js'],['/school.js','school.js'],['/degree-audit.html','degree-audit.html'],['/degree-audit.js','degree-audit.js'],['/requirements-baselines.js','requirements-baselines.js'],['/data/requirements-baselines.json','data/requirements-baselines.json'],['/sheet.js','sheet.js'],...STUDENT_RELEASE_ASSETS,['/sitemap.xml','sitemap.xml']];
-const optional=[
- '/homeschool/',
- '/high-school/dual-enrollment/',
- '/high-school/homeschool-dual-enrollment/',
- '/high-school/homeschool-dual-enrollment/application-checklist/',
- '/high-school/homeschool-dual-enrollment/course-examples/',
- '/high-school/homeschool-dual-enrollment/first-semester/',
- '/high-school/homeschool-dual-enrollment/florida/',
- '/high-school/homeschool-dual-enrollment/north-carolina/',
- '/high-school/homeschool-dual-enrollment/ohio/',
- '/high-school/homeschool-dual-enrollment/transcript-worksheet/',
- '/blog/maine-90-credit-applied-bachelors-degrees/',
- '/blog/wgu-single-courses-prices-transfer-and-assessments/',
- '/blog/purdue-global-exceltrack-and-professional-studies-subscription-costs/',
- '/blog/umpi-yourpace-vs-umass-global-mypath-business/',
- '/blog/asu-universal-learner-vs-sophia/',
- '/credit-sources/google-certificates/',
- '/credit-sources/wgu-single-courses/',
- '/credit-sources/christian-leaders/',
- '/credit-sources/asu-ulc/',
- '/guides/ace-nccrs-and-accreditation/',
- '/guides/compare-transfer-credit-sources/',
- '/blog/plan-subscriptions-before-paying/',
- '/blog/sophia-study-com-straighterline-which-first/',
- '/guides/transfer-credit-after-enrolling/',
- '/guides/earn-college-credit-in-high-school/',
- '/guides/military-credit-jst-ccaf/',
- '/blog/do-old-college-credits-still-count/'
-];
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const fail=(code,details={})=>Object.assign(Error(code),{code,...details});
 const pause=ms=>new Promise(accept=>setTimeout(accept,ms));
