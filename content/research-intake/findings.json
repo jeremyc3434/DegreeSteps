@@ -3,7 +3,7 @@
   "publicationAllowed": false,
   "repository": "jeremyc3434/DegreeSteps",
   "submissionRevisions": 13,
-  "reviewRevisions": 109,
+  "reviewRevisions": 123,
   "findings": [
     {
       "claim": "WATCH — Texas public CBE pipeline: HB4848 implementation, high-demand computing/health/math/data programs and statutory cost limit; board FAQ says planning notice due July1 2026, https://www.highered.texas.gov/new-program-development/new-program-requests/new-degree-program-faq/ and https://www.highered.texas.gov/competency-based-education-programs/ . Rules adopted Jan2026 for fields; older discovery, not new launch. Monitor named university approvals, final cost rules, transfer and assessment policies; no claim that every program is fully self-paced or available at half price now. Recheck Jan8 2027.",
@@ -1947,7 +1947,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/63"
         }
       ],
-      "reviewHash": "4304b09c39cb58afc6e333d6b03bb898ac703517dc45583a49232bb24c4f62e0",
+      "reviewHash": "3149a79f678facf9775aae01d09e58034cf4785052a9ae7ee2cc26dcb2ee4b68",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -1955,21 +1955,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-5f6de6f2bfccaeb822aba66f2f271e648d990be68715df98ed8a73c0e13331ae",
-        "revision": 5,
-        "previousReviewHash": "7d935dc180fda5b43e0cdcaa05ca8ae43490569015e3a46f9de2060fd3909c7c",
+        "revision": 7,
+        "previousReviewHash": "469a97603c914a621f69a999d8f2d74617b29b6a8aa4200f58878050b3a22a19",
         "sourceRevisions": [
           "6f740e4e99ed603a569888868b0aaca195794ef20ee3d2150bfb2c4c3bd6b511"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "December12 scoped follow-up: TESU explicitly permits up to50 percent of COURSES in specified business areas of study to be older than ten years at the latest application, requires remaining area credit current, and applies a separate five-year BSBA professional capstone limit. Science/technology currency rules are separate. Liberty online catalog retains lifetime acceptance with significantly changing-content exceptions and separate similarity/hour/semester conversion checks. These do not award the returning student60 credits or establish individual applicability. WGU and UMass age policies were not newly reverified in this bounded check. Earlier verification dates outside this named subset are preserved. Existing released product/editorial work retains its historical approval receipt; this follow-up does not claim another production release. This batch also corrects the runtime illustration for the eight existing six-course,three-credit business-area layouts: the9of18credit illustration is used only for that reviewed shape rather than misrepresenting a course-count rule as universal credit math. The three previously omitted CIS,HealthcareManagement andInternationalBusiness models receive the same scoped guard. The existing old-credit guide distinguishes courses in the area from all degree credits and separately describes the five-year capstone rule. Student-earned history and confirmed individual evaluations are preserved; no credit is automatically denied or awarded.",
+        "summary": "At TESU, up to half the courses in a BS/BSBA area of study or undergraduate business certificate can be more than ten years old measured from the most recent application. Six courses allow at most three older ones. Nine credits only follows if each is worth three. A BSBA Business Administration Capstone older than five years must be retaken. Enrollment sets the catalog unless the program changes or enrollment lapses for more than three years. Preserve the transcript for individual evaluation. Other schools retain their previous evidence dates.",
         "evidence": [
           {
             "id": "tesu-degree-requirements",
@@ -2310,6 +2310,26 @@
             "quote": "Catalog 2026-2027 Coursework must be similar in content and scope of courses offered at Liberty University by at least 60%. Courses that are not significantly similar to a Liberty University course may transfer as elective credit. Elective credit is coded as 1XX, 2XX, 3XX or 4XX, depending on the level of the course. Credit Hours: Coursework must be at least 2/3rds the number of hours required by Liberty. The 2/3 rule may create a shortage of credit hours (all coursework is met, but a total of 60 or 120 hours is not). Additional credit must be taken to meet the credit hour requirement. Conversion: Liberty University operates on the semester system. Courses completed under a different credit hour system must be converted to the semester system. Age of credit: Liberty offers a lifetime acceptance of credit, with the exception of those courses wherein the University faculty has determined the course content changes significantly over time.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "tesu-business-20261231",
+            "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/degree-requirements/",
+            "title": "Thomas Edison State University • Undergraduate degree requirements",
+            "quote": "For Bachelor of Science in Business Administration (BS/BSBA) degree areas of study and undergraduate business certificates, 50 percent of the courses may be older than 10 years from the most current date of application to the University and still apply toward the area of study. The remaining area of study credits must be current, completed within 10 years of the most current date of application to the University. Within the BSBA Professional Business Requirements, the Business Administration Capstone course has a currency limitation of no more than five years old in order to apply toward the Professional Business Requirements requirement. If the course is older than five years, students are required to retake the current version of the course.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "0fcab6f8f5edfced68a3a3796aee90781c58244c45de4f16ffde1dbd0c98d096",
+            "kind": "university"
+          },
+          {
+            "id": "tesu-catalog-20261231",
+            "url": "https://tesu.smartcatalogiq.com/en/current/undergraduate-catalog/university-policies-and-procedures/undergraduate-academic-policies/degree-policies/catalog-currency",
+            "title": "Thomas Edison State University • Catalog currency",
+            "quote": "Students must follow the Thomas Edison State University Undergraduate Catalog that is in effect on the date of enrollment to determine graduation requirements. However, if students change their degree program or allow their enrollment to lapse for more than three years, necessary graduation requirements will be required as listed in the Undergraduate Catalog in effect at the time the official change or re-enrollment is recorded in the Office of the Registrar.",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "a1656434bbb35a8ecfc120c0cd560a1c7a047eacbd417ffd7fb07a64d92140fb",
+            "kind": "university"
           }
         ],
         "receiptPaths": [
@@ -2352,7 +2372,8 @@
           "content/research-intake/evidence/issue171/cb7c9741a7eca18ad82a7809ccef1fb8275b5eea9c90d62fe3e72cfe5459a1f9.json",
           "content/research-intake/evidence/issue171/e09cd9f6668b919d88950ab92dac0f74d01e19c3a0b7d1c52d8687c270b28012.json",
           "content/research-intake/evidence/issue171/f811884ccb1f6a8e77678b161acbb1be3f755422520e22086db7a8d324589a05.json",
-          "content/research-intake/evidence/issue239/e2c01434db81fc4c92d6bbe7b6b1bf27cb6142df098d3e790dc21f9ea74eefe1.json"
+          "content/research-intake/evidence/issue239/e2c01434db81fc4c92d6bbe7b6b1bf27cb6142df098d3e790dc21f9ea74eefe1.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -2379,7 +2400,7 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "dist/guide-engine.js",
             "dist/sheet-state.js",
@@ -2389,15 +2410,31 @@
             "content/public-content.json",
             "tesu-accounting-currency.test.cjs"
           ],
-          "notes": "The scoped product changes are implemented and their production assets were verified under the attached release receipt. Original learning, grades, dates, units, evaluations and costs are preserved; task completion does not create a credit award, discount or benefit. New runtime/article correction passed43focused parent checks and sourceagent11focused tests, with complete build/factory checks. This revision is review-ready, not another published release. Broader Core/remoteCI evidence belongs to parentPR."
+          "notes": "The existing #240 planner and article use course count. Keep the capstone and catalog checks separate. No individual credit decision or saved progress change."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/blog/do-old-college-credits-still-count/",
+            "https://degreesteps.com/journey-engine.js"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/blog/do-old-college-credits-still-count/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/blog/do-old-college-credits-still-count/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/blog/do-old-college-credits-still-count/"
           ],
@@ -2414,7 +2451,7 @@
           "novelty": "Corrects a course-count versus credit-share illustration and adds three missing scoped runtime models.",
           "searchIntent": "Do old college credits still count, and how does TESU business course currency work?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Existing students can encounter an inaccurate review warning when importing older business coursework.",
+          "urgency": "Check the assigned catalog, application date and specific requirements before repeating coursework.",
           "overlapNotes": "Refresh the existing old-credit article and planner guard; preserve the prior published revision and no duplicate guide.",
           "evidenceIds": [
             "tesu-degree-requirements",
@@ -2450,7 +2487,9 @@
             "dec05-returning-11",
             "dec12-legacy-older-0",
             "dec12-legacy-older-1",
-            "dec12-legacy-older-2"
+            "dec12-legacy-older-2",
+            "tesu-business-20261231",
+            "tesu-catalog-20261231"
           ],
           "metrics": null
         }
@@ -4251,7 +4290,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "eaa9379c3901901652389c008a677bb9fa2983005b409a58c7dd8e5629838ba2",
+      "reviewHash": "5cc040f88ed211e4b6c84dc3eb83e27bf9867532b8dfa085b370e67f6db2519f",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4259,21 +4298,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-93a66159a879ef98f829afe5c52fe08afc2e602800ae7ad413c451caf06f7ced",
-        "revision": 2,
-        "previousReviewHash": "f61f759f1c44c3a3a5011514c3c6b2106fe6a4ea5dc1975cae49cb18b6048a6b",
+        "revision": 4,
+        "previousReviewHash": "1b66be29c9465a7c440b29e2944f8ea5ee8063224a174b808e68df20edcb32ac",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "confirmation",
-        "summary": "The official YourPace calendar and Business Administration page both list distinct 2027 term deadlines. Spring 1: application December 7, 2026, admission documents December 15, alternative credit December 28, classes January 11, 2027. Spring 2: application February 1, documents February 9, alternative credit February 22, classes March 8. Six complete term rows are retained. The introduction contradictorily says application/document dates are the same; use the table and recommend planning to the earlier applicable date. Transcripts may take ten or more business days. This is a term calendar, not a universal December 28 policy transition, ACE-major ban or grandfathering proof. Existing combined CPL rules and missing exact transfer maps remain separate. School guide/calendar presentation passed local review and remains unpublished. The independently retrieved general CPL page confirms combined CPL30bachelor/15associate limits. This is not a new adoption date or separate ACE-only cap; no exact university award or grandfathering is inferred.",
+        "summary": "The YourPace Business Administration table separates applications, admission documents and alternative credit. The December 28 alternative credit deadline for the January 11, 2027 start has passed. For the March 8 start it lists February 1 at 4 p.m. ET for applications, February 9 for admission documents and February 22 for alternative credit. The introductory text groups the first two deadlines together. Use the earlier date to plan and confirm any exception with UMPI. Tuition is $1,800 per eight-week session. The catalog request returned HTTP 403. Keep first-session and continuing-student rules distinct. Neither the calendar nor the general prior learning limit resolves the treatment of each provider, CLEP timing or a student’s catalog exceptions. Keep #270 awards and saved plans intact.",
         "evidence": [
           {
             "id": "dec12-umpi-0",
@@ -4334,11 +4373,42 @@
             "quote": "Students in Associate degree programs may earn a maximum of 15 credits through Credit for Prior Learning. Students in Bachelor’s degree programs may earn a maximum of 30 credits. In other words, the combination of all forms of Credit for Prior Learning cannot exceed a total of 15 credits of an Associate’s degree and 30 credits of a Bachelor’s degree.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "umpi-dates-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Full Calendar TERM APP DEADLINE (4:00 PM ET) ADMISSION DOCUMENT DEADLINE ALTERNATIVE CREDIT DEADLINE REGISTRATION DEADLINE TUITION DEADLINE CLASS START DATE CLASS END DATE TERM LENGTH Spring 1 12/07/26 12/15/26 12/28/26 01/05/27 01/07/27 01/11/27 03/05/27 8 weeks Spring 2 02/01/27 02/09/27 02/22/27 03/02/27 03/04/27 03/08/27 04/30/27 8 weeks Summer 1 04/05/27 04/13/27 04/26/27 05/04/27 05/06/27 05/10/27 07/02/27 8 weeks Summer 2 06/01/27 06/08/27 06/22/27 06/30/27 07/01/27 07/06/27 08/27/27 8 weeks Fall 1 07/26/27 08/04/27 08/16/27 08/24/27 08/26/27 08/30/27 10/22/27 8 weeks Fall 2 09/20/27 09/29/27 10/11/27 10/19/27 10/21/27 10/25/27 12/17/27 8 weeks",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-prose-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Please note, application and document deadlines are the same. UMPI must receive all documents including official transcripts by the document deadline to be considered.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
+          },
+          {
+            "id": "umpi-price-20261230",
+            "title": "UMPI YourPace Business Administration calendar and tuition",
+            "url": "https://www.umpi.edu/yourpace/academic_programs/business-administration/",
+            "quote": "Tuition breakdown: $1,800 per session Flat-Rate Tuition",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "e11e04502134575a2e3d4bcb820bf15574366a4db00564d43daab9516aa68ee3"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/a96fb040657181943751b062bf8fcac253d950d3a10f388f6c323de9a2d6ce58.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -4386,20 +4456,35 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "content/school-landing/umpi.json",
             "scripts/school-landing.mjs"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Current source, provider, calendar, school-page, TESU, SEO and guide targeted checks passed in the parent43-checkrun; factory verification hadzero errors and complete buildpassed. FullCore/remoteCI and eventual publication are recorded separately; not asserted by this ledger."
+          "notes": "The #240 calendar remains supported for all six 2027 starts. The #294 follow-up and separate release evidence belong on #296. Do not change provider classifications or past awards."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/schools/university-of-maine-at-presque-isle/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/schools/university-of-maine-at-presque-isle/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/schools/university-of-maine-at-presque-isle/"
           ],
@@ -4417,7 +4502,7 @@
           "novelty": "Official2027 term table now establishes the scoped December28deadline; major-ban and grandfathering rumors remain unproven.",
           "searchIntent": "UMPI YourPace Spring2027 alternative-credit deadline, start dates and CPL limits.",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Spring1 application deadline has passed; December15documents and December28alternative-credit dates are near, with transcript delivery lead time.",
+          "urgency": "The January alternative credit cutoff has passed. Plan for the earliest applicable March intake deadline.",
           "overlapNotes": "Expand the existing UMPI school guide/calendar and preserve separate published degree mappings.",
           "evidenceIds": [
             "dec12-umpi-0",
@@ -4425,7 +4510,10 @@
             "dec12-umpi-2",
             "dec12-umpi-3",
             "dec12-umpi-4",
-            "dec12-umpi-cpl-current"
+            "dec12-umpi-cpl-current",
+            "umpi-dates-20261230",
+            "umpi-prose-20261230",
+            "umpi-price-20261230"
           ],
           "metrics": null
         }
@@ -4448,7 +4536,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "be572020c9b2c74754813985cda2ba44a5b162b1004811f96defe1a520511479",
+      "reviewHash": "47877f2a56c702a8dd724b67d616f7340f932964d9bc8c228edeb89daad5dee9",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -4456,21 +4544,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-9a5240d62e9c040c15a3ac1589f400a6efb14721d7c96af3c15353f2b5f9468c",
-        "revision": 2,
-        "previousReviewHash": "d1a2142f81cfc746b792fb359ae34b635e934895ce56d7ace632b47bb1e62113",
+        "revision": 4,
+        "previousReviewHash": "1d882fe1c7a6f04a21315823c618405f2722d364acf4fb0d951c448208deac06",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
-        "verifiedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
+        "verifiedOn": "2026-12-30",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-08",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "Official undergraduate transfer policy explicitly excludes Sophia Learning and StraighterLine, experiential learning and professional certification. It permits case-by-case equivalent accredited-institution work with C or better, at most 75% of the particular award, may deny courses older than seven years, and requires the final term at South unless authorized. Graduate transfer is program-specific. The CBE page describes masters, doctoral and post-doctoral offerings; no self-paced bachelor offering or Study.com acceptance is inferred. Earlier school-insights exclusions were already released; this batch corrects the newer school landing and search scope rather than repeating that publication or inventing a graduate transfer allowance. Targeted/build validation passed; these changes remain unpublished.",
+        "summary": "South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award.",
         "evidence": [
           {
             "id": "dec12-south-0",
@@ -4491,10 +4579,31 @@
             "quote": "Through our CBE program offerings, you can pursue varying levels of Master’s, Doctoral, and Post-Doctoral Certificates at a path that suits your lifestyle. No matter your schedule or even where you are located, our subscription-based CBE approach enables you to pursue the path towards your dreams while experiencing the high quality, high-impact education that South College has provided for over 143 years. Learn more about CBE on Episode 1 of the CBE programs are administered via a distance learning format using a faculty model designed for 1:1 faculty/student contact that promotes and involves substantive faculty and student interaction. The faculty engage students through a variety of multimedia resources, discussions, and qualitative and quantitative feedback. Each course requires successful completion of specific formative/summative tasks per competency that must meet or exceed Mastery level in order to progress to the next course. Students accelerate at the pace they choose to work learning through their demonstration of current knowledge and skills already gained from previous education or experience. *(Doctoral degree programs require a dissertation and successful defense of the dissertation.) A Unique Subscription Approach to Higher Education One of the most popular features of our CBE programs is the subscription-based tuition structure which allows for a 6 month “All You Can Master”. This flexible tuition allows for students to go as fast or as slow as lifestyle dictates with a flat subscription fee. The subscription-based structure puts tuition decisions in your hands at your speed.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "south-cap-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+          },
+          {
+            "id": "south-exclusions-20261230",
+            "title": "South College transfer information",
+            "url": "https://www.south.edu/academics/transfer-information/",
+            "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
           }
         ],
         "receiptPaths": [
-          "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json"
+          "content/research-intake/evidence/issue239/7023296e91cecae18b4c8a994e13d0db660e34ff1368d232d2efabf524e4c8c9.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -4521,20 +4630,35 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "content/school-landing/south-college.json",
             "content/seo/page-copy.json"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Current source, provider, calendar, school-page, TESU, SEO and guide targeted checks passed in the parent43-checkrun; factory verification hadzero errors and complete buildpassed. FullCore/remoteCI and eventual publication are recorded separately; not asserted by this ledger."
+          "notes": "The published #240 undergraduate exclusion remains accurate. Keep graduate rules separate and leave unconfirmed pathways on hold."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/schools/south-college/"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/schools/south-college/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/schools/south-college/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/schools/south-college/"
           ],
@@ -4556,7 +4680,9 @@
           "overlapNotes": "Update existing South landing and metadata; retain earlier191publishedinsights evidence, no duplicate guide or graduate transfer allowance.",
           "evidenceIds": [
             "dec12-south-0",
-            "dec12-south-1"
+            "dec12-south-1",
+            "south-cap-20261230",
+            "south-exclusions-20261230"
           ],
           "metrics": null
         }
@@ -6265,7 +6391,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/56"
         }
       ],
-      "reviewHash": "97e990483072c927075e3c5dad2bb0f76c8856d73d241cad32cb8d27df701443",
+      "reviewHash": "07056628c7c9550ebab87d5107435ef9c98d889034966e607698eceb53e92c01",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -6273,8 +6399,8 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-c4224c6e66e6024360ed98233af8bd1825d7aa9abfe0edbcf7e361e4211d1b46",
-        "revision": 9,
-        "previousReviewHash": "ae9cff57cdacaf7f0f849b883dd7a6c64441ada03d75d578f2e7f1bf374b44f0",
+        "revision": 11,
+        "previousReviewHash": "53333fc4ec78c3e6a88390c60cf81ce04eedb7d7468bc8e6182a17eae5bacf06",
         "sourceRevisions": [
           "0adf31759cd4b3794be061af5ca41f60e00bba6f287b162ebbb47077f771a1ac",
           "314bb232155416de001d88b756241f6fcab463f04ff7e338f9e964a085afbaf1",
@@ -6282,16 +6408,16 @@
           "758eb76ac994c0bcf367697d865f79fb208fb0945837e427ab872c951a4b2c8b",
           "7d4dacd1df1f822e9aa6c6d7d28bbdb1b053f4fb148691438b6a61d0222c832f"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "Independently checked both official ACE registries and all three exact version-3 records. GOOG-0009 and GOOG-0007 recommend 10 lower-division semester hours each, GOOG-0008 seven; all require minimum score 80 and cover December 1, 2026 through November 30, 2029. This corrects the December 5 no-successor observation without rewriting its history or valid version-2 completions. Registries repeat the same awards, and shared Career Development or other overlapping subjects must not be counted twice. Provider pricing, universal proctoring and receiving-school equivalencies were not newly verified. Existing public source/profile/guide copy is being refreshed; no new receiving credit or student award is established. Changes are prepared, not published, and build/complete regression acceptance remains with the parent release. The prior no-successor observation and version2 records remain immutable history; this current revision records the correction and points to finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0. Google separately advertises49USD/month after a seven-day trial in the US and Canada; other locales and individual checkout totals may differ. No guaranteed completion duration, net degree cost or universal proctoring claim.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "google-current-window",
@@ -6482,6 +6608,36 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
@@ -6508,7 +6664,8 @@
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
           "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -6557,7 +6714,8 @@
               "sourceCredits": 10,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0009"
+                "ace-goog-0009",
+                "history-GOOG-0009-20261231"
               ]
             },
             {
@@ -6569,7 +6727,8 @@
               "sourceCredits": 10,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0007"
+                "ace-goog-0007",
+                "history-GOOG-0007-20261231"
               ]
             },
             {
@@ -6581,7 +6740,8 @@
               "sourceCredits": 7,
               "sourceCreditSystem": "semester",
               "evidenceIds": [
-                "ace-goog-0008"
+                "ace-goog-0008",
+                "history-GOOG-0008-20261231"
               ]
             },
             {
@@ -6625,22 +6785,26 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "dist/data/credit-sources.json",
             "scripts/provider-research-facts.mjs",
             "content/public-content.json"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Sourceverified correction passed local targeted/buildreview; no production publication is claimed."
+          "notes": "The scoped change is live under PR #240. ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. Existing course history, units and confirmed evaluations remain intact."
         },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
             "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
@@ -6660,7 +6824,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "google-current-window",
@@ -6681,11 +6845,30 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         },
-        "release": null
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+            "https://degreesteps.com/data/credit-sources.json"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        }
       }
     },
     {
@@ -7691,7 +7874,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/171"
         }
       ],
-      "reviewHash": "49aa2ecba57b993a0925ed1f6a8b064f2457eb66dc9e3247aa98d185257f40a3",
+      "reviewHash": "c322aa8be500f7164ccaa69be3ca77f8c0fbb4baa65e2f3730dc5b711b0e2398",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -7699,21 +7882,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-d4c2dc7ebbff1b325455f37f569f8d320fffacf008dac36fcf7e4d5aeb39dc42",
-        "revision": 6,
-        "previousReviewHash": "11dcc472db63d7186b6416d91073f1bba9be026b00ba9b1d04c34577cdc2c0d7",
+        "revision": 8,
+        "previousReviewHash": "e0a97cfd0fe618dfd60d0efdaaecdcdd70c8c436ba6cdc2aacffb8b38af21db7",
         "sourceRevisions": [
           "a62e58e7484fe6ad3c304de5ae3c50e7112853894ad52e0088e06d861075480a"
         ],
-        "reviewer": "DegreeSteps scoped due-follow-up and source-bound primary-evidence reconciliation",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "Independently checked both official ACE registries and all three exact version-3 records. GOOG-0009 and GOOG-0007 recommend 10 lower-division semester hours each, GOOG-0008 seven; all require minimum score 80 and cover December 1, 2026 through November 30, 2029. This corrects the December 5 no-successor observation without rewriting its history or valid version-2 completions. Registries repeat the same awards, and shared Career Development or other overlapping subjects must not be counted twice. Provider pricing, universal proctoring and receiving-school equivalencies were not newly verified. Existing public source/profile/guide copy is being refreshed; no new receiving credit or student award is established. Changes are prepared, not published, and build/complete regression acceptance remains with the parent release. The prior no-successor observation and version2 records remain immutable history; this current revision records the correction and points to finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0. Google separately advertises49USD/month after a seven-day trial in the US and Canada; other locales and individual checkout totals may differ. No guaranteed completion duration, net degree cost or universal proctoring claim.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "goog-0009",
@@ -7854,6 +8037,36 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
@@ -7875,7 +8088,8 @@
           "content/research-intake/evidence/issue171/17d34899e056a7030317ef06ff5e05288077542033b900e223a60fc4b2014dcc.json",
           "content/research-intake/evidence/issue171/6e1906a5c8a6b57bd6bf3dfad2e585af2ae9b9a8245a54c6320e961cfd379382.json",
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -7928,7 +8142,8 @@
               "evidenceIds": [
                 "goog-0009",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0009-20261231"
               ]
             },
             {
@@ -7942,7 +8157,8 @@
               "evidenceIds": [
                 "goog-0007",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0007-20261231"
               ]
             },
             {
@@ -7956,7 +8172,8 @@
               "evidenceIds": [
                 "goog-0008",
                 "ace-google-registry",
-                "ace-coursera-registry"
+                "ace-coursera-registry",
+                "history-GOOG-0008-20261231"
               ]
             },
             {
@@ -8000,23 +8217,43 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "dist/data/credit-sources.json",
             "scripts/provider-research-facts.mjs",
             "content/public-content.json"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Sourceverified correction passed local targeted/buildreview; no production publication is claimed."
+          "notes": "The scoped change is live under PR #240. ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. Existing course history, units and confirmed evaluations remain intact."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+            "https://degreesteps.com/data/credit-sources.json"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
             "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
@@ -8036,7 +8273,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "goog-0009",
@@ -8052,7 +8289,10 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         }
@@ -9522,7 +9762,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "2d42a17bb4350c80b4e55278f07a2bf86a57ff903dd5d4b9cbc97d1aa32660d5",
+      "reviewHash": "096436242bff26d6f8b5aae7f94dc562d176bc6ddbd9bc7a9c5b3122a91974b4",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -9530,21 +9770,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-f0bf8b2f93ed3ec4192d50bb36864d342d2f1daaa0ebc287bbf9802444e6b30f",
-        "revision": 2,
-        "previousReviewHash": "427b0e909a336398a498fbc19a3e11a40ef171cd54ecd23433979ea8b16137e6",
+        "revision": 4,
+        "previousReviewHash": "ea7247bf39816013ecc6c0c45837cbb04e9817a09fa17d767e254daefd16868e",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-30",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": null,
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "An existing DegreeSteps ETAMU school page was found, so no duplicate guide is created. Verified the location-specific undergraduate CBE rates: Texas and eligible border counties 1000 USD per term, interior Oklahoma/Arkansas/Louisiana counties the in-state rate plus 30 USD per hour, other out-of-state students 2000 USD. General FAQ describes seven-week terms and a separate 60 USD initial enrollment fee. The ORGL catalog shows 42 core/48 professional electives/30 major; marketing shows 42/66/12 and general CBE FAQ separately groups 42 core/42 general/6 upper/30 major. Catalog heading says 2026-27 but breadcrumb says 2025-2026; no exact catalog cohort, provider acceptance or ORGL transfer cap is adopted from that conflict. Scoped school-page pricing/conflict correction passed local review; exact academic mapping remains held and changes remain unpublished. Institution-stated accreditation is not a new independent accreditor check. The specific advising FAQ requires additional courses by 5 p.m. Friday of week five, after finishing the initial two; add one at a time. Do not imply the sixth week remains open from the broader program marketing text. Exact fee wording is retained; additive versus included treatment is not inferred without a specific applicable quote.",
+        "summary": "East Texas A&M lists $1,000 per undergraduate CBE term for Texas residents and bordering counties in Oklahoma, Louisiana and Arkansas. Interior counties in those three states pay the in-state rate plus $30 per hour. Other out-of-state students pay $2,000 per term. Required course materials are included. Check separate fees before budgeting. The catalog and general FAQ group requirements differently. Leave the program-specific transfer ceiling and assessment exceptions open.",
         "evidence": [
           {
             "id": "dec12-etamu-0",
@@ -9615,11 +9855,22 @@
             "quote": "Term Structure and Timelines How many terms are there per year? We use six short, 7-week terms per year rather than traditional 16-week semesters: Fall 1 Fall 2 Spring 1 Spring 2 May Mini Summer How do Accelerations work? Each term, you're enrolled in two courses, which you must complete within the 7 weeks. If you finish both courses before the end of Week 5, you're eligible to accelerate — meaning you can add an additional course at no extra tuition cost. You may add as many courses as you like within a single term, one at a time. Each additional course must be added by 5 p.m. on the Friday of Week 5 to ensure you have two full weeks remaining to complete it. To accelerate, simply email your advisor before that deadline.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "etamu-location-20261230",
+            "title": "East Texas A&M undergraduate competency-based tuition",
+            "url": "https://www.etamu.edu/cbe/cost-and-aid/",
+            "quote": "Undergraduate Program Costs Earning a degree is more affordable than ever. Our competency-based undergraduate programs offer quality education at an affordable price. These rates include all required course materials. Residency Status Tuition Per Term In-State (Texas resident) $1,000 Bordering County This includes bordering counties in Oklahoma, Louisiana and Arkansas $1,000 Neighboring state This includes interior counties in Oklahoma, Louisiana and Arkansas) in-state + $30/hour Out of state (e.g., Florida) $2,000",
+            "kind": "university",
+            "checkedOn": "2026-12-30",
+            "capturePath": null,
+            "contentHash": "3a3efdc19b6871af79b29b334941a94fc57458efafe5388ae0a239f3ec98da1b"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/760b8d9a6aabe4f4d9f9f9a6714313bd03333b1c093529fcf8acd0b64ebec77a.json",
-          "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json"
+          "content/research-intake/evidence/issue239/8f0e6463a1fadd84f64684af07089775f66d1fa9cb3550cf2a10dfdc05300b86.json",
+          "content/research-intake/evidence/issue239/80f09925dbb37d34be982a3096cd6df43bc79dda23dc56a11f7af6e68eaf9bfe.json"
         ],
         "facts": {
           "scope": {
@@ -9645,7 +9896,8 @@
               ],
               "evidenceIds": [
                 "dec12-etamu-2",
-                "dec12-etamu-3"
+                "dec12-etamu-3",
+                "etamu-location-20261230"
               ]
             },
             {
@@ -9663,7 +9915,8 @@
               ],
               "evidenceIds": [
                 "dec12-etamu-2",
-                "dec12-etamu-3"
+                "dec12-etamu-3",
+                "etamu-location-20261230"
               ]
             }
           ],
@@ -9683,20 +9936,35 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "content/school-landing/east-texas-aandm.json",
             "content/seo/page-copy.json"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Current source, provider, calendar, school-page, TESU, SEO and guide targeted checks passed in the parent43-checkrun; factory verification hadzero errors and complete buildpassed. FullCore/remoteCI and eventual publication are recorded separately; not asserted by this ledger."
+          "notes": "Retain the regional tuition distinctions on the existing #240 profile. Check course grouping, cohort and fees separately. No new program mapping."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/schools/east-texas-aandm-university/"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/schools/east-texas-aandm-university/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/schools/east-texas-aandm-university/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/schools/east-texas-aandm-university/"
           ],
@@ -9723,7 +9991,8 @@
             "dec12-etamu-3",
             "dec12-etamu-4",
             "dec12-etamu-5",
-            "dec12-etamu-pace"
+            "dec12-etamu-pace",
+            "etamu-location-20261230"
           ],
           "metrics": null
         }
@@ -10321,7 +10590,7 @@
           "url": "https://github.com/jeremyc3434/DegreeSteps/issues/239"
         }
       ],
-      "reviewHash": "324e90d9a2f7a360e33bf748487558a2a2d4b7d685f763e3822304aa76077c96",
+      "reviewHash": "416218a3cebe5ab2d2b186b5088477b3425201fb974078c74429b0ea7e6a500d",
       "reviewCurrent": true,
       "requiresReverification": false,
       "review": {
@@ -10329,21 +10598,21 @@
         "kind": "research-review",
         "publicationAllowed": false,
         "findingId": "finding-febd6d202ed5d27d2f1b852b0451a870cf952ce04bf0a797713efda13a19b0e0",
-        "revision": 2,
-        "previousReviewHash": "691f6d77fc43715e167b8770db10be093bbbb8ecee6dfa4ef8fb4aab64e0871c",
+        "revision": 4,
+        "previousReviewHash": "67bd957b59a497290d5fb253f80bf7edf7f3c4427cdfcaf72c35608a36eb51b8",
         "sourceRevisions": [
           "34dca139d4af9b4dd6088d81bd63130a317f92dd8e64098590926c685632fa49"
         ],
-        "reviewer": "DegreeSteps primary-source verification and independent product/editorial review",
-        "reviewedOn": "2026-12-12",
+        "reviewer": "DegreeSteps research review (Codex)",
+        "reviewedOn": "2026-12-31",
         "verifiedOn": "2026-12-12",
         "announcedOn": null,
         "effectiveOn": "2026-12-01",
-        "followUpOn": "2026-12-18",
+        "followUpOn": "2027-01-01",
         "triage": "BOTH",
-        "status": "ready-for-review",
+        "status": "implemented",
         "changeKind": "correction",
-        "summary": "Independently checked both official ACE registries and all three exact version-3 records. GOOG-0009 and GOOG-0007 recommend 10 lower-division semester hours each, GOOG-0008 seven; all require minimum score 80 and cover December 1, 2026 through November 30, 2029. This corrects the December 5 no-successor observation without rewriting its history or valid version-2 completions. Registries repeat the same awards, and shared Career Development or other overlapping subjects must not be counted twice. Provider pricing, universal proctoring and receiving-school equivalencies were not newly verified. Existing public source/profile/guide copy is being refreshed; no new receiving credit or student award is established. Changes pass local targeted/build review and remain unpublished. Google separately advertises49USD/month after a seven-day trial in the US and Canada; other locales and individual checkout totals may differ. No guaranteed completion duration, net degree cost or universal proctoring claim.",
+        "summary": "The three ACE records opened on version 2, covering December 1, 2025 through November 30, 2026. Their date selectors link to the same newer record IDs used in the December 12 verification. The execution environment reset during retrieval of the newer records. No version 3 response was available for this check. Preserve the earlier version 3 evidence for December 1, 2026 through November 30, 2029. The older tables cannot verify the current semester hours or a receiving-school award. Keep prior completions and the original release intact.",
         "evidence": [
           {
             "id": "dec12-google-0",
@@ -10424,11 +10693,42 @@
             "quote": "In the U.S. and Canada, the subscription cost is $49 USD per month after an initial 7-day free trial period. Both Google Career Certificates and Google Career Essentials are completely self-paced. Many learners complete their Certificate in three to six months and their Essentials course within one month. In other countries where Google Career Certificates or Google Career Essentials are available, your cost may be lower. To see the exact cost in your local currency, please visit the Coursera page and view the enrollment options.",
             "capturePath": null,
             "contentHash": null
+          },
+          {
+            "id": "history-GOOG-0009-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=3a353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0009 version 2",
+            "quote": "ACE ID: GOOG-0009 Version: 2 Organization: Google Location: Online Length: 20 weeks (205 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Introduction to Python Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 6 Introduction to Data Science",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "d6c14719ac16b67bafc0fdb39595d5f1ad572ba43140e4e3e797103678a06ebd",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0007-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=10353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0007 version 2",
+            "quote": "ACE ID: GOOG-0007 Version: 2 Organization: Google Location: Online Length: 24 weeks (168 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Introduction to Linux Lower-Division Baccalaureate 3 Attacks and Exploits Lower-Division Baccalaureate 3 Security Fundamentals",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "b67dd18fe38039b84ccde1984e1fd94ef9a5b4d103468399ba378fc16ae7196d",
+            "kind": "provider"
+          },
+          {
+            "id": "history-GOOG-0008-20261231",
+            "url": "https://www.acenet.edu/National-Guide/Pages/Course.aspx?cid=1f353ed3-14d2-f011-bbd3-000d3a329ecb&oid=3fdb1492-e04f-e911-a97b-000d3a363c81&org=Google",
+            "title": "ACE National Guide • GOOG-0008 version 2",
+            "quote": "ACE ID: GOOG-0008 Version: 2 Organization: Google Location: Online Length: 8 weeks (80 hours) Minimum Passing Score: 80 ACE Credit Recommendation Period: 12/1/2026 - 11/30/2029 12/1/2025 - 11/30/2026 10/1/2023 - 11/30/2025 Credit Recommendation & Competencies Section 2 Content Section 2 Content Left Section 2 Content Right Level Credits (SH) Subject Lower-Division Baccalaureate 3 Data Modeling and Decision Making Lower-Division Baccalaureate 1 Career Development Lower-Division Baccalaureate 3 Foundations of Business Intelligence",
+            "checkedOn": "2026-12-31",
+            "capturePath": null,
+            "contentHash": "eeb2f38d61c303ba7b633dfd753183b3a27ee3896e0244bf49475354330ea85a",
+            "kind": "provider"
           }
         ],
         "receiptPaths": [
           "content/research-intake/evidence/issue239/bd48e59ab7e6bcfd76c60ed12833c602083227001d5688ccaaa9f56271caa7b4.json",
-          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json"
+          "content/research-intake/evidence/issue239/695fc5630ab1b8a2b0e91d0361ec2b37419159a7ea796063c0f49212560ea8bf.json",
+          "content/research-intake/evidence/issue239/1f1bc72defc76b1e4325bcdb48f4c4bf66d5359ce152ef03bfee4635968bf0c0.json"
         ],
         "facts": {
           "scope": {
@@ -10511,23 +10811,43 @@
           "assessments": []
         },
         "product": {
-          "status": "review-ready",
+          "status": "implemented",
           "paths": [
             "dist/data/credit-sources.json",
             "scripts/provider-research-facts.mjs",
             "content/public-content.json"
           ],
-          "notes": "Preserve original source/receiving units, historical awards, student records and prior release receipts. No publication or full-suite pass is claimed by this review. Current source, provider, calendar, school-page, TESU, SEO and guide targeted checks passed in the parent43-checkrun; factory verification hadzero errors and complete buildpassed. FullCore/remoteCI and eventual publication are recorded separately; not asserted by this ledger."
+          "notes": "The scoped change is live under PR #240. ACE version 3 recommends 10 semester hours for Advanced Data Analytics, 10 for Cybersecurity and 7 for Business Intelligence for the period December 1, 2026 through November 30, 2029. The published guidance distinguishes earlier versions and warns about overlapping subjects. Neither a registry entry nor a course recommendation establishes a receiving-school award. Individual applicability and pricing remain separate questions. Existing course history, units and confirmed evaluations remain intact."
         },
-        "release": null,
+        "release": {
+          "environment": "production",
+          "commitSha": "3628356062531c1544243097749417525ca6afc2",
+          "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/240",
+          "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/49061228015",
+          "verifiedOn": "2026-12-13",
+          "approval": "The repository owner explicitly authorized this release of PR #240 in the DegreeSteps conversation. Codex manually dispatched the production workflow for the tested commit after staging succeeded and the documented data migration was checked. All course-help settings stayed on their configured values. This approval is specific to this release.",
+          "verifiedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/",
+            "https://degreesteps.com/data/credit-sources.json"
+          ],
+          "receiptPaths": [
+            "content/research-intake/evidence/issue239/536bb527d4f0da0f30e8ed686d32c0ce465b19721eb88b59950f4efdc6281850.json"
+          ]
+        },
         "editorial": {
-          "status": "review-ready",
+          "status": "published",
           "proposedUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
             "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
           ],
-          "publishedUrls": [],
+          "publishedUrls": [
+            "https://degreesteps.com/credit-sources/google-certificates/",
+            "https://degreesteps.com/credit-sources/",
+            "https://degreesteps.com/guides/ace-nccrs-and-accreditation/"
+          ],
           "existingUrls": [
             "https://degreesteps.com/credit-sources/google-certificates/",
             "https://degreesteps.com/credit-sources/",
@@ -10547,7 +10867,7 @@
           "novelty": "The three exact version3 renewals were not observed in the December5 review; preserve that old observation and correct current guidance.",
           "searchIntent": "Do Google Cybersecurity, Data Analytics and Business Intelligence certificates count for college credit in2027?",
           "debtFreeRelevance": "Compare applicable credit and scoped costs before spending; keep already earned records and academic units intact.",
-          "urgency": "Students completing a certificate now need correct date windows before paying or submitting records.",
+          "urgency": "Recheck the three version 3 records directly on January 1. Confirm completion date and possible subject overlap before enrollment.",
           "overlapNotes": "Refresh the existing Google profile, credit-source directory and ACE guide; no new duplicate certificate article.",
           "evidenceIds": [
             "dec12-google-0",
@@ -10557,12 +10877,15 @@
             "dec12-google-4",
             "dec12-google-5",
             "dec12-google-6",
-            "dec12-google-price-us-ca"
+            "dec12-google-price-us-ca",
+            "history-GOOG-0009-20261231",
+            "history-GOOG-0007-20261231",
+            "history-GOOG-0008-20261231"
           ],
           "metrics": null
         }
       }
     }
   ],
-  "revision": "8cfd98cb091b03711bf699368097e671d5f3bd81a79b5712ef8a16f1e156cbe8"
+  "revision": "4d8049bada9b86d6996e0eb45e3b5ca4167001d82e71f43bdad435153c832f4f"
 }
