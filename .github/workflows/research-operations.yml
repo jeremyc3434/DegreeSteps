@@ -1,0 +1,62 @@
+name: Research handoff audit
+on:
+  schedule:
+    # 11 am Pacific standard time, noon during daylight time, ahead of processing.
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: research-handoff-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.repository == 'jeremyc3434/DegreeSteps' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+      - name: Check retained evidence and prepare editorial queue
+        run: |
+          node scripts/research-intake.mjs check
+          mkdir -p "$RUNNER_TEMP/research"
+          node scripts/research-brief.mjs > "$RUNNER_TEMP/research/benchmark-draft.md"
+      - name: Compare current submissions and release jobs with the committed ledger
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/research-ops.mjs --online > "$RUNNER_TEMP/research/audit.json"
+      - name: Summarize counts without rendering submitted text
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const report=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/research/audit.json','utf8'));
+          const lines=[
+            '## DegreeSteps research review',
+            'Missing Friday issue dates through '+report.through+': '+(report.missingFridayIssueDates.join(', ')||'none'),
+            'Unindexed source revisions: '+report.unindexedRevisions.length,
+            'New P0 leads: '+report.changedLeads.filter(item=>item.priority==='P0').length,
+            'Due ledger reviews: '+report.summary.dueFindings,
+            'Editorial groups: '+report.summary.editorialBacklog,
+            'Successful production runs to compare against receipts: '+report.releaseChecks.filter(x=>x.action==='inspect-for-missing-receipts').length,
+            'Check catch-up coverage, open PRs and exact release evidence before taking action. No publishing or student data changes.'
+          ];
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join('\n\n')+'\n');
+          JS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: research-review-${{ github.run_id }}
+          retention-days: 14
+          path: ${{ runner.temp }}/research/
+          if-no-files-found: error
