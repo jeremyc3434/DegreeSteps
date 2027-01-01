@@ -437,8 +437,25 @@ test('six UMPI bachelor plans reuse the session calendar without applying it to 
     assert.match(transfer.detail,/receive alternative credit by the first session/);
     assert.match(transfer.detail,/unless the program publishes an exception/);
     assert.match(transfer.detail,/CLEP/);
+    assert.match(transfer.detail,/missed the deadline.*ask UMPI.*later session/);
+    assert.equal(transfer.dueOn,'');
+    assert.match(transfer.detail,/spring 2027 bachelor’s degrees, UMPI caps combined credit for prior learning at 30 credits/);
+    assert.match(transfer.detail,/ask which Sophia or Study.com courses count/);
+    assert.equal(transfer.sources[1].url,'https://www.umpi.edu/academics/credit-for-prior-learning/ace/');
+    assert.equal(model.alternativeMaxCredits,90);
+    const check=rows=>view.yourPaceCalendar(model,{programId:model.id,rows}).priorLearning;
+    assert.equal(view.yourPaceCalendar(model).priorLearning,null);
+    assert.equal(view.yourPaceCalendar(model,{...plan.plan,programId:'other'}).priorLearning,null);
+    for(const provider of ['Sophia Learning','Study.com']){
+      const row={status:'planned',option:{provider}};
+      assert.ok(check([row]));
+      for(const status of ['confirmed','reported']) assert.equal(check([{...row,status}]),null);
+    }
+    assert.equal(check([{status:'planned',option:{provider:'University'}}]),null);
     assert.equal(transfer.sources[0].url,'https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
-    assert.equal(checklist.tasks.find(t=>t.id==='check-application-deadline').href,calendar);
+    const application=checklist.tasks.find(t=>t.id==='check-application-deadline');
+    assert.equal(application.href,calendar);
+    assert.match(application.detail,/apply.*admission documents.*register.*pay tuition/);
     const next=Home.nextWin(future,plan);
     assert.equal(next.taskId,transfer.id);
     assert.equal(next.href,'plan.html#sheet-task-panel');
@@ -446,6 +463,10 @@ test('six UMPI bachelor plans reuse the session calendar without applying it to 
     const current=Home.answerEnrollment(s,initial,'yes'), enrolled=draft(current);
     const tasks=Checklist.build(current,enrolled).tasks;
     assert(!tasks.some(t=>t.id==='check-transfer-deadline'));
+    const priorTask=tasks.find(t=>t.id==='outside-course-approval');
+    assert.match(priorTask.detail,/existing evaluation/);
+    assert.match(priorTask.detail,/spring 2027 bachelor’s degrees, UMPI caps combined credit for prior learning at 30 credits/);
+    assert.deepEqual(priorTask.sources,transfer.sources);
     const approval=Home.nextWin(current,enrolled);
     assert.equal(approval.taskId,'outside-course-approval');
     assert.match(approval.detail,/existing evaluation/);
@@ -465,6 +486,12 @@ test('six UMPI bachelor plans reuse the session calendar without applying it to 
       const d=draft(state);
       return Checklist.apply(state,d,{type:'set-task',taskId:transfer.id,status,planContext:Checklist.build(state,d).planContext});
     };
+    // A student's saved first-session reminder must not roll forward to a later session.
+    const reminder=Checklist.apply(future,plan,{type:'set-task',taskId:transfer.id,dueOn:'2026-12-28',planContext:checklist.planContext});
+    const saved=Checklist.build(reminder,draft(reminder)).tasks.find(t=>t.id===transfer.id);
+    assert.equal(saved.dueOn,'2026-12-28');
+    assert.equal(saved.status,'todo');
+    assert.deepEqual(reminder.learning,future.learning);
     const done=change(future,'done');
     assert.deepEqual(done.learning,future.learning);
     assert.deepEqual(draft(done).plan.totals,plan.plan.totals);

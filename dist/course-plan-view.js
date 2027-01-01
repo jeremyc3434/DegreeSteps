@@ -437,14 +437,24 @@
   }
   // Use one school calendar. Never infer a start date from the current month
   // or apply an undergraduate transfer policy just because it is in a kit.
-  function yourPaceCalendar(program) {
+  function yourPaceCalendar(program,plan) {
     const policy='umpi-catalog-spring-2027-transfer-credit';
     if (program?.school!=='University of Maine at Presque Isle' || program.level!=='bachelor' ||
         program.learningFormat!=='YourPace' || !/^curriculum-umpi-ba-/.test(program.id) ||
         !list(program.policySourceIds).includes(policy) || program.pacePolicy?.transferBeforeInitialTerm) return null;
     const source=list(program.sources).find(s=>s?.id===policy && s.url==='https://catalog.umpi.edu/content.php?catoid=13&navoid=677');
     if (!source) return null;
+    // The catalog sets a combined prior-learning limit. The ACE page routes
+    // transcripts for assessment, without classifying each provider's course.
+    // A planning reminder must never reallocate or revoke evaluated credit.
+    const needsReview = plan?.programId===program.id && list(plan.rows).some(row =>
+      row?.status==='planned' && ['sophia','studycom'].includes(providerKey(row.option?.provider)));
+    const priorLearning = needsReview ? {
+      notice:'For spring 2027 bachelor’s degrees, UMPI caps combined credit for prior learning at 30 credits. Before paying, ask which Sophia or Study.com courses count toward that limit.',
+      source:{title:'UMPI assessment of ACE credit',url:'https://www.umpi.edu/academics/credit-for-prior-learning/ace/'}
+    } : null;
     return {
+      priorLearning,
       href:'/schools/university-of-maine-at-presque-isle/#sl-deadlines',
       source:{title:'UMPI Spring 2027 transfer policy',url:source.url},
       notice:'For new students, UMPI must receive alternative credit by the first session’s transcript deadline unless the program publishes an exception.',
