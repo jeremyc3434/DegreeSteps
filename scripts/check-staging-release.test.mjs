@@ -36,6 +36,8 @@ const studentReleaseRoutes=[
  '/blog/sophia-study-com-straighterline-which-first/',
  '/credit-sources/',
  '/schools/south-college/',
+ '/schools/american-intercontinental-university/',
+ '/schools/antioch-university/',
  '/schools/university-of-maine-at-presque-isle/',
  '/degree-plans/umpi-ba-business-accounting/',
  '/degree-plans/umpi-ba-business-leadership/',
@@ -50,6 +52,13 @@ const studentReleaseRoutes=[
  '/rankings/military/',
  '/rankings/methodology/',
  '/data/college-rankings.json',
+ '/data/rankings-expansion-priorities.json',
+ '/data/baseline-index.json',
+ '/data/plan-course-index.json',
+ '/data/provider-coverage-report.json',
+ '/data/research-priorities.json',
+ '/data/research-references.json',
+ '/data/transfer-maximization-report.json',
  '/data/school-insights.json',
  '/rankings.js',
  '/rankings-engine.js',
@@ -200,7 +209,7 @@ test('a staging release that is still propagating settles once the new bytes arr
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,101);
+ assert.equal(studentReleaseRoutes.length,110);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkStagingRelease(f.options);
  for(const route of studentReleaseRoutes){

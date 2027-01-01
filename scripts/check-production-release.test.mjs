@@ -38,6 +38,8 @@ const studentReleaseRoutes=[
  '/blog/sophia-study-com-straighterline-which-first/',
  '/credit-sources/',
  '/schools/south-college/',
+ '/schools/american-intercontinental-university/',
+ '/schools/antioch-university/',
  '/schools/university-of-maine-at-presque-isle/',
  '/degree-plans/umpi-ba-business-accounting/',
  '/degree-plans/umpi-ba-business-leadership/',
@@ -52,6 +54,13 @@ const studentReleaseRoutes=[
  '/rankings/military/',
  '/rankings/methodology/',
  '/data/college-rankings.json',
+ '/data/rankings-expansion-priorities.json',
+ '/data/baseline-index.json',
+ '/data/plan-course-index.json',
+ '/data/provider-coverage-report.json',
+ '/data/research-priorities.json',
+ '/data/research-references.json',
+ '/data/transfer-maximization-report.json',
  '/data/school-insights.json',
  '/rankings.js',
  '/rankings-engine.js',
@@ -174,12 +183,19 @@ test('public production routes reject staging headers and robot-blocking HTML',a
 });
 test('thin transfer course pages and plan-less school pages may use noindex,follow',async t=>{
  const f=await fixture(t);
- for(const route of ['/transfer/sophia/soph-0015-english-composition-i/','/schools/south-college/','/schools/east-texas-aandm-university/']){
+ const routes=[
+  '/transfer/sophia/soph-0015-english-composition-i/',
+  '/schools/south-college/',
+  '/schools/east-texas-aandm-university/',
+  '/schools/american-intercontinental-university/',
+  '/schools/antioch-university/'
+ ];
+ for(const route of routes){
   const html='<meta name="robots" content="noindex,follow"><h1>Reachable</h1>';
   f.bodies.set(route,html);await writeFile(join(f.root,route.slice(1)+'index.html'),html);
  }
  const results=await checkProductionRelease(f.options);
- for(const route of ['/transfer/sophia/soph-0015-english-composition-i/','/schools/south-college/'])assert(results.some(item=>item.route===route&&item.status===200),route);
+ for(const route of routes)assert(results.some(item=>item.route===route&&item.status===200),route);
 });
 test('workspace pages including account and degree search require private headers on production',async t=>{
  const f=await fixture(t),fetchImpl=f.options.fetchImpl;
@@ -246,7 +262,7 @@ test('only non-mismatch failures keep the short retry budget and the deploy CLI 
 
 
 test('every critical student asset is mandatory and has its own exact-byte receipt',async t=>{
- assert.equal(studentReleaseRoutes.length,101);
+ assert.equal(studentReleaseRoutes.length,110);
  assert.deepEqual(STUDENT_RELEASE_ASSETS,studentReleaseRoutes.map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'')]));
  const f=await fixture(t),results=await checkProductionRelease(f.options);
  for(const route of studentReleaseRoutes){
