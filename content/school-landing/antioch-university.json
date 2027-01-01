@@ -5,14 +5,14 @@
   "slug": "antioch-university",
   "officialUrl": "https://www.antioch.edu/",
   "seoTitle": "Antioch University: online tuition and transfer credit",
-  "description": "Antioch University Online: $520 per semester credit for bachelor’s completion ($580 from Jan 2027) and up to 90 transfer semester units.",
-  "verdict": "A private nonprofit university with campuses in Los Angeles, Santa Barbara, Seattle and Yellow Springs, Ohio, plus Antioch University Online. Online bachelor’s completion costs $520 per semester credit before January 2027 and $580 from January 2027, and online undergraduates can transfer up to 90 semester units.",
+  "description": "Antioch University Online: $580 per semester credit for bachelor’s completion and up to 90 transfer semester units.",
+  "verdict": "A private nonprofit university with campuses in Los Angeles, Santa Barbara, Seattle and Yellow Springs, Ohio, plus Antioch University Online. Online bachelor’s completion costs $580 per semester credit, and online undergraduates can transfer up to 90 semester units.",
   "primaryAction": {
     "label": "Build my plan at this school",
     "href": "/portal.html?school=Antioch%20University"
   },
   "actionNote": "Free to use. Antioch decides how your credit applies.",
-  "checkedOn": "2026-12-04",
+  "checkedOn": "2027-01-01",
   "cityMap": {
     "src": "/images/schools/antioch-university-map.webp",
     "srcset": "/images/schools/antioch-university-map-480.webp 480w, /images/schools/antioch-university-map-780.webp 780w, /images/schools/antioch-university-map.webp 960w",
@@ -34,16 +34,16 @@
       "checkedOn": "2026-12-04"
     },
     {
-      "id": "antioch-tuition",
-      "title": "Antioch University: online tuition and fees",
-      "url": "https://www.antioch.edu/admission-aid/tuition-fees/tuition-and-fees-online/",
-      "checkedOn": "2026-12-04"
-    },
-    {
       "id": "antioch-catalog",
       "title": "Antioch University 2026–27 academic catalog (tuition table; transfer and prior learning policy)",
       "url": "https://www.antioch.edu/wp-content/uploads/2026/11/2026-27-Academic-Catalog-V3_2026.11.10.pdf",
-      "checkedOn": "2026-12-04"
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "antioch-tuition",
+      "title": "Antioch University: online tuition and fees",
+      "url": "https://www.antioch.edu/admission-aid/tuition-fees/tuition-and-fees-online/",
+      "checkedOn": "2027-01-01"
     },
     {
       "id": "antioch-transfer",
@@ -63,10 +63,9 @@
     },
     {
       "label": "Tuition",
-      "value": "$520 per semester credit (online bachelor’s completion)",
-      "note": "All majors, before January 2027. The 2026–27 catalog lists $580 per semester credit as of January 2027.",
+      "value": "$580 per semester credit (online bachelor’s completion)",
+      "note": "All majors, as of January 2027.",
       "sourceIds": [
-        "antioch-tuition",
         "antioch-catalog"
       ]
     },
@@ -99,17 +98,11 @@
     {
       "text": "One published rate for bachelor’s completion across all majors.",
       "sourceIds": [
-        "antioch-tuition"
+        "antioch-catalog"
       ]
     }
   ],
   "cons": [
-    {
-      "text": "The online rate rises to $580 per semester credit in January 2027.",
-      "sourceIds": [
-        "antioch-catalog"
-      ]
-    },
     {
       "text": "Prior learning credit is capped at 25% of required credits.",
       "sourceIds": [
@@ -126,7 +119,11 @@
   "faq": [
     {
       "question": "How much is Antioch University online tuition?",
-      "answer": "Antioch University lists $520 per semester credit for online bachelor’s completion in all majors before January 2027. Its 2026–27 catalog lists $580 per semester credit as of January 2027."
+      "answer": "The 2026–27 catalog lists $580 per semester credit for online bachelor’s completion in all majors as of January 2027."
+    },
+    {
+      "question": "Why does Antioch’s tuition page still show $520?",
+      "answer": "Antioch’s online tuition page still lists $520 per semester credit. This page uses the 2026–27 catalog rate of $580 as of January 2027."
     },
     {
       "question": "How many credits can I transfer to Antioch University?",
