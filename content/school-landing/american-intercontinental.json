@@ -6,13 +6,13 @@
   "officialUrl": "https://aiuniv.smartcatalogiq.com/en/2026/catalog/financial-aid/tuition-and-fees/online-campus-tuition-and-fees/",
   "seoTitle": "American InterContinental University: tuition and transfer",
   "description": "American InterContinental University (AIU) online degrees: $345 per credit full-time, 5-week courses, up to 135 of 180 quarter credits from transfer.",
-  "verdict": "A private for-profit university headquartered in Chandler, Arizona, with online programs in 5-week courses and campuses in Atlanta and Houston. AIU’s 2026 catalog lists online undergraduate tuition of $345 per credit hour full-time, and bachelor’s students can apply up to 135 of 180 quarter credits as transfer credit.",
+  "verdict": "A private for-profit university headquartered in Chandler, Arizona, with online programs in 5-week courses and a Houston campus. AIU’s 2026 catalog lists online undergraduate tuition of $345 per credit hour full-time, and bachelor’s students can apply up to 135 of 180 quarter credits as transfer credit.",
   "primaryAction": {
     "label": "Build my plan at this school",
     "href": "/portal.html?school=American%20InterContinental%20University"
   },
   "actionNote": "Free to use. AIU decides how your credit applies.",
-  "checkedOn": "2026-12-04",
+  "checkedOn": "2027-01-01",
   "cityMap": {
     "src": "/images/schools/american-intercontinental-university-map.webp",
     "srcset": "/images/schools/american-intercontinental-university-map-480.webp 480w, /images/schools/american-intercontinental-university-map-780.webp 780w, /images/schools/american-intercontinental-university-map.webp 960w",
@@ -30,8 +30,26 @@
     {
       "id": "usdoe-dapip",
       "title": "U.S. Department of Education DAPIP: institutional accreditation records",
-      "url": "https://ope.ed.gov/dapip/#/download-data-files",
-      "checkedOn": "2026-11-30"
+      "url": "https://ope.ed.gov/dapip/#/institution-profile/211097",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "dapip-aiu-atlanta-peachtree",
+      "title": "DAPIP: American InterContinental University, 6600 Peachtree Dunwoody Road, Atlanta",
+      "url": "https://ope.ed.gov/dapip/#/institution-profile/211097003",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "dapip-aiu-atlanta-perimeter",
+      "title": "DAPIP: AIU Atlanta, 301 Perimeter Center North, Atlanta",
+      "url": "https://ope.ed.gov/dapip/#/institution-profile/211097009",
+      "checkedOn": "2027-01-01"
+    },
+    {
+      "id": "hlc-aiu",
+      "title": "HLC Statement of Accreditation Status: American InterContinental University System",
+      "url": "https://www.hlcommission.org/institution/2909/",
+      "checkedOn": "2027-01-01"
     },
     {
       "id": "aiu-tuition",
@@ -47,7 +65,7 @@
     },
     {
       "id": "aiu-home",
-      "title": "American InterContinental University homepage: 5-week online courses, campuses in Atlanta and Houston",
+      "title": "American InterContinental University homepage: 5-week online courses",
       "url": "https://www.aiuniv.edu/",
       "checkedOn": "2026-12-04"
     }
@@ -58,13 +76,14 @@
       "value": "HLC",
       "note": "Higher Learning Commission; reported active.",
       "sourceIds": [
-        "usdoe-dapip"
+        "usdoe-dapip",
+        "hlc-aiu"
       ]
     },
     {
       "label": "Study format",
       "value": "Online, 5-week courses",
-      "note": "Online undergraduate courses run in 5-week sessions with 10 start dates a year; campuses in Atlanta and Houston use 10-week quarters.",
+      "note": "Online undergraduate courses run in 5-week sessions with 10 start dates a year. The Houston campus uses 10-week quarters.",
       "sourceIds": [
         "aiu-home"
       ]
@@ -153,6 +172,10 @@
     {
       "question": "Is AIU regionally accredited?",
       "answer": "Yes. The U.S. Department of Education’s DAPIP database reports American InterContinental University as accredited by the Higher Learning Commission (HLC)."
+    },
+    {
+      "question": "Does AIU still list an Atlanta campus?",
+      "answer": "DAPIP records Additional Location Closed on November 15, 2026 for AIU’s Atlanta locations. AIU remains HLC-accredited, and online programs continue. HLC’s directory still listed an Atlanta branch on January 1, 2027, so confirm campus options with AIU."
     }
   ],
   "requestPlanHref": "/request-plan.html?school=American%20InterContinental%20University"
