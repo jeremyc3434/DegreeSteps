@@ -21,22 +21,32 @@ test('East Texas A&M separates three tuition tiers and explains the conflicting 
   assert.doesNotMatch(transfer,/guaranteed|transfer up to 90/i);
 });
 
-test('the YourPace calendar associates all six alternative deadlines with the right start, application and document dates',()=>{
-  const {body,schema}=render('umpi');
+test('the YourPace calendar separates application, document, credit, registration and tuition dates for all six starts',()=>{
+  const school=read('school-landing/umpi.json');
+  const {body,schema}=renderSchoolLanding(school,{asOf:'2027-01-01'});
+  const business=school.sources.find(s=>s.id==='umpi-business');
+  assert.equal(business.url,'https://www.umpi.edu/yourpace/academic_programs/business-administration/');
+  assert(business.checkedOn>='2026-12-30' && school.deadlines.sourceIds.includes(business.id));
+  assert.match(body,/Registration and tuition dates come from the YourPace Business Administration calendar/);
+  assert.match(body,/Spring 1 alternative-credit deadline was December 28, 2026.*register by January 5 and pay tuition by January 7/);
+  assert.match(body,/role="region" tabindex="0" aria-label="YourPace sessions starting in 2027"/);
   const table=body.match(/<table class="sl-table">([\s\S]*?)<\/table>/)[1];
   const rows=[...table.matchAll(/<tr>(.*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<t[hd][^>]*>([^<]*)<\/t[hd]>/g)].map(c=>c[1]));
   const [heading,...sessions]=rows;
   assert.equal(sessions.length,6);
-  const fields=['Apply by 4 p.m. ET','Admission documents','Alternative credit due','Classes start'].map(label=>heading.indexOf(label));
+  assert.equal((table.match(/scope="row"/g)||[]).length,sessions.length);
+  assert.equal((table.match(/scope="col"/g)||[]).length,7);
+  assert.deepEqual(heading.filter(label=>label.includes('ET')),['Apply by 4 p.m. ET']);
+  const fields=['Apply by 4 p.m. ET','Admission documents','Alternative credit due','Register by','Tuition due','Classes start'].map(label=>heading.indexOf(label));
   // Read in the university's published column order. The student page puts alternative credit first.
   const published=sessions.map(row=>[row[0],...fields.map(i=>new Date(row[i]+' 00:00 UTC').toISOString().slice(0,10))]);
   assert.deepEqual(published,[
-    ['Spring 1','2026-12-07','2026-12-15','2026-12-28','2027-01-11'],
-    ['Spring 2','2027-02-01','2027-02-09','2027-02-22','2027-03-08'],
-    ['Summer 1','2027-04-05','2027-04-13','2027-04-26','2027-05-10'],
-    ['Summer 2','2027-06-01','2027-06-08','2027-06-22','2027-07-06'],
-    ['Fall 1','2027-07-26','2027-08-04','2027-08-16','2027-08-30'],
-    ['Fall 2','2027-09-20','2027-09-29','2027-10-11','2027-10-25']
+    ['Spring 1','2026-12-07','2026-12-15','2026-12-28','2027-01-05','2027-01-07','2027-01-11'],
+    ['Spring 2','2027-02-01','2027-02-09','2027-02-22','2027-03-02','2027-03-04','2027-03-08'],
+    ['Summer 1','2027-04-05','2027-04-13','2027-04-26','2027-05-04','2027-05-06','2027-05-10'],
+    ['Summer 2','2027-06-01','2027-06-08','2027-06-22','2027-06-30','2027-07-01','2027-07-06'],
+    ['Fall 1','2027-07-26','2027-08-04','2027-08-16','2027-08-24','2027-08-26','2027-08-30'],
+    ['Fall 2','2027-09-20','2027-09-29','2027-10-11','2027-10-19','2027-10-21','2027-10-25']
   ]);
   assert.match(body,/10 business days/);
   assert.match(body,/earlier date/);

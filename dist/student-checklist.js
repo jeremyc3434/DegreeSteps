@@ -246,8 +246,8 @@
     const pace=object(draft.program?.pacePolicy);
     const calendarSource=pace.startDayOfMonth===1?sourceFor(draft.program,pace.sourceIds):null;
     if (!finishingCurrent && yourPace) {
-      add('check-application-deadline','Choose your first YourPace session','Find your start date and check the separate dates for your application and admission documents.','school',yourPace.href,'See session dates');
-      const transfer=add('check-transfer-deadline','Check when UMPI must receive your credits',yourPace.notice+(priorNote ? ' Allow time for CLEP score processing.'+priorNote : ' Set a reminder early enough for delivery. For CLEP, check the separate score processing time.'),'school',yourPace.href,'See the YourPace calendar');
+      add('check-application-deadline','Choose your first YourPace session','Find your start date and check when to apply, send admission documents, register and pay tuition.','school',yourPace.href,'See session dates');
+      const transfer=add('check-transfer-deadline','Check when UMPI must receive your credits',yourPace.notice+' Allow time for CLEP score processing. If you missed the deadline, ask UMPI before relying on a later session.'+priorNote,'school',yourPace.href,'See the YourPace calendar');
       transfer.sources=paceSources;
     } else if(!finishingCurrent){
     if(calendarSource){const task=add('check-application-deadline','Plan your start month','University terms start on the 1st of each month. Choose a start month that leaves time to finish your transfer courses and submit official records. Add your own reminder date.','school',calendarSource.url,'View term dates');task.sources=[{title:calendarSource.title||'Published term dates',url:calendarSource.url}];}
