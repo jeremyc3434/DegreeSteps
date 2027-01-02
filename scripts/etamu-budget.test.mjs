@@ -19,6 +19,8 @@ test('East Texas A&M prices the same credits over two or three terms in all thre
   assert.deepEqual(dollars(answer.match(/standard out-of-state rate[^.]+/)[0]),tuition(2000));
   assert.deepEqual(dollars(answer.match(/interior county of Oklahoma, Arkansas or Louisiana[^.]+/)[0]),[18*30,30]);
   assert.deepEqual(dollars(answer.match(/That brings tuition[^.]+/)[0]),tuition(1000,30));
+  assert.match(answer,/if the surcharge applies to all 18 credits/);
+  assert.match(answer,/whether the \$30 surcharge applies to those extra credits/);
   assert.match(answer,/exclude separate fees and assume no aid/);
   assert.deepEqual(dollars(school.verdict),[1000,2000]);
 });
