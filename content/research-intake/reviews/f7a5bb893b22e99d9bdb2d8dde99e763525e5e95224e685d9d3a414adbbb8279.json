@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-4ebf9b244edc73368984470441eb34e254d9dafaf09de23ae9525a6f956459e4",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "fefd871ed47f7f382dd55c525dba1da8d985615d18708a3894326d1a67f6729e"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-29",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-01",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "unknown",
+  "summary": "Cross-reference the same residential candidate in #299 and #305. The reported 48 versus 51 major-credit conflict, RSCH 201 placement and residency denominator remain open. No 60-credit map, institutional confirmation, ACE cap, waiver, self-paced designation or two-semester finish is approved.",
+  "evidence": [
+    {
+      "id": "SOPH-0091",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+      "title": "Liberty Sophia transfer guide, November 2026 edition",
+      "kind": "university",
+      "checkedOn": "2026-11-25",
+      "quote": "SOPH-0091 BUSI2090 Business Data Analytics 3 BUSI 3XX Business Elective-Upper Level 3",
+      "capturePath": "content/source-captures/4b580364a237be19.txt",
+      "contentHash": "4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173"
+    },
+    {
+      "id": "SOPH-0015",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+      "title": "Liberty Sophia transfer guide, November 2026 edition",
+      "kind": "university",
+      "checkedOn": "2026-11-25",
+      "quote": "SOPH-0015 ENG1001 English Composition I 3 ENGL 101 Composition and Rhetoric 3",
+      "capturePath": "content/source-captures/4b580364a237be19.txt",
+      "contentHash": "4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173"
+    },
+    {
+      "id": "SOPH-0001",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+      "title": "Liberty Sophia transfer guide, November 2026 edition",
+      "kind": "university",
+      "checkedOn": "2026-11-25",
+      "quote": "SOPH-0001 MATH1001 (formerly CA1001) College Algebra 3 MATH 121 College Algebra 3",
+      "capturePath": "content/source-captures/4b580364a237be19.txt",
+      "contentHash": "4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173"
+    },
+    {
+      "id": "SOPH-0024",
+      "url": "https://www.liberty.edu/residential/wp-content/uploads/Sophia-Learning-Transfer-Equivalencies.pdf",
+      "title": "Liberty Sophia transfer guide, November 2026 edition",
+      "kind": "university",
+      "checkedOn": "2026-11-25",
+      "quote": "SOPH-0024 COMM1002 Public Speaking 3 COMS 101 Speech Communication 3",
+      "capturePath": "content/source-captures/4b580364a237be19.txt",
+      "contentHash": "4b580364a237be19b4784e94f5db7d197fac4bddce469aa133e7001dcae50173"
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue305/ef2c411ec39d801e7c3ab147ed9b582aa15279f66bfce44edb07e1dde7ba0348.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "Liberty University",
+      "program": "Interdisciplinary Studies BS",
+      "level": "undergraduate",
+      "modality": "campus",
+      "catalog": "2026–27 candidate, residential"
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [],
+    "notes": "The captured ENGL 101, MATH 121 and COMS 101 rows are leads only. BUSI 3XX is an elective. Do not assign credits to areas by prefix alone. Verify the catalog, accreditation, major residency, any hours beyond 45 area credits and the separate 60 applicable credit milestone on January 8."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [
+      "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/"
+    ],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": "https://degreesteps.com/guides/transfer-credit-for-campus-degrees/",
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Show whether prior credit would actually shorten a campus finish.",
+    "novelty": "Check area requirements and research placement against the degree-specific catalog.",
+    "searchIntent": "Can I finish a Liberty residential interdisciplinary degree in one year?",
+    "debtFreeRelevance": "A maximum is not an award. Exclude speculative tuition and provider savings.",
+    "urgency": "Reconcile major and residency evidence January 1.",
+    "overlapNotes": "Reuse #299 and the existing campus guide. Keep the residential candidate distinct from the online degree and the Business example.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

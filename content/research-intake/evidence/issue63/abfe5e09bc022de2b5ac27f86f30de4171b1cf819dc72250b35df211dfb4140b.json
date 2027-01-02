@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "publicationAllowed": false,
+  "issueNumber": 63,
+  "checkedOn": "2026-12-31",
+  "method": "Curated excerpts from December 30 Pacific HTTPS GETs, checked December 31 Pacific. SHA-256 and byte count describe each downloaded response. Text was extracted without scripts, styles, SVG or noscript blocks and normalized for whitespace and Unicode. The manifest separately hashes the retained JSON.",
+  "scope": "Transcript routes, funding and retake rules only. No new tuition, individual eligibility or academic award.",
+  "sources": [
+    {
+      "url": "https://www.va.gov/resources/how-do-i-get-college-credits-for-my-military-service/",
+      "title": "Department of Veterans Affairs • Requesting college credit for service",
+      "retrievedAtUtc": "2026-12-31T00:06:41+00:00",
+      "httpStatus": 200,
+      "responseBytes": 47477,
+      "responseSha256": "09e119e33d62ba7ffebe63cc10674d676c7193b7abcab19fb66bf1f753631e86",
+      "excerpts": {
+        "va-route-20261231": "As an active-duty service member, Veteran, or member of the National Guard or Reserve, you’ll need to request your transcript from your branch of service and share it with schools. Each school then decides how many credits they’ll accept. Follow these instructions to request your transcript: For the Army, Navy, Marines, or Coast Guard, submit a request on the Joint Services Transcript (JST) website. Submit an official transcript request on the JST website For the Air Force or Space Force, submit a request on the Parchment website."
+      }
+    },
+    {
+      "url": "https://clep.collegeboard.org/clep-military-benefits",
+      "title": "College Board • CLEP military benefits",
+      "retrievedAtUtc": "2026-12-31T00:06:42+00:00",
+      "httpStatus": 200,
+      "responseBytes": 33822,
+      "responseSha256": "d681d76ba6844831b91baa01c61c7aed8a1588061e533714552275818b556360",
+      "excerpts": {
+        "clep-initial-20261231": "Funded exam fees: Eligible first-time test takers will have their exam fee funded by DANTES. Administration fees waived: DANTES-funded test centers and all on-base military test centers will also waive the administration fee for DANTES-funded test takers.",
+        "clep-retake-20261231": "What is the military retest policy? If you want to retake an exam previously funded by DANTES, you must wait three months and self-pay the exam fee and any administrative fees required by the test center. DANTES will only provide funding once for each CLEP exam subject."
+      }
+    }
+  ]
+}

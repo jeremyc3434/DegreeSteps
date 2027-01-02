@@ -1,0 +1,193 @@
+{
+  "kind": "research-audit",
+  "issue": 299,
+  "source": "https://github.com/jeremyc3434/DegreeSteps/issues/299",
+  "submissionRevision": "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646",
+  "observedOn": "2026-12-28",
+  "publicationAllowed": false,
+  "main": "2c3630a69fbb48e70c54efc6bb4072a87f288736",
+  "basis": "Repository audit of source records, reviewed calculations and recovery work. No direct provider or university refresh. Check dates on the underlying source records remain unchanged.",
+  "intake": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52340510070/job/161882335437",
+  "freshness": {
+    "job": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52375919601/job/162003781106",
+    "outcome": "Rebuild stopped at the WGU Study.com /4424 receiving review. No new agreement accepted. The still-open #298 change was absent from main.",
+    "sources": 1715,
+    "changed": 854,
+    "unreachable": 111,
+    "unchanged": 750,
+    "unconfirmed": [
+      "https://www.liberty.edu/student-financial-services/tuition-fees/",
+      "https://www.umpi.edu/yourpace/"
+    ],
+    "interpretation": "Changed response hashes are leads only. They cannot establish revised deadlines or tuition."
+  },
+  "liberty": {
+    "rateSource": "content/estimates/plan-estimate-rates.json",
+    "rateId": "liberty-campus-2026-27",
+    "rateCheckedOn": "2026-11-19",
+    "plan": "liberty-business-residential",
+    "creditSystem": "semester",
+    "outsideProposed": 83,
+    "campus": 37,
+    "illustrations": [
+      {
+        "loads": [
+          12,
+          12,
+          12,
+          1
+        ],
+        "tuition": 38955,
+        "fees": 2620,
+        "total": 41575
+      },
+      {
+        "loads": [
+          13,
+          13,
+          11
+        ],
+        "tuition": 34960,
+        "fees": 1990,
+        "total": 36950
+      },
+      {
+        "loads": [
+          14,
+          14,
+          9
+        ],
+        "tuition": 33220,
+        "fees": 1990,
+        "total": 35210
+      },
+      {
+        "loads": [
+          15,
+          15,
+          7
+        ],
+        "tuition": 31480,
+        "fees": 1990,
+        "total": 33470
+      },
+      {
+        "loads": [
+          16,
+          16,
+          5
+        ],
+        "tuition": 29740,
+        "fees": 1990,
+        "total": 31730
+      },
+      {
+        "loads": [
+          17,
+          17,
+          3
+        ],
+        "tuition": 28000,
+        "fees": 1990,
+        "total": 29990
+      },
+      {
+        "loads": [
+          18,
+          18,
+          1
+        ],
+        "tuition": 26260,
+        "fees": 1990,
+        "total": 28250
+      }
+    ],
+    "scope": "USD, at fixed 2026–27 fall/spring rates with assumed fees for each billed term and one degree completion fee. Excludes outside courses, room, meals, books, aid and other charges. No guarantee of course availability or application.",
+    "blocked": [
+      "No verified AY 2027–28 fee schedule or effective date in the current rate sources.",
+      "No reviewed residential Interdisciplinary Studies BS in the catalog of plans. Resolve the reported RSCH 201 and major count discrepancy before mapping. Waivers add no awarded credit."
+    ]
+  },
+  "umpi": {
+    "reviewedFiles": [
+      {
+        "file": "content/source-captures/umpi-transfers-2026-12-19/59d9c60cab0759f2.txt",
+        "hashMatched": true,
+        "quotes": [
+          [
+            "spring-2027-combined-cpl",
+            true
+          ],
+          [
+            "spring-2027-types",
+            true
+          ],
+          [
+            "spring-2027-overlap",
+            true
+          ],
+          [
+            "spring-2027-first-session",
+            true
+          ],
+          [
+            "spring-2027-evaluations",
+            true
+          ],
+          [
+            "spring-2027-transition",
+            true
+          ]
+        ]
+      },
+      {
+        "file": "content/source-captures/umpi-transfers-2026-12-19/5f50c1e9eff091a9.txt",
+        "hashMatched": true,
+        "quotes": [
+          [
+            "umpi-clep-permission",
+            true
+          ],
+          [
+            "umpi-clep-transcript",
+            true
+          ]
+        ]
+      }
+    ],
+    "calendar": "Retained December 12 material pairs December 28 with January 11 and February 22 with March 8. The receipt rule is for a new student’s first session, subject to published exceptions. A later date does not reopen an earlier cutoff or change an enrolled student’s awards."
+  },
+  "wgu": {
+    "path": "dist/blog/wgu-single-courses-prices-transfer-and-assessments/index.html",
+    "titleOnMain": "WGU Single Courses: $25 Price, Extensions and Assessments",
+    "titleProposed": "WGU Single Courses at $59 and Monthly Extension Costs",
+    "status": "Unresolved advertising and checkout review. Titles reflect different repository revisions, not an independent live verification or an effective date."
+  },
+  "relatedWork": [
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/292",
+      "sha": "4c9c005abb4c442a5596124a618c19285cf0993c"
+    },
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/294",
+      "sha": "6ffeaa3f73df03197a439070c9295c9dcd841b19"
+    },
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/297",
+      "sha": "f66a50270e923dafa0a3f6784ef9287aa7f9bf29"
+    },
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/298",
+      "sha": "82fbbeac7ca160dc361d7fc7ada293919734e812"
+    },
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/293",
+      "sha": "e96d3af2f3d24e6968a48e7f7261eea772b4ca4f"
+    },
+    {
+      "pr": "https://github.com/jeremyc3434/DegreeSteps/pull/300",
+      "sha": "f51d1a948939e911b06272043fd1cb8418fcab31"
+    }
+  ],
+  "growth": "No private data used or demand estimated. Synthetic regression tests cover UTC export boundaries and missing metrics. Treat article clicks as events only."
+}

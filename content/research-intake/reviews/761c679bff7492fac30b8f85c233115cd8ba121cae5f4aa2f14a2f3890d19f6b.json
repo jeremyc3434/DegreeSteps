@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-3880e5d7ef9c1ae4f54fe3f29879325dd6dea92796ab3ae7e91bfce44aca496a",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "47c1cc842d2b777bb1430e5d883101c41637119f986b3de8d3149122d25dc646"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-28",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2026-12-29",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "unknown",
+  "summary": "A changed hash on the financial services page supports rechecking the rate table. It does not verify the proposed $30 annual difference, term applicability or effective date. The currently approved 2026–27 rate model is separate. #300 explains part-time billing and the last semester at those earlier rates. No new price was applied.",
+  "evidence": [],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "Liberty University",
+      "program": "Residential undergraduate pricing",
+      "level": "undergraduate",
+      "modality": "campus",
+      "catalog": "2027–28 proposed rate review"
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [
+      "content/estimates/plan-estimate-rates.json",
+      "dist/data/plan-estimate-rates.json",
+      "dist/data/cost-comparisons.json",
+      "dist/cost-engine.js",
+      "dist/plan-estimate-engine.js",
+      "scripts/high-school-guide.mjs",
+      "scripts/liberty-campus-cost-example.test.mjs",
+      "dist/degree-plans/liberty-business-residential/index.html",
+      "dist/degree-plans/liberty-criminal-justice-residential/index.html",
+      "dist/degree-plans/liberty-psychology-bs-residential/index.html"
+    ],
+    "notes": "Recheck both fee sources, per-term applicability, entry year, summer and part-time exclusions, one-time completion fee and the school and comparison displays. Separate versions by effective period and course modality. Do not overwrite prior estimates. #300 changes only the explanation for an existing cohort."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [
+      "https://degreesteps.com/high-school/dual-enrollment/"
+    ],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/high-school/dual-enrollment/",
+      "https://degreesteps.com/schools/liberty-university/"
+    ],
+    "title": "What would your last semester at Liberty cost?",
+    "metaDescription": null,
+    "canonicalUrl": "https://degreesteps.com/high-school/dual-enrollment/",
+    "internalLinks": [
+      "https://degreesteps.com/credits-worth.html",
+      "https://degreesteps.com/degree-plans/"
+    ],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Families need to see how the final load affects their bill before buying more credits.",
+    "novelty": "One term with fewer than 12 credits changes the math. A new fee comparison still needs current evidence.",
+    "searchIntent": "Liberty transfer student campus tuition and mandatory fees by school year",
+    "debtFreeRelevance": "Separate tuition, fees and outside courses from housing and aid. Do not count proposed credit as awarded.",
+    "urgency": "Check the future fee table December 29 before adding a 2027–28 scenario.",
+    "overlapNotes": "Use the existing school, campus comparison and high school guide. #300 is the scoped 2026–27 illustration. Recheck benchmarking and school estimates with any rate change.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

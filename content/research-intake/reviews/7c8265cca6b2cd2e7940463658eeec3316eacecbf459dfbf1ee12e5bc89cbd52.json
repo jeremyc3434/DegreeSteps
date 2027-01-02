@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-8a9efa2e4783a60d96cb874be894eb70a2032f1230b9ef81db9ab9e25c000ac2",
+  "revision": 1,
+  "previousReviewHash": null,
+  "sourceRevisions": [
+    "24ecc5d9bccfcf04269d8a13eba0386236294f4195a81690d87532fcd9f86cbc"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2027-01-01",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-02",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "unknown",
+  "summary": "The existing Dallas College BAS in Management page already covers associate entry, the final 30 hours and the Dallas County full-degree example. It says before week five. The submission says by the end of week five. Confirm the actual cutoff, accreditation and crosswalk against current official records. No independent new source established the reported launch or catalog dates.",
+  "evidence": [],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue309/0a8b5b6ede1254c6ba108efd6dbe4a84096b83722d46839ddeeb7361fbba3f48.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "Dallas College",
+      "program": "BAS in Management",
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [
+      "content/school-landing/dallas-college.json"
+    ],
+    "notes": "Require a completed eligible degree before treating a student as an associate entrant. Do not confuse accumulated credits, an ACE ceiling or a 25% institutional minimum with an award. Confirm sequence, term charge, residency, grade and assessment rules before mapping."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/schools/dallas-college/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Separate entry eligibility from how many credits apply.",
+    "novelty": "Week-five timing conflicts with the current page.",
+    "searchIntent": "Dallas College management BAS with an AA, AS or AAS",
+    "debtFreeRelevance": "Never prorate the full-degree tuition example into a flat term price.",
+    "urgency": "Retry the official program, catalog and accreditation pages next day.",
+    "overlapNotes": "Refresh the existing school page if verified. No duplicate guide.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}

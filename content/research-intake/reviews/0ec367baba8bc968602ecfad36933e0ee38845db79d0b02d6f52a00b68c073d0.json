@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-15e644063d6b6eef7d90055c6cf1e34c5f56ff3cc6401900edf5feb64cdc64b8",
+  "revision": 4,
+  "previousReviewHash": "07987b17719a3216bbeab564db12af2a929107959e3f434d367d5f3e3bcb36a2",
+  "sourceRevisions": [
+    "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-30",
+  "verifiedOn": "2026-12-30",
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-01",
+  "triage": "BOTH",
+  "status": "researching",
+  "changeKind": "correction",
+  "summary": "WGU advertises $59 for most single courses and $99 for a two-course bundle. One $99 standard extension month brings a $59 course to $158. Basic Skills for Educators lists $99 for two months. IT and Tech Fundamentals lists $99 for three months and $149 for an extension month. Earlier $25 and $49 offers remain historical. Confirm the individual checkout and transcript terms before paying. The #303 receipt covers the existing #292 correction. No new release, price effective date or receiving-school decision follows from this check.",
+  "evidence": [
+    {
+      "id": "wgu-course-cost",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "title": "WGU single-course costs and assessments",
+      "quote": "Most WGU courses cost $25 each while course bundles (consisting of two courses) cost $49 each.",
+      "kind": "university",
+      "checkedOn": "2026-12-05",
+      "capturePath": null,
+      "contentHash": null
+    },
+    {
+      "id": "wgu-offers-20261230",
+      "title": "WGU single courses and extensions",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "quote": "Most WGU courses cost $59 each while course bundles (consisting of two courses) cost $99 each. That includes course access and e-textbooks—no hidden fees.",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+    },
+    {
+      "id": "wgu-extensions-20261230",
+      "title": "WGU single courses and extensions",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "quote": "If you need more time to complete your course, you can continue working through it with a $99 monthly subscription until you finish. Please note that the IT & Tech Fundamentals course subscription is $149 per month.",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+    },
+    {
+      "id": "wgu-skills-20261230",
+      "title": "WGU single courses and extensions",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "quote": "Basic Skills for Educators Cost: $99 Term Length: 2 months",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+    },
+    {
+      "id": "wgu-it-20261230",
+      "title": "WGU single courses and extensions",
+      "url": "https://www.wgu.edu/single-courses.html",
+      "quote": "IT and Tech Fundamentals Cost: $99 Term Length: 3 months",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "f0d9abf7d419d331c7285cc041ac97ce47a31521be4ddd708261b37c52757346"
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue171/5e09a8b9cf64455568f146cd22fb2b4597f553b0fe90e8f089f348c53e6f16f8.json",
+    "content/research-intake/evidence/issue171/78ddc099d5bc00ed4bb1d3764882fd6f4db7f1b7efb9a075f48aa0a2b90b8709.json",
+    "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+    "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+    "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+    "content/research-intake/evidence/issue299/c4a94449babefb3499f61bc46aacfd0a82208ec172ae59bcd1d98ba675b620a9.json",
+    "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json",
+    "content/research-intake/evidence/issue290/2d7cffdfac07dc7040a8f2f235908e8326ec3ac8c96d4101221e3b4c6d9fcadc.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": "Western Governors University",
+      "program": "Single courses and two-course bundles",
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [
+      {
+        "amount": 59,
+        "currency": "USD",
+        "unit": "single course",
+        "scope": "Most WGU single courses",
+        "assumptions": "Advertised initial offer. Confirm the selected product.",
+        "includes": [
+          "course access",
+          "e-textbooks"
+        ],
+        "excludes": [
+          "extensions",
+          "exceptions"
+        ],
+        "evidenceIds": [
+          "wgu-offers-20261230"
+        ]
+      },
+      {
+        "amount": 99,
+        "currency": "USD",
+        "unit": "two-course bundle",
+        "scope": "Advertised WGU two-course bundles",
+        "assumptions": "One eligible pair. Confirm listed combinations.",
+        "includes": [
+          "course access",
+          "e-textbooks"
+        ],
+        "excludes": [
+          "extensions"
+        ],
+        "evidenceIds": [
+          "wgu-offers-20261230"
+        ]
+      },
+      {
+        "amount": 99,
+        "currency": "USD",
+        "unit": "extension month",
+        "scope": "Standard single-course extension",
+        "assumptions": "If more time is required after initial access.",
+        "includes": [
+          "one additional month"
+        ],
+        "excludes": [
+          "initial price",
+          "IT and Tech Fundamentals"
+        ],
+        "evidenceIds": [
+          "wgu-extensions-20261230"
+        ]
+      },
+      {
+        "amount": 149,
+        "currency": "USD",
+        "unit": "extension month",
+        "scope": "IT and Tech Fundamentals",
+        "assumptions": "If more time is required after initial access.",
+        "includes": [
+          "one additional month"
+        ],
+        "excludes": [
+          "initial price"
+        ],
+        "evidenceIds": [
+          "wgu-extensions-20261230",
+          "wgu-it-20261230"
+        ]
+      },
+      {
+        "amount": 99,
+        "currency": "USD",
+        "unit": "three-month course",
+        "scope": "IT and Tech Fundamentals",
+        "assumptions": "Initial term only.",
+        "includes": [
+          "three months"
+        ],
+        "excludes": [
+          "extensions"
+        ],
+        "evidenceIds": [
+          "wgu-it-20261230"
+        ]
+      },
+      {
+        "amount": 99,
+        "currency": "USD",
+        "unit": "two-month course",
+        "scope": "Basic Skills for Educators",
+        "assumptions": "Initial term only.",
+        "includes": [
+          "two months"
+        ],
+        "excludes": [
+          "extensions"
+        ],
+        "evidenceIds": [
+          "wgu-skills-20261230"
+        ]
+      }
+    ],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "implemented",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "content/public-content.json",
+      "scripts/provider-research-facts.test.mjs"
+    ],
+    "notes": "Keep the existing #292 provider and article correction. Apply the specific product price and extension terms only when eligible. Preserve prior charges and earned credit."
+  },
+  "release": {
+    "environment": "production",
+    "commitSha": "7e68a6f15ca6263cd714abe8e3e687b3e3f6811a",
+    "pullRequestUrl": "https://github.com/jeremyc3434/DegreeSteps/pull/303",
+    "workflowRunUrl": "https://github.com/jeremyc3434/DegreeSteps/actions/runs/52518866517",
+    "verifiedOn": "2026-12-29",
+    "approval": "jeremyc3434 triggered the production workflow manually on main. The production gate and production configuration check passed for the exact commit. No automatic release.",
+    "verifiedUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "receiptPaths": [
+      "content/research-intake/evidence/issue290/a60d4b9d6b1fd51b2c051db2a2f047f19ee37b81bcbc9c759b55b22d741f4e22.json"
+    ]
+  },
+  "editorial": {
+    "status": "published",
+    "proposedUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "publishedUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "existingUrls": [
+      "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/",
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/"
+    ],
+    "title": "WGU Single Courses at $59 and Monthly Extension Costs",
+    "metaDescription": "See how one extra month takes a $59 WGU course to $158. Compare bundles, renewal fees, catalog rates, exams and transfer checks before you enroll.",
+    "canonicalUrl": "https://degreesteps.com/blog/wgu-single-courses-prices-transfer-and-assessments/",
+    "internalLinks": [
+      "https://degreesteps.com/credit-sources/wgu-single-courses/",
+      "https://degreesteps.com/blog/plan-subscriptions-before-paying/"
+    ],
+    "structuredData": true,
+    "sitemap": true,
+    "studentUsefulness": "Compare the first purchase to the cost of needing another month.",
+    "novelty": "The guide preserves the old offer and separately shows the revised advertised examples.",
+    "searchIntent": "How much is one WGU course with an extra month?",
+    "debtFreeRelevance": "Use actual renewal units and course exceptions.",
+    "urgency": "Recheck checkout and catalog eligibility on January 1.",
+    "overlapNotes": "The December 30 offer matches the existing WGU comparison. Keep the earlier catalog and discounted offers dated separately. The release field refers to the previously approved deployment.",
+    "evidenceIds": [
+      "wgu-course-cost",
+      "wgu-offers-20261230",
+      "wgu-extensions-20261230",
+      "wgu-skills-20261230",
+      "wgu-it-20261230"
+    ],
+    "metrics": null
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "research-review",
+  "publicationAllowed": false,
+  "findingId": "finding-94d9a7187641cbe1e694113174757aaa814159a873d570e91846884ad887c9e8",
+  "revision": 2,
+  "previousReviewHash": "4c556966ddf42ccfd5bdcd13797f4835c17072e249f7d77d9282354c2c4782f1",
+  "sourceRevisions": [
+    "ed199f6885e357dc597575b5dd647b9d4ef65600bece72f74b5f7d3c39628c26"
+  ],
+  "reviewer": "DegreeSteps research review (Codex)",
+  "reviewedOn": "2026-12-30",
+  "verifiedOn": null,
+  "announcedOn": null,
+  "effectiveOn": null,
+  "followUpOn": "2027-01-08",
+  "triage": "WATCH",
+  "status": "watch",
+  "changeKind": "unknown",
+  "summary": "Sophia lists auto-renewing memberships at $99 monthly, $299 for four months and $799 annually before tax. The older $599 billing tutorial still needs a separate check. South College excludes Sophia Learning and StraighterLine from undergraduate transfer. Its 75% ceiling depends on the degree or certificate. Graduate program faculty determine graduate acceptance. This page cannot settle graduate CBE limits or establish a Study.com award. Keep the Google recommendation periods, Study.com prices and CBU residence requirements on their own review schedules.",
+  "evidence": [
+    {
+      "id": "sophia-rates-20261230",
+      "title": "Sophia membership plans",
+      "url": "https://www.sophia.org/plans-and-pricing/",
+      "quote": "Prices shown exclude applicable tax. Tax is calculated at checkout. 1 month You want to work quickly through one or two courses. Per month. Automatically renews monthly. $99 4 months You want to knock out several gen eds over a few months. 25% Savings From 1 month plan For four months. Automatically renews every four months. $299 Best Deal 12 months You prefer to work through courses at a slower pace. 33% Savings From 1 month plan Per year. Automatically renews annually. $799",
+      "kind": "provider",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "38542c3a2a0b3007dd7155513d66749a80002721544923a222c578c1dc5d5470"
+    },
+    {
+      "id": "south-cap-20261230",
+      "title": "South College transfer information",
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "quote": "South College does not award credit for experiential learning or for professional certification. Acceptance of credits earned at other institutions is limited to 75% of the total hours required for the particular degree or certificate program.",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+    },
+    {
+      "id": "south-exclusions-20261230",
+      "title": "South College transfer information",
+      "url": "https://www.south.edu/academics/transfer-information/",
+      "quote": "The college does not accept transfer credit for courses completed at Sophia Learning or StraighterLine. Graduate – Policies for the acceptance of any graduate level transfer credit are determined by the associated program faculty within guidelines determined by the institution.",
+      "kind": "university",
+      "checkedOn": "2026-12-30",
+      "capturePath": null,
+      "contentHash": "ee3663c5f929cb3b45e2618e0d7abad242a781152a40c660c32c4746e4941474"
+    }
+  ],
+  "receiptPaths": [
+    "content/research-intake/evidence/issue290/105949723cd10e611cf72bbad38ece476f7a0eb3f07bd8b244d138dbc5872c0e.json",
+    "content/research-intake/evidence/issue290/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945.json",
+    "content/research-intake/evidence/issue290/76be2e81113fb15d226cdd34f4c0cff2de55a2a5137d3640016cf8ac71b6a072.json",
+    "content/research-intake/evidence/issue56/89a71bc370458afa0342e4b4a94471f34d862e7e6bd9ac16291a7dcbc9ec8cbc.json"
+  ],
+  "facts": {
+    "scope": {
+      "institution": null,
+      "program": null,
+      "level": null,
+      "modality": null,
+      "catalog": null
+    },
+    "costs": [],
+    "accreditation": [],
+    "transfer": {
+      "overallCap": null,
+      "aceCap": null,
+      "nccrsCap": null,
+      "combinedCplCap": null,
+      "externallyAssessedCap": null,
+      "residency": null,
+      "majorResidency": null,
+      "totalCredits": null
+    },
+    "aceRecommendations": [],
+    "equivalencies": [],
+    "assessments": []
+  },
+  "product": {
+    "status": "blocked",
+    "paths": [
+      "dist/data/credit-sources.json",
+      "content/public-content.json"
+    ],
+    "notes": "Keep the existing price comparison and South College exclusions. Treat the earlier tutorial as conflicting evidence. No changes to paid access, awards or unrelated providers."
+  },
+  "release": null,
+  "editorial": {
+    "status": "blocked",
+    "proposedUrls": [],
+    "publishedUrls": [],
+    "existingUrls": [
+      "https://degreesteps.com/guides/compare-transfer-credit-sources/",
+      "https://degreesteps.com/credit-sources/google-certificates/"
+    ],
+    "title": null,
+    "metaDescription": null,
+    "canonicalUrl": null,
+    "internalLinks": [],
+    "structuredData": null,
+    "sitemap": null,
+    "studentUsefulness": "Avoid choosing a provider based on a stale annual price or a general maximum.",
+    "novelty": "Several leads overlap the December 11 intake and its provider checks.",
+    "searchIntent": "Which provider prices and transfer restrictions apply now?",
+    "debtFreeRelevance": "Use the checkout amount and preserve existing student awards.",
+    "urgency": "Confirm the annual total at checkout and recheck the tutorial by January 8.",
+    "overlapNotes": "Keep the existing comparison. Prior Google and South College publication proof is tracked independently in #241.",
+    "evidenceIds": [],
+    "metrics": null
+  }
+}
