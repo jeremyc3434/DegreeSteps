@@ -95,6 +95,8 @@ export function affected(kits,stale,newText,base=root){
       const index=sourceIndex(kit,program),ids=programSourceIds(kit,program);
       if([...ids].some(id=>stale.has(index.get(id)?.source?.capture&&rel(index.get(id).source.capture,base)))){kitIds.add(kit.school.id);programs.push({kit:kit.school.id,slug:program.slug,title:program.title,status:program.review?.status||program.status||'',routeIds:list(program.routeIds)});}
     }
+    // With no extractable text, identify affected routes only. No quote was compared.
+    if(newText===null)continue;
     for(const{claim,file,label}of quotedClaims(kit)){
       const programSources=kit.programs.find(p=>p.file===file)?.sources;
       for(const q of list(claim.quotes)){
@@ -109,8 +111,13 @@ export function affected(kits,stale,newText,base=root){
 }
 
 /** The site's rechecking flags: plan route id -> {status:"rechecking", since}. An earlier since is kept. */
-export function planFreshness(changed,{asOf,previous}={}){
+export function planFreshness(changed,{asOf,previous,unavailableRouteIds=[]}={}){
   const plans={};
+  // An unreadable source cannot by itself open or resolve a review.
+  for(const id of unavailableRouteIds){
+    const old=previous?.plans?.[id];
+    if(old?.status==='rechecking'&&dateOnly(old.since)&&old.since<=asOf)plans[id]={status:'rechecking',since:old.since};
+  }
   for(const entry of changed)for(const program of entry.programs)for(const id of program.routeIds){
     const since=previous?.plans?.[id]?.since;plans[id]={status:'rechecking',since:dateOnly(since)&&since<=asOf?since:asOf};
   }
@@ -197,7 +204,7 @@ export async function checkFreshness({base=root,kitsDir,capturesDir,asOf=todayDa
   capturesDir??=resolve(base,'content/source-captures');
   const {targets:all,kits}=await collectTargets({base,kitsDir:kitsDir??resolve(base,'content/pathway-kits'),capturesDir});
   const targets=all.filter(t=>t.url.includes(filter)).slice(0,limit);
-  const changed=[],unchanged=[],unreachable=[];
+  const changed=[],unchanged=[],unreachable=[],unavailable=new Set();
   // Page-ranged sources (`#pages=…`) of one catalog PDF share a single download per run; each compares only its own pages.
   const documents=new Map();
   const sharedFetch=async(url,init)=>{
@@ -214,8 +221,15 @@ export async function checkFreshness({base=root,kitsDir,capturesDir,asOf=todayDa
     if(index&&delayMs&&!(range.pages&&documents.has(range.fetchUrl)))await sleep(delayMs);
     const compare=t.cited.size?[...t.cited.keys()]:[...t.sidecars].sort((a,b)=>a.fetchedAt.localeCompare(b.fetchedAt)).slice(-1).map(s=>s.capture);
     let page;
-    try{page=await fetchPage(t.url,{fetchImpl:range.pages?sharedFetch:fetchImpl,userAgent:FRESHNESS_USER_AGENT,timeoutMs});}
-    catch(error){unreachable.push({url:t.url,status:error.status??null,error:error.name==='TimeoutError'||error.name==='AbortError'?`timed out after ${timeoutMs} ms`:error.message});log(`unreachable ${t.url}: ${unreachable.at(-1).error}`);continue;}
+    try{
+      page=await fetchPage(t.url,{fetchImpl:range.pages?sharedFetch:fetchImpl,userAgent:FRESHNESS_USER_AGENT,timeoutMs});
+      if(!normalizeText(page.text))throw Object.assign(Error('No readable source text'),{status:page.status});
+    }catch(error){
+      for(const capture of t.cited.keys())unavailable.add(capture);
+      unreachable.push({url:t.url,status:error.status??null,error:error.name==='TimeoutError'||error.name==='AbortError'?`timed out after ${timeoutMs} ms`:error.message});
+      log(`unreachable ${t.url}: ${unreachable.at(-1).error}`);
+      continue;
+    }
     const newHash=normalizedHash(page.text),old=[];
     // Pages fingerprinted by a parsed table (Sophia partner pages show live review counts) change only when the table does.
     const tableHashes=compare.map(c=>t.cited.get(c)?.tableSha256).filter(Boolean);
@@ -227,13 +241,23 @@ export async function checkFreshness({base=root,kitsDir,capturesDir,asOf=todayDa
     const stale=old.filter(o=>o.hash!==newHash);
     if(!stale.length){unchanged.push(t.url);continue;}
     let newCapture=null;
-    if(write){const name=page.sha256.slice(0,16),path=join(capturesDir,name+'.txt');newCapture=rel(path,base);if(!await exists(path))await storeCapture(page,{dir:capturesDir,now});}
+    if(write){
+      // Top-level sidecars feed latest-by-URL builders (including WGU). A
+      // detection must not replace reviewed inputs during this run's build.
+      // Two source URLs can also return identical text with different scopes.
+      const dir=join(capturesDir,'freshness',sha256(t.url).slice(0,16));
+      const stored=await storeCapture(page,{dir,now,base});
+      newCapture=rel(stored.path,base);
+    }
     const who=affected(kits,new Set(stale.map(o=>o.capture)),page.text,base);
     const citedBy=stale.flatMap(o=>t.cited.get(o.capture)?.sources||[]);
     changed.push({url:t.url,oldHash:stale[0].hash,newHash,oldCaptures:stale,newCapture,citedBy,...who});
     log(`changed ${t.url}: ${who.programs.length} program(s), ${who.missingQuotes.length} missing quote(s)`);
   }
   const report={kind:'freshness-report',version:1,checkedOn:asOf,userAgent:FRESHNESS_USER_AGENT,summary:{sources:targets.length,changed:changed.length,unchanged:unchanged.length,unreachable:unreachable.length,programs:new Set(changed.flatMap(c=>c.programs.map(p=>p.kit+'/'+p.slug))).size,missingQuotes:changed.reduce((n,c)=>n+c.missingQuotes.length,0)},changed,unreachable,unchanged};
+  report.unavailableRouteIds=unavailable.size
+    ? [...new Set(affected(kits,unavailable,null,base).programs.flatMap(p=>p.routeIds))].sort()
+    : [];
   return report;
 }
 
@@ -266,7 +290,7 @@ async function main(){
     const target=args['plan-freshness']?resolve(args['plan-freshness']):planFreshnessPath;
     let previous=null;try{previous=await readJSON(args.previous?resolve(args.previous):target);}catch{}
     let committed=null;try{committed=await readJSON(target);}catch{}
-    const rechecking=planFreshness(report.changed,{asOf,previous});
+    const rechecking=planFreshness(report.changed,{asOf,previous,unavailableRouteIds:report.unavailableRouteIds});
     flags=mergePlanFreshness(rechecking,{duePlans:await scheduledDuePlans({asOf}),asOf});
     flagsChanged=JSON.stringify(flags.plans)!==JSON.stringify(committed?.plans||{});
     // Always write the merged file so scheduled-due notes stay current even when no page changed.

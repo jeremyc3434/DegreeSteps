@@ -123,6 +123,38 @@ test('batch mode creates a placeholder school for a new id, caps runs at 25 URLs
   }finally{await f.cleanup();}
 });
 
+test('a changed WGU agreement stays out of the reviewed build inputs until a reviewer adopts it',async()=>{
+  const base=await mkdtemp(join(tmpdir(),'agreement-freshness-'));
+  const captures=join(base,'content/source-captures'),kits=join(base,'content/pathway-kits');
+  const urls=['4424','4426'].map(id=>'https://marketing-api-gateway.wgu.edu/partner/v1/public/partner-agreement/'+id);
+  try{
+    await mkdir(join(kits,'providers'),{recursive:true});
+    for(const url of urls)await capture(url,{dir:captures,fetchImpl:async()=>page(url,html('<p>Reviewed agreement '+url.split('/').at(-1)+'</p>'))});
+    const before=(await readdir(captures)).sort();
+    const original=await Promise.all(before.map(name=>readFile(join(captures,name),'utf8')));
+    // Identical changed content on two URLs must retain both source identities.
+    const opts={base,asOf:'2026-12-27',fetchImpl:async url=>page(url,html('<p>Partner agreement under review</p>')),delayMs:0,log:()=>{}};
+    const report=await checkFreshness(opts);
+    assert.equal(report.summary.changed,2);
+    assert.equal(new Set(report.changed.map(item=>item.newCapture)).size,2);
+    for(const item of report.changed){
+      const body=await readFile(join(base,item.newCapture),'utf8');
+      const sidecar=await readJSON(join(base,item.newCapture.replace(/\.txt$/,'.json')));
+      assert.equal(sidecar.url,item.url);
+      assert.equal(sidecar.sha256,sha256(body));
+    }
+    // WGU selects the newest top-level sidecar per URL. That set must stay unchanged.
+    const after=(await readdir(captures)).filter(name=>name.endsWith('.json')||name.endsWith('.txt')).sort();
+    assert.deepEqual(after,before);
+    assert.deepEqual(await Promise.all(after.map(name=>readFile(join(captures,name),'utf8'))),original);
+    const next=await checkFreshness(opts);
+    assert.deepEqual(next.changed.map(item=>item.newCapture),report.changed.map(item=>item.newCapture));
+    assert.equal(next.summary.sources,2);
+    assert.equal(next.summary.changed,2,'unreviewed changes do not become a new baseline');
+    assert.deepEqual(next.changed.map(item=>item.oldCaptures),report.changed.map(item=>item.oldCaptures));
+  }finally{await rm(base,{recursive:true,force:true});}
+});
+
 test('the freshness check re-fetches every capture politely, reports changed pages with their plans and missing quotes, and records unreachable pages',async()=>{
   const base=await mkdtemp(join(tmpdir(),'factory-freshness-'));
   const kits=join(base,'content/pathway-kits'),captures=join(base,'content/source-captures'),dir=join(kits,'demo');
@@ -174,12 +206,23 @@ test('the freshness check re-fetches every capture politely, reports changed pag
     seen.length=0;
     const real=await checkFreshness({base,asOf:'2026-11-23',fetchImpl,delayMs:0,log:()=>{}});
     const newCapture=real.changed[0].newCapture;
-    assert.match(newCapture,/^content\/source-captures\/[0-9a-f]{16}\.txt$/);
+    assert.match(newCapture,/^content\/source-captures\/freshness\/[0-9a-f]{16}\/[0-9a-f]{16}\.txt$/);
     assert.match(await readFile(join(base,newCapture),'utf8'),/BUS 110 Business Foundations/);
     assert.equal((await readJSON(join(base,newCapture.replace(/\.txt$/,'.json')))).url,'https://demo.example/catalog');
-    assert.equal((await readdir(captures)).length,12,'one new capture and sidecar for the changed page only');
+    assert.equal((await readdir(captures)).filter(name=>name.endsWith('.json')).length,5,'no pending sidecar can shadow a reviewed source');
     assert.equal(JSON.parse(await readFile(join(dir,'school.json'),'utf8')).sources[0].capture,rel(stored['https://demo.example/catalog'].path),'kits are never edited');
 
+    const empty=await checkFreshness({base,asOf:'2026-11-24',filter:'demo.example/catalog',delayMs:0,
+      fetchImpl:async url=>page(url,html('  ')),log:()=>{}});
+    assert.equal(empty.summary.changed,0);
+    assert.equal(empty.summary.unchanged,0);
+    assert.equal(empty.summary.missingQuotes,0);
+    assert.deepEqual(empty.unreachable,[{url:'https://demo.example/catalog',status:200,error:'No readable source text'}]);
+    assert.deepEqual(empty.unavailableRouteIds,['demo-bba']);
+    const options={asOf:'2026-11-24',unavailableRouteIds:empty.unavailableRouteIds};
+    assert.deepEqual(planFreshness(empty.changed,options).plans,{});
+    const prior={plans:{'demo-bba':{status:'rechecking',since:'2026-11-21'}}};
+    assert.deepEqual(planFreshness(empty.changed,{...options,previous:prior}).plans,prior.plans);
     const flags=planFreshness(real.changed,{asOf:'2026-11-23',previous:{plans:{'demo-bba':{status:'rechecking',since:'2026-11-16'}}}});
     assert.deepEqual(flags.plans,{'demo-bba':{status:'rechecking',since:'2026-11-16'}},'an earlier detection date is kept');
     assert.deepEqual(planFreshness(real.changed,{asOf:'2026-11-23'}).plans,{'demo-bba':{status:'rechecking',since:'2026-11-23'}});
